@@ -14,7 +14,6 @@ namespace Content.Server._Impstation.GameTicking.Rules;
 /// </summary>
 public sealed partial class AscensionRuleSystem : GameRuleSystem<AscensionRuleComponent>
 {
-    private readonly string _cobaltAlertLevel = "cobalt";
 
     [Dependency] private readonly AlertLevelSystem _alertLevelSystem = default!;
     [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
@@ -22,10 +21,7 @@ public sealed partial class AscensionRuleSystem : GameRuleSystem<AscensionRuleCo
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly GhostSystem _ghost = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-    }
+    private readonly string _cobaltAlertLevel = "cobalt";
 
     protected override void Started(EntityUid uid, AscensionRuleComponent comp, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {

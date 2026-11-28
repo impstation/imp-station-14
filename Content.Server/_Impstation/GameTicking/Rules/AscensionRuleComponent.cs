@@ -22,6 +22,4 @@ public sealed partial class AscensionRuleComponent : Component
     public TimeSpan TimeForCobaltEffects;
 
     public bool CobaltEffectsTriggered = false;
-
-    public EntityUid? Ascendant = null;
 }
