@@ -1,13 +1,4 @@
 ﻿Entries:
-- author: ATDoop
-  changes:
-  - message: Anomalocarids have a survival box now!
-    type: Fix
-  - message: Anomalocarid overlay eye markings should layer correctly now!
-    type: Fix
-  id: 2532
-  time: '2026-01-06T08:01:22.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3921
 - author: TheGrimbeeper
   changes:
   - message: removed the upstream patreon name highlights for real this time. (defeated
@@ -4053,3 +4044,14 @@
   id: 3031
   time: '2026-11-28T16:58:15.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4769
+- author: DrWhoFan13
+  changes:
+  - message: Ported the Bungo Bomber from Harmony! Now you too can bake a cannon to
+      shoot your enemies with lethal pastries!
+    type: Add
+  - message: The combat bakery kit instructions have been corrected to mention the
+      oven. We apologize for the error.
+    type: Fix
+  id: 3032
+  time: '2026-11-28T17:20:00.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4750
