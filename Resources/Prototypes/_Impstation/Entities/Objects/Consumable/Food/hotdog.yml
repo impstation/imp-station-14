@@ -46,16 +46,15 @@
   - type: Sprite
     sprite: _Impstation/Objects/Consumable/Food/hotdog.rsi
     state: hotdog_plain
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 1.125
-        - ReagentId: Protein
-          Quantity: 30
-        - ReagentId: TableSalt
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 1.125
+      - ReagentId: Protein
+        Quantity: 30
+      - ReagentId: TableSalt
+        Quantity: 5
   - type: Item
     sprite: _Impstation/Objects/Consumable/Food/hotdog.rsi
     shape:

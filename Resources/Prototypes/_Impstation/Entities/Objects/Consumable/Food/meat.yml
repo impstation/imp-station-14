@@ -67,15 +67,6 @@
     sprite: _Impstation/Objects/Consumable/Food/Meat/finfin_meat.rsi
     layers:
     - state: finfin-cooked
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5
-        - ReagentId: Protein
-          Quantity: 5
   - type: SliceableFood
     count: 3
     slice: FoodMeatFinfinCutletCooked
