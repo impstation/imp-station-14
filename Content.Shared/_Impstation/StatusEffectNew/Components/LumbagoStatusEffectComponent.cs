@@ -26,7 +26,7 @@ public sealed partial class LumbagoStatusEffectComponent : Component
     /// Time to the next flare up.
     /// </summary>
     [AutoNetworkedField, AutoPausedField, ViewVariables(VVAccess.ReadOnly)]
-    public TimeSpan LumbagFlareUpDelay;
+    public TimeSpan LumbagoFlareUpDelay;
 
     /// <summary>
     /// The minimum and maximum delay between flareups in seconds
@@ -41,7 +41,7 @@ public sealed partial class LumbagoStatusEffectComponent : Component
     public float PullWalkSpeedMod = 0.5f;
 
     /// <summary>
-    /// The effects sprinting walk speed modifier
+    /// The effects sprinting speed modifier
     /// </summary>
     [DataField]
     public float PullSprintSpeedMod = 0.5f;

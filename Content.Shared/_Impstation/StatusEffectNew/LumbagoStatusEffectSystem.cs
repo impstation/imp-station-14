@@ -9,7 +9,6 @@ using Content.Shared.StatusEffectNew.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
-using Robust.Shared.Utility;
 
 namespace Content.Shared._Impstation.StatusEffectNew;
 /// <summary>
@@ -25,9 +24,7 @@ public sealed class LumbagoStatusEffectSystem : EntitySystem
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
 
-    private readonly TimeSpan _lumbagoUpdateInterval= TimeSpan.FromSeconds(1);
-    private TimeSpan _lumbagoUpdateTimer = TimeSpan.Zero;
-    private readonly EntProtoId _flareUpStatusEffect = "LumbagoFlareUpSlowdownStatusEffect";
+    private static readonly EntProtoId FlareUpStatusEffect = "LumbagoFlareUpSlowdownStatusEffect";
 
     public override void Initialize()
     {
@@ -40,7 +37,7 @@ public sealed class LumbagoStatusEffectSystem : EntitySystem
 
     private void StatusEffectApplied(Entity<LumbagoStatusEffectComponent> ent, ref MapInitEvent args)
     {
-        ent.Comp.LumbagFlareUpDelay=_timing.CurTime + // we're setting the timers here so doing it like this is okay
+        ent.Comp.LumbagoFlareUpDelay=_timing.CurTime + // we're setting the timers here so doing it like this is okay
                                     TimeSpan.FromSeconds(ent.Comp.LumbagoFlareUpDelayMinMax.Next(_random));
         ent.Comp.LumbagoReminderDelay=_timing.CurTime +
                                       TimeSpan.FromSeconds(ent.Comp.LumbagoReminderDelayMinMax.Next(_random));
@@ -52,10 +49,11 @@ public sealed class LumbagoStatusEffectSystem : EntitySystem
     /// </summary>
     private void TryModifyMovementSpeed(Entity<LumbagoStatusEffectComponent> ent, ref StatusEffectRelayedEvent<RefreshMovementSpeedModifiersEvent> args)
     {
+        TryComp<StatusEffectComponent>(ent, out var comp);
+        if (comp is not null && !HasComp<ActivePullerComponent>(comp.AppliedTo))
+           return;
 
-       if (!TryComp<StatusEffectComponent>(ent, out var comp) && !HasComp<ActivePullerComponent>(comp!.AppliedTo))
-            return;
-       args.Args.ModifySpeed(ent.Comp.PullWalkSpeedMod, ent.Comp.PullSprintSpeedMod);
+        args.Args.ModifySpeed(ent.Comp.PullWalkSpeedMod, ent.Comp.PullSprintSpeedMod);
     }
 
     /// <summary>
@@ -66,11 +64,7 @@ public sealed class LumbagoStatusEffectSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        if(_timing.CurTime < _lumbagoUpdateTimer)
-            return;
-
         var query = EntityQueryEnumerator<LumbagoStatusEffectComponent,StatusEffectComponent>();
-        _lumbagoUpdateTimer += _lumbagoUpdateInterval;
 
         while (query.MoveNext(out var lumbagoEnt, out var lumbagoComp, out var statusComp))
         {
@@ -81,26 +75,37 @@ public sealed class LumbagoStatusEffectSystem : EntitySystem
             var seed = SharedRandomExtensions.HashCodeCombine((int)_timing.CurTick.Value, GetNetEntity(statusOwner).Id);
             var rand = new System.Random(seed);
 
-            //if we have reached the time for the next flare up, trigger it.
-            if (_timing.CurTime >= lumbagoComp.LumbagFlareUpDelay)
+            //if we have reached the time for the next flare up, trigger it. If dead then don't.
+            if (!_mobState.IsDead(statusOwner) && _timing.CurTime >= lumbagoComp.LumbagoFlareUpDelay)
             {
-                var duration = TimeSpan.FromSeconds(rand.NextFloat(lumbagoComp.FlareUpDurationMinMax.Min, lumbagoComp.FlareUpDurationMinMax.Max));
-                _movementMod.TryAddMovementSpeedModDuration(statusOwner, _flareUpStatusEffect, duration,lumbagoComp.FlareUpMovementSpeedMod);
-                lumbagoComp.LumbagFlareUpDelay += duration + TimeSpan.FromSeconds(lumbagoComp.LumbagoFlareUpDelayMinMax.Next(rand));
+                var duration = TimeSpan.FromSeconds(rand.NextFloat(lumbagoComp.FlareUpDurationMinMax.Min,
+                    lumbagoComp.FlareUpDurationMinMax.Max));
+                _movementMod.TryAddMovementSpeedModDuration(statusOwner,
+                    FlareUpStatusEffect,
+                    duration,
+                    lumbagoComp.FlareUpMovementSpeedMod);
+                lumbagoComp.LumbagoFlareUpDelay +=
+                    duration + TimeSpan.FromSeconds(lumbagoComp.LumbagoFlareUpDelayMinMax.Next(rand));
+                Dirty(lumbagoEnt, lumbagoComp);
+            }
+            else if (_timing.CurTime >= lumbagoComp.LumbagoFlareUpDelay)// If timer is up but entity is dead, then bump up timer but don't trigger.
+            {
+                lumbagoComp.LumbagoFlareUpDelay += TimeSpan.FromSeconds(lumbagoComp.LumbagoFlareUpDelayMinMax.Next(rand));
                 Dirty(lumbagoEnt,lumbagoComp);
             }
 
             if (_timing.CurTime < lumbagoComp.LumbagoReminderDelay)
                 continue;
+
             // if dead or crit, set timer but do not send message so that we don't get delayed.
             if (_mobState.IsDead(statusOwner) || _mobState.IsCritical(statusOwner))
             {
                 lumbagoComp.LumbagoReminderDelay += TimeSpan.FromSeconds(lumbagoComp.LumbagoReminderDelayMinMax.Next(rand));
                 Dirty(lumbagoEnt,lumbagoComp);
-                return;
+                continue;
             }
             //Send a reminder to the player when the timer runs out and there is a flair up occuring.
-            if (_statusEffects.HasStatusEffect(statusOwner, _flareUpStatusEffect))
+            if (_statusEffects.HasStatusEffect(statusOwner, FlareUpStatusEffect))
             {
                 var selected = rand.Pick(lumbagoComp.BadPainReminders);
 
