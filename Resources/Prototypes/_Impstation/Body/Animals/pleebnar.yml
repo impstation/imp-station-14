@@ -7,13 +7,11 @@
     sprite: _Impstation/Mobs/Species/Gray/organs.rsi
   - type: StaticPrice
     price: 50
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 5
   - type: FlavorProfile
     flavors:
     - cigarettes
@@ -23,16 +21,11 @@
   id: OrganPleebnarLungs
   name: yupp
   components:
-  - type: SolutionContainerManager #imp edit, needs fixing when solutions refactor is merged. something scary is happening here. i dont know i dont know i dont know
-    solutions:
+  - type: Solution
+    solution:
       Lung:
         maxVol: 100.0
         canReact: false
-      food: #imp edit, to match contents of OrganBaseOrganic, should be removed after solution refactor
-        maxVol: 20
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 20
 
 - type: entity
   parent: [ OrganPleebnarInternal, OrganAnimalStomach ]

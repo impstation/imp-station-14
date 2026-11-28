@@ -13,13 +13,11 @@
   components:
   - type: Sprite
     sprite: _Impstation/Mobs/Species/Thaven/organs.rsi
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 2
-        reagents:
-        - ReagentId: CarpoToxin
-          Quantity: 2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CarpoToxin
+        Quantity: 2
   - type: Extractable
     juiceSolution:
       reagents:

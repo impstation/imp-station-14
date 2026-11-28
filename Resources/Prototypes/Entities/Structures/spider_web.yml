@@ -53,7 +53,7 @@
 
 - type: entity
   id: SpiderWeb
-  parent: SpiderWebBase
+  parent: [SolutionVeryTiny, SpiderWebBase ] # imp add SolutionVeryTiny
   name: spider web
   description: It's stringy and sticky.
   components:
@@ -96,13 +96,11 @@
       - cobwebs
     ignoreReagents:
       - Protein
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 3
-        reagents:
-        - ReagentId: Protein
-          Quantity: 3
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Protein
+        Quantity: 3
   - type: Tag
     tags:
     - ClothMade

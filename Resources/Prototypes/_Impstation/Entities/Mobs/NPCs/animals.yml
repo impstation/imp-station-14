@@ -254,14 +254,13 @@
       biomassRestored: 0.05
     - type: Extractable
       grindableSolutionName: food
-    - type: SolutionContainerManager
-      solutions:
-        food:
-          reagents:
-          - ReagentId: VentCrud
-            Quantity: 2
-          - ReagentId: GroundBros
-            Quantity: 3
+    - type: Solution
+      solution:
+        reagents:
+        - ReagentId: VentCrud
+          Quantity: 2
+        - ReagentId: GroundBros
+          Quantity: 3
     - type: NPCRetaliation
     - type: Tag
       tags:

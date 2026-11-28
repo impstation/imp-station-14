@@ -7,10 +7,9 @@
   id: DrinkTheeHorsePussyGlass
   suffix: horsepussy
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
+  - type: Solution
+    solution:
+      reagents:
         reagents:
         - ReagentId: TheeHorsepussy
           Quantity: 30
@@ -23,13 +22,11 @@
   id: DrinkLoveTapGlass
   suffix: love tap
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: LoveTap
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: LoveTap
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/rootbeerglass.rsi
     state: icon
@@ -39,13 +36,11 @@
   id: DrinkReaganomicsGlass
   suffix: reaganomics
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Reaganomics
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Reaganomics
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/whiskeyglass.rsi
     state: icon
@@ -55,13 +50,11 @@
   id: DrinkGatorWineGlass
   suffix: gatorwine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: GatorWine
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GatorWine
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/wineglass.rsi
     state: icon
@@ -71,13 +64,11 @@
   id: DrinkRotgutGlass
   suffix: rotgut
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Rotgut
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Rotgut
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/whiskeyglass.rsi
     state: icon
@@ -87,13 +78,11 @@
   id: DrinkBumWineGlass
   suffix: bum wine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: BumWine
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BumWine
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/wineglass.rsi
     state: icon
@@ -103,13 +92,11 @@
   id: DrinkVoxRocksGlass
   suffix: vox & rocks
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: VoxRocks
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: VoxRocks
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/beerglass.rsi
     state: icon
@@ -119,13 +106,11 @@
   id: DrinkJungleJuiceGlass
   suffix: jungle juice
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: JungleJuice
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: JungleJuice
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/lemonadeglass.rsi
     state: icon
@@ -135,13 +120,11 @@
   id: DrinkTheDrinkGlass
   suffix: drink
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: TheDrink
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TheDrink
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/aleglass.rsi
     state: icon
@@ -151,13 +134,11 @@
   id: DrinkBloodierMaryGlass
   suffix: bloodier mary
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: BloodierMary
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BloodierMary
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/bloodymaryglass.rsi
     state: icon
@@ -167,13 +148,11 @@
   id: DrinkSalvagersSootheGlass
   suffix: salvager's soothe
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: SalvagersSoothe
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SalvagersSoothe
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/moonshineglass.rsi
     state: icon
@@ -183,13 +162,11 @@
   id: DrinkDontTellGlass
   suffix: don't tell D sheriff
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: DontTell
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: DontTell
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/moonshineglass.rsi
     state: icon
@@ -199,13 +176,11 @@
   id: DrinkCottonBoolGlass
   suffix: cotton bool
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: CottonBool
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CottonBool
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/thin_glass.rsi
     state: icon_empty #i think literally every other glass rsi has an 'icon' state except this one which is fucked
@@ -215,13 +190,11 @@
   id: DrinkThavenBadGlass
   suffix: bad
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: ThavenBad
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ThavenBad
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/thavenbadglass.rsi
     state: icon
@@ -231,13 +204,11 @@
   id: DrinkStarryNightGlass
   suffix: starry night
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: StarryNight
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: StarryNight
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/starrynight.rsi
     state: icon
@@ -247,13 +218,11 @@
   id: DrinkUAPGlass
   suffix: U.A.P.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: UAP
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: UAP
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/uapglass.rsi
     state: icon
@@ -263,13 +232,11 @@
   id: DrinkSojuGlass
   suffix: soju
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Soju
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Soju
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/soju.rsi
     state: icon
@@ -280,13 +247,11 @@
   id: DrinkAppleMartiniCrystalLiteGlass
   suffix: apple martini crystal lite
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: AppleMartiniCrystalLite
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: AppleMartiniCrystalLite
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/martiniglassnoolive.rsi
     state: icon
@@ -296,13 +261,11 @@
   id: DrinkRaktaccinoGlass
   suffix: raktaccino
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Raktaccino
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Raktaccino
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/raktaccino.rsi
     state: icon
@@ -314,26 +277,22 @@
   id: DrinkKingSodaGlass
   suffix: king soda
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: KingSoda
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: KingSoda
+        Quantity: 30
 
 - type: entity
   parent: DrinkGlass
   id: DrinkHummingBirdGlass
   suffix: hummingbird's delight
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: HummingBird
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: HummingBird
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/lemonadeglass.rsi
     state: icon
@@ -343,13 +302,11 @@
   id: DrinkGenderfluidGlass
   suffix: genderfluid
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Genderfluid
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Genderfluid
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/genderfluid.rsi
     state: icon
@@ -359,13 +316,11 @@
   id: DrinkZombieSlushieGlass
   suffix: zombie slushie
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: ZombieSlushie
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ZombieSlushie
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/zombieslushie.rsi
     state: icon
@@ -375,13 +330,11 @@
   id: DrinkTheGreaseGlass
   suffix: the grease
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: TheGrease
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TheGrease
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/moonshineglass.rsi
     state: icon
@@ -391,13 +344,11 @@
   id: DrinkCleverGirlGlass
   name: clever girl
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: CleverGirl
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CleverGirl
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/clevergirl.rsi
     state: icon
@@ -421,13 +372,11 @@
   id: DrinkLovePotionGlass
   suffix: love potion
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: LovePotion
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: LovePotion
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/lovepotion.rsi
     state: icon
@@ -437,13 +386,11 @@
   id: DrinkOrangeCoffeeGlass
   suffix: orange coffee
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: OrangeCoffee
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: OrangeCoffee
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/orangecoffee.rsi
     state: icon
@@ -453,13 +400,11 @@
   id: DrinkFeverDreamGlass
   suffix: fever dream
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: FeverDream
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: FeverDream
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/feverdream.rsi
     state: icon
@@ -469,13 +414,11 @@
   id: DrinkLungCloggerGlass
   suffix: lung clogger
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: LungClogger
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: LungClogger
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/lungclogger.rsi
     state: icon
@@ -485,13 +428,11 @@
   id: DrinkBreathofFreshAirGlass
   suffix: a breath of fresh air
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: BreathofFreshAir
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BreathofFreshAir
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/breathoffreshair.rsi
     state: icon
@@ -501,13 +442,11 @@
   id: DrinkSleepytimeJunctionGlass
   suffix: sleepytime junction
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: SleepytimeJunction
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SleepytimeJunction
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/sleepytimejunction.rsi
     state: icon
@@ -517,13 +456,11 @@
   id: DrinkMinotaursLamentGlass
   suffix: minotaur's lament
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: MinotaursLament
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MinotaursLament
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/minotaurslament.rsi
     state: icon
@@ -533,13 +470,11 @@
   id: DrinkBurnchamberGlass
   suffix: the burnchamber
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Burnchamber
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Burnchamber
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/burnchamber.rsi
     state: icon
@@ -549,13 +484,11 @@
   id: DrinkWeldingCoilsGlass
   suffix: weldin' coils
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: WeldingCoils
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: WeldingCoils
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/weldingcoils.rsi
     state: icon
@@ -565,13 +498,11 @@
   id: DrinkSupermixerGlass
   suffix: the supermixer
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Supermixer
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Supermixer
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/supermixer.rsi
     state: icon
@@ -581,13 +512,11 @@
   id: DrinkSupermixerpsychGlass
   suffix: the supermixer
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Supermixerpsych
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Supermixerpsych
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/supermixerpsych.rsi
     state: icon
@@ -597,13 +526,11 @@
   id: DrinkMoonrise
   suffix: moonrise
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Moonrise
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Moonrise
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/moonrise.rsi
     state: icon
@@ -613,13 +540,11 @@
   id: DrinkPoorMansFrezonGlass
   suffix: poor man's frezon
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: PoorMansFrezon
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PoorMansFrezon
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/poormansfrezon.rsi
     state: icon
@@ -629,13 +554,11 @@
   id: DrinkDoubleGreenGlass
   suffix: double green
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: DoubleGreen
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: DoubleGreen
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/doublegreen.rsi
     state: icon
@@ -645,13 +568,11 @@
   id: DrinkLiquidLunchGlass
   suffix: liquid lunch
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: LiquidLunch
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: LiquidLunch
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/liquidlunch.rsi
     state: icon
@@ -661,13 +582,11 @@
   id: DrinkBatteryAcidGlass
   suffix: battery acid
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: BatteryAcid
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BatteryAcid
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/batteryacid.rsi
     state: icon
@@ -677,13 +596,11 @@
   id: DrinkAngelsKissGlass
   suffix: angel's kiss
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: AngelsKiss
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: AngelsKiss
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/angelskiss.rsi
     state: icon
@@ -693,13 +610,11 @@
   id: DrinkFunnyLiftingDrinkGlass
   suffix: funny lifting drink
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: FunnyLiftingDrink
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: FunnyLiftingDrink
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/funnyliftingdrinks.rsi
     state: icon
@@ -709,13 +624,11 @@
   id: DrinkGamersDelightGlass
   suffix: gamer's delight
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: GamersDelight
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GamersDelight
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/gamersdelight.rsi
     state: icon
@@ -725,13 +638,11 @@
   id: DrinkAtmosGinFizzGlass
   suffix: atmos gin fizz
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: AtmosGinFizz
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: AtmosGinFizz
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/atmosginfizz.rsi
     state: icon
@@ -741,13 +652,11 @@
   id: DrinkRamosGinFizzGlass
   suffix: ramos gin fizz
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: RamosGinFizz
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: RamosGinFizz
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/ramosginfizz.rsi
     state: icon
@@ -757,13 +666,11 @@
   id: DrinkBetweenTheSheetsGlass
   suffix: between the sheets
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: BetweenTheSheets
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BetweenTheSheets
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/betweenthesheets.rsi
     state: icon
@@ -773,13 +680,11 @@
   id: DrinkSidecarGlass
   suffix: sidecar
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Sidecar
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sidecar
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/sidecar.rsi
     state: icon
@@ -789,13 +694,11 @@
   id: DrinkSazeracGlass
   suffix: sazerac
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Sazerac
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sazerac
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/sazerac.rsi
     state: icon
@@ -805,13 +708,11 @@
   id: DrinkOldFashionedGlass
   suffix: old fashioned
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: OldFashioned
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: OldFashioned
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/oldfashioned.rsi
     state: icon
@@ -821,13 +722,11 @@
   id: DrinkSlabGlass
   suffix: slab special
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: SlabSpecial
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SlabSpecial
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/slabspecial.rsi
     state: icon
@@ -837,13 +736,11 @@
   id: DrinkCreamSoda
   suffix: cream soda
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: CreamSoda
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CreamSoda
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/creamsoda_vanilla.rsi
     state: icon
@@ -853,13 +750,11 @@
   id: DrinkCreamSodaOrange
   suffix: orange cream soda
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: CreamSodaOrange
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CreamSodaOrange
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/creamsoda_orange.rsi
     state: icon
@@ -869,13 +764,11 @@
   id: DrinkCreamSodaBerry
   suffix: mixed berry cream soda
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: CreamSodaBerry
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CreamSodaBerry
+        Quantity: 30
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/creamsoda_berry.rsi
     state: icon

@@ -1584,23 +1584,23 @@
   - type: Construction
     graph: TileFlesh
     node: fleshTile
-  - type: Tag # imp
+  # imp edit start
+  - type: Tag
     tags:
     - DroneUsable
     - KodeEdible
     - ReptilianFood
     - SpiderFood
-  - type: Edible # imp
+  - type: Edible
     requiresSpecialDigestion: true
-  - type: SolutionContainerManager # imp
+  - type: Solution
     solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 3
-        - ReagentId: Fat
-          Quantity: 3
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 3
+      - ReagentId: Fat
+        Quantity: 3
+  # imp edit end
 
 - type: entity
   name: steel maint floor

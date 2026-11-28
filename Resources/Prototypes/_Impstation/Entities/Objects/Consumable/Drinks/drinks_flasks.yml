@@ -6,9 +6,9 @@
   components:
   - type: Sprite
     sprite: _Impstation/Objects/Consumable/Drinks/Flask/vacuumflaskbig.rsi
-  - type: SolutionContainerManager
-    solutions:
-      drink:
+  - type: Solution
+    solution:
+      reagents:
         maxVol: 90
   - type: Engraveable
   - type: Item

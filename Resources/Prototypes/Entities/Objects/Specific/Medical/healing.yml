@@ -260,17 +260,18 @@
     count: 10
   - type: StackPrice
     price: 10
-  - type: Edible # imp - kodepiia gogurt
+  # imp edit start
+  - type: Edible
     requiresSpecialDigestion: true
-  - type: SolutionContainerManager # imp
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Blood
-          Quantity: 15
-  - type: PluralName # imp
+  - type: Solution
+    solution:
+      maxVol: 15 # this is already enough of a hackjob im not doing the solutions parent tango
+      reagent:
+      - ReagentId: Blood
+        Quantity: 15
+  - type: PluralName
     nameSomeOf: blood packs
+  # imp edit end
 
 - type: entity
   parent: Bloodpack

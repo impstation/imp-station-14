@@ -1728,17 +1728,6 @@
     entries:
       Burger: MeatTomatoCutletBurger
       Hotdog: MeatTomatoCutletBurger
-  - type: SolutionContainerManager # imp
-    solution:
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 1.67
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 0.33
-        - ReagentId: Fat
-          Quantity: 1.67
 
 - type: entity
   parent: FoodMeatCutletBase

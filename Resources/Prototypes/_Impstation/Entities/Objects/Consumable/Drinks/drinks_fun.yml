@@ -1,7 +1,7 @@
 - type: entity
   parent: ConicalFlask
   id: GeniusMixture # a Genius' Treat
-  name: genius mixture 
+  name: genius mixture
   description: The fluid of a World's Smartest for that you may drink of it's nectar.
   components:
   - type: SolutionContainerManager
@@ -38,15 +38,13 @@
         - ReagentId: Ketchunaise
           Quantity: 2
 
-- type: entity 
+- type: entity
   parent: FoodBowlBig
   id: BowlWhiskey # a detective's treat
   suffix: whiskey
   components:
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: Whiskey
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Whiskey
+        Quantity: 50
