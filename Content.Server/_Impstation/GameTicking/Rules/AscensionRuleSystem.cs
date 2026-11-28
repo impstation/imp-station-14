@@ -23,11 +23,9 @@ public sealed partial class AscensionRuleSystem : GameRuleSystem<AscensionRuleCo
 
     private readonly string _cobaltAlertLevel = "cobalt";
 
-    protected override void Started(EntityUid uid, AscensionRuleComponent comp, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Added(EntityUid uid, AscensionRuleComponent component, GameRuleComponent gameRule, GameRuleAddedEvent args)
     {
-        base.Started(uid, comp, gameRule, args);
-
-        comp.TimeForCobaltEffects = comp.DelayForCobaltEffects + Timing.CurTime;
+        base.Added(uid, component, gameRule, args);
 
         // Flickers all powered lights on all maps, for scary effect
         var query = EntityQueryEnumerator<MapComponent>();
@@ -39,22 +37,18 @@ public sealed partial class AscensionRuleSystem : GameRuleSystem<AscensionRuleCo
             _entityLookup.GetEntitiesOnMap<PoweredLightComponent>(mapId, lightLookup);
             foreach (var light in lightLookup)
             {
-                if (!_random.Prob(comp.LightFlickerChance))
+                if (!_random.Prob(component.LightFlickerChance))
                     continue;
                 _ghost.DoGhostBooEvent(light);
             }
         }
     }
 
-    protected override void ActiveTick(EntityUid uid, AscensionRuleComponent comp, GameRuleComponent gameRule, float frameTime)
+    protected override void Started(EntityUid uid, AscensionRuleComponent comp, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
-        base.ActiveTick(uid, comp, gameRule, frameTime);
+        base.Started(uid, comp, gameRule, args);
 
-        if (comp.TimeForCobaltEffects <= Timing.CurTime && !comp.CobaltEffectsTriggered)
-        {
-            comp.CobaltEffectsTriggered = true;
-            SetAlertLevelCobalt(comp);
-        }
+        SetAlertLevelCobalt(comp);
     }
 
     private void SetAlertLevelCobalt(AscensionRuleComponent comp)
