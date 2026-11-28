@@ -16,7 +16,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
-using Content.Shared.StatusEffect;// imp add
+using Content.Shared.StatusEffectNew;// imp add
 
 namespace Content.Shared.Medical;
 
@@ -34,7 +34,7 @@ public sealed class VomitSystem : EntitySystem
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedPuddleSystem _puddle = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly StatusEffectNew.StatusEffectsSystem _statusEffects = default!; // imp edit
+    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!; // imp edit
 
     public override void Initialize()
     {
@@ -85,7 +85,7 @@ public sealed class VomitSystem : EntitySystem
             return;
 
         //  Imp edit start - prevent vomiting if entity has no vomiting. Unless forced.
-        if (!force && _statusEffects.HasStatusEffect(uid, "NoVomitingStatusEffect"))
+        if (!force && _statusEffects.HasStatusEffect(uid, NoVomitStatusEffect))
         {
             _movementMod.TryUpdateMovementSpeedModDuration(uid, NoVomitingSlowdownStatusEffect, TimeSpan.FromSeconds(5), 0.5f);
             _popup.PopupEntity(Loc.GetString("disease-no-vomit"), uid, uid, PopupType.SmallCaution);
