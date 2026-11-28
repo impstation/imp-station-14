@@ -1,12 +1,4 @@
 ﻿Entries:
-- author: TheGrimbeeper
-  changes:
-  - message: Xenoarchaeology guidebook is now up-to-date for Natural and Reticulated
-      artifacts.
-    type: Tweak
-  id: 2531
-  time: '2026-01-05T13:20:32.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3917
 - author: ATDoop
   changes:
   - message: Anomalocarids have a survival box now!
@@ -4053,3 +4045,11 @@
   id: 3030
   time: '2026-11-28T03:06:56.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4495
+- author: MattFright
+  changes:
+  - message: Fixed non-tabletop department communication computers using the old base
+      sprite
+    type: Fix
+  id: 3031
+  time: '2026-11-28T16:58:15.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4769
