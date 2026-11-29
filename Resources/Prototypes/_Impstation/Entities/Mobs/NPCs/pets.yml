@@ -487,13 +487,12 @@
   components:
   - type: RefillableSolution
     solution: Welder
-  - type: SolutionContainerManager
-    solutions:
-      Welder:
-        reagents:
-        - ReagentId: WeldingFuel
-          Quantity: 75
-        maxVol: 75
+  - type: Solution
+    id: Welder
+    solution:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 75
   - type: Tool
     useSound:
       collection: Welder

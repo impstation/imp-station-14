@@ -90,6 +90,7 @@
             max: 1
 #imp edit begins
   - type: Edible
+    solution: food
     requiresSpecialDigestion: true
   - type: FlavorProfile
     flavors:
@@ -97,6 +98,7 @@
     ignoreReagents:
       - Protein
   - type: Solution
+    id: food
     solution:
       reagents:
       - ReagentId: Protein
