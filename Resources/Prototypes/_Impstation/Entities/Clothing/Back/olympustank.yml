@@ -34,13 +34,13 @@
     solutionId: tank
     proto: BulletFlamethrower
     fireCost: 3
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        reagents:
-        - ReagentId: WeldingFuel
-          Quantity: 900
-        maxVol: 900
+  - type: Solution
+    id: tank
+    solution:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 900
+      maxVol: 900
   - type: SolutionItemStatus
     solution: tank
   - type: ExaminableSolution
