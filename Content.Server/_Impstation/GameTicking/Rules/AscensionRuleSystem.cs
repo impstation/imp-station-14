@@ -48,16 +48,9 @@ public sealed partial class AscensionRuleSystem : GameRuleSystem<AscensionRuleCo
     {
         base.Started(uid, comp, gameRule, args);
 
-        SetAlertLevelCobalt(comp);
-    }
-
-    private void SetAlertLevelCobalt(AscensionRuleComponent comp)
-    {
         _station.GetStationInMap(Transform(comp.Owner).MapID);
 
         if (!TryGetRandomStation(out var station))
-            return;
-        if (_alertLevelSystem.GetLevel(station.Value) == _cobaltAlertLevel) // Don't cobalt if already cobalt
             return;
         _alertLevelSystem.SetLevel(station.Value, _cobaltAlertLevel, true, true, true);
     }

@@ -7,6 +7,7 @@ using Content.Server.Objectives.Components;
 using Content.Server.Store.Systems;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
+using Content.Shared.GameTicking.Components;
 using Content.Shared.Heretic;
 using Content.Shared.Heretic.Prototypes;
 using Content.Shared.Mind;
@@ -26,7 +27,8 @@ public sealed partial class HereticSystem : EntitySystem
     [Dependency] private readonly SharedMindSystem _mind = default!;
     [Dependency] private readonly StoreSystem _store = default!;
 
-    private static readonly EntProtoId AscensionRuleId = "HereticAscensionRule";
+    private static readonly EntProtoId<GameRuleComponent> AscensionRuleId = "HereticAscensionRule";
+
 
     private float _timer;
     private float _passivePointCooldown = 20f * 60f;
