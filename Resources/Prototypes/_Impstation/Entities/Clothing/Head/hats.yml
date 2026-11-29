@@ -302,10 +302,13 @@
   - type: ExaminableSolution
     solution: drink
   - type: Appearance
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: DrGibb #if I dont override this it spawns full of 15 cotton. and you just. drink the fabric of the hat
+        Quantity: 15
   - type: MixableSolution
     solution: drink
   - type: SolutionTransfer

@@ -215,12 +215,12 @@
     flavors:
     - ants
   - type: Edible
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: Ants
-          Quantity: 5 #5 of ants = 1 of ant
+  - type: Solution
+    id: food
+    solution:
+      reagents:
+      - ReagentId: Ants
+        Quantity: 5 #5 of ants = 1 of ant
   - type: CanEscapeInventory
     baseResistTime: 2
   - type: Tag

@@ -205,12 +205,12 @@
     damage:
       types:
         Piercing: 4
-  - type: SolutionContainerManager
-    solutions:
-      melee:
-        reagents:
-        - ReagentId: Ethanotoxin
-          Quantity: 4 #you can bite someone four times. upped from two based on feedback
+  - type: Solution
+    id: melee
+    solution:
+      reagents:
+      - ReagentId: Ethanotoxin
+        Quantity: 4 #you can bite someone four times. upped from two based on feedback
   - type: MeleeChemicalInjector
     solution: melee
   - type: SolutionRegeneration
