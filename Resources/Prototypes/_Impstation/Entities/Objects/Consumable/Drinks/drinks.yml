@@ -360,10 +360,10 @@
   suffix: Empty
   description: An elegant teapot. It simply oozes class.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 100
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 100
   - type: Sprite
     sprite: Objects/Consumable/Drinks/teapot.rsi
 
