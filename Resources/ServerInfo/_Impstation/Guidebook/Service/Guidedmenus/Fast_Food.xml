@@ -1,1 +1,119 @@
-<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  [textlink="Back" link="GuidedMenus"]
+
+  # Fast Food
+  <Box>
+    [color=#999999][italic]"Excuse me! He asked for NO pickles!!"[/italic][/color]
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="FoodBurgerCheese" Caption="Cheeseburger"/>
+    <GuideEntityEmbed Entity="FoodMealFries" Caption="Space Fries"/>
+    <GuideEntityEmbed Entity="DrinkColaCan" Caption="Space Cola"/>
+  </Box>
+  ★☆☆ Simple
+
+  The Fast Food menu focuses on running a classic burger-and-fries joint. It relies on a narrow but robust supply chain to pump burgers out.
+
+  ##Burgers
+  Every burger starts with a bun and most burgers need some meat and cheese, be sure to have plenty of them on hand. More details on ingredients are in a later section.
+  <Box>
+    <GuideEntityEmbed Entity="FoodBreadBun" Caption="Burger Bun"/>
+    <GuideEntityEmbed Entity="FoodMeat" Caption="Raw Meat"/>
+    <GuideEntityEmbed Entity="FoodCheeseSlice" Caption="Cheese Slice"/>
+  </Box>
+  <GuideMicrowaveEmbed Recipe="RecipePlainBurger"/>
+  <GuideMicrowaveEmbed Recipe="RecipeCheeseburger"/>
+  <GuideMicrowaveEmbed Recipe="RecipeBaconBurger"/>
+  <GuideMicrowaveEmbed Recipe="RecipeBigBiteBurger"/>
+  <GuideMicrowaveEmbed Recipe="RecipeSuperBiteBurger"/>
+  <GuideMicrowaveEmbed Recipe="RecipeFiveBurger"/>
+
+  ##Custom and cotton burgers
+  You may also cut open the buns yourself and build a burger with your own ingredients. You can make burgers for moth crews with cotton buns this way, as there is no oven recipes to create burgers with them.
+  <Box>
+    <GuideEntityEmbed Entity="FoodBreadBunTop" Caption=""/>
+    <GuideEntityEmbed Entity="FoodCottonBunTop" Caption=""/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="FoodPineappleSlice" Caption=""/>
+    <GuideEntityEmbed Entity="CottonBol" Caption=""/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="FoodBreadBunBottom" Caption=""/>
+    <GuideEntityEmbed Entity="FoodCottonBunBottom" Caption=""/>
+  </Box>
+  <GuideMicrowaveEmbed Recipe="RecipeCottonBun"/>
+
+
+  ##Sides
+  You can't go wrong with fries to serve alongside your burgers, but you already have onions for the big bite burgers. Make some onion rings if you are thinking about switching it up. (They are also gastropod safe because they are salt-free!)
+  <GuideEntityEmbed Entity="FoodPotato" Caption="Potato"/>
+  <GuideMicrowaveEmbed Recipe="RecipeFries"/>
+  <GuideMicrowaveEmbed Recipe="RecipeCheesyFries"/>
+  <GuideMicrowaveEmbed Recipe="RecipeOnionRings"/>
+  ##Beverage
+  Get some soft drink from the bar or cargo if you are serious about delivering a complete experience. Ice cream milkshake is also an excellent choice for a nostalgic and heavy meal.
+  <GuideReagentEmbed Reagent="Cola"/>
+  <GuideReagentEmbed Reagent="LemonLime"/>
+  <GuideReagentEmbed Reagent="DrGibb"/>
+  <GuideReagentEmbed Reagent="RootBeer"/>
+  <GuideReagentEmbed Reagent="IceCream"/>
+  While you have both root beer and ice cream, also try your hand at serving some root beer floats.
+  <GuideReagentEmbed Reagent="RootBeerFloat"/>
+
+  ##Prepwork
+  Here are all the ingredients you will need for everything on this menu.
+  <Box>
+    <GuideEntityEmbed Entity="ReagentContainerFlour" Caption="Flour"/>
+    <GuideEntityEmbed Entity="FoodMeat" Caption="Raw Meat"/>
+    <GuideEntityEmbed Entity="FoodCheeseSlice" Caption="Cheese Slice"/>
+    <GuideEntityEmbed Entity="FoodMeatBacon" Caption="Raw Bacon"/>
+    <GuideEntityEmbed Entity="FoodContainerEgg" Caption="Eggs"/>
+  </Box><Box>
+  Request from botany:
+    <GuideEntityEmbed Entity="FoodOnion" Caption="Onion"/>
+  <GuideEntityEmbed Entity="FoodTomato" Caption="Tomato"/>
+    <GuideEntityEmbed Entity="FoodChiliPepper" Caption="Chili Pepper"/>
+    <GuideEntityEmbed Entity="FoodPotato" Caption="Potato"/>
+  <GuideEntityEmbed Entity="CottonBol" Caption="Cotton"/>
+  </Box>
+
+  Prepare plenty of burger buns as they are the basis of every main dish you make.
+  Same goes for cotton buns depending on the amount of visiting moth crews.
+  <Box>
+    <GuideEntityEmbed Entity="FoodDough" Caption="Dough"/>
+    <GuideEntityEmbed Entity="KitchenKnife" Caption="Slice ➡"/>
+    <GuideEntityEmbed Entity="FoodDoughSlice" Caption="3 Dough Slices"/>
+  </Box>
+  <GuideMicrowaveEmbed Recipe="RecipeBun"/>
+  <GuideMicrowaveEmbed Recipe="RecipeCottonBun"/>
+  Other ingredients take less time to be processed and can be sliced as needed.
+  <Box>
+    <GuideEntityEmbed Entity="FoodOnion" Caption="Onion"/>
+    <GuideEntityEmbed Entity="KitchenKnife" Caption="Slice ➡"/>
+    <GuideEntityEmbed Entity="FoodOnionSlice" Caption="Onion Slice"/>
+  </Box>
+  If you are thinking about making your own burgers, then you need to know how to make and grill patties.
+  <Box>Start with 5u Uncooked Animal Protein, 5u Flour, 6u Egg  </Box>
+  <Box>
+
+    <GuideEntityEmbed Entity="Beaker" Caption="Mix ➡"/>
+    <GuideEntityEmbed Entity="FoodMeatMeatball"/>
+    <GuideEntityEmbed Entity="RollingPin" Caption="Roll ➡"/>
+    <GuideEntityEmbed Entity="FoodMeatPatty" Caption="Raw Patty"/>
+    <GuideEntityEmbed Entity="KitchenElectricGrill" Caption="Grill ➡"/>
+    <GuideEntityEmbed Entity="FoodMeatPattyCooked" Caption="Cooked Patty"/>
+  </Box>
+  ##Additional Information:
+  This menu is nowhere near an exhaustive representation of potential burgers. There are many crazy burger recipes, not to mention custom-made burgers.
+  <Box>
+  <GuideEntityEmbed Entity="FoodBurgerBaseball" Caption="Like This"/>
+  <GuideEntityEmbed Entity="FoodBurgerCrazy" Caption="Or This"/>
+  <GuideEntityEmbed Entity="FoodBurgerEmpowered" Caption="Or This......"/>
+  </Box>
+  As such, this menu is especially modifiable to suit each chef's individual needs. However, one must remember that [color=yellow]fast food is kept fast by a short menu.[/color]
+  <GuideEntityEmbed Entity="FoodMeatPatty" Caption="Raw Patty"/>
+  To accomodate kodepiia crews, keep raw patties around for table service.
+
+  As a fast food chef, [color=yellow]be proactive about serving sides and drinks![/color] This lets you impress your crew with your table service and professionalism. Make sure they get a complete fast food meal, just like they do on their home planets or stations.
+</Document>

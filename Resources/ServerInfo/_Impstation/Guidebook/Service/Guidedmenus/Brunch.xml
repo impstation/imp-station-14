@@ -1,4 +1,6 @@
 <Document>
+  [textlink="Back" link="GuidedMenus"]
+
 # Brunch
 
 <Box>
@@ -6,16 +8,79 @@
 </Box>
 
 <Box>
-<GuideEntityEmbed Entity="FoodBreakfastAmerican" Caption="Full American Breakfast"/>
-<GuideEntityEmbed Entity="FoodBakedPancake" Caption="Pancakes"/>
+<GuideEntityEmbed Entity="FoodMealBreakfastBagel" Caption="Breakfast Bagel"/>
+<GuideEntityEmbed Entity="FoodBakedPancake" Caption="Pancake"/>
 <GuideEntityEmbed Entity="FoodBreadFrenchToast" Caption="French Toast"/>
 </Box>
   ★☆☆ Simple
 
   The Brunch menu serves a good selection of Western breakfast foods, with a selection that accomodate many species. It is a good starting point for chefs looking to learn the art of baking as well.
 
-  #Menu Items
+  ##Menu Items
 
   <GuideMicrowaveEmbed Recipe="RecipeFrenchToast"/>
+  <GuideMicrowaveEmbed Recipe="RecipeMealOmelette"/>
+  <GuideMicrowaveEmbed Recipe="RecipePancake"/>
+  <GuideMicrowaveEmbed Recipe="RecipeBlueberryPancake"/>
+  <GuideMicrowaveEmbed Recipe="RecipeButteredToast"/>
+  <GuideMicrowaveEmbed Recipe="RecipeAvocadoToast"/>
+  <GuideMicrowaveEmbed Recipe="RecipeBreakfastBagel"/>
+  <GuideMicrowaveEmbed Recipe="RecipeBagelCotton"/>
+  <GuideMicrowaveEmbed Recipe="RecipeMothMoffin"/>
   <GuideMicrowaveEmbed Recipe="RecipeBreakfastAmerican"/>
+
+
+
+  ##Ingredient Prep
+
+  Plenty of bread in some form will be required for these recipes. Keep a lot of flour, egg, and milk on hand. Branch out from the base ingredients with fresh produce from botany.
+  Below are all necessary base ingredients for everything on this menu.
+  <Box>
+    <GuideEntityEmbed Entity="DrinkMilkCarton" Caption="Milk"/>
+    <GuideEntityEmbed Entity="ReagentContainerFlour" Caption="Flour"/>
+    <GuideEntityEmbed Entity="FoodContainerEgg" Caption="Eggs"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="FoodAvocado" Caption="Avocado"/>
+    <GuideEntityEmbed Entity="FoodBerries" Caption="Berries"/>
+    <GuideEntityEmbed Entity="FoodPotato" Caption="Potato"/>
+    <GuideEntityEmbed Entity="FoodBoxCloth" Caption="Cloth"/>
+    <GuideEntityEmbed Entity="FoodMeatBacon" Caption="Bacon"/>
+  </Box>
+  ##Intermediate Cooking
+  <GuideMicrowaveEmbed Recipe="RecipeBread"/>
+  <GuideMicrowaveEmbed Recipe="RecipeBagel"/>
+  To make dough ropes to bake into bagels:
+  <Box>
+    <GuideEntityEmbed Entity="FoodDough" Caption="Dough"/>
+    <GuideEntityEmbed Entity="KitchenKnife" Caption="Slice ➡"/>
+    <GuideEntityEmbed Entity="FoodDoughSlice" Caption="3 Dough Slices"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="FoodDoughSlice" Caption="Dough Slice"/>
+    <GuideEntityEmbed Entity="RollingPin" Caption="Roll ➡"/>
+    <GuideEntityEmbed Entity="FoodDoughRope" Caption="Dough Rope"/>
+  </Box>
+  The same steps apply to cotton dough.
+
+  ##Additional Information:
+  To remain accessible to crew of carniovore species, make sure to keep fresh fruit and meat on hand. Reptilian crew can be served with any menu items containing fruit. Keep raw meat or bacon in stock for Kodepiia crew.
+  <Box>
+    <GuideEntityEmbed Entity="FoodAvocado" Caption="Avocado"/>
+    <GuideEntityEmbed Entity="FoodBerries" Caption="Berries"/>
+    <GuideEntityEmbed Entity="FoodMeatBacon" Caption="Bacon"/>
+  </Box>
+  Full English breakfast was omitted from the main section because of additional supply requirements. If desired, keep these additional ingredients stocked:
+  <Box>
+    <GuideEntityEmbed Entity="FoodTomato" Caption="Tomato"/>
+    <GuideEntityEmbed Entity="FoodSoybeans" Caption="Soybean"/>
+    <GuideEntityEmbed Entity="FoodMeat" Caption="Raw Meat"/>
+  </Box>
+  <GuideMicrowaveEmbed Recipe="RecipeBreakfastEnglish"/>
+  Try your hands at making some coffee if you got the time. Also keep some orange juice around for the more caffeine-averse crew. A good cup of either will awaken some lovely memories from a moderately priced space hotel.
+  <Box>
+    <GuideEntityEmbed Entity="FoodCoffeeBeansRoastedDark" Caption="Coffee Beans"/>
+    <GuideEntityEmbed Entity="DrinkJuiceOrangeCartonXL" Caption="Orange Juice"/>
+    <GuideEntityEmbed Entity="Pitcher" Caption="Metal Pitcher"/>
+  </Box>
 </Document>

@@ -1,1 +1,82 @@
-<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  [textlink="Back" link="GuidedMenus"]
+
+  # Casual
+
+  <Box>
+    [color=#999999][italic]"Always ask what's the soupe du jour."[/italic][/color]
+  </Box>
+
+  <Box>
+    <GuideEntityEmbed Entity="FoodSoupStew" Caption="Stew"/>
+    <GuideEntityEmbed Entity="FoodSaladGreek" Caption="Greek Salad"/>
+    <GuideEntityEmbed Entity="FoodMealFriesCarrot" Caption="Carrot Fries"/>
+  </Box>
+  ★★★ Complex
+
+  The Casual menu focuses on lighter dishes such as soups and salads. It requires a diverse array of produce from botany and pre-prepared dressings. However, the end result is rewarding as you present fresh dishes that are a rare sight in deep space.
+
+  ##The Core Ingredients and Soups
+  The core section of the menu focuses on making most of the soups with a smaller selection of ingredients. Use this section to get started before branching out. Keep all the listed items here stocked for other dishes as well.
+  <Box>
+  <GuideEntityEmbed Entity="FoodTomato" Caption="Tomato"/>
+  <GuideEntityEmbed Entity="FoodPotato" Caption="Potato"/>
+  <GuideEntityEmbed Entity="FoodCarrot" Caption="Carrot"/>
+  <GuideEntityEmbed Entity="FoodEggplant" Caption="Eggplant"/>
+  <GuideEntityEmbed Entity="FoodMushroom" Caption="Chanterelle"/>
+  <GuideEntityEmbed Entity="FoodCorn" Caption="Corn"/>
+  <GuideEntityEmbed Entity="FoodMeat" Caption="Raw Meat"/>
+  </Box>
+  <GuideMicrowaveEmbed Recipe="RecipeStewSoup"/>
+  <GuideMicrowaveEmbed Recipe="RecipeMushroomSoup"/>
+  <GuideMicrowaveEmbed Recipe="RecipeTomatoSoup"/>
+  <GuideMicrowaveEmbed Recipe="RecipeVegetableSoup"/>
+  <GuideMicrowaveEmbed Recipe="RecipeFries"/>
+  <GuideMicrowaveEmbed Recipe="RecipeCarrotFries"/>
+
+  ##Salads
+  Fresh salads are a great option to keep the crew from getting scurvy. The additional ingredients required for these salads are listed below.
+  <Box>
+  <GuideEntityEmbed Entity="FoodCucumber" Caption="Cucumber"/>
+  <GuideEntityEmbed Entity="FoodAvocado" Caption="Avocado"/>
+    <GuideEntityEmbed Entity="FoodGarlic" Caption="Garlic"/>
+    <GuideEntityEmbed Entity="FoodCabbage" Caption="Cabbage"/>
+    <GuideEntityEmbed Entity="FoodOnionRed" Caption="Red Onion"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="FoodBreadPlain" Caption="Bread"/>
+    <GuideEntityEmbed Entity="FoodCheese" Caption="Cheese"/>
+    <GuideEntityEmbed Entity="FoodChevre" Caption="Chèvre"/>
+    <GuideEntityEmbed Entity="DrinkJuiceLimeCarton" Caption="Lime Juice*"/>
+  </Box>
+  *Can be found in the bar
+
+  <GuideMicrowaveEmbed Recipe="RecipeAvocadoSalad"/>
+  <GuideMicrowaveEmbed Recipe="RecipeKimchiSalad"/>
+  <GuideMicrowaveEmbed Recipe="RecipeCaesarSalad"/>
+  <GuideMicrowaveEmbed Recipe="RecipeGreekSalad"/>
+  <GuideReagentEmbed Reagent="Vinaigrette"/>
+
+
+  ##Cotton Menu
+  Moth crew rely on cotton fiber as their staple. Keep these other ingredients stocked to make sure they get a good meal as well.
+  <Box>
+    <GuideEntityEmbed Entity="FoodBreadCotton" Caption="Cotton Bread"/>
+    <GuideEntityEmbed Entity="CottonBol" Caption="Cotton Boll"/>
+    <GuideEntityEmbed Entity="FoodAmbrosiaVulgaris" Caption="Ambrosia Vulgaris"/>
+    <GuideEntityEmbed Entity="FoodCheese" Caption="Cheese"/>
+  </Box>
+  <GuideMicrowaveEmbed Recipe="RecipeCottonSalad"/>
+  <GuideMicrowaveEmbed Recipe="RecipeMothCottonSoup"/>
+
+  ##Additional Information:
+  This menu is not an exhaustive list of all the soups and salads available. You may want to read the complete list food recipes to further diversify your menu.
+  <GuideEntityEmbed Entity="BookHowToCookForFortySpaceman" Caption="How to Cook For Forty Spacemen"/>
+  Most of this menu can accomodate for Reptilian crews who are able to digest vegetables.
+  To accomodate for Kodepiia crew who cannot digest vegetables or cooked meat, have raw protein ready to serve by itself.
+  <Box>
+  <GuideEntityEmbed Entity="FoodMeat" Caption="Raw Meat"/>
+  <GuideEntityEmbed Entity="FoodMeatBacon" Caption="Raw Bacon"/>
+  <GuideEntityEmbed Entity="FoodContainerEgg" Caption="Raw Eggs"/>
+  </Box>
+</Document>
