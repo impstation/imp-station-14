@@ -181,3 +181,12 @@
   components:
   - type: HungryTrait
   cost: -1
+
+- type: trait
+  id: SpontaneousCombustion
+  name: trait-combustion-name
+  description: trait-combustion-desc
+  category: Traits
+  components:
+  - type: SpontaneousCombustion
+  cost: -1
