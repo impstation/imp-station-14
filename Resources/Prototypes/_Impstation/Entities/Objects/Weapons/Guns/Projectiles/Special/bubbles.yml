@@ -35,10 +35,10 @@
           bubble4: ""
   - type: Ammo
     muzzleFlash: null
-  - type: SolutionContainerManager
-    solutions:
-      vapor:
-        maxVol: 1
+  - type: Solution
+    id: vapor
+    solution:
+      maxVol: 1
   - type: Fixtures
     fixtures:
       fix1:

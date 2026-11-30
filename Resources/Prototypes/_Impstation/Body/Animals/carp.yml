@@ -33,16 +33,16 @@
   name: astrofauna lungs
   description: "Practically vestigial, now only used for vocalization."
   components:
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 2
-        reagents:
-        - ReagentId: CarpoToxin
-          Quantity: 2
-      Lung:
-        canReact: False
-        maxVol: 100
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 2
+      reagents:
+      - ReagentId: CarpoToxin
+        Quantity: 2
+    Lung:
+      canReact: False
+      maxVol: 100
 
 - type: entity
   id: OrganCarpHeart

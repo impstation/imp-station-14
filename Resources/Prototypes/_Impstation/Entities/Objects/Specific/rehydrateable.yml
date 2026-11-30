@@ -174,17 +174,17 @@
   - type: Sprite
     sprite: Objects/Misc/monkeycube.rsi
     state: cube
-  - type: SolutionContainerManager
-    solutions:
-      cube:
-        maxVol: 45 # 15 extra room for added water
-        reagents: 
-        - ReagentId: Water
-          Quantity: 15
-        - ReagentId: Cornoil #plastic grinds into oil and phosphorus, but dan uses corn oil
-          Quantity: 7.5
-        - ReagentId: Phosphorus 
-          Quantity: 7.5
+  - type: Solution
+    id: cube
+    solution:
+      maxVol: 45 # 15 extra room for added water
+      reagents:
+      - ReagentId: Water
+        Quantity: 15
+      - ReagentId: Cornoil #plastic grinds into oil and phosphorus, but dan uses corn oil
+        Quantity: 7.5
+      - ReagentId: Phosphorus
+        Quantity: 7.5
   - type: Edible
     solution: cube
   - type: FlavorProfile
