@@ -175,7 +175,7 @@
     sprite: Objects/Misc/monkeycube.rsi
     state: cube
   - type: Solution
-    id: cube
+    id: food #originally cube. changed in solutions refactor for the following reason: ouuuuuuuu
     solution:
       maxVol: 45 # 15 extra room for added water
       reagents:
@@ -186,7 +186,7 @@
       - ReagentId: Phosphorus
         Quantity: 7.5
   - type: Edible
-    solution: cube
+    solution: food #originally cube
   - type: FlavorProfile
     flavors:
     - chewy
