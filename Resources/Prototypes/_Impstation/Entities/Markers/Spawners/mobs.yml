@@ -155,6 +155,20 @@
       - MobDolby
 
 - type: entity
+  name: Dolby Spawner
+  id: SpawnMobDogPuppyDolbyEvil
+  suffix: Evil
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+      - state: green
+      - state: ai
+  - type: ConditionalSpawner
+    prototypes:
+      - MobDolbyEvil
+
+- type: entity
   name: Dog Spawner
   id: SpawnMobChemDog
   suffix: Chemistry pet, steal target
