@@ -192,9 +192,9 @@
   description: A vape cartridge you can fill with anything!
   components:
   - type: Solution
+    id: smokable
     solution:
       maxVol: 30
-      id: smokable
   - type: DrawableSolution
     solution: smokable
   - type: InjectableSolution
