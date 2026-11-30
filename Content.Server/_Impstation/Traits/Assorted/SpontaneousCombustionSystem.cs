@@ -31,11 +31,11 @@ public sealed class SpontaneousCombustionSystem : EntitySystem
 
         _timer = _gameTiming.CurTime + TimeSpan.FromSeconds(2);
 
-        var query = EntityQueryEnumerator<SpontaneousCombustionComponent>();
-        while (query.MoveNext(out var uid, out var exploder))
+        var query = EntityQueryEnumerator<SpontaneousCombustionComponent, FlammableComponent>();
+        while (query.MoveNext(out var uid, out var exploder, out var flammable))
         {
             /// Combustion chance is set to 0.001% every 2 seconds. tried 0.01% in testing but it went FAST
-            if (_random.Prob(exploder.CombustionChance) && TryComp<FlammableComponent>(uid, out var flammable))
+            if (_random.Prob(exploder.CombustionChance))
             {
                 _flammable.SetFireStacks(uid, flammable.MaximumFireStacks, flammable, true);
             }
