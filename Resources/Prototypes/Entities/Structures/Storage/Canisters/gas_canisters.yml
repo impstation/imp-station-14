@@ -24,8 +24,6 @@
         - state: mask-grey
           map: [ "enum.MaxPressureVisualLayers.Base" ]
           visible: false
-        - state: paper #imp
-          map: ["enum.PaperLabelVisuals.Layer"]
     - type: Appearance
     - type: GenericVisualizer
       visuals:
