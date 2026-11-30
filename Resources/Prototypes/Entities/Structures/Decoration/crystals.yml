@@ -102,12 +102,12 @@
                   max: 1
 
 - type: entity
-  id: CrystalRed # imp crystalgrey -> crystalred (????)
+  id: CrystalGrey
   parent: CrystalGreen
   suffix: red
   components:
     - type: Sprite
-#      state: crystal_grey # imp comment out
+      state: crystal_grey
       color: "#fb4747"
     - type: PointLight
       color: "#fb4747"

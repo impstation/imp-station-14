@@ -145,7 +145,7 @@
     sprite: _Impstation/Objects/Consumable/Food/Candy/macaron.rsi
     state: macaronberry
   - type: Solution
-    solutions:
+    solution:
       reagents:
       - ReagentId: Sugar
         Quantity: 5
@@ -160,7 +160,7 @@
   - type: Sprite
     state: macaroncherry
   - type: Solution
-    solutions:
+    solution:
       reagents:
       - ReagentId: Sugar
         Quantity: 5
@@ -186,7 +186,7 @@
   - type: Sprite
     state: macaroncotton
   - type: Solution
-    solutions:
+    solution:
       reagents:
       - ReagentId: Sugar
         Quantity: 5
@@ -201,7 +201,7 @@
   - type: Sprite
     state: macaronlemon
   - type: Solution
-    solutions:
+    solution:
       reagents:
       - ReagentId: Sugar
         Quantity: 5
@@ -220,7 +220,7 @@
   - type: Sprite
     state: macaronmimana
   - type: Solution
-    solutions:
+    solution:
       reagents:
       - ReagentId: Sugar
         Quantity: 5
@@ -256,7 +256,7 @@
   - type: Item
     heldPrefix: big-lollipop
   - type: Solution
-    solutions:
+    solution:
       reagents:
       - ReagentId: Nutriment
         Quantity: 1 # sugar needs nutriment to be able to satiate hunger so im nerfing this but keeping it
@@ -302,7 +302,7 @@
   - type: Item
     heldPrefix: cloth-lollipop
   - type: Solution
-    solutions:
+    solution:
       reagents:
       - ReagentId: Nutriment
         Quantity: 1
@@ -337,7 +337,7 @@
   - type: Item
     heldPrefix: fruit-lollipop
   - type: Solution
-    solutions:
+    solution:
       reagents:
       - ReagentId: Nutriment
         Quantity: 10
@@ -404,7 +404,7 @@
   - type: Item
     heldPrefix: entro-lollipop
   - type: Solution
-    solutions:
+    solution:
       reagents:
       - ReagentId: Nutriment
         Quantity: 1
