@@ -1,7 +1,6 @@
 using Content.Server.AlertLevel;
 using Content.Server.GameTicking.Rules;
 using Content.Server.Ghost;
-using Content.Server.Station.Systems;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Light.Components;
 using Robust.Shared.Map.Components;
@@ -17,7 +16,6 @@ public sealed partial class AscensionRuleSystem : GameRuleSystem<AscensionRuleCo
 
     [Dependency] private readonly AlertLevelSystem _alertLevelSystem = default!;
     [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-    [Dependency] private readonly StationSystem _station = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly GhostSystem _ghost = default!;
 
@@ -47,8 +45,6 @@ public sealed partial class AscensionRuleSystem : GameRuleSystem<AscensionRuleCo
     protected override void Started(EntityUid uid, AscensionRuleComponent comp, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
         base.Started(uid, comp, gameRule, args);
-
-        _station.GetStationInMap(Transform(comp.Owner).MapID);
 
         if (!TryGetRandomStation(out var station))
             return;
