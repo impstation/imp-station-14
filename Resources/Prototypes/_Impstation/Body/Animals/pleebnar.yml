@@ -20,12 +20,6 @@
   parent: [ OrganPleebnarInternal, OrganAnimalLungs ]
   id: OrganPleebnarLungs
   name: yupp
-  components:
-  - type: Solution
-    solution:
-      Lung:
-        maxVol: 100.0
-        canReact: false
 
 - type: entity
   parent: [ OrganPleebnarInternal, OrganAnimalStomach ]
