@@ -44,6 +44,7 @@
   - type: Edible # imp
     requiresSpecialDigestion: true
   - type: Solution # imp
+    id: food
     solution:
       reagents:
       - ReagentId: UncookedAnimalProteins

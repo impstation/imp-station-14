@@ -2101,7 +2101,7 @@
   description: Round green object that you can slice and eat.
   components:
   - type: Item
-    size: Normal
+    size: Small # imp edit, Normal -> Small
     heldPrefix: produce
   - type: FlavorProfile
     flavors:

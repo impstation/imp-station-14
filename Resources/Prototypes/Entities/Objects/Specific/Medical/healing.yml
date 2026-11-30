@@ -264,6 +264,7 @@
   - type: Edible
     requiresSpecialDigestion: true
   - type: Solution
+    id: food
     solution:
       maxVol: 15 # this is already enough of a hackjob im not doing the solutions parent tango
       reagents:
