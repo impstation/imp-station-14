@@ -341,15 +341,15 @@
     requiresSpecialDigestion: true
     useSound:
       path: /Audio/_Impstation/Voice/Misc/wuhey.ogg
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 5
-        - ReagentId: THC
-          Quantity: 5
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 5
+      - ReagentId: THC
+        Quantity: 5
   - type: FlavorProfile
     flavors:
     - imp
@@ -852,15 +852,15 @@
   - type: EmitSoundOnLand
     sound:
       path: /Audio/_Impstation/Effects/Emotes/wetblink.ogg
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Laughter
-          Quantity: 5
-        - ReagentId: Radium
-          Quantity: 5
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Laughter
+        Quantity: 5
+      - ReagentId: Radium
+        Quantity: 5
   - type: Clothing
     quickEquip: false
     sprite: _Impstation/Objects/Fun/toys.rsi
@@ -979,13 +979,13 @@
     useSound:
       collection: ToySqueak
     delay: 2
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 10
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 10
   - type: ContainerContainer
     containers:
       stash: !type:ContainerSlot { }
@@ -1020,15 +1020,15 @@
     state: icon
   - type: Item
     sprite: _Impstation/Mobs/Animals/Bros/bros.rsi
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 5
-        - ReagentId: JuiceThatMakesYouUngh
-          Quantity: 5
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 5
+      - ReagentId: JuiceThatMakesYouUngh
+        Quantity: 5
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_Impstation/Animals/bros_hurt.ogg
@@ -1066,15 +1066,15 @@
     state: icon
   - type: Item
     sprite: _Impstation/Mobs/Animals/Bros/sorb.rsi
-  - type: SolutionContainerManager
+  - type: Solution
+    id: food
     solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 5
-        - ReagentId: JuiceThatMakesYouUngh
-          Quantity: 5
+      maxVol: 10
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 5
+      - ReagentId: JuiceThatMakesYouUngh
+        Quantity: 5
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_Impstation/Animals/bros_hurt.ogg
@@ -1188,15 +1188,15 @@
     useSound:
      path: /Audio/_Impstation/Effects/Emotes/wetblink.ogg
     delay: 2
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 5
-        - ReagentId: WeldingCoils
-          Quantity: 5
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 5
+      - ReagentId: WeldingCoils
+        Quantity: 5
   - type: ContainerContainer
     containers:
       stash: !type:ContainerSlot { }
@@ -1345,10 +1345,10 @@
       path: /Audio/Effects/pop.ogg
     soundEmpty: null
     projectileSpeed: 1.2
-  - type: SolutionContainerManager
-    solutions:
-      chamber:
-        maxVol: 25
+  - type: Solution
+    id: chamber
+    solution:
+      maxVol: 25
   - type: SolutionAmmoProvider
     solutionId: chamber
     fireCost: 1
