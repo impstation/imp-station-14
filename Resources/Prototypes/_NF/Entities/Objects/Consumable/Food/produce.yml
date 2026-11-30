@@ -7,14 +7,13 @@
   - type: FlavorProfile
     flavors:
     - pear
-  - type: Solution
+  - type: Solution # imp edit - solution fix
     solution:
       reagents:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-        - ReagentId: Vitamin
-          Quantity: 4
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Vitamin
+        Quantity: 4
   - type: Sprite
     sprite: _NF/Objects/Specific/Hydroponics/pear.rsi
   - type: Item

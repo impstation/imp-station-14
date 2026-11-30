@@ -3,12 +3,12 @@
   name: subjuzine vial
   parent: ChemistryEmptyVial
   components:
-    - type: SolutionContainerManager
-      solutions:
-        drink:
-          maxVol: 30
-          reagents:
-            - ReagentId: Subjuzine
-              Quantity: 20
+    - type: Solution
+      id: drink
+      solution:
+        maxVol: 30
+        reagents:
+          - ReagentId: Subjuzine
+            Quantity: 20
     - type: Tag
       tags: []
