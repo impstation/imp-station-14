@@ -16,7 +16,7 @@
 - type: entity
   parent: MobStatusEffectBase
   id: StatusEffectLumbago
-  name: Lumbago
+  name: lumbago
   components:
   - type: LumbagoStatusEffect
     mildPainReminders: ["lumbago-reminder-mild-1", "lumbago-reminder-mild-2", "lumbago-reminder-mild-3", "lumbago-reminder-mild-4", "lumbago-reminder-mild-5"]

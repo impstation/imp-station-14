@@ -20,7 +20,7 @@ public sealed partial class LumbagoStatusEffectComponent : Component
     /// The minimum and maximum delay between reminders in seconds
     /// </summary>
     [DataField]
-    public MinMax LumbagoReminderDelayMinMax = new (30,600);
+    public MinMax LumbagoReminderDelayMinMax = new(30, 600);
 
     /// <summary>
     /// Time to the next flare up.
@@ -32,7 +32,7 @@ public sealed partial class LumbagoStatusEffectComponent : Component
     /// The minimum and maximum delay between flareups in seconds
     /// </summary>
     [DataField]
-    public MinMax LumbagoFlareUpDelayMinMax = new (300,1800);
+    public MinMax LumbagoFlareUpDelayMinMax = new(300, 1800);
 
     /// <summary>
     /// The effects pulling walk speed modifier
@@ -50,7 +50,7 @@ public sealed partial class LumbagoStatusEffectComponent : Component
     /// The minimum and maximum duration of a flare up.
     /// </summary>
     [DataField]
-    public MinMax FlareUpDurationMinMax = new (10,60);
+    public MinMax FlareUpDurationMinMax = new(10, 60);
 
     /// <summary>
     /// The blanket move speed modifier of a flare up.
