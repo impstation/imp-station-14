@@ -85,13 +85,7 @@ public sealed partial class SupermatterComponent : Component
     public EntProtoId TeslaSpawnPrototype = "TeslaEnergyBall";
 
     [DataField]
-    public EntProtoId AnomalyBluespaceSpawnPrototype = "AnomalyBluespace";
-
-    [DataField]
-    public EntProtoId AnomalyGravitySpawnPrototype = "AnomalyGravity";
-
-    [DataField]
-    public EntProtoId AnomalyPyroSpawnPrototype = "AnomalyPyroclastic";
+    public EntProtoId AnomalyPrototype = "RandomAnomalySpawner";
 
     [DataField]
     public EntProtoId CollisionResultPrototype = "Ash";
@@ -154,12 +148,19 @@ public sealed partial class SupermatterComponent : Component
     [DataField]
     public ProtoId<SpeechSoundsPrototype>? StatusCurrentSound;
 
+    //imp sounds start
     [DataField]
     public SoundSpecifier GainParacusiaSound = new SoundPathSpecifier("/Audio/Ambience/ambidanger.ogg");
 
     [DataField]
     public SoundSpecifier GiveParacusiaSound = new SoundPathSpecifier("/Audio/Ambience/ambireebe3.ogg");
 
+    /// <summary>
+    /// The sound collection id fed to ParacusiaComponent when looking at the sm unprotected.
+    /// </summary>
+    [DataField]
+    public ProtoId<SoundCollectionPrototype> ParacusiaCollection = "Paracusia";
+    //imp sounds end
     #endregion
 
     #region Processing
@@ -233,12 +234,6 @@ public sealed partial class SupermatterComponent : Component
     public float ZapHitCoordinatesChance = 0.75f;
 
     /// <summary>
-    /// The lifetime of a supermatter-spawned anomaly.
-    /// </summary>
-    [DataField]
-    public float AnomalyLifetime = 60f;
-
-    /// <summary>
     /// The minimum distance from the supermatter that anomalies will spawn at
     /// </summary>
     [DataField]
@@ -251,34 +246,28 @@ public sealed partial class SupermatterComponent : Component
     public float AnomalySpawnMaxRange = 10f;
 
     /// <summary>
-    /// The chance for a bluespace anomaly to spawn when power or damage is high
+    /// The chance for a anomaly to spawn while supermatter is active
     /// </summary>
     [DataField]
-    public float AnomalyBluespaceChance = 150f;
+    public float AnomalyNaturalChance = 6000f;
 
     /// <summary>
-    /// The chance for a gravity anomaly to spawn when power or damage is high, and the severe power penalty threshold is exceeded
+    /// The chance for a anomaly to spawn while supermatter has reached the damage penalty threshold
     /// </summary>
     [DataField]
-    public float AnomalyGravityChanceSevere = 150f;
+    public float AnomalyDamagePenaltyChance = 150f;
 
     /// <summary>
-    /// The chance for a gravity anomaly to spawn when power or damage is high
+    /// The chance for a anomaly to spawn while supermatter is active and the power penalty threshold is exceeded
     /// </summary>
     [DataField]
-    public float AnomalyGravityChance = 750f;
+    public float AnomalyPenaltyChance = 500f;
 
     /// <summary>
-    /// The chance for a pyroclastic anomaly to spawn when power or damage is high, and the severe power penalty threshold is exceeded
+    /// The chance for a anomaly to spawn while supermatter is active and the severe power penalty threshold is exceeded
     /// </summary>
     [DataField]
-    public float AnomalyPyroChanceSevere = 375f;
-
-    /// <summary>
-    /// The chance for a pyroclastic anomaly to spawn when power or damage is high, and the power penalty threshold is exceeded
-    /// </summary>
-    [DataField]
-    public float AnomalyPyroChance = 2500f;
+    public float AnomalySeverePenaltyChance = 150f;
 
     /// <summary>
     /// The chance for a player to recieve danger text while the supermatter is cascading
