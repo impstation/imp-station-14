@@ -106,6 +106,12 @@
     energy: 10000
   - type: Appearance
   - type: Supermatter
+    lightColorNormal: "#bae8ff"
+    collisionResultPrototype: PresentRandom
+    anomalyPrototype: RandomFestiveAnomalySpawner
+    anomalyNaturalChance: 3000
+    calmLoopSound:
+      path: /Audio/Effects/Weather/snowstorm.ogg
   - type: AtmosDevice
     requireAnchored: false
     joinSystem: true
