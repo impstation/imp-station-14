@@ -88,6 +88,8 @@ public sealed class VomitSystem : EntitySystem
         if (!force && _statusEffects.HasStatusEffect(uid, NoVomitStatusEffect))
         {
             _movementMod.TryUpdateMovementSpeedModDuration(uid, NoVomitingSlowdownStatusEffect, TimeSpan.FromSeconds(5), 0.5f);
+            if (!_netManager.IsServer)
+                return;
             _popup.PopupEntity(Loc.GetString("disease-no-vomit"), uid, uid, PopupType.SmallCaution);
             return;
         }
