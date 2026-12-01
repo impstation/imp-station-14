@@ -1,14 +1,4 @@
 ﻿Entries:
-- author: Spung22
-  changes:
-  - message: The sample tubes findable by salvage are now even slightly useful and
-      contain random chems, careful they're quite fragile!
-    type: Tweak
-  - message: Sample tubes are now craftable at the medlathe.
-    type: Add
-  id: 2537
-  time: '2026-01-07T23:36:07.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3753
 - author: mqole
   changes:
   - message: put art of guys on the lobby :)
@@ -4056,3 +4046,13 @@
   id: 3036
   time: '2026-11-29T03:21:07.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4487
+- author: Kandiyaki, NahuPyrope
+  changes:
+  - message: Ascended heretics will now flicker lights on the station.
+    type: Add
+  - message: New alert level, Cobalt, which will automatically be activated on a heretic
+      ascension.
+    type: Add
+  id: 3037
+  time: '2026-12-01T03:38:07.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4506
