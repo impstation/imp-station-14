@@ -1,37 +1,4 @@
 ﻿Entries:
-- author: Spung22
-  changes:
-  - message: The sample tubes findable by salvage are now even slightly useful and
-      contain random chems, careful they're quite fragile!
-    type: Tweak
-  - message: Sample tubes are now craftable at the medlathe.
-    type: Add
-  id: 2537
-  time: '2026-01-07T23:36:07.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3753
-- author: mqole
-  changes:
-  - message: put art of guys on the lobby :)
-    type: Add
-  id: 2538
-  time: '2026-01-08T11:23:58.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3949
-- author: mqole
-  changes:
-  - message: Removed RevComms. Go get a handheld radio!
-    type: Remove
-  id: 2539
-  time: '2026-01-08T20:52:17.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3924
-- author: Squamatic
-  changes:
-  - message: Nanotrasen has identified several flaws in gas manifold technology and
-      now requires the installation of leak-proof gaskets in all future construction.
-      Print them at your local autolathe!
-    type: Add
-  id: 2540
-  time: '2026-01-10T00:21:39.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3955
 - author: Squamatic
   changes:
   - message: Nuclear operatives can now enjoy a wider variety of free loot on their
@@ -4056,3 +4023,34 @@
   id: 3036
   time: '2026-11-29T03:21:07.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4487
+- author: Kandiyaki, NahuPyrope
+  changes:
+  - message: Ascended heretics will now flicker lights on the station.
+    type: Add
+  - message: New alert level, Cobalt, which will automatically be activated on a heretic
+      ascension.
+    type: Add
+  id: 3037
+  time: '2026-12-01T03:38:07.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4506
+- author: snaviian
+  changes:
+  - message: Some more adjustments and fixes for Geode Outpost.
+    type: Tweak
+  id: 3038
+  time: '2026-12-01T07:51:16.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4777
+- author: GuySome1
+  changes:
+  - message: Changed Romerol Micro-Injectors to have 8 units instead of 5
+    type: Tweak
+  id: 3039
+  time: '2026-12-01T08:13:19.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4780
+- author: salamanderskies
+  changes:
+  - message: Diona now rustle when they walk.
+    type: Add
+  id: 3040
+  time: '2026-12-01T08:20:49.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4779
