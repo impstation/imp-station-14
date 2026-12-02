@@ -29,7 +29,6 @@
     giveBriefing: false # handled by antag specifier
   - type: AntagSelection
     agentName: traitor-round-end-agent-name
-  - type: AntagSelection
     antags:
     - !type:AllPlayersAntagCount
       proto: Spy
@@ -99,7 +98,7 @@
     giveCodewords: false
     giveBriefing: false
   - type: AntagSelection
-    antags: 
+    antags:
     - !type:FixedAntagCount
       proto: TraitorInfiltrator
 
