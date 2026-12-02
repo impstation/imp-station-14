@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 270.1.8
+  engineVersion: 270.1.9
   forkId: ""
   forkVersion: ""
-  time: 11/26/2026 18:01:57
-  entityCount: 13608
+  time: 12/02/2026 13:09:49
+  entityCount: 13616
 maps:
 - 1
 grids:
@@ -4903,7 +4903,7 @@ entities:
       pos: -9.5,11.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -302671.84
+      secondsUntilStateChange: -302741.75
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -15721,6 +15721,26 @@ entities:
     - type: Transform
       pos: -33.5,84.5
       parent: 2
+  - uid: 12973
+    components:
+    - type: Transform
+      pos: 13.5,47.5
+      parent: 2
+  - uid: 12974
+    components:
+    - type: Transform
+      pos: 13.5,48.5
+      parent: 2
+  - uid: 12976
+    components:
+    - type: Transform
+      pos: 13.5,46.5
+      parent: 2
+  - uid: 12978
+    components:
+    - type: Transform
+      pos: 13.5,45.5
+      parent: 2
   - uid: 13042
     components:
     - type: Transform
@@ -18694,10 +18714,30 @@ entities:
     - type: Transform
       pos: -6.5,-5.5
       parent: 2
+  - uid: 12967
+    components:
+    - type: Transform
+      pos: 14.5,40.5
+      parent: 2
+  - uid: 12968
+    components:
+    - type: Transform
+      pos: 15.5,40.5
+      parent: 2
+  - uid: 12972
+    components:
+    - type: Transform
+      pos: 15.5,41.5
+      parent: 2
   - uid: 12977
     components:
     - type: Transform
       pos: -6.5,-6.5
+      parent: 2
+  - uid: 12979
+    components:
+    - type: Transform
+      pos: 30.5,42.5
       parent: 2
   - uid: 13000
     components:
