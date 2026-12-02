@@ -45,7 +45,7 @@
       count: 2
 
 - type: entity
-  parent: BaseMidRoundAntag
+  parent: [ BaseMidRoundAntag, BaseAntagGhostRoleRule ] # imp edit, add BaseAntagGhostRoleRule
   id: Fugitive
   components:
   - type: StationEvent
@@ -62,6 +62,8 @@
   - type: AntagObjectives
     objectives:
     - FugitiveEscapeObjective
+  - type: AntagSpawner  # imp add, antag selection refactor
+    prototype: Fugitive
   - type: AntagSelection
     agentName: fugitive-round-end-agent-name
     antags: # imp edit, antag selection refactor
