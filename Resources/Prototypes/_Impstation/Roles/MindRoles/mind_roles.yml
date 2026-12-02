@@ -85,11 +85,14 @@
 
 # Spy
 - type: entity
-  parent: MindRoleTraitor
+  parent: BaseMindRoleAntag
   id: MindRoleSpy
-  name: Spy role
+  name: Spy Role
   components:
   - type: MindRole
     antagPrototype: Spy
     exclusiveAntag: true
+    getsNoSpendtext: true
+    primaryCurrency: Telecrystal
     subtype: role-subtype-spy
+  - type: SpyRole

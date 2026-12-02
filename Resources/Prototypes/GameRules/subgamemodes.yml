@@ -28,6 +28,7 @@
   - type: DynamicRuleCost
     cost: 75
   - type: GameRule
+    minPlayers: 5 # imp edit, tests really don't like not having a min number of players
     cancelPresetOnTooFewPlayers: false
 
 # Needs testing

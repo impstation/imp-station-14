@@ -29,13 +29,11 @@
     giveBriefing: false # handled by antag specifier
   - type: AntagSelection
     agentName: traitor-round-end-agent-name
+  - type: AntagSelection
     antags:
-    - !type:LinearAntagCount
+    - !type:AllPlayersAntagCount
       proto: Spy
       playerRatio: 1
-      range:
-        max: 99
-        min: 1
     lateJoinAdditional: true
   - type: AntagObjectives
     objectives:
@@ -59,11 +57,18 @@
   components:
   - type: TraitorRule
     startingBalance: 3
+    giveUplink: true
   - type: GameRule
     minPlayers: 15
     delay:
       min: 240
       max: 420
+  - type: AntagSelection
+    antags:
+    - !type:AllPlayersAntagCount
+      proto: Spy
+      playerRatio: 1
+    lateJoinAdditional: true
 
 - type: entity
   parent: BaseSpyVsSpyRule
@@ -71,11 +76,18 @@
   components:
   - type: TraitorRule
     startingBalance: 20
+    giveUplink: true
   - type: GameRule
     minPlayers: 15
     delay:
       min: 240
       max: 420
+  - type: AntagSelection
+    antags:
+    - !type:AllPlayersAntagCount
+      proto: Spy
+      playerRatio: 1
+    lateJoinAdditional: true
 
 - type: entity
   id: TraitorInfiltrator
@@ -152,12 +164,9 @@
       max: 420
   - type: AntagSelection
     antags:
-    - !type:LinearAntagCount
+    - !type:AllPlayersAntagCount
       playerRatio: 1
       proto: Traitor
-      range:
-        min: 1
-        max: 100
     lateJoinAdditional: true
   - type: EveryonePacifiedRule
 

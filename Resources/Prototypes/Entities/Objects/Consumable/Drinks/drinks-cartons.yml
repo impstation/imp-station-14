@@ -202,8 +202,6 @@
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/milk.rsi
-  - type: Tag # imp add, our spacepresso machine
-    tags: [ DrinkBottle ]
 
 - type: entity
   parent: DrinkCartonMilk
@@ -216,7 +214,7 @@
       - ReagentId: Milk
         Quantity: 120
   - type: Tag
-    tags: [ ]
+    tags: [ DrinkBottle ] # imp edit, spacepresso machine needs these
 
 - type: entity
   parent: DrinkCartonBase
@@ -238,7 +236,7 @@
       - ReagentId: MilkSoy
         Quantity: 120
   - type: Tag
-    tags: [ ]
+    tags: [ DrinkBottle ] # imp edit, spacepresso machine needs these
 
 - type: entity
   parent: [DrinkBaseMaterialPlastic, DrinkCartonBase]
@@ -261,7 +259,7 @@
       - ReagentId: MilkOat
         Quantity: 120
   - type: Tag
-    tags: [ ]
+    tags: [ DrinkBottle ] # imp edit, spacepresso machine needs these
 
 # Large cartons
 

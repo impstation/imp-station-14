@@ -12,11 +12,11 @@
   parent: BaseTraitor
   id: Spy
   prefRoles:
-  - Spy
+  - Traitor # okay this is REALLY stupid but due to antags not being parented anymore, the Spy antag would need to have a preference. We already want to target those with Traitor set preferred.
   blacklist:
     components:
     - AntagImmune
   mindRoles:
-  - MindRoleSpy
+  - MindRoleSpy # this still points to Spy as the antagonistProto on the mindrole!
   briefing:
     text: spy-vs-spy-role-greeting
