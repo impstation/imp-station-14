@@ -654,6 +654,8 @@
   - type: Item
     sprite: Objects/Materials/silk.rsi
     heldPrefix: silk
+  - type: StaticPrice # imp, needed because we added solutions
+    ignoreSolutions: true
 
 - type: entity
   parent: MaterialWebSilk
