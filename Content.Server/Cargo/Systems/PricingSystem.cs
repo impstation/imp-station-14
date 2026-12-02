@@ -230,7 +230,8 @@ public sealed class PricingSystem : EntitySystem
         //TODO: Add an OpaqueToAppraisal component or similar for blocking the recursive descent into containers, or preventing material pricing.
         // DO NOT FORGET TO UPDATE ESTIMATED PRICING
         price += GetMaterialsPrice(uid);
-        price += GetSolutionsPrice(uid);
+        if (!TryComp<StaticPriceComponent>(uid, out var comp) || !comp.IgnoreSolutions) // imp add, this is kinda poorly implemented but upstream will do it eventually i assume so im not spending more than 2 minutes on it
+            price += GetSolutionsPrice(uid);
 
         // Can't use static price with stackprice
         var oldPrice = price;
