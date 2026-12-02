@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Smugman
-  changes:
-  - message: Lighters can now be refueled again.
-    type: Fix
-  id: 2545
-  time: '2026-01-12T02:12:56.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3881
 - author: FlapWrap
   changes:
   - message: Mimes, you're blue now, that's my change.
@@ -4051,3 +4044,13 @@
   id: 3044
   time: '2026-12-01T18:00:45.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4786
+- author: imzalius
+  changes:
+  - message: Replaced the line of code in the file which gives the ghost role paramedic
+      the ability to roll initial infected with the correct one, which was overwritten
+      with the non-antag-roll-eligible version by default when my shuttle redesign
+      was saved.
+    type: Fix
+  id: 3045
+  time: '2026-12-02T12:42:31.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4789
