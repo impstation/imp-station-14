@@ -1,0 +1,10 @@
+# Atmos tech w/ engineering access
+- type: entity
+  parent: [ LockerAtmosphericsEngineering, LockerAtmosphericsFilledHardsuit ]
+  id: LockerAtmosphericsEngineeringFilledHardsuit
+  suffix: Filled, Engineering, Hardsuit
+
+- type: entity
+  parent: [ LockerAtmosphericsEngineering, LockerAtmosphericsFilled ]
+  id: LockerAtmosphericsEngineeringFilled
+  suffix: Filled, Engineering
