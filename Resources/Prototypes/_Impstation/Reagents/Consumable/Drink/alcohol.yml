@@ -13,7 +13,7 @@
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
   metabolisms:
-    Metabolites:
+    Digestion:
       metabolites:
         Ethanol: 0.15
         Desoxyephedrine: 0.15
@@ -21,16 +21,16 @@
       - !type:SatiateThirst
         factor: 2
       - !type:HealthChange
-        probability: 0.99
-        damage:
-          types:
-            Blunt: 100
         conditions:
         - !type:ReagentCondition
           reagent: TheeHorsepussy
           min: 20
         - !type:MobStateCondition
           mobstate: Alive
+        probability: 0.99
+        damage:
+          types:
+            Blunt: 100
 
 - type: reagent
   id: LoveTap
@@ -404,6 +404,7 @@
         Ethanol: 0.20
         Uranium: 0.05
         Radium: 0.05
+    Digestion:
       effects:
         - !type:GenericStatusEffect
           key: GrayLanguage
