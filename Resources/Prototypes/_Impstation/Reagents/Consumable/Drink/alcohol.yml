@@ -406,9 +406,9 @@
         Radium: 0.05
     Digestion:
       effects:
-        - !type:GenericStatusEffect
-          key: GrayLanguage
-          component: GrayAccent
+        #- !type:GenericStatusEffect
+        #  key: GrayLanguage #commented out in upmerge april 27th due to undiagnosable crashing
+        #  component: GrayAccent
         - !type:SatiateThirst
           factor: 2
         - !type:PopupMessage
