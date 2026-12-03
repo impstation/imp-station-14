@@ -1,5 +1,13 @@
 - type: entity
   parent: MobStatusEffectBase
+  id: StatusEffectHatedByDogs
+  name: HatedByDogs
+  components:
+  - type: FactionChangeStatusEffect
+    faction: DogOilTemp
+
+- type: entity
+  parent: MobStatusEffectBase
   id: StatusEffectMedium
   name: medium afflicted
   components:
