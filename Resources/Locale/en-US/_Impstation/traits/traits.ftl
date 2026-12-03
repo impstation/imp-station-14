@@ -136,5 +136,8 @@ trait-hungry-name = Hungry
 trait-hungry-desc = You skipped breakfast and will get hungry 5x faster than the average humanoid.
                        Incompatible with Kodepiia.
 
+trait-lumbago-name = Lumbago
+trait-lumbago-desc = You have lower back pain that makes pulling slower. Occasionally flares up, causing you to slowdown.
+
 trait-no-vomit-name = No Vomiting
 trait-no-vomit-desc = For some reason, you are incapable of vomiting.

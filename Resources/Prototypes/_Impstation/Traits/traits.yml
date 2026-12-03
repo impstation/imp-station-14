@@ -183,6 +183,18 @@
   cost: -1
 
 - type: trait
+  id: Lumbago
+  name: trait-lumbago-name
+  description: trait-lumbago-desc
+  category: Traits
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - StatusEffectLumbago
+  cost: -4
+    
+
+- type: trait
   id: NoVomit
   name: trait-no-vomit-name
   description: trait-no-vomit-desc
