@@ -183,6 +183,7 @@
   parent: BigRedButtonEmergencyLocked
   name: emergency button
   suffix: yellow
+  components:
   - type: AlertLevelChangeOnTrigger
     level: yellow
 

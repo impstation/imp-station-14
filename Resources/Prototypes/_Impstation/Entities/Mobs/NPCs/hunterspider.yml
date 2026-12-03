@@ -1,0 +1,34 @@
+- type: entity
+  name: hunter spider
+  id: MobHunterSpider
+  parent: MobSpiderSpace
+  description: It looks dangerous.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Mobs/Animals/spider.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
+      state: hunter
+  - type: SpriteMovement
+    movementLayers:
+      movement:
+        state: hunter-moving
+    noMovementLayers:
+      movement:
+        state: hunter
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      60: Dead
+  - type: Stamina
+    baseCritThreshold: 150
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: hunter
+      Dead:
+        Base: hunter_dead
+  - type: PointLight
+    radius: 0
+    energy: 0
