@@ -33,6 +33,9 @@ public sealed class GrayAccentComponentAccentSystem : EntitySystem
         args.Message = Grayspeakify(message);
     }
 
+    /// <summary>
+    /// Apply the grayspeak accent to a given string, so other systems can use the accent.
+    /// </summary>
     public string Grayspeakify(string input)
     {
         input = _replacement.ApplyReplacements(input, "gray_accent");
