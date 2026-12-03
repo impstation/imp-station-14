@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: sev7ves
-  changes:
-  - message: i'm is replaced by thui-wa in grayspeak again
-    type: Fix
-  id: 2551
-  time: '2026-01-13T20:23:15.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3941
 - author: Squamatic
   changes:
   - message: Random toy spawners can spawn more plushies now. Yay!
@@ -4041,3 +4034,13 @@
   id: 3050
   time: '2026-12-03T10:51:11.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4795
+- author: DinnerCalzone
+  changes:
+  - message: Fixed the HD's portable cutter machine hiding under tables.
+    type: Fix
+  - message: The portable cutter machine can now be hit by wideswings and bullets
+      (if aimed at directly).
+    type: Tweak
+  id: 3051
+  time: '2026-12-03T13:53:22.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4798
