@@ -1,5 +1,5 @@
 ﻿- type: entity
-  parent: [BasePaperLabelableVisualized, BaseWrappedParcel, BaseStructureDynamic]
+  parent: [BaseWrappedParcel, BaseStructureDynamic, BasePaperLabelableVisualized]
   id: WrappedParcelCrate
   name: wrapped crate
   description: A crate wrapped up in paper.
@@ -29,7 +29,7 @@
     absorption: 10
 
 - type: entity
-  parent: [BasePaperLabelableVisualized, BaseWrappedParcel, BaseStructureDynamic]
+  parent: [BaseWrappedParcel, BaseStructureDynamic, BasePaperLabelableVisualized]
   id: WrappedParcelLocker
   name: wrapped locker
   description: A locker wrapped up in paper.

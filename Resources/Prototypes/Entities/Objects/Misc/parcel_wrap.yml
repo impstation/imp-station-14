@@ -132,7 +132,7 @@
       map: ["enum.PaperLabelVisuals.Layer"]
 
 - type: entity
-  parent: [BasePaperLabelableVisualized, BaseWrappedParcel] # imp edit, add BasePaperLabelableVisualized
+  parent: [BaseWrappedParcel, BasePaperLabelableVisualized] # imp edit, add BasePaperLabelableVisualized
   id: WrappedParcelHumanoid
   description: Something wrapped up in paper. It's suspiciously human-shaped.
   components:
