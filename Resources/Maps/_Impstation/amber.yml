@@ -1,10 +1,10 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 270.1.0
+  engineVersion: 270.1.8
   forkId: ""
   forkVersion: ""
-  time: 10/16/2026 05:47:25
+  time: 12/01/2026 06:02:46
   entityCount: 25049
 maps:
 - 1
@@ -78767,13 +78767,6 @@ entities:
       parent: 2
     - type: Battery
       startingCharge: 30000
-  - uid: 7879
-    components:
-    - type: Transform
-      pos: 12.5,28.5
-      parent: 2
-    - type: Battery
-      startingCharge: 30000
   - uid: 7880
     components:
     - type: Transform
@@ -79043,6 +79036,12 @@ entities:
       parent: 2
     - type: Battery
       startingCharge: 30000
+  - uid: 17585
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 11.5,26.5
+      parent: 2
   - uid: 18371
     components:
     - type: Transform
@@ -118043,43 +118042,6 @@ entities:
       fixtures: {}
 - proto: LockableButtonCaptain
   entities:
-  - uid: 195
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -28.5,-49.5
-      parent: 2
-    - type: DeviceLinkSource
-      linkedPorts:
-        4701:
-        - - Pressed
-          - Toggle
-        4782:
-        - - Pressed
-          - Toggle
-        4796:
-        - - Pressed
-          - Toggle
-        4698:
-        - - Pressed
-          - Toggle
-        4699:
-        - - Pressed
-          - Toggle
-        4700:
-        - - Pressed
-          - Toggle
-        4721:
-        - - Pressed
-          - Toggle
-        186:
-        - - Pressed
-          - Toggle
-        21880:
-        - - Pressed
-          - Toggle
-    - type: Fixtures
-      fixtures: {}
   - uid: 15649
     components:
     - type: MetaData
@@ -118231,6 +118193,43 @@ entities:
       fixtures: {}
 - proto: LockableButtonCommand
   entities:
+  - uid: 2679
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -28.5,-49.5
+      parent: 2
+    - type: DeviceLinkSource
+      linkedPorts:
+        4701:
+        - - Pressed
+          - Toggle
+        4782:
+        - - Pressed
+          - Toggle
+        4796:
+        - - Pressed
+          - Toggle
+        4698:
+        - - Pressed
+          - Toggle
+        4699:
+        - - Pressed
+          - Toggle
+        4700:
+        - - Pressed
+          - Toggle
+        4721:
+        - - Pressed
+          - Toggle
+        21880:
+        - - Pressed
+          - Toggle
+        186:
+        - - Pressed
+          - Toggle
+    - type: Fixtures
+      fixtures: {}
   - uid: 15629
     components:
     - type: MetaData
@@ -125412,6 +125411,11 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 11.5,-8.5
       parent: 2
+  - uid: 195
+    components:
+    - type: Transform
+      pos: 12.5,28.5
+      parent: 2
   - uid: 233
     components:
     - type: Transform
@@ -125500,12 +125504,6 @@ entities:
     components:
     - type: Transform
       pos: 6.5,-30.5
-      parent: 2
-  - uid: 5060
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: 11.5,27.5
       parent: 2
   - uid: 5204
     components:
@@ -129853,6 +129851,11 @@ entities:
     - type: Transform
       pos: -2.5,9.5
       parent: 2
+  - uid: 5060
+    components:
+    - type: Transform
+      pos: 9.5,13.5
+      parent: 2
   - uid: 5978
     components:
     - type: Transform
@@ -129982,11 +129985,6 @@ entities:
     components:
     - type: Transform
       pos: -6.5,12.5
-      parent: 2
-  - uid: 17585
-    components:
-    - type: Transform
-      pos: 14.5,13.5
       parent: 2
   - uid: 17586
     components:
@@ -137475,11 +137473,10 @@ entities:
       fixtures: {}
 - proto: SignMail
   entities:
-  - uid: 2679
+  - uid: 7879
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
-      pos: 17.5,13.5
+      pos: 14.5,13.5
       parent: 2
     - type: Fixtures
       fixtures: {}
