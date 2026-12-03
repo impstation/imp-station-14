@@ -65,7 +65,7 @@ public sealed class LumbagoStatusEffectSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var query = EntityQueryEnumerator<LumbagoStatusEffectComponent,StatusEffectComponent>();
+        var query = EntityQueryEnumerator<LumbagoStatusEffectComponent, StatusEffectComponent>();
 
         while (query.MoveNext(out var lumbagoEnt, out var lumbagoComp, out var statusComp))
         {
