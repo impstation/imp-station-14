@@ -37,9 +37,9 @@ public sealed class LumbagoStatusEffectSystem : EntitySystem
 
     private void StatusEffectApplied(Entity<LumbagoStatusEffectComponent> ent, ref MapInitEvent args)
     {
-        ent.Comp.LumbagoFlareUpDelay= _timing.CurTime + // we're setting the timers here so doing it like this is okay
+        ent.Comp.LumbagoFlareUpDelay = _timing.CurTime + // we're setting the timers here so doing it like this is okay
                                     TimeSpan.FromSeconds(ent.Comp.LumbagoFlareUpDelayMinMax.Next(_random));
-        ent.Comp.LumbagoReminderDelay= _timing.CurTime +
+        ent.Comp.LumbagoReminderDelay = _timing.CurTime +
                                       TimeSpan.FromSeconds(ent.Comp.LumbagoReminderDelayMinMax.Next(_random));
         Dirty(ent);
     }
