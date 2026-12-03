@@ -7,9 +7,7 @@
   components:
   - type: Solution # imp edit - solution fix
     solution:
-      reagents:
-      - ReagentId: Ice # if i dont add this it's full from the parent entity
-        Quantity: 0
+      reagents: [] # empty bucket!
   - type: Sprite
     sprite: Objects/Consumable/Drinks/icebucket.rsi
     state: icon
