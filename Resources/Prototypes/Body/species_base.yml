@@ -134,7 +134,7 @@
     parcelPrototype: WrappedParcelHumanoid
     wrapDelay: 5
     wrapTypes: # imp addition
-      gift: WrappedGiftHumanoid
+      WrappedGift: WrappedGiftHumanoid
   - type: Stripping
   - type: UserInterface
     interfaces:

@@ -1,4 +1,3 @@
-using System.Linq;
 using Content.Shared.DoAfter;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
@@ -118,8 +117,8 @@ public sealed partial class ParcelWrappingSystem
         if (TryComp<ParcelWrapOverrideComponent>(target, out var overrideComp))
         {
             // imp addition start
-            if (overrideComp.WrapTypes.ContainsKey(wrapper.Comp.WrapType))
-                spawned = Spawn(overrideComp.WrapTypes[wrapper.Comp.WrapType], targetTransform.Coordinates);
+            if (overrideComp.WrapTypes.TryGetValue(wrapper.Comp.ParcelPrototype, out var wrapType))
+                spawned = Spawn(wrapType, targetTransform.Coordinates);
             else
             // imp addition end
                 spawned = Spawn(overrideComp.ParcelPrototype, targetTransform.Coordinates); // imp indent

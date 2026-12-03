@@ -114,7 +114,7 @@
     parcelPrototype: WrappedParcelLocker
     wrapDelay: 2.0
     wrapTypes: # imp addition
-      gift: WrappedGiftLocker
+      WrappedGift: WrappedGiftLocker
 
 # steel closet base (that can be constructed/deconstructed)
 - type: entity

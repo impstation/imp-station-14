@@ -70,10 +70,4 @@ public sealed partial class ParcelWrapComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool CanSelfUnwrap = true;
-
-    /// <summary>
-    /// Impstation addition. The type of parcel wrap, used by ParcelWrapOverrideComponent.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public string WrapType = "parcel";
 }

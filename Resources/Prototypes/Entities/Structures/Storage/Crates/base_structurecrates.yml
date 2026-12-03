@@ -100,7 +100,7 @@
     parcelPrototype: WrappedParcelCrate
     wrapDelay: 2.0
     wrapTypes: # imp addition
-      gift: WrappedGiftCrate
+      WrappedGift: WrappedGiftCrate
 
 - type: entity
   parent: CrateGeneric
