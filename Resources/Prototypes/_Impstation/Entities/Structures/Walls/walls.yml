@@ -52,6 +52,8 @@
   id: WallTech
   name: tech wall
   components:
+  - type: StaticPrice
+    price: 0
   - type: Tag
     tags:
       - Wall
