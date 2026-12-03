@@ -5,7 +5,7 @@
   suffix: Empty
   description: A special bucket that was specifically designed to hold ice.
   components:
-  - type: Solution
+  - type: Solution # imp edit - solution fix
     solution:
       reagents:
       - ReagentId: Ice # if i dont add this it's full from the parent entity
