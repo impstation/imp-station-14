@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared.DoAfter;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
@@ -116,7 +117,12 @@ public sealed partial class ParcelWrappingSystem
         // Check if the target has a pre-defined parcel type to be used.
         if (TryComp<ParcelWrapOverrideComponent>(target, out var overrideComp))
         {
-            spawned = Spawn(overrideComp.ParcelPrototype, targetTransform.Coordinates);
+            // imp addition start
+            if (overrideComp.WrapTypes.ContainsKey(wrapper.Comp.WrapType))
+                spawned = Spawn(overrideComp.WrapTypes[wrapper.Comp.WrapType], targetTransform.Coordinates);
+            else
+            // imp addition end
+                spawned = Spawn(overrideComp.ParcelPrototype, targetTransform.Coordinates); // imp indent
         }
         else // Create a parcel with the same size and generic sprites instead.
         {

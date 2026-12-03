@@ -1,0 +1,68 @@
+﻿- type: entity
+  parent: ParcelWrap
+  id: GiftWrap
+  name: gift wrap
+  description: Festive paper used to contain jolly items for gift-giving.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Misc/ParcelWrap/gift_wrap.rsi
+    state: icon
+  - type: ParcelWrap
+    parcelPrototype: WrappedGift
+    wrapType: gift
+
+- type: entity
+  parent: [GiftWrap, ParcelWrapAdmeme]
+  id: GiftWrapAdmeme
+  name: bluespace gift wrap
+  description: Festive paper used to contain jolly items for gift-giving. This one seems to be able to store an unusual amount of space within it.
+
+- type: entity
+  parent: WrappedParcel
+  id: WrappedGift
+  name: wrapped gift
+  description: Something wrapped up in festive paper. I wonder what's inside...
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Objects/Misc/ParcelWrap/wrapped_gift.rsi
+    layers:
+    - state: parcel-medium
+      map: [ "enum.WrappedParcelVisuals.Layer" ]
+    - state: paper
+      visible: false
+      sprite: _Impstation/Objects/Misc/ParcelWrap/paper_labels.rsi
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: WrappedParcel
+    unwrapTrash: PresentTrash
+
+- type: entity
+  parent: WrappedParcelHumanoid
+  id: WrappedGiftHumanoid
+  name: wrapped gift
+  description: Something wrapped up in festive paper. It's suspiciously human-shaped.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Misc/ParcelWrap/wrapped_gift.rsi
+  - type: WrappedParcel
+    unwrapTrash: PresentTrash
+
+- type: entity
+  parent: WrappedParcelCrate
+  id: WrappedGiftCrate
+  description: A crate wrapped up in festive paper.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Misc/ParcelWrap/wrapped_gift.rsi
+  - type: WrappedParcel
+    unwrapTrash: PresentTrash
+
+- type: entity
+  parent: WrappedParcelLocker
+  id: WrappedGiftLocker
+  description: A locker wrapped up in festive paper.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Misc/ParcelWrap/wrapped_gift.rsi
+  - type: WrappedParcel
+    unwrapTrash: PresentTrash

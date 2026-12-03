@@ -21,4 +21,10 @@ public sealed partial class ParcelWrapOverrideComponent : Component
     /// </summary>
     [DataField(required: true), AutoNetworkedField]
     public TimeSpan? WrapDelay;
+
+    /// <summary>
+    /// Impstation addition. Dictionary of wrapping paper types that match to EntProtoIds, the string is from ParcelWrapComponent
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public Dictionary<string, EntProtoId> WrapTypes = new();
 }

@@ -10,6 +10,7 @@
     layers:
     - state: crate
     - state: paper
+      visible: false
       sprite: Structures/Storage/Crates/labels.rsi
       map: [ "enum.PaperLabelVisuals.Layer" ]
       offset: 0.0, -0.0625
