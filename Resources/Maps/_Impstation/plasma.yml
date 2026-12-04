@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 270.1.0
+  engineVersion: 270.1.8
   forkId: ""
   forkVersion: ""
-  time: 10/19/2026 23:22:17
-  entityCount: 26807
+  time: 12/01/2026 06:18:01
+  entityCount: 26806
 maps:
 - 1
 grids:
@@ -26072,7 +26072,7 @@ entities:
   - uid: 22309
     components:
     - type: Transform
-      pos: -62.434715,-2.3035812
+      pos: -62.353043,-2.046523
       parent: 2
 - proto: BoxFolderGreen
   entities:
@@ -121342,10 +121342,10 @@ entities:
       parent: 2
 - proto: GlassBoxNukeDiskFilled
   entities:
-  - uid: 26404
+  - uid: 18664
     components:
     - type: Transform
-      pos: -61.5,-1.5
+      pos: -60.5,-1.5
       parent: 2
 - proto: GobtoolsSpawner
   entities:
@@ -132120,11 +132120,10 @@ entities:
     - type: Transform
       pos: -85.5,29.5
       parent: 2
-  - uid: 22307
+  - uid: 22308
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -60.5,-1.5
+      pos: -62.5,-2.5
       parent: 2
   - uid: 23949
     components:
@@ -132399,15 +132398,10 @@ entities:
     - type: Transform
       pos: -85.522804,29.619007
       parent: 2
-  - uid: 22308
-    components:
-    - type: Transform
-      pos: -60.54722,-1.3327641
-      parent: 2
   - uid: 22310
     components:
     - type: Transform
-      pos: -62.497215,-2.4129562
+      pos: -62.540543,-2.062148
       parent: 2
   - uid: 23950
     components:
@@ -132469,6 +132463,13 @@ entities:
     components:
     - type: Transform
       pos: -60.456474,2.4886463
+      parent: 2
+- proto: PhoneInstrument
+  entities:
+  - uid: 14256
+    components:
+    - type: Transform
+      pos: -61.524918,-1.6871481
       parent: 2
 - proto: PianoInstrument
   entities:
@@ -147764,13 +147765,6 @@ entities:
     - type: Transform
       pos: -125.5,-45.5
       parent: 2
-- proto: SpawnPointAdminAssistant
-  entities:
-  - uid: 18664
-    components:
-    - type: Transform
-      pos: -63.5,-2.5
-      parent: 2
 - proto: SpawnPointAtmos
   entities:
   - uid: 21747
@@ -147948,10 +147942,10 @@ entities:
       parent: 2
 - proto: SpawnPointHeadOfPersonnel
   entities:
-  - uid: 14256
+  - uid: 22307
     components:
     - type: Transform
-      pos: -63.5,-3.5
+      pos: -63.5,-2.5
       parent: 2
 - proto: SpawnPointHeadOfSecurity
   entities:
@@ -172614,7 +172608,7 @@ entities:
       lastSignals:
         DoorStatus: True
     - type: Door
-      secondsUntilStateChange: -234522.28
+      secondsUntilStateChange: -234822.72
       state: Opening
     - type: Airlock
       autoClose: False
