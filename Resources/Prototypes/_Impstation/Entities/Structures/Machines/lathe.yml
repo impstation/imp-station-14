@@ -57,7 +57,7 @@
 
 - type: entity
   id: PortableCutterMachine
-  parent: [CutterMachine, BaseDeployFoldable, BaseCommandContraband]
+  parent: [CutterMachine, BaseDeployFoldable, SmallConstructibleMachine, BaseCommandContraband]
   name: portable cutter machine
   suffix: Unfolded, DO NOT MAP
   description: A portable cutter machine that conveniently folds into a toolbox, for the station redecorator on the go!
@@ -67,6 +67,7 @@
     size: Normal
     sprite: _Impstation/Objects/Tools/Toolboxes/toolbox_hd.rsi
   - type: Sprite
+    drawdepth: Items
     sprite: _Impstation/Structures/Machines/portable_cutter_machine.rsi
     layers:
     - state: icon
@@ -80,7 +81,7 @@
       map: [ "enum.PowerDeviceVisualLayers.Powered" ]
     - state: panel
       map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-  - type: Fixtures #same as baseitem but with the density of basemachine
+  - type: Fixtures #same as baseitem but with the density of basemachine and using TableTopMachine mask and layer
     fixtures:
       fix1:
         shape:
@@ -88,7 +89,9 @@
           bounds: "-0.25,-0.25,0.25,0.25"
         density: 190
         mask:
-        - ItemMask
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer
         restitution: 0.3
         friction: 0.2
   - type: Destructible #edited to bypass the 200 damage threshold in MachineFrame, which would destroy the contents of the machine frame

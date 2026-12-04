@@ -1,90 +1,4 @@
 ﻿Entries:
-- author: Smugman
-  changes:
-  - message: Lighters can now be refueled again.
-    type: Fix
-  id: 2545
-  time: '2026-01-12T02:12:56.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3881
-- author: FlapWrap
-  changes:
-  - message: Mimes, you're blue now, that's my change.
-    type: Tweak
-  - message: Advances in metamorphic technology has allowed mime masks to better fit
-      more species.
-    type: Tweak
-  - message: Mimebot has a new coat of paint.
-    type: Add
-  id: 2546
-  time: '2026-01-12T02:34:26.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3920
-- author: ATDoop
-  changes:
-  - message: Anomalocarids can now get drunk and throw up just like anyone else.
-    type: Fix
-  id: 2547
-  time: '2026-01-12T23:52:05.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3982
-- author: mousesweater
-  changes:
-  - message: floating flora now only yield 2 flowers instead of 4 on harvest
-    type: Tweak
-  - message: we have developed the technology to juice floating flora. you can now
-      steal funny lifting drinks
-    type: Add
-  id: 2548
-  time: '2026-01-13T04:44:18.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3957
-- author: deltanedas, mqole
-  changes:
-  - message: The PKA's shots are now pressure sensitive. They won't do as much damage
-      indoors!
-    type: Tweak
-  - message: The PKA is a bit smaller again.
-    type: Tweak
-  id: 2549
-  time: '2026-01-13T19:46:41.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/2982
-- author: lobsterpaw
-  changes:
-  - message: The Spider Clan now supplies agents with smoke bombs.
-    type: Add
-  - message: The Spider Clan has acquired a patent for advanced tool storage technology.
-    type: Tweak
-  id: 2550
-  time: '2026-01-13T20:20:05.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3931
-- author: sev7ves
-  changes:
-  - message: i'm is replaced by thui-wa in grayspeak again
-    type: Fix
-  id: 2551
-  time: '2026-01-13T20:23:15.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3941
-- author: Squamatic
-  changes:
-  - message: Random toy spawners can spawn more plushies now. Yay!
-    type: Tweak
-  - message: Vulpkanin plushies scream more whimsically.
-    type: Fix
-  id: 2552
-  time: '2026-01-13T20:24:26.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3944
-- author: ATDoop
-  changes:
-  - message: Fugitive no longer requires 1 hour of sec time to play.
-    type: Tweak
-  id: 2553
-  time: '2026-01-13T20:29:33.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3962
-- author: DVDPlayerOfDiscordFame
-  changes:
-  - message: Changed the kinetic muzzle flash, and updated the M1's kinetic bolt muzzle
-      flash too.
-    type: Tweak
-  id: 2554
-  time: '2026-01-13T20:31:36.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3964
 - author: DinnerCalzone
   changes:
   - message: PKAs were not actually changed. We made it up.
@@ -4051,3 +3965,79 @@
   id: 3044
   time: '2026-12-01T18:00:45.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4786
+- author: imzalius
+  changes:
+  - message: Replaced the line of code in the file which gives the ghost role paramedic
+      the ability to roll initial infected with the correct one, which was overwritten
+      with the non-antag-roll-eligible version by default when my shuttle redesign
+      was saved.
+    type: Fix
+  id: 3045
+  time: '2026-12-02T12:42:31.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4789
+- author: crocodilecarousel
+  changes:
+  - message: Bubbles aren't bluespace technology anymore
+    type: Fix
+  id: 3046
+  time: '2026-12-02T17:00:58.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4792
+- author: snaviian
+  changes:
+  - message: Additional Geode adjustments.
+    type: Tweak
+  id: 3047
+  time: '2026-12-02T16:56:18.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4793
+- author: sev7ves
+  changes:
+  - message: Added a trait which makes a character incapable of vomiting.
+    type: Add
+  id: 3048
+  time: '2026-12-03T06:12:34.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4716
+- author: TwistedMystic
+  changes:
+  - message: The Service Lathe has been successfully filled with paint (refills).
+    type: Add
+  id: 3049
+  time: '2026-12-03T10:52:02.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4796
+- author: Toasterblast
+  changes:
+  - message: HALLOWEEN IS OVER. HALLOWEEN IS OVER. FUCK
+    type: Fix
+  id: 3050
+  time: '2026-12-03T10:51:11.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4795
+- author: DinnerCalzone
+  changes:
+  - message: Fixed the HD's portable cutter machine hiding under tables.
+    type: Fix
+  - message: The portable cutter machine can now be hit by wideswings and bullets
+      (if aimed at directly).
+    type: Tweak
+  id: 3051
+  time: '2026-12-03T13:53:22.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4798
+- author: sev7ves
+  changes:
+  - message: You can now give your characters lower back pain.
+    type: Add
+  id: 3052
+  time: '2026-12-03T18:43:29.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4536
+- author: msTheowo
+  changes:
+  - message: Thusd doomba plushie... Ei concerns cheego!
+    type: Add
+  id: 3053
+  time: '2026-12-03T19:37:43.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4687
+- author: msTheowo
+  changes:
+  - message: You can buy gift wrapping paper from cargo!
+    type: Add
+  id: 3054
+  time: '2026-12-04T04:02:45.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4794
