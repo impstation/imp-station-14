@@ -29,7 +29,7 @@
     - state: locked
       map: ["enum.LockVisualLayers.Lock"]
   - type: Destructible
-    thresholds: 
+    thresholds:
     - trigger:
         !type:DamageTrigger
         damage: 5
@@ -157,7 +157,7 @@
     graph: RedButtonEmergencyGraph
     node: RedButtonLockedEmergencyNode
   - type: Destructible
-    thresholds: 
+    thresholds:
     - trigger:
         !type:DamageTrigger
         damage: 5
@@ -177,6 +177,15 @@
         acts: [ "Destruction" ]
   - type: WirelessNetworkConnection
     range: 0
+
+- type: entity
+  id: BigRedButtonEmergencyLockedYellow
+  parent: BigRedButtonEmergencyLocked
+  name: emergency button
+  suffix: yellow
+  components:
+  - type: AlertLevelChangeOnTrigger
+    level: yellow
 
 # this ones for shits n giggles.
 - type: entity

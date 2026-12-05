@@ -287,6 +287,80 @@
     stampLargeIcon: "large_stamp-dog"
 
 - type: entity
+  name: Dolby
+  parent: MobCorgi
+  id: MobDolbyEvil
+  description: Dobie Digital. Now with Frost Shield!
+  components:
+  - type: NpcFactionMember
+    factions:
+    - AllHostile
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _Impstation/Mobs/Pets/dolby.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: dolby
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 12
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: dolby
+      Critical:
+        Base: dolby_dead
+      Dead:
+        Base: dolby_dead
+  - type: Butcherable
+    spawned:
+    - id: FoodMeat
+      amount: 2
+  - type: InteractionPopup
+    successChance: 0.9
+    interactSuccessString: petting-success-dolby
+    interactFailureString: petting-failure-generic
+    interactSuccessSpawn: EffectHearts
+    interactSuccessSound:
+      path: /Audio/Animals/small_dog_bark_happy.ogg
+  - type: Grammar
+    attributes:
+      proper: true
+      gender: male
+  - type: Tag
+    tags:
+    - CannotSuicide
+    - VimPilot
+  - type: Reflect
+    reflectProb: 1
+    spread: 75
+  - type: VentCrawler
+    enterDelay: 3
+  - type: TooShortForUI #dogs can't use computers
+    blacklist:
+      components:
+      - TooShortForUIBlacklist
+    whitelist:
+      components:
+      - TooShortForUIWhitelist
+  - type: Hands #he needs them for stamping
+  - type: ComplexInteraction #it's fine because dogs can't use computers
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-dog
+    stampedColor: "#1c1c1c"
+    stampState: "paper_stamp-dog"
+    stampLargeIcon: "large_stamp-dog"
+
+- type: entity
   name: Oswald
   parent: [ MobPenguin, MobCombat, StripableInventoryBase ]
   id: MobPenguinOswald
