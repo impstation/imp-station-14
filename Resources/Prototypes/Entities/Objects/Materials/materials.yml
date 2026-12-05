@@ -1,5 +1,5 @@
 - type: entity
-  parent: MaterialBase
+  parent: [ MaterialBase, FoodBase ]
   id: MaterialCardboard
   name: cardboard
   description: A tough corrugated paper that is really neither card nor board. # imp
@@ -47,6 +47,7 @@
   - type: Edible
     requiresSpecialDigestion: true
     delay: 10
+    solution: composite # imp add
   - type: FlavorProfile
     flavors:
     - paper
@@ -239,7 +240,7 @@
     count: 1
 
 - type: entity
-  parent: MaterialBase
+  parent: [ MaterialBase, FoodBase ]
   id: MaterialWoodPlank
   name: wood
   description: A material made from trees. It's time to carpent. # imp
@@ -279,6 +280,7 @@
   - type: Edible
     requiresSpecialDigestion: true
     delay: 30
+    solution: composite
   - type: Extractable
     grindableSolutionName: solution #imp
     juiceSolution: # imp

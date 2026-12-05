@@ -32,7 +32,7 @@
   mindRoles:
   - MindRoleInitialInfected
   factionsAdd: # IMP: Initial infected should be ignored by zombies.
-    - InitialInfectedIgnore
+  - InitialInfectedIgnore
 
 # TODO: Make it so creating new zombies uses antag prototypes! This saves a *lot* of boilerplate for conversion antags.
 

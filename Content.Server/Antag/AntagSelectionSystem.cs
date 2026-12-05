@@ -793,11 +793,11 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         // handle faction modification for NPC zombies to not aggro on II:
         foreach (var addFaction in prototype.FactionsAdd)
         {
-            _faction.AddFaction(mind, addFaction);
+            _faction.AddFaction(antag, addFaction); // should be added to the entity not the mind for II Ignore! HTN looks at Entity not Mind!
         }
         foreach (var removeFaction in prototype.FactionsRemove)
         {
-            _faction.RemoveFaction(mind, removeFaction);
+            _faction.RemoveFaction(antag, removeFaction);
         }
         // imp end
 
