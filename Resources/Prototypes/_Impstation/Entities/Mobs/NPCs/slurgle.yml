@@ -45,11 +45,11 @@
   - type: Hunger
     thresholds:
       Overfed: 200
-      Okay: 190
-      Peckish: 150
+      Okay: 150
+      Peckish: 100
       Starving: 50
       Dead: 0
-    baseDecayRate: 0.3
+    baseDecayRate: 0.2
   - type: NpcFactionMember
     factions:
       - Passive

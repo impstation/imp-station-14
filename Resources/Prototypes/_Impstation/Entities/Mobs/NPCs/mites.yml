@@ -1,0 +1,274 @@
+- type: entity
+  name: spider mite
+  id: MobSpiderMite
+  parent: SimpleSpaceMobBase
+  description: Some kind of weird bunny?
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _Impstation/Mobs/Animals/mites.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: lil-alive
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: ghost-role-information-mite-name
+    description: ghost-role-information-mite-description
+    rules: ghost-role-information-freeagent-rules
+    mindRoles:
+    - MindRoleGhostRoleFreeAgentHarmless
+  - type: GhostTakeoverAvailable
+  - type: Speech
+    speechSounds: ArachnidSmall
+    speechVerb: SmallMob
+    allowedEmotes: ['Click', 'Chitter', 'Hiss', 'Squeak']
+  - type: Vocal
+    sounds:
+      Male: UnisexArachnid
+      Female: UnisexArachnid
+      Unsexed: UnisexArachnid
+  - type: TypingIndicator
+    proto: spider
+  - type: MultiHandedItem
+  - type: Item
+    size: Large
+    sprite: _Impstation/Mobs/Animals/mites.rsi
+    inhandVisuals:
+      left:
+      - state: lil-alive-inhand
+      right:
+      - state: lil-alive-inhand
+  - type: HTN
+    rootTask:
+      task: BoarCompound
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 100
+        mask:
+        - SmallMobMask
+        layer:
+        - SmallMobLayer
+  - type: MobState
+  - type: Deathgasp
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      20: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed : 2.5
+    baseSprintSpeed : 5
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: lil-alive
+      Dead:
+        Base: lil-dead
+  - type: Edible
+  - type: FlavorProfile
+    flavors:
+    - meaty
+  - type: Thirst
+    startingThirst: 35
+    thresholds:
+      OverHydrated: 35
+      Okay: 25
+      Thirsty: 15
+      Parched: 10
+      Dead: 0
+  - type: Hunger
+    thresholds:
+      Overfed: 35
+      Okay: 25
+      Peckish: 15
+      Starving: 10
+      Dead: 0
+  - type: Tag
+    tags:
+    - VimPilot
+    - MultitoolDefibrillatorTarget
+    - RecyclerGibbable
+    - FootstepSound
+    - SpiderCraft
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Plasma
+        Quantity: 50
+  - type: CanEscapeInventory
+  - type: BadFood
+  - type: NonSpreaderZombie
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 60
+      behaviors:
+      - !type:GibBehavior
+        recursive: false
+  - type: GoobAbsorbable
+    biomassRestored: 0.1
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: Mouse
+  - type: PleebnarGibbable
+  - type: VentCrawler
+    enterDelay: 1
+  - type: NightVision # EE edit
+    isActive: true
+    toggleAction: null
+    color: "#50595C"
+    activateSound: null
+    deactivateSound: null
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatSpider
+      amount: 1
+  - type: NpcFactionMember
+    factions:
+    - DuctSpider
+  - type: Spider
+    spawnOneWeb: true
+  - type: IgnoreSpiderWeb
+  - type: NoSlip
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    damage:
+      types:
+        Piercing: 3
+  - type: ReplacementAccent
+    accent: crab
+
+- type: entity
+  name: spider mite
+  id: MobSpiderMiteBig
+  parent: SimpleSpaceMobBase
+  description: Wow that's a really round spider.
+  components:
+  - type: InteractionPopup
+    successChance: 0.1
+    interactSuccessString: petting-success-mite
+    interactFailureString: petting-failure-mite
+    interactSuccessSpawn: MobSpiderMite
+    interactSuccessSound:
+      path: /Audio/_Impstation/Animals/mites.ogg
+    interactFailureSound:
+      path: /Audio/_Impstation/Animals/mites.ogg
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _Impstation/Mobs/Animals/mites.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: big-alive
+  - type: Speech
+    speechSounds: ArachnidSmall
+    speechVerb: SmallMob
+    allowedEmotes: ['Click', 'Chitter', 'Hiss', 'Squeak']
+  - type: Vocal
+    sounds:
+      Male: UnisexArachnid
+      Female: UnisexArachnid
+      Unsexed: UnisexArachnid
+  - type: TypingIndicator
+    proto: spider
+  - type: HTN
+    rootTask:
+      task: BoarCompound
+  - type: NPCRetaliation
+    attackMemoryLength: 100
+    anyInteraction: true
+  - type: Physics
+  - type: MobState
+  - type: Deathgasp
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      80: Dead
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: big-alive
+      Dead:
+        Base: big-dead
+  - type: Edible
+  - type: FlavorProfile
+    flavors:
+    - meaty
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Plasma
+        Quantity: 100
+  - type: BadFood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 160
+      behaviors:
+      - !type:GibBehavior
+        recursive: false
+  - type: GoobAbsorbable
+    biomassRestored: 0.3
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: Mouse
+  - type: NightVision # EE edit
+    isActive: true
+    toggleAction: null
+    color: "#50595C"
+    activateSound: null
+    deactivateSound: null
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatSpider
+      amount: 2
+    - id: MobSpiderMite
+      amount: 3
+  - type: NpcFactionMember
+    factions:
+    - DuctSpider
+  - type: Spider
+    spawnOneWeb: true
+  - type: IgnoreSpiderWeb
+  - type: Puller
+    needsHands: false
+  - type: NoSlip
+  - type: Tag
+    tags:
+    - FootstepSound
+    - SpiderCraft
+    - DoorBumpOpener
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    damageCap: 89
+    damage:
+      types:
+        Poison: -0.07
+      groups:
+        Brute: -0.07
+  - type: Carriable #DeltaV
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    damage:
+      types:
+        Piercing: 6
+  - type: ReplacementAccent
+    accent: crab

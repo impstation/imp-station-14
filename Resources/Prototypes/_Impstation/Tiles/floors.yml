@@ -519,7 +519,7 @@
   id: FloorShoveledSnowTile
   name: shoveled snow
   suffix: Not subfloor
-  baseTurf: PlatingSnow
+  baseTurf: FloorPermafrost
   itemDrop: SnowPile
 
 - type: tile
@@ -527,7 +527,7 @@
   id: FloorSnowTile
   name: snow
   suffix: Not subfloor
-  baseTurf: PlatingSnow
+  baseTurf: FloorPermafrost
   itemDrop: SnowPile
 
 - type: tile
@@ -535,14 +535,14 @@
   id: FloorIceTile
   name: ice
   suffix: Not subfloor
-  baseTurf: PlatingSnow
+  baseTurf: FloorPermafrost
   itemDrop: PuddleWater
 
 - type: tile
   id: FloorSnowDugTile
   name: dug snow
   suffix: Not subfloor
-  baseTurf: PlatingSnow
+  baseTurf: FloorPermafrost
   itemDrop: SnowPile
   sprite: /Textures/Tiles/Planet/Snow/snow_dug.png
   edgeSpritePriority: 1
@@ -566,8 +566,19 @@
     East: /Textures/Tiles/Planet/Snow/snow_dug_double_edge_east.png
     North: /Textures/Tiles/Planet/Snow/snow_dug_double_edge_north.png
     West: /Textures/Tiles/Planet/Snow/snow_dug_double_edge_west.png
-  baseTurf: Plating
+  baseTurf: FloorPermafrost
   isSubfloor: false
   deconstructTools: [ Prying ]
   footstepSounds:
     collection: FootstepSnow
+
+- type: tile
+  id: FloorPermafrost
+  name: permafrost
+  sprite: /Textures/Tiles/Planet/Snow/permafrost.png
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: FloorTileItemSteel
+  heatCapacity: 100000
+  indestructible: true
