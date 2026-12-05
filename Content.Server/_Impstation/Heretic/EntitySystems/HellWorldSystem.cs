@@ -31,6 +31,7 @@ using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using System.Collections.Immutable;
 using System.Linq;
+using YamlDotNet.Core.Tokens;
 
 //this is kind of badly named since we're doing infinite archives stuff now but i dont feel like changing it :)
 
@@ -115,8 +116,6 @@ public sealed class HellWorldSystem : SharedHellWorldSystem
     /// </summary>
     private void BeforeSend(Entity<InHellComponent> uid, ref HereticBeforeHellEvent args)
     {
-        //THE SOUL SPAWNING CODE IS A LITTLE SCARY SO IM SPLITTING IT INTO MULTIPLE STEPS.
-        //STEP ONE: ORGANS
         //spawn a clone of the victim
         _cloning.TryCloning(uid, _transform.GetMapCoordinates(uid), uid.Comp.CloneSettings, out var clone);
 
@@ -128,49 +127,41 @@ public sealed class HellWorldSystem : SharedHellWorldSystem
         //get a list of all those organs
         var organs = _gibbing.Gib(clone.Value);
         var missingTags = _tagsToSouls.Keys.ToList();
-        Dictionary<ProtoId<TagPrototype>, EntityUid> tagsToOrgans = new();
 
-        //for each organ spawned,
-        foreach (EntityUid organ in organs)
+        //for each organ that was just spawned,
+        foreach (var organ in organs)
         {
             //get its tags,
             var tags = TryComp<TagComponent>(organ, out var tagComp);
             if (tagComp != null)
             {
-                //and remove those tags from the list of missing tags.
+                //and remove each of those tags from the list of missing tags.
                 foreach (var organTag in tagComp.Tags)
                 {
                     missingTags.Remove(organTag);
-                    if (_tagsToSouls.Keys.Contains(organTag)) //only do this for the organ tags
+
+                    //if the tag we're looking at is the tag of a heretic-usable organ (check is here so we don't attempt multiple replaces),
+                    if (_tagsToSouls.ContainsKey(organTag))
                     {
-                        tagsToOrgans.Add(organTag, organ); //save which organ does which for step 3
+                        //then, randomly replace it with a corresponding soul part.
+                        if (_random.Prob(_organReplaceChance))
+                        {
+                            _tagsToSouls.TryGetValue(organTag, out var partToSpawn);
+                            EntityManager.DeleteEntity(organ);
+                            var partEnt = Spawn(partToSpawn, _xform.GetMapCoordinates(uid));
+                            _gibbing.FlingDroppedEntity(partEnt);
+                        }
                     }
                 }
             }
-
         }
 
-        //STEP TWO: MISSING SOUL PARTS
         //spawn soul parts for all the missing tags.
         foreach (var tag in missingTags)
         {
             _tagsToSouls.TryGetValue(tag, out var partToSpawn);
             var partEnt = Spawn(partToSpawn, _xform.GetMapCoordinates(uid));
-            FlingDroppedEntity(partEnt);
-        }
-
-        //STEP THREE: ORGAN REPLACEMENT
-        //randomly replace some organs with their corresponding soul parts
-        foreach (var tag in tagsToOrgans.Keys)
-        {
-            if (_random.Prob(_organReplaceChance))
-            {
-                tagsToOrgans.TryGetValue(tag, out var organToReplace);
-                _tagsToSouls.TryGetValue(tag, out var partToSpawn);
-                EntityManager.DeleteEntity(organToReplace);
-                var partEnt = Spawn(partToSpawn, _xform.GetMapCoordinates(uid));
-                FlingDroppedEntity(partEnt);
-            }
+            _gibbing.FlingDroppedEntity(partEnt);
         }
 
         //set original body to put the mind back in later
