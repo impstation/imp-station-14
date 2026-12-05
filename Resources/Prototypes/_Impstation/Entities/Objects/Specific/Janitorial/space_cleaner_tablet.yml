@@ -1,7 +1,7 @@
 - type: entity
   id: SpaceCleanerTablet
   name: space cleaner concentrate tablet
-  parent: BaseItem
+  parent: [ BaseItem, SolutionFood ]
   description: A concentrated tablet of BLAM!-brand non-foaming space cleaner. Dissolve in 5u of water for 30u of BLAM!-brand non-foaming space cleaner. WARNING! Do not consume.
   components:
   - type: Sprite
@@ -12,32 +12,47 @@
     sprite: _Impstation/Objects/Specific/Janitorial/space_cleaner_tablet.rsi
   - type: Edible
   - type: BadFood
-  - type: SolutionContainerManager
+  - type: Solution
+    id: food #Thusd Bodge. you'll never see these reagents so they can be aaaaanything to simulate my yucky
+    maxVol: 10
+    reagents:
+    - ReagentId: Ammonia # don't eat this. why are you eating it. stop.
+      Quantity: 6
+    - ReagentId: SodiumPolyacrylate #this is a dried little puck. yucky ew!
+      Quantity: 3
+    - ReagentId: SoapReagent
+      Quantity: 1 #mouth clean :)
+  - type: SolutionManager
     solutions: #eating it, dissolving it, and grinding it will all do different things.  i am so wise
-      grind: #grinds into pure space cleaner
-        maxVol: 25
-        reagents:
-        - ReagentId: SpaceCleaner
-          Quantity: 25
-      food: #Thusd Bodge. you'll never see these reagents so they can be aaaaanything to simulate my yucky
-        maxVol: 10
-        reagents:
-        - ReagentId: Ammonia # don't eat this. why are you eating it. stop. 
-          Quantity: 6
-        - ReagentId: SodiumPolyacrylate #this is a dried little puck. yucky ew!
-          Quantity: 3
-        - ReagentId: SoapReagent
-          Quantity: 1 #mouth clean :)
-      dissolve: #if added to 5u water like instructed, reacts nicely yadda yadda you get the idea
-        maxVol: 25
-        reagents:
-        - ReagentId: SpaceCleaner
-          Quantity: 20
-        - ReagentId: Ammonia
-          Quantity: 5
+    - SolutionSpaceCleanerDissolvable
+    - SolutionSpaceCleanerGrindable
   - type: SolutionSpiker
     sourceSolution: dissolve
   - type: Extractable
     grindableSolutionName: grind
   - type: StaticPrice
     price: 0
+
+- type: entity
+  id: SolutionSpaceCleanerDissolvable
+  parent: SolutionTiny
+  components:
+  - type: Solution
+    maxVol: 25
+    id: dissolve
+    reagents: #if added to 5u water like instructed, reacts nicely yadda yadda you get the idea
+    - ReagentId: SpaceCleaner
+      Quantity: 20
+    - ReagentId: Ammonia
+      Quantity: 5
+
+- type: entity
+  id: SolutionSpaceCleanerGrindable
+  parent: SolutionTiny
+  components:
+  - type: Solution
+    maxVol: 25
+    id: grind
+    reagents: #grinds into pure space cleaner
+    - ReagentId: SpaceCleaner
+      Quantity: 25
