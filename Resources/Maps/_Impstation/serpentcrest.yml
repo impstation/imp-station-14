@@ -92712,17 +92712,17 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 6.5,-22.5
       parent: 2
-    - type: SolutionContainerManager
-      solutions:
-        pool:
-          temperature: 293.15
-          canReact: True
-          maxVol: 500
-          name: null
-          reagents:
-          - data: []
-            ReagentId: Water
-            Quantity: 9999999
+    - type: Solution
+      id: pool
+      solution:
+        temperature: 293.15
+        canReact: True
+        maxVol: 500
+        name: null
+        reagents:
+        - data: []
+          ReagentId: Water
+          Quantity: 9999999
     missingComponents:
     - SolutionRegeneration
   - uid: 22913

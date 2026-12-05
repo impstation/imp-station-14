@@ -58,15 +58,15 @@
         solution: food
       - type: RefillableSolution
         solution: food
-      - type: SolutionContainerManager
-        solutions:
-          food:
-            maxVol: 2
-            reagents:
-            - ReagentId: Nutriment
-              Quantity: 1
-            - ReagentId: Vitamin
-              Quantity: 1
+      - type: Solution
+        id: food
+        solution:
+          maxVol: 2
+          reagents:
+          - ReagentId: Nutriment
+            Quantity: 1
+          - ReagentId: Vitamin
+            Quantity: 1
       - type: Tag
         tags:
         - KodeEdible

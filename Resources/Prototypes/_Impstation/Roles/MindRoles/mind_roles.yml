@@ -82,3 +82,17 @@
     antag: true
     roleType: SoloAntagonist
     antagPrototype: KillEveryon
+
+# Spy
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleSpy
+  name: Spy Role
+  components:
+  - type: MindRole
+    antagPrototype: Spy
+    exclusiveAntag: true
+    getsNoSpendtext: true
+    primaryCurrency: Telecrystal
+    subtype: role-subtype-spy
+  - type: SpyRole

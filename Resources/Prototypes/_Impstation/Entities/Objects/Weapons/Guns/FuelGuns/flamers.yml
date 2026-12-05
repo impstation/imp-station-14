@@ -19,13 +19,13 @@
     magState: mag
     steps: 5
     zeroVisible: true
-  - type: SolutionContainerManager
-    solutions:
-      chamber:
-        reagents:
-        - ReagentId: WeldingFuel
-          Quantity: 600
-        maxVol: 600 #25 seconds of flaming
+  - type: Solution
+    id: chamber
+    solution:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 600
+      maxVol: 600 #25 seconds of flaming
   - type: SolutionAmmoProvider
     solutionId: chamber
     proto: BulletFlamethrower

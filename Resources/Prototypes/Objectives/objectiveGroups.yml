@@ -67,6 +67,7 @@
   id: TraitorObjectiveGroupOther
   weights:
     HijackTradeStationObjective: 1
+    MailFraudObjective: 1
 
 
 #Thief groups
@@ -118,7 +119,7 @@
     AmePartFlatpackStealObjective: 0.48 # was 1
     ExpeditionsCircuitboardStealObjective: 0.36 # was 1            #sup
     CargoShuttleCircuitboardStealObjective: 0.36 # was 1
-    ClothingEyesHudBeerStealObjective: 0.24 # was 0.5           #srv
+    ClothingEyesHudsStealCollectionObjective: 0.24 # was 0.5 # imp edit from ClothingEyesHudBeerStealObjective
     BibleStealObjective: 0.24 # was 1
     ClothingNeckGoldmedalStealObjective: 0.41 # was 1            #other
     ClothingNeckClownmedalStealObjective: 0.17 # was 0.5

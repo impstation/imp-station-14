@@ -13,13 +13,11 @@
   components:
   - type: Sprite
     sprite: _Impstation/Mobs/Species/Thaven/organs.rsi
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 2
-        reagents:
-        - ReagentId: CarpoToxin
-          Quantity: 2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CarpoToxin
+        Quantity: 2
   - type: Extractable
     juiceSolution:
       reagents:
@@ -35,16 +33,13 @@
   name: astrofauna lungs
   description: "Practically vestigial, now only used for vocalization."
   components:
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 2
-        reagents:
-        - ReagentId: CarpoToxin
-          Quantity: 2
-      Lung:
-        canReact: False
-        maxVol: 100
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 2
+      reagents:
+      - ReagentId: CarpoToxin
+        Quantity: 2
 
 - type: entity
   id: OrganCarpHeart
@@ -58,12 +53,9 @@
   name: astrofauna stomach
   description: "Unfortunately capable of digesting metal, limited only by its owner's jaw strength."
   components:
-  - type: SolutionContainerManager #imp edit, needs fixing when solutions refactor is merged. something scary is happening here.
+  - type: SolutionManager
     solutions:
-      stomach:
-          maxVol: 50
-      food:
-        maxVol: 15
+    - SolutionStomach
 
 - type: entity
   id: OrganCarpLiver

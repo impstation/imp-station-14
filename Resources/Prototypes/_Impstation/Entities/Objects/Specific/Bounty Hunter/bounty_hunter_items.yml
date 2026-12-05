@@ -245,7 +245,7 @@
     walkModifier: 0.95
     sprintModifier: 0.9
   - type: GasTank
-    outputPressure: 42.6
+    releasePressure: 42.6
     air:
       # 2 minutes of thrust
       volume: 0.75
@@ -383,21 +383,23 @@
     - state: medipen
       map: ["enum.SolutionContainerLayers.Fill"]
   - type: SolutionContainerVisuals
+    solutionName: pen
     maxFillLevels: 1
     changeColor: false
     emptySpriteName: medipen_empty
   - type: Injector
+    solutionName: pen
     currentTransferAmount: null
     activeModeProtoId: HyposprayInjectMode
     allowedModes:
     - HyposprayInjectMode
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 15
-        reagents:
-        - ReagentId: ChloralHydrate
-          Quantity: 15
+  - type: Solution
+    id: pen
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: ChloralHydrate
+        Quantity: 15
 
 - type: entity
   name: emergency medipen
@@ -424,23 +426,25 @@
     - state: medipen
       map: ["enum.SolutionContainerLayers.Fill"]
   - type: SolutionContainerVisuals
+    solutionName: pen
     maxFillLevels: 1
     changeColor: false
     emptySpriteName: medipen_empty
   - type: Injector
+    solutionName: pen
     currentTransferAmount: null
     activeModeProtoId: HyposprayInjectMode
     allowedModes:
     - HyposprayInjectMode
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 15 #15 instead of 5 to match other emergency medipens
-        reagents:
-        - ReagentId: MuteToxin
-          Quantity: 5
-        - ReagentId: SpaceDrugs # to fill the rest of the container with another syrupy reagent
-          Quantity: 10
+  - type: Solution
+    id: pen
+    solution:
+      maxVol: 15 #15 instead of 5 to match other emergency medipens
+      reagents:
+      - ReagentId: MuteToxin
+        Quantity: 5
+      - ReagentId: SpaceDrugs # to fill the rest of the container with another syrupy reagent
+        Quantity: 10
 
 #injector boxes
 - type: entity

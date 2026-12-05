@@ -36,6 +36,9 @@ public sealed class VoiceMaskTests
             // Equip the voice mask
             Assert.That(invSys.TryEquip(urist, mask, "head", force: true), Is.True);
 
+            // Enable the voice mask
+            maskVoice.Active = true;
+
             // Fire another transform name event
             nameEv = new TransformSpeakerNameEvent(urist, meta.EntityName);
             entMan.EventBus.RaiseLocalEvent(urist, nameEv, false);

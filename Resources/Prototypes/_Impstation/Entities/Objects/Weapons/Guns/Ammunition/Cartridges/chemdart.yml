@@ -11,13 +11,13 @@
         map: ["enum.SolutionContainerLayers.Fill"]
         visible: false
       - state: tranqdart
-  - type: SolutionContainerManager
-    solutions:
-      injector:
-        maxVol: 6
-        reagents:
-        - ReagentId: Barbadine
-          Quantity: 6
+  - type: Solution
+    id: injector
+    solution:
+      maxVol: 6
+      reagents:
+      - ReagentId: Barbadine
+        Quantity: 6
   - type: ExaminableSolution
     solution: injector
     exactVolume: true
@@ -81,13 +81,13 @@
         map: ["enum.SolutionContainerLayers.Fill"]
         visible: false
       - state: irwizinedart
-  - type: SolutionContainerManager
-    solutions:
-      injector:
-        maxVol: 11
-        reagents:
-        - ReagentId: Irwizine
-          Quantity: 11
+  - type: Solution
+    id: injector
+    solution:
+      maxVol: 11
+      reagents:
+      - ReagentId: Irwizine
+        Quantity: 11
   - type: SolutionInjectWhileEmbedded
     transferAmount: 11
     solution: injector
@@ -107,13 +107,13 @@
         map: ["enum.SolutionContainerLayers.Fill"]
         visible: false
       - state: batozinedart
-  - type: SolutionContainerManager
-    solutions:
-      injector:
-        maxVol: 11
-        reagents:
-        - ReagentId: Batozine
-          Quantity: 11
+  - type: Solution
+    id: injector
+    solution:
+      maxVol: 11
+      reagents:
+      - ReagentId: Batozine
+        Quantity: 11
   - type: SolutionInjectWhileEmbedded
     transferAmount: 11
     solution: injector

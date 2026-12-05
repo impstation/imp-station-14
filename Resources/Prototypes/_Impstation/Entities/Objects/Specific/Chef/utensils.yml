@@ -93,10 +93,10 @@
       maxFillLevels: 1
       fillBaseName: red
     - type: Appearance
-    - type: SolutionContainerManager
-      solutions:
-        drink:
-          maxVol: 1
+    - type: Solution
+      id: drink
+      solution:
+        maxVol: 1
     - type: SolutionTransfer
       transferAmount: 1
       canChangeTransferAmount: false
@@ -123,10 +123,10 @@
   - type: SolutionContainerVisuals
     maxFillLevels: 2
     fillBaseName: blue
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 3
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 3
   - type: SolutionTransfer
     transferAmount: 3
     canChangeTransferAmount: false

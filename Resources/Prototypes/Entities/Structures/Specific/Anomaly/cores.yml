@@ -36,12 +36,12 @@
   #Imp special : grind the cores for anomalium
   - type: Extractable
     grindableSolutionName: abnoJuice
-  - type: SolutionContainerManager
-    solutions:
-      abnoJuice:
-        reagents:
-        - ReagentId: Anomalium
-          Quantity: 25
+  - type: Solution
+    id: abnoJuice
+    solution:
+      reagents:
+      - ReagentId: Anomalium
+        Quantity: 25
 
 - type: entity
   parent: BaseAnomalyCore

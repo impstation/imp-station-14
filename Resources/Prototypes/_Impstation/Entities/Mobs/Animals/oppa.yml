@@ -92,18 +92,17 @@
     baseDecayRate: 0.5 # I'm very hungry! Give me. The cheese.
   - type: Extractable
     grindableSolutionName: food
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
+  - type: Solution
+    id: food
+    solution:
+      reagents:
         - ReagentId: UncookedAnimalProteins
           Quantity: 8
         - ReagentId: MouseBites #imp
           Quantity: 6
-      mousebites: #look at this.
-        reagents:
-        - ReagentId: MouseBites
-          Quantity: 500 # LOOK AT THIS
+  - type: SolutionManager
+    solutions:
+    - SolutionVenomMouseBites
   - type: Butcherable
     spawned:
     - id: FoodMeatRat
@@ -141,8 +140,9 @@
   - type: FireVisuals
     sprite: Mobs/Effects/onfire.rsi
     normalState: Mouse_burning
-  - type: Damageable
+  - type: Injurable
     damageContainer: Biological
+  - type: Damageable
     damageModifierSet: Mouse
   - type: MeleeChemicalInjector #imp
     solution: mousebites
