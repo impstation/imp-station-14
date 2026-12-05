@@ -9,14 +9,14 @@ public sealed partial class RandomChanceMapCondition : GameMapCondition
     [DataField(required: true)]
     public float Chance;
 
-    public override bool Check(GameMapPrototype map)
+    protected override bool CheckImplementation(GameMapPrototype map, IEntityManager entMan)
     {
-        var gameTicker = IoCManager.Resolve<IEntityManager>().System<GameTicker>();
+        var gameTicker = entMan.System<GameTicker>();
 
         // need the seed to be the same for map votes
         var seed = HashCode.Combine(gameTicker.RoundId, map.ID);
         var rand = new Random(seed);
 
-        return rand.Prob(Chance) ^ Inverted;
+        return rand.Prob(Chance);
     }
 }

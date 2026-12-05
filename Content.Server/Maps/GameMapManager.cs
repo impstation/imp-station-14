@@ -193,7 +193,7 @@ public sealed class GameMapManager : IGameMapManager
     {
         return map.MaxPlayers >= _playerManager.PlayerCount &&
                map.MinPlayers <= _playerManager.PlayerCount &&
-               map.Conditions.All(x => x.Check(map)) &&
+               map.Conditions.All(x => x.Check(map, _entityManager)) && // imp, added _entityManager
                _entityManager.System<GameTicker>().IsMapEligible(map);
     }
 
