@@ -1,11 +1,12 @@
 using Content.Shared.Chat.Prototypes;
+using Content.Shared.IdentityManagement;
 using Robust.Shared.Random;
 
 namespace Content.Shared.Chat; // I would love to imp scope this, but SharedChatSystem is namespaced in Content.Shared.Chat.
 
 public abstract partial class SharedChatSystem
 {
-
+    [Dependency] private readonly IEntityManager _entity = default!;
     //Add targeted emotes
     /// <summary>
     /// Makes the selected entity emote using the given <see cref="EmotePrototype"/> and sends a message to chat.
@@ -74,7 +75,7 @@ public abstract partial class SharedChatSystem
         if (didEmote && emote.ChatMessages.Count != 0)
         {
             // not all emotes are loc'd, but for the ones that are we pass in entity
-            var action = Loc.GetString(_random.Pick(emote.ChatMessages), ("entity", source), ("target", target));
+            var action = Loc.GetString(_random.Pick(emote.ChatMessages), ("entity", Identity.Entity(source, _entity)), ("target", Identity.Entity(target, _entity)));
             SendEntityEmote(source, action, range, nameOverride, hideLog: hideLog, checkEmote: false, ignoreActionBlocker: ignoreActionBlocker);
         }
 
