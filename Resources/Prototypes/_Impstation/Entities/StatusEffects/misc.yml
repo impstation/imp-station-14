@@ -1,5 +1,12 @@
 - type: entity
   parent: MobStatusEffectBase
+  id: StatusEffectMedium
+  name: medium afflicted
+  components:
+  - type: MediumStatusEffect
+
+- type: entity
+  parent: MobStatusEffectBase
   id: StatusEffectBiomagneticPolarization
   name: biomagnetic polarization
   components:
