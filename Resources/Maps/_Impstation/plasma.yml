@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 270.1.0
+  engineVersion: 270.1.8
   forkId: ""
   forkVersion: ""
-  time: 07/30/2026 02:51:44
-  entityCount: 26781
+  time: 12/01/2026 06:18:01
+  entityCount: 26806
 maps:
 - 1
 grids:
@@ -25809,6 +25809,14 @@ entities:
       rot: 3.141592653589793 rad
       pos: -68.5,-74.5
       parent: 2
+- proto: BookCart
+  entities:
+  - uid: 26806
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -55.5,-53.5
+      parent: 2
 - proto: BookRandomStory
   entities:
   - uid: 26073
@@ -26064,7 +26072,7 @@ entities:
   - uid: 22309
     components:
     - type: Transform
-      pos: -62.434715,-2.3035812
+      pos: -62.353043,-2.046523
       parent: 2
 - proto: BoxFolderGreen
   entities:
@@ -56318,13 +56326,6 @@ entities:
     - type: Transform
       pos: -38.552986,-16.48195
       parent: 2
-- proto: CaptainIDCard
-  entities:
-  - uid: 22261
-    components:
-    - type: Transform
-      pos: -49.606716,0.5633166
-      parent: 2
 - proto: CarbonDioxideCanister
   entities:
   - uid: 5270
@@ -78712,6 +78713,13 @@ entities:
     components:
     - type: Transform
       pos: -36.475346,-54.142155
+      parent: 2
+- proto: DrinkWhiskeyBottleFull
+  entities:
+  - uid: 22261
+    components:
+    - type: Transform
+      pos: -49.49733,0.8822708
       parent: 2
 - proto: Dropper
   entities:
@@ -121334,10 +121342,10 @@ entities:
       parent: 2
 - proto: GlassBoxNukeDiskFilled
   entities:
-  - uid: 26404
+  - uid: 18664
     components:
     - type: Transform
-      pos: -61.5,-1.5
+      pos: -60.5,-1.5
       parent: 2
 - proto: GobtoolsSpawner
   entities:
@@ -129227,6 +129235,128 @@ entities:
       parent: 7826
     - type: Physics
       canCollide: False
+- proto: LinkedMobCockroachJonnySpawner
+  entities:
+  - uid: 26782
+    components:
+    - type: Transform
+      pos: -62.5,6.5
+      parent: 2
+  - uid: 26783
+    components:
+    - type: Transform
+      pos: -93.5,-9.5
+      parent: 2
+  - uid: 26784
+    components:
+    - type: Transform
+      pos: -85.5,-3.5
+      parent: 2
+  - uid: 26785
+    components:
+    - type: Transform
+      pos: -92.5,20.5
+      parent: 2
+  - uid: 26786
+    components:
+    - type: Transform
+      pos: -101.5,27.5
+      parent: 2
+  - uid: 26787
+    components:
+    - type: Transform
+      pos: -112.5,28.5
+      parent: 2
+  - uid: 26788
+    components:
+    - type: Transform
+      pos: -124.5,-5.5
+      parent: 2
+  - uid: 26789
+    components:
+    - type: Transform
+      pos: -134.5,-24.5
+      parent: 2
+  - uid: 26790
+    components:
+    - type: Transform
+      pos: -110.5,-32.5
+      parent: 2
+  - uid: 26791
+    components:
+    - type: Transform
+      pos: -103.5,-45.5
+      parent: 2
+  - uid: 26792
+    components:
+    - type: Transform
+      pos: -120.5,-57.5
+      parent: 2
+  - uid: 26793
+    components:
+    - type: Transform
+      pos: -74.5,-68.5
+      parent: 2
+  - uid: 26794
+    components:
+    - type: Transform
+      pos: -53.5,-64.5
+      parent: 2
+  - uid: 26795
+    components:
+    - type: Transform
+      pos: -59.5,-56.5
+      parent: 2
+  - uid: 26796
+    components:
+    - type: Transform
+      pos: -57.5,-45.5
+      parent: 2
+  - uid: 26797
+    components:
+    - type: Transform
+      pos: -52.5,-44.5
+      parent: 2
+  - uid: 26798
+    components:
+    - type: Transform
+      pos: -59.5,-29.5
+      parent: 2
+  - uid: 26799
+    components:
+    - type: Transform
+      pos: -30.5,-14.5
+      parent: 2
+  - uid: 26800
+    components:
+    - type: Transform
+      pos: -21.5,-1.5
+      parent: 2
+  - uid: 26801
+    components:
+    - type: Transform
+      pos: -11.5,-1.5
+      parent: 2
+  - uid: 26802
+    components:
+    - type: Transform
+      pos: -3.5,-13.5
+      parent: 2
+  - uid: 26803
+    components:
+    - type: Transform
+      pos: -8.5,-28.5
+      parent: 2
+  - uid: 26804
+    components:
+    - type: Transform
+      pos: -25.5,-63.5
+      parent: 2
+  - uid: 26805
+    components:
+    - type: Transform
+      pos: -46.5,-2.5
+      parent: 2
 - proto: LiveLetLiveCircuitBoard
   entities:
   - uid: 24942
@@ -130452,6 +130582,14 @@ entities:
     components:
     - type: Transform
       pos: -88.74439,-22.559776
+      parent: 2
+- proto: MailCart
+  entities:
+  - uid: 26807
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -96.5,12.5
       parent: 2
 - proto: MailingUnit
   entities:
@@ -131982,11 +132120,10 @@ entities:
     - type: Transform
       pos: -85.5,29.5
       parent: 2
-  - uid: 22307
+  - uid: 22308
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -60.5,-1.5
+      pos: -62.5,-2.5
       parent: 2
   - uid: 23949
     components:
@@ -132261,15 +132398,10 @@ entities:
     - type: Transform
       pos: -85.522804,29.619007
       parent: 2
-  - uid: 22308
-    components:
-    - type: Transform
-      pos: -60.54722,-1.3327641
-      parent: 2
   - uid: 22310
     components:
     - type: Transform
-      pos: -62.497215,-2.4129562
+      pos: -62.540543,-2.062148
       parent: 2
   - uid: 23950
     components:
@@ -132331,6 +132463,13 @@ entities:
     components:
     - type: Transform
       pos: -60.456474,2.4886463
+      parent: 2
+- proto: PhoneInstrument
+  entities:
+  - uid: 14256
+    components:
+    - type: Transform
+      pos: -61.524918,-1.6871481
       parent: 2
 - proto: PianoInstrument
   entities:
@@ -147626,13 +147765,6 @@ entities:
     - type: Transform
       pos: -125.5,-45.5
       parent: 2
-- proto: SpawnPointAdminAssistant
-  entities:
-  - uid: 18664
-    components:
-    - type: Transform
-      pos: -63.5,-2.5
-      parent: 2
 - proto: SpawnPointAtmos
   entities:
   - uid: 21747
@@ -147810,10 +147942,10 @@ entities:
       parent: 2
 - proto: SpawnPointHeadOfPersonnel
   entities:
-  - uid: 14256
+  - uid: 22307
     components:
     - type: Transform
-      pos: -63.5,-3.5
+      pos: -63.5,-2.5
       parent: 2
 - proto: SpawnPointHeadOfSecurity
   entities:
@@ -172476,7 +172608,7 @@ entities:
       lastSignals:
         DoorStatus: True
     - type: Door
-      secondsUntilStateChange: -234309.4
+      secondsUntilStateChange: -234822.72
       state: Opening
     - type: Airlock
       autoClose: False

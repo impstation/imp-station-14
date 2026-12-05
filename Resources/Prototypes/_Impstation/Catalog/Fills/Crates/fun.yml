@@ -46,7 +46,7 @@
           amount: 1
         - id: ClothingHeadHatGreenEscoffion
           amount: 1
-    
+
 - type: entity
   id: CrateFunMagicianSet
   parent: CratePirate
@@ -67,3 +67,15 @@
          amount: 1
        - id: ClothingNeckCloakMagicianCape
          amount: 1
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateFunGiftWrap
+  name: gift wrap crate
+  description: All your gift wrapping needs in one crate, containing three rolls of gift wrap.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: GiftWrap
+        amount: 3
