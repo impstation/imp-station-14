@@ -1,11 +1,17 @@
 - type: entity
   parent: [ BaseItem, TierXContraband ]
+  id: BaseSoulPart
+  abstract: true
+  components:
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: BaseSoulPart
   id: SoulFragmentSight
   name: soul fragment - sight
   description: The Archivist's gifts.
   components:
-  - type: Item
-    size: Tiny
   - type: Sprite
     sprite: _Impstation/Heretic/soul_fragments.rsi
     state: sight
@@ -21,17 +27,18 @@
     tags:
       - Organ
       - Eyes
-  - type: HereticSoulFragment
+  - type: SpecificExamineText
+    whitelist:
+      components:
+      - Heretic
     message: heretic-soul-fragment-sight
 
 - type: entity
-  parent: SoulFragmentSight
+  parent: BaseSoulPart
   id: SoulFragmentHunger
   name: soul fragment - hunger
   description: The Doe's gifts.
   components:
-  - type: Item
-    size: Tiny
   - type: Sprite
     sprite: _Impstation/Heretic/soul_fragments.rsi
     state: hunger
@@ -47,17 +54,18 @@
     tags:
       - Organ
       - Stomach
-  - type: HereticSoulFragment
+  - type: SpecificExamineText
+    whitelist:
+      components:
+      - Heretic
     message: heretic-soul-fragment-hunger
 
 - type: entity
-  parent: SoulFragmentSight
+  parent: BaseSoulPart
   id: SoulFragmentDreams
   name: soul fragment - dreams
   description: A gift to ourselves.
   components:
-  - type: Item
-    size: Tiny
   - type: Sprite
     sprite: _Impstation/Heretic/soul_fragments.rsi
     state: dreams
@@ -73,17 +81,18 @@
     tags:
       - Organ
       - Brain
-  - type: HereticSoulFragment
+  - type: SpecificExamineText
+    whitelist:
+      components:
+      - Heretic
     message: heretic-soul-fragment-dreams
 
 - type: entity
-  parent: SoulFragmentSight
+  parent: BaseSoulPart
   id: SoulFragmentHeart
   name: soul fragment - heart
   description: The Note's gifts.
   components:
-  - type: Item
-    size: Tiny
   - type: Sprite
     sprite: _Impstation/Heretic/soul_fragments.rsi
     state: heart
@@ -99,17 +108,18 @@
     tags:
       - Organ
       - Heart
-  - type: HereticSoulFragment
+  - type: SpecificExamineText
+    whitelist:
+      components:
+      - Heretic
     message: heretic-soul-fragment-heart
 
 - type: entity
-  parent: SoulFragmentSight
+  parent: BaseSoulPart
   id: SoulFragmentBreath
   name: soul fragment - breath
   description: The Alchemist's gifts.
   components:
-  - type: Item
-    size: Tiny
   - type: Sprite
     sprite: _Impstation/Heretic/soul_fragments.rsi
     state: breath
@@ -125,17 +135,18 @@
     tags:
       - Organ
       - Lungs
-  - type: HereticSoulFragment
+  - type: SpecificExamineText
+    whitelist:
+      components:
+      - Heretic
     message: heretic-soul-fragment-breath
 
 - type: entity
-  parent: SoulFragmentSight
+  parent: BaseSoulPart
   id: SoulFragmentStone
   name: soul fragment - stone
   description: The Warden's gifts.
   components:
-  - type: Item
-    size: Tiny
   - type: Sprite
     sprite: _Impstation/Heretic/soul_fragments.rsi
     state: stone
@@ -151,17 +162,18 @@
     tags:
       - Organ
       - Kidneys
-  - type: HereticSoulFragment
+  - type: SpecificExamineText
+    whitelist:
+      components:
+      - Heretic
     message: heretic-soul-fragment-stone
 
 - type: entity
-  parent: SoulFragmentSight
+  parent: BaseSoulPart
   id: SoulFragmentLife
   name: soul fragment - life
   description: The Fugitive's gifts.
   components:
-  - type: Item
-    size: Tiny
   - type: Sprite
     sprite: _Impstation/Heretic/soul_fragments.rsi
     state: life
@@ -177,5 +189,8 @@
     tags:
       - Organ
       - Liver
-  - type: HereticSoulFragment
+  - type: SpecificExamineText
+    whitelist:
+      components:
+      - Heretic
     message: heretic-soul-fragment-life

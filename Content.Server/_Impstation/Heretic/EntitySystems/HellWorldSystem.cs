@@ -6,8 +6,6 @@ using Content.Server.EUI;
 using Content.Server.Humanoid;
 using Content.Shared._Impstation.Heretic.Components;
 using Content.Shared._Impstation.Heretic.EntitySystems;
-using Content.Shared._MACRO.Body.Components;
-using Content.Shared.Cloning;
 using Content.Shared.Examine;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Eye.Blinding.Systems;
@@ -22,7 +20,6 @@ using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
-using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -31,7 +28,6 @@ using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using System.Collections.Immutable;
 using System.Linq;
-using YamlDotNet.Core.Tokens;
 
 //this is kind of badly named since we're doing infinite archives stuff now but i dont feel like changing it :)
 
@@ -51,7 +47,6 @@ public sealed class HellWorldSystem : SharedHellWorldSystem
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly SharedMindSystem _mind = default!;
     [Dependency] private readonly SharedTransformSystem _xform = default!;
@@ -61,7 +56,6 @@ public sealed class HellWorldSystem : SharedHellWorldSystem
     [Dependency] private readonly GibbingSystem _gibbing = default!;
 
     private readonly ResPath _mapPath = new("Maps/_Impstation/Nonstations/InfiniteArchives.yml");
-    private readonly ProtoId<CloningSettingsPrototype> _cloneSettings = "HellClone";
 
     private readonly Dictionary<ProtoId<TagPrototype>, EntProtoId> _tagsToSouls = new()
     {
@@ -132,8 +126,7 @@ public sealed class HellWorldSystem : SharedHellWorldSystem
         foreach (var organ in organs)
         {
             //get its tags,
-            var tags = TryComp<TagComponent>(organ, out var tagComp);
-            if (tagComp != null)
+            if (TryComp<TagComponent>(organ, out var tagComp))
             {
                 //and remove each of those tags from the list of missing tags.
                 foreach (var organTag in tagComp.Tags)
@@ -198,7 +191,7 @@ public sealed class HellWorldSystem : SharedHellWorldSystem
         mindComp.PreventGhosting = true;
 
         //make clone
-        _cloning.TryCloning(uid, _xform.GetMapCoordinates(newSpawn.Uid), _cloneSettings, out var clone); //RIP SacrifialWhiteBoy variable name
+        _cloning.TryCloning(uid, _xform.GetMapCoordinates(newSpawn.Uid), uid.Comp.CloneSettings, out var clone); //RIP SacrifialWhiteBoy variable name
 
         if (clone != null)
         {
