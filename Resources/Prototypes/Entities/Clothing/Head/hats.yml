@@ -548,17 +548,20 @@
   description: A festive hat worn by Santa Claus. Now with a foldable beard.
   components:
   - type: Clothing
-    sprite: _Impstation/Clothing/Head/Hats/santahat.rsi # Impstation: Christmas Resprite
-    outerClothing-ungu: # Impstation: Christmas Resprite
-    - state: ATMOS-equipped-OUTERCLOTHING-ungu
-    outerClothing-anomalocarid: # Impstation: Christmas Resprite
-    - state: ATMOS-equipped-OUTERCLOTHING-anomalocarid
-    outerClothing-goblin: # Impstation: Christmas Resprite
-    - state: ATMOS-equipped-OUTERCLOTHING-goblin
-    outerClothing-allulalo: # Impstation: Christmas Resprite
-    - state: ATMOS-equipped-OUTERCLOTHING-allulalo
-    outerClothing-vox: # Impstation: Christmas Resprite
-    - state: ATMOS-equipped-OUTERCLOTHING-vox
+   # Impstation: Christmas Resprite
+    sprite: _Impstation/Clothing/Head/Hats/santahat.rsi
+    clothingVisuals:
+      outerClothing-ungu:
+      - state: equipped-HELMET-ungu
+      outerClothing-anomalocarid:
+      - state: equipped-HELMET-anomalocarid
+      outerClothing-goblin:
+      - state: equipped-HELMET-goblin
+      outerClothing-allulalo:
+      - state: equipped-HELMET-allulalo
+      outerClothing-vox:
+      - state: equipped-HELMET-vox
+   # End Impstation: Christmas Resprite
   - type: Appearance
   - type: HideLayerClothing
     layers:

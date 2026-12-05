@@ -191,14 +191,17 @@
     sprite: _Impstation/Clothing/OuterClothing/Misc/santa.rsi # Impstation: Christmas Resprite
   - type: Clothing
     sprite: _Impstation/Clothing/OuterClothing/Misc/santa.rsi # Impstation: Christmas Resprite
-    outerClothing-ungu: # Impstation: Christmas Resprite
-    - state: ATMOS-equipped-OUTERCLOTHING-ungu
-    outerClothing-anomalocarid: # Impstation: Christmas Resprite
-    - state: ATMOS-equipped-OUTERCLOTHING-anomalocarid
-    outerClothing-goblin: # Impstation: Christmas Resprite
-    - state: ATMOS-equipped-OUTERCLOTHING-goblin
-    outerClothing-vox: # Impstation: Christmas Resprite
-    - state: ATMOS-equipped-OUTERCLOTHING-vox
+    # Impstation: Christmas Resprite
+    clothingVisuals: 
+      outerClothing-ungu:
+      - state: equipped-OUTERCLOTHING-ungu
+      outerClothing-anomalocarid:
+      - state: equipped-OUTERCLOTHING-anomalocarid
+      outerClothing-goblin:
+      - state: equipped-OUTERCLOTHING-goblin
+      outerClothing-vox:
+      - state: equipped-OUTERCLOTHING-vox
+    # End Impstation: Christmas Resprite
 
 - type: entity
   abstract: true
