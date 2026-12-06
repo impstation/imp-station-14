@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: DinnerCalzone
-  changes:
-  - message: PKAs were not actually changed. We made it up.
-    type: Tweak
-  id: 2555
-  time: '2026-01-14T01:05:06.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3989
 - author: youtubevideo3
   changes:
   - message: Musicians are now legally allowed to wear marching band uniforms.
@@ -4041,3 +4034,10 @@
   id: 3054
   time: '2026-12-04T04:02:45.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4794
+- author: dubdubchan
+  changes:
+  - message: Targeted emotes no longer reveal your real name if you are unidentifiable.
+    type: Fix
+  id: 3055
+  time: '2026-12-05T22:15:19.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4803
