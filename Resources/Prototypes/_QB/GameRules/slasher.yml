@@ -1,0 +1,81 @@
+- type: entity
+  parent: BaseGameRule
+  id: Slasher
+  components:
+  - type: SlasherRule
+  - type: SlasherGoalScalingConfig
+  - type: SlasherVictoryConfig
+  - type: SlasherItemRecoveryConfig
+  - type: SlasherDeathMazeConfig
+  - type: GameRule
+    maxPlayers: 40
+  - type: Damageable
+    damageModifierSet: Slasher
+  - type: AntagObjectives
+    objectives:
+    - SlasherPlaceEffigyObjective
+    - SlasherPlaceMeathooksObjective
+    - SlasherFeedSoulFragmentsObjective
+    - SlasherDoNotKillFlavorObjective
+  - type: LoadMapRule
+    mapPath: /Maps/_QB/Nonstations/slasher.yml
+  - type: RuleGrids
+  - type: AntagLoadProfileRule
+  - type: AntagSelection
+    selectionTime: PrePlayerSpawn
+    definitions:
+    - prefRoles: [ Slasher ]
+      max: 2
+      playerRatio: 15
+      spawnerPrototype: SpawnPointGhostSlasher
+      startingGear: SlasherGear
+      roleLoadout:
+      - RoleSurvivalSlasher
+      components:
+      - type: FlashWeakness
+      - type: Hunger
+        baseDecayRate: 0
+      - type: Thirst
+        baseDecayRate: 0
+      - type: CombatModeSprint
+        sprintCoefficient: 0.85
+      - type: Clumsy
+        clumsyHypo: false
+        clumsyVaulting: false
+        clumsyDefib: false
+      - type: OnDeathEntitySpawn
+      - type: NoSacrifice
+      - type: StaminaResistance
+        damageCoefficient: 0.1
+      - type: ClothingSlowOnDamageModifier
+        modifier: 0
+      - type: SlasherRole
+        actions:
+        - ActionSlasherGainShroud
+        - ActionSlasherRend
+        - ActionSlasherPlaceEffigy
+        - ActionSlasherDarkStep
+        - ActionSlasherDarkHeal
+        - ActionSlasherWeaponRecall
+      - type: ZombieImmune
+      - type: AntagImmune
+      - type: SlasherShroud
+      - type: SlasherCombatLight
+      - type: SlasherCombatHeartbeat
+      - type: RandomMetadata
+        nameSegments:
+        - NamesSlasher
+      - type: Prying
+        pryPowered: true
+        force: true
+        useSound:
+          path: /Audio/Items/crowbar.ogg
+      mindRoles:
+      - MindRoleSlasher
+      briefing:
+        text: slasher-role-greeting
+        color: Crimson
+        sound:
+          path: /Audio/Items/Anomaly/shadow_crit.ogg
+          params:
+            volume: -3

@@ -14,36 +14,36 @@ public sealed partial class SlasherShroudComponent : Component
     /// Exactly one of the paired shroud action references should be populated at a time.
     /// This is null while the user is already shrouded.
     /// </summary>
-    public EntityUid? ActiveGainShroudActionEntity { get; set; }
+    public EntityUid? ActiveGainShroudActionEntity;
 
     /// <summary>
     /// Currently active lose-shroud action entity while the user is hidden.
     /// This is null while the user is visible.
     /// </summary>
-    public EntityUid? ActiveLoseShroudActionEntity { get; set; }
+    public EntityUid? ActiveLoseShroudActionEntity;
 
     /// <summary>
     /// Bleed added each upkeep tick while shrouded.
     /// </summary>
-    public float BleedAmount { get; set; }
+    public float BleedAmount;
 
     /// <summary>
     /// Maximum fraction of max bleed the shroud is allowed to maintain.
     /// </summary>
-    public float BleedCapRatio { get; set; }
+    public float BleedCapRatio;
 
     /// <summary>
     /// Total bleed currently attributed to the shroud and removed when it ends.
     /// </summary>
-    public float ShroudBleedApplied { get; set; }
+    public float ShroudBleedApplied;
 
     /// <summary>
     /// Time between bleed upkeep ticks while hidden.
     /// </summary>
-    public TimeSpan BleedReapplyDelay { get; set; }
+    public TimeSpan BleedReapplyDelay;
 
     /// <summary>
     /// Next world time when the shroud should reapply bleed.
     /// </summary>
-    public TimeSpan NextBleedTime { get; set; }
+    public TimeSpan NextBleedTime;
 }

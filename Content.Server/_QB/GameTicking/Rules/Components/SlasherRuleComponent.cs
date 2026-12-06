@@ -14,64 +14,64 @@ public sealed partial class SlasherRuleComponent : Component
     /// Shuttle map used to spawn each slasher's private spawn area.
     /// </summary>
     [DataField("spawnShuttlePath", customTypeSerializer: typeof(ResPathSerializer)), ViewVariables(VVAccess.ReadWrite)]
-    public ResPath SpawnShuttlePath { get; set; } = new("/Maps/Nonstations/slasher.yml");
+    public ResPath SpawnShuttlePath = new("/Maps/_QB/Nonstations/slasher.yml");
 
     /// <summary>
     /// Current active effigy entity, if one exists.
     /// </summary>
     [DataField]
-    public EntityUid? ActiveEffigy { get; set; }
+    public EntityUid? ActiveEffigy;
 
     /// <summary>
     /// Tracks whether any slasher has placed an effigy this round.
     /// </summary>
     [DataField]
-    public bool EffigyPlacedEver { get; set; }
+    public bool EffigyPlacedEver;
 
     /// <summary>
     /// Tracks whether the crew has destroyed the active effigy.
     /// </summary>
     [DataField]
-    public bool EffigyDestroyed { get; set; }
+    public bool EffigyDestroyed;
 
     /// <summary>
     /// Number of soul fragments inserted into the effigy so far.
     /// </summary>
     [DataField]
-    public int FragmentInsertions { get; set; }
+    public int FragmentInsertions;
 
     /// <summary>
     /// Required fragment count for the current round.
     /// </summary>
     [DataField]
-    public int TargetInsertions { get; set; }
+    public int TargetInsertions;
 
     /// <summary>
     /// Set once the rule has triggered evacuation due to effigy failure conditions.
     /// </summary>
     [DataField]
-    public bool EvacTriggered { get; set; }
+    public bool EvacTriggered;
 
     /// <summary>Total meathooks placed by all Slashers this round.</summary>
     [DataField]
-    public int MeathookCount { get; set; }
+    public int MeathookCount;
 
     /// <summary>Set once the effigy is fully fed; prevents duplicate victory sequences and guards the death-shuttle path.</summary>
     [DataField]
-    public bool VictoryTriggered { get; set; }
+    public bool VictoryTriggered;
 
     /// <summary>
     /// Captured round-end outcome used for Slasher major/minor EOR messaging.
     /// </summary>
     [DataField]
-    public SlasherRoundEndOutcome RoundEndOutcome { get; set; } = SlasherRoundEndOutcome.Unset;
+    public SlasherRoundEndOutcome RoundEndOutcome = SlasherRoundEndOutcome.Unset;
 
     /// <summary>
     /// Set once the round enters the final two-fragments phase.
     /// Prevents repeatedly applying medium/alert-side effects on every insertion.
     /// </summary>
     [DataField]
-    public bool FinalPhaseTriggered { get; set; }
+    public bool FinalPhaseTriggered;
 
 }
 

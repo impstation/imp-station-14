@@ -13,17 +13,17 @@ public sealed partial class SlasherPlaceEffigyActionComponent : Component
     /// Effigy prototype spawned on success.
     /// </summary>
     [DataField]
-    public EntProtoId EffigyPrototype { get; set; } = "SlasherEffigy";
+    public EntProtoId EffigyPrototype = "SlasherEffigy";
 
     /// <summary>
     /// Maximum distance between the user and the chosen placement tile.
     /// </summary>
     [DataField]
-    public float PlacementRange { get; set; } = 3f;
+    public float PlacementRange = 3f;
 
     /// <summary>
     /// Channel time before placement.
     /// </summary>
     [DataField]
-    public TimeSpan PlacementDoAfterDelay { get; set; } = TimeSpan.FromSeconds(5);
+    public TimeSpan PlacementDoAfterDelay = TimeSpan.FromSeconds(5);
 }

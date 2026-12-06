@@ -11,31 +11,31 @@ public sealed partial class SlasherShroudActionComponent : Component
     /// How many bleed stacks to apply to the Slasher when they activate shroud.
     /// </summary>
     [DataField]
-    public float BleedAmount { get; set; } = 2f;
+    public float BleedAmount = 2f;
 
     /// <summary>
     /// How often bleed is reapplied while shrouded.
     /// </summary>
     [DataField]
-    public float BleedReapplyDelay { get; set; } = 3f;
+    public float BleedReapplyDelay = 3f;
 
     /// <summary>
     /// Maximum fraction of the user's bleed cap that shroud is allowed to fill.
     /// </summary>
     [DataField]
-    public float BleedCapRatio { get; set; } = 0.5f;
+    public float BleedCapRatio = 0.5f;
 
     /// <summary>
     /// How fast visibility increases per unit of distance moved while shrouded.
     /// </summary>
     [DataField]
-    public float MovementVisibilityRate { get; set; } = 0f;
+    public float MovementVisibilityRate = 0f;
 
     /// <summary>
     /// Minimum visibility when the Slasher is stationary.
     /// </summary>
     [DataField]
-    public float MinVisibility { get; set; } = -1f;
+    public float MinVisibility = -1f;
 }
 
 /// <summary>

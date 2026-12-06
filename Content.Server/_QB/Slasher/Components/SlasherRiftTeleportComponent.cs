@@ -10,11 +10,11 @@ public sealed partial class SlasherRiftTeleportComponent : Component
 	/// Fixture ID on the rift that should trigger teleport behavior.
 	/// </summary>
 	[DataField]
-	public string PortalFixtureId { get; set; } = "portalFixture";
+	public string PortalFixtureId = "portalFixture";
 
 	/// <summary>
 	/// Fixture ID on colliding entities that should be treated as projectiles.
 	/// </summary>
 	[DataField]
-	public string ProjectileFixtureId { get; set; } = "projectile";
+	public string ProjectileFixtureId = "projectile";
 }

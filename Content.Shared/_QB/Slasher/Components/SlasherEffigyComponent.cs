@@ -20,68 +20,68 @@ public sealed partial class SlasherEffigyComponent : Component
     /// Visibility layer for hidden effigies.
     /// Keep this in sync with the effigy prototype.
     /// </summary>
-    public const int LayerMask = (int)VisibilityFlags.Slasher;
+    public const int LayerMask  = (int)VisibilityFlags.Slasher;
 
     [DataField, AutoNetworkedField]
-    public bool Revealed { get; set; }
+    public bool Revealed;
 
     [DataField, AutoNetworkedField]
-    public int Insertions { get; set; }
+    public int Insertions;
 
     /// <summary>
     /// Particle type currently needed to disrupt the effigy.
     /// This rerolls each time the effigy is revealed.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public AnomalousParticleType RequiredContainmentParticle { get; set; } = AnomalousParticleType.Delta;
+    public AnomalousParticleType RequiredContainmentParticle = AnomalousParticleType.Delta;
 
     /// <summary>
     /// Structural damage from a matching particle hit while revealed.
     /// </summary>
     [DataField]
-    public float MatchingParticleDamage { get; set; } = 10f;
+    public float MatchingParticleDamage = 10f;
 
     /// <summary>How long the do-after takes when inserting a soul fragment.</summary>
     [DataField]
-    public TimeSpan InsertDoAfterDuration { get; set; } = TimeSpan.FromSeconds(10f);
+    public TimeSpan InsertDoAfterDuration = TimeSpan.FromSeconds(10f);
 
     /// <summary>How long the effigy stays revealed (vulnerable) after receiving a fragment.</summary>
     [DataField]
-    public TimeSpan VulnerabilityDuration { get; set; } = TimeSpan.FromSeconds(30f);
+    public TimeSpan VulnerabilityDuration = TimeSpan.FromSeconds(30f);
 
     /// <summary>Damage healed on the inserting Slasher per successful fragment insertion.</summary>
     [DataField]
-    public float HealPerFragment { get; set; } = 50f;
+    public float HealPerFragment = 50f;
 
     /// <summary>
     /// Damage groups healed on a successful feed.
     /// </summary>
     [DataField]
-    public ProtoId<DamageGroupPrototype>[] HealDamageGroups { get; set; } = { "Brute", "Burn" };
+    public ProtoId<DamageGroupPrototype>[] HealDamageGroups = { "Brute", "Burn" };
 
     /// <summary>
     /// Damage threshold for the "effigy under attack" warning.
     /// </summary>
     [DataField]
-    public float DamagedWarningThreshold { get; set; } = 200f;
+    public float DamagedWarningThreshold = 200f;
 
     /// <summary>
     /// Delay before the victory sequence starts.
     /// </summary>
     [DataField]
-    public TimeSpan VictorySequenceDelay { get; set; } = TimeSpan.FromSeconds(3);
+    public TimeSpan VictorySequenceDelay = TimeSpan.FromSeconds(3);
 
     /// <summary>
     /// Sound played when the effigy is destroyed.
     /// </summary>
     [DataField]
-    public SoundSpecifier EffigyDestroyedSound { get; set; } = new SoundPathSpecifier("/Audio/Items/Anomaly/shadow_crit.ogg", AudioParams.Default.WithVolume(5f));
+    public SoundSpecifier EffigyDestroyedSound = new SoundPathSpecifier("/Audio/Items/Anomaly/shadow_crit.ogg", AudioParams.Default.WithVolume(5f));
 
     /// <summary>
     /// Particle types crew can roll for effigy disruption.
     /// </summary>
     [DataField]
-    public AnomalousParticleType[] DisruptionParticleTypes { get; set; } =
+    public AnomalousParticleType[] DisruptionParticleTypes=
     {
         AnomalousParticleType.Delta,
         AnomalousParticleType.Epsilon,
@@ -94,14 +94,14 @@ public sealed partial class SlasherEffigyComponent : Component
     /// Example: 2 means trigger at target minus 2 insertions.
     /// </summary>
     [DataField]
-    public int FinalPhaseFragmentsRemaining { get; set; } = 2;
+    public int FinalPhaseFragmentsRemaining = 2;
 
     /// <summary>
     /// Damage types that can affect the effigy while revealed.
     /// Hidden effigies ignore damage.
     /// </summary>
     [DataField]
-    public HashSet<string> RevealedDamageTypes { get; set; } = new()
+    public HashSet<string> RevealedDamageTypes = new()
     {
         "Heat",
         "Structural",
@@ -109,41 +109,41 @@ public sealed partial class SlasherEffigyComponent : Component
 
     /// <summary>Whether moving cancels the insert do-after.</summary>
     [DataField]
-    public bool BreakOnMove { get; set; } = true;
+    public bool BreakOnMove = true;
 
     /// <summary>Whether hand-interacting cancels the insert do-after.</summary>
     [DataField]
-    public bool BreakOnHandInteract { get; set; } = true;
+    public bool BreakOnHandInteract = true;
 
     /// <summary>Server-only re-hide time. Not networked.</summary>
-    public TimeSpan? VulnerableUntil { get; set; }
+    public TimeSpan? VulnerableUntil;
 
     /// <summary>
     /// Server-only: when true, the effigy is permanently revealed and should never auto-hide.
     /// Used once the ritual reaches the final two-fragments phase.
     /// </summary>
-    public bool PermanentlyRevealed { get; set; }
+    public bool PermanentlyRevealed;
 
     // --- Pulse effect configuration ---
 
     /// <summary>Chance (0–1) that a stationwide pulse effect fires when the effigy re-hides.</summary>
     [DataField]
-    public float PulseChance { get; set; } = 1f;
+    public float PulseChance = 1f;
 
     /// <summary>
     /// Progress fraction required before hide pulses upgrade from one pulse to two.
     /// </summary>
     [DataField]
-    public float DoublePulseProgressThreshold { get; set; } = 0.5f;
+    public float DoublePulseProgressThreshold = 0.5f;
 
     /// <summary>
     /// Reference to the pulse weights prototype that defines available pulse effects and their probabilities.
     /// </summary>
     [DataField]
-    public ProtoId<PulseWeightsPrototype> PulseWeightsProto { get; set; } = "SlasherDefaultPulseWeights";
+    public ProtoId<PulseWeightsPrototype> PulseWeightsProto = "SlasherDefaultPulseWeights";
 
     /// <summary>Server-only: proto ID of the last triggered pulse effect; used to prevent immediate repeats.</summary>
-    public EntProtoId? LastPulseEffect { get; set; }
+    public EntProtoId? LastPulseEffect;
 }
 
 /// <summary>
@@ -173,11 +173,11 @@ public sealed partial class PulseWeightEntry
 {
     /// <summary>Proto ID of the pulse game rule to trigger.</summary>
     [DataField(required: true)]
-    public EntProtoId ProtoId { get; set; } = string.Empty;
+    public EntProtoId ProtoId = string.Empty;
 
     /// <summary>Relative weight (higher = more likely). Set to 0 to disable this pulse.</summary>
     [DataField]
-    public int Weight { get; set; } = 20;
+    public int Weight = 20;
 
     /// <summary>
     /// Serialization constructor.

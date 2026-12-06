@@ -8,7 +8,7 @@ public sealed partial class SlasherGameRuleCorruptedAnnouncementComponent : Comp
 {
     /// <summary>Locale keys for the pool of corrupted announcement messages. One is picked at random.</summary>
     [DataField]
-    public List<string> AnnouncementLocaleKeys { get; set; } = new()
+    public List<string> AnnouncementLocaleKeys = new()
     {
         "slasher-pulse-announcement-1",
         "slasher-pulse-announcement-2",

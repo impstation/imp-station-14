@@ -9,14 +9,14 @@ namespace Content.Server.QB.Slasher.Events;
 public sealed partial class SlasherGameRuleAnomalyBurstComponent : Component
 {
     [DataField]
-    public EntProtoId FleshSpawnerPrototype { get; set; } = "SlasherAnomalySpawnerFlesh";
+    public EntProtoId FleshSpawnerPrototype = "SlasherAnomalySpawnerFlesh";
 
     [DataField]
-    public EntProtoId ShadowSpawnerPrototype { get; set; } = "SlasherAnomalySpawnerShadow";
+    public EntProtoId ShadowSpawnerPrototype = "SlasherAnomalySpawnerShadow";
 
     [DataField]
-    public int FleshCount { get; set; } = 2;
+    public int FleshCount = 2;
 
     [DataField]
-    public int ShadowCount { get; set; } = 1;
+    public int ShadowCount = 1;
 }

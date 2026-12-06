@@ -22,8 +22,6 @@
     rules:
     - id: Thief
       prob: 0.5
-    # - id: SlasherSubgamemode
-    #   prob: 0.1
     - id: SubWizard
       prob: 0.05
     - id: Xenoborgs
@@ -39,8 +37,6 @@
     rules:
     - id: Thief
       prob: 0.5
-    # - id: SlasherSubgamemode
-    #   prob: 0.1
     - id: Xenoborgs
       prob: 0.05
     - id: Conspirators # imp edit
@@ -54,8 +50,6 @@
     rules:
     - id: Thief
       prob: 0.5
-    # - id: SlasherSubgamemode
-    #   prob: 0.1
     - id: SubWizard
       prob: 0.05
     - id: Conspirators # imp edit
@@ -69,8 +63,6 @@
     rules:
     - id: Thief
       prob: 0.5
-    # - id: SlasherSubgamemode
-    #   prob: 0.1
     - id: Conspirators # imp edit
       prob: 0.05
 
@@ -449,115 +441,6 @@
         - InitialInfectedIgnore
   - type: DynamicRuleCost
     cost: 200
-
-- type: entity #QB add
-  parent: BaseGameRule
-  id: Slasher
-  components:
-  - type: SlasherRule
-    spawnShuttlePath: /Maps/Nonstations/slasher.yml
-  - type: SlasherGoalScalingConfig
-    minInsertions: 6
-    maxInsertions: 10
-    minPlayersForGoal: 15
-    maxPlayersForGoal: 40
-  - type: SlasherVictoryConfig
-  - type: SlasherItemRecoveryConfig
-    criticalStarterKitPrototypes:
-    - SlasherPDA
-    nukeDiskDropSearchRadius: 4
-  - type: SlasherDeathMazeConfig
-    deathMazeMinimumReachableTiles: 50
-    deathMazeSpawnMinSeparation: 4
-    requireDeathMazeAtmosphere: true
-    deathMazeMinimumSafeAtmosTiles: 50
-    requireDeathMazePower: true
-    deathMazeMinimumPoweredLights: 1
-    deathMazeSampleLineCount: 27
-    deathMazeSampleLineLength: 99
-    deathMazePortalPrototype: MidroundAntagTeleporter
-    deathMazeAdditionalPortalCount: 2
-    deathMazePortalSpawnDelay: 120
-  - type: GameRule
-    minPlayers: 0
-    maxPlayers: 40
-  - type: Damageable
-    damageModifierSet: Slasher
-  - type: AntagObjectives
-    objectives:
-    - SlasherPlaceEffigyObjective
-    - SlasherPlaceMeathooksObjective
-    - SlasherFeedSoulFragmentsObjective
-    - SlasherDoNotKillFlavorObjective
-  - type: LoadMapRule
-    mapPath: /Maps/Nonstations/slasher.yml
-  - type: RuleGrids
-  - type: AntagLoadProfileRule
-  - type: AntagSelection
-    selectionTime: PrePlayerSpawn
-    definitions:
-    - prefRoles: [ Slasher ]
-      max: 2
-      playerRatio: 15
-      spawnerPrototype: SpawnPointGhostSlasher
-      startingGear: SlasherGear
-      roleLoadout:
-      - RoleSurvivalSlasher
-      components:
-      - type: FlashWeakness
-      - type: Hunger
-        baseDecayRate: 0
-      - type: Thirst
-        baseDecayRate: 0
-      - type: CombatModeSprint
-        sprintCoefficient: 0.85
-      - type: Clumsy
-        clumsyHypo: false
-        clumsyVaulting: false
-        clumsyDefib: false
-      - type: OnDeathEntitySpawn
-        entityPrototype: ShadowKudzu
-        radius: 1
-      - type: NoSacrifice
-      - type: StaminaResistance
-        damageCoefficient: 0.1
-      - type: ClothingSlowOnDamageModifier
-        modifier: 0
-      - type: SlasherRole
-        actions:
-        - ActionSlasherGainShroud
-        - ActionSlasherRend
-        - ActionSlasherPlaceEffigy
-        - ActionSlasherDarkStep
-        - ActionSlasherDarkHeal
-        - ActionSlasherWeaponRecall
-      # - type: SlasherEffigyLocator
-      - type: ZombieImmune
-      - type: AntagImmune
-      - type: SlasherShroud
-      - type: SlasherCombatLight
-      - type: SlasherCombatHeartbeat
-        beatInterval: 1.2
-        heartbeatSound:
-          path: /Audio/_Goobstation/Heretic/heartbeat.ogg
-      - type: RandomMetadata
-        nameSegments:
-        - NamesSlasher
-      - type: Prying
-        pryPowered: true
-        force: true
-        speedModifier: 1.0
-        useSound:
-          path: /Audio/Items/crowbar.ogg
-      mindRoles:
-      - MindRoleSlasher
-      briefing:
-        text: slasher-role-greeting
-        color: Crimson
-        sound:
-          path: /Audio/Items/Anomaly/shadow_crit.ogg
-          params:
-            volume: -3
 
 # This rule makes the chosen players unable to get other antag rules, as a way to prevent metagaming job rolls.
 # Put this before antags assigned to station jobs, but after non-job antags (NukeOps/Wiz).

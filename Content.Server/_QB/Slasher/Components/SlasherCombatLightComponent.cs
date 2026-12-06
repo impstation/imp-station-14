@@ -12,12 +12,12 @@ public sealed partial class SlasherCombatLightComponent : Component
     /// Implant prototype granted when this component starts up.
     /// </summary>
     [DataField]
-    public EntProtoId ImplantPrototype { get; set; } = "SlasherLightImplant";
+    public EntProtoId ImplantPrototype = "SlasherLightImplant";
 
     /// <summary>
     /// Runtime reference to the implanted combat light entity for toggling and cleanup.
     /// Managed server-side by <see cref="SlasherCombatLightSystem"/> only.
     /// </summary>
     [ViewVariables]
-    public EntityUid? ImplantUid { get; set; }
+    public EntityUid? ImplantUid;
 }

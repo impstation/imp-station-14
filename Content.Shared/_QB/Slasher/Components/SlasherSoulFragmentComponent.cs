@@ -13,5 +13,5 @@ public sealed partial class SlasherSoulFragmentComponent : Component
 	/// Channel duration required to restore a destroyed effigy by using this fragment.
 	/// </summary>
 	[DataField]
-	public TimeSpan RestoreEffigyDoAfterDuration { get; set; } = TimeSpan.FromSeconds(30);
+	public TimeSpan RestoreEffigyDoAfterDuration = TimeSpan.FromSeconds(30);
 }

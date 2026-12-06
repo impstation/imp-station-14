@@ -10,52 +10,52 @@ public sealed partial class SlasherChainsawComponent : Component
     /// Attack rate used while the chainsaw engine is off.
     /// </summary>
     [DataField]
-    public float InactiveAttackRate { get; private set; } = 1f;
+    public float InactiveAttackRate = 1f;
 
     /// <summary>
     /// Attack rate used while the chainsaw engine is running.
     /// </summary>
     [DataField]
-    public float ActiveAttackRate { get; private set; } = 4f;
+    public float ActiveAttackRate = 4f;
 
     /// <summary>
     /// Multiplicative damage bonus applied while the chainsaw is active and still has welding fuel.
     /// </summary>
     [DataField]
-    public float FueledDamageMultiplier { get; private set; } = 1.5f;
+    public float FueledDamageMultiplier = 1.5f;
 
     /// <summary>
     /// Name of the internal solution container that stores welding fuel.
     /// </summary>
     [DataField]
-    public string FuelSolution { get; private set; } = "Welder";
+    public string FuelSolution = "Welder";
 
     /// <summary>
     /// Reagent consumed to power the chainsaw's bonus damage.
     /// </summary>
     [DataField]
-    public string FuelReagent { get; private set; } = "WeldingFuel";
+    public string FuelReagent = "WeldingFuel";
 
     /// <summary>
     /// Welding fuel consumed per second while the chainsaw is active.
     /// </summary>
     [DataField]
-    public float FuelConsumptionPerSecond { get; private set; } = 10f;
+    public float FuelConsumptionPerSecond = 10f;
 
     /// <summary>
     /// Held-prefix used while the chainsaw is inactive.
     /// </summary>
     [DataField]
-    public string? InactiveHeldPrefix { get; private set; }
+    public string? InactiveHeldPrefix;
 
     /// <summary>
     /// Held-prefix used while the chainsaw is active.
     /// </summary>
     [DataField]
-    public string? ActiveHeldPrefix { get; private set; } = "active";
+    public string? ActiveHeldPrefix = "active";
 
     /// <summary>
     /// Unspent fractional fuel drain carried between update ticks.
     /// </summary>
-    public float FuelConsumptionRemainder { get; set; }
+    public float FuelConsumptionRemainder;
 }

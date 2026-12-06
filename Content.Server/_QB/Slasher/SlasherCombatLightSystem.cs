@@ -23,7 +23,9 @@ public sealed class SlasherCombatLightSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<SlasherCombatLightComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<SlasherCombatLightComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<SlasherCombatLightComponent, CombatModeChangedEvent>(OnCombatModeChanged);
+        SubscribeLocalEvent<SlasherCombatLightComponent, ToggleCombatActionEvent>(
+            OnCombatModeChanged,
+            after: [typeof(SharedCombatModeSystem)]);
         SubscribeLocalEvent<SubdermalImplantComponent, EntityTerminatingEvent>(OnImplantTerminating);
     }
 
@@ -77,7 +79,7 @@ public sealed class SlasherCombatLightSystem : EntitySystem
     /// Toggles the combat light on or off in response to Slasher combat mode changes.
     /// Clears the implant reference if the implant entity no longer exists.
     /// </summary>
-    private void OnCombatModeChanged(Entity<SlasherCombatLightComponent> ent, ref CombatModeChangedEvent args)
+    private void OnCombatModeChanged(Entity<SlasherCombatLightComponent> ent, ref ToggleCombatActionEvent args)
     {
         if (ent.Comp.ImplantUid is not { } implantUid)
             return;
@@ -91,7 +93,8 @@ public sealed class SlasherCombatLightSystem : EntitySystem
         if (!TryComp<UnpoweredFlashlightComponent>(implantUid, out var lightComp))
             return;
 
-        _unpoweredFlashlight.SetLight((implantUid, lightComp), args.Enabled, quiet: true);
+        var enabled = TryComp<CombatModeComponent>(ent, out var combat) && combat.IsInCombatMode;
+        _unpoweredFlashlight.SetLight((implantUid, lightComp), enabled, quiet: true);
     }
 
     /// <summary>

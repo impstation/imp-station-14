@@ -1,7 +1,7 @@
 using Content.Server.Objectives.Components;
-using Content.Server.QB.GameTicking.Rules;
 using Content.Shared.Objectives.Components;
 using Robust.Shared.GameObjects;
+using Content.Server.QB.GameTicking.Rules;
 
 namespace Content.Server.Objectives.Systems;
 

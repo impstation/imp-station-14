@@ -19,17 +19,19 @@ public sealed class SlasherCombatHeartbeatSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<SlasherCombatHeartbeatComponent, CombatModeChangedEvent>(OnCombatModeChanged);
+        SubscribeLocalEvent<SlasherCombatHeartbeatComponent, ToggleCombatActionEvent>(
+            OnCombatModeChanged,
+            after: [typeof(SharedCombatModeSystem)]);
     }
 
     /// <summary>
     /// Primes the heartbeat timer when combat mode toggles on so the first beat fires immediately.
     /// </summary>
     /// <param name="ent">Entity and heartbeat component data.</param>
-    /// <param name="args">Combat mode change event data.</param>
-    private void OnCombatModeChanged(Entity<SlasherCombatHeartbeatComponent> ent, ref CombatModeChangedEvent args)
+    /// <param name="args">Combat toggle action event data.</param>
+    private void OnCombatModeChanged(Entity<SlasherCombatHeartbeatComponent> ent, ref ToggleCombatActionEvent args)
     {
-        if (args.Enabled)
+        if (TryComp<CombatModeComponent>(ent, out var combat) && combat.IsInCombatMode)
             ent.Comp.NextBeatTime = _timing.CurTime;
     }
 

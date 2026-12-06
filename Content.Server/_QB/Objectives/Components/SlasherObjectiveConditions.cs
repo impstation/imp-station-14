@@ -10,7 +10,7 @@ namespace Content.Server.Objectives.Components;
 public sealed partial class SlasherMeathookConditionComponent : Component
 {
     /// <summary>How many meathooks must be placed to complete this objective.</summary>
-    [DataField] public int Required { get; set; } = 2;
+    [DataField] public int Required = 2;
 }
 
 /// <summary>

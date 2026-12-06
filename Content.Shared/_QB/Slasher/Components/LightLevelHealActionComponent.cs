@@ -10,18 +10,18 @@ public sealed partial class LightLevelHealActionComponent : Component
     /// Total healing applied when the action succeeds.
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public float HealAmount { get; set; } = 50f;
+    public float HealAmount = 50f;
 
     /// <summary>
     /// Maximum luminance that still allows healing.
     /// The server checks luminance <= threshold.
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public float AmbientDarkThreshold { get; set; } = 0.5f;
+    public float AmbientDarkThreshold = 0.5f;
 
     /// <summary>
     /// Bleed delta applied on a successful dark heal.
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public float BleedClosureAmount { get; set; } = -1000f;
+    public float BleedClosureAmount = -1000f;
 }

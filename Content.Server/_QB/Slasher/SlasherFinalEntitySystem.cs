@@ -5,8 +5,6 @@ using Content.Shared.QB.Slasher.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs;
-using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.Markdown.Mapping;
 using Robust.Shared.Physics.Events;
 
 namespace Content.Server.QB.Slasher;
@@ -32,19 +30,6 @@ public sealed class SlasherFinalEntitySystem : EntitySystem
 
     private void OnMapInit(Entity<SlasherFinalEntityComponent> ent, ref MapInitEvent args)
     {
-        var chase = EnsureComp<ChasingWalkComponent>(ent);
-        chase.ChasingComponent = new ComponentRegistry
-        {
-            { "HumanoidAppearance", new EntityPrototype.ComponentRegistryEntry(new HumanoidAppearanceComponent(), new MappingDataNode()) }
-        };
-        chase.BreakPulling = true;
-        chase.MinSpeed = ent.Comp.MinSpeed;
-        chase.MaxSpeed = ent.Comp.MaxSpeed;
-        chase.ImpulseInterval = ent.Comp.ImpulseInterval;
-        chase.MaxChaseRadius = ent.Comp.MaxChaseRadius;
-        chase.ChangeVectorMinInterval = ent.Comp.ChangeVectorMinInterval;
-        chase.ChangeVectorMaxInterval = ent.Comp.ChangeVectorMaxInterval;
-
         var targeter = EnsureComp<SlasherFinalChaseTargetComponent>(ent);
         targeter.LastPulseTime = default;
     }

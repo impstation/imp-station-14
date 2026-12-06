@@ -9,11 +9,11 @@ namespace Content.Server.QB.Slasher.Events;
 public sealed partial class SlasherGameRuleRedLightComponent : Component
 {
     [DataField]
-    public int MinLights { get; set; } = 15;
+    public int MinLights = 15;
 
     [DataField]
-    public int MaxLights { get; set; } = 30;
+    public int MaxLights = 30;
 
     [DataField]
-    public EntProtoId BulbPrototype { get; set; } = "LightTubeCrystalRed";
+    public EntProtoId BulbPrototype = "LightTubeCrystalRed";
 }

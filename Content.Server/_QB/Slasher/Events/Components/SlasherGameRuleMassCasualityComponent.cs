@@ -7,20 +7,20 @@ namespace Content.Server.QB.Slasher.Events;
 public sealed partial class SlasherGameRuleMassCasualityComponent : Component
 {
     [DataField]
-    public int MinEntries { get; set; } = 10;
+    public int MinEntries = 10;
 
     [DataField]
-    public int MaxEntries { get; set; } = 15;
+    public int MaxEntries = 15;
 
     [DataField]
-    public float DurationSeconds { get; set; } = 60f;
+    public float DurationSeconds = 60f;
 
     [DataField]
-    public int DeadWeight { get; set; } = 3;
+    public int DeadWeight = 3;
 
     [DataField]
-    public int CritWeight { get; set; } = 4;
+    public int CritWeight = 4;
 
     [DataField]
-    public int BadWeight { get; set; } = 5;
+    public int BadWeight = 5;
 }

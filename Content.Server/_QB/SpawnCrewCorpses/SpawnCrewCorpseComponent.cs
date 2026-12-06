@@ -6,20 +6,20 @@ namespace Content.Server.QB.SpawnCrewCorpses;
 public sealed partial class SpawnCrewCorpseComponent : Component
 {
     [DataField]
-    public int MinSpawnCount { get; set; } = 1;
+    public int MinSpawnCount = 1;
 
     [DataField]
-    public int MaxSpawnCount { get; set; } = 1;
+    public int MaxSpawnCount = 1;
 
     [DataField]
-    public EntProtoId CorpsePrototype { get; set; } = "SalvageHumanCorpse";
+    public EntProtoId CorpsePrototype = "SalvageHumanCorpse";
 
     [DataField]
-    public bool CloneAppearance { get; set; } = true;
+    public bool CloneAppearance = true;
 
     [DataField]
-    public bool DistinctCrewPerBatch { get; set; } = true;
+    public bool DistinctCrewPerBatch = true;
 
     [DataField]
-    public string CorpseName { get; set; } = "unidentified corpse";
+    public string CorpseName = "unidentified corpse";
 }

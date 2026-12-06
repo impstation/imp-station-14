@@ -15,8 +15,8 @@ public sealed partial class SlasherRoleComponent : Component
     /// Configured in YAML.
     /// </summary>
     [DataField]
-    public List<EntProtoId> Actions { get; set; } = new();
+    public List<EntProtoId> Actions = new();
 
     /// <summary>Spawned action entities to clean up on removal.</summary>
-    public List<EntityUid> ActionEntities { get; } = new();
+    public List<EntityUid> ActionEntities = new();
 }

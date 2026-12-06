@@ -6,8 +6,8 @@ namespace Content.Shared.QB.EntityEffects.Components;
 public sealed partial class OnDeathEntitySpawnComponent : Component
 {
     [DataField]
-    public EntProtoId EntityPrototype { get; set; } = "Smoke";
+    public EntProtoId EntityPrototype = "ShadowKudzu";
 
     [DataField]
-    public int Radius { get; set; } = 1;
+    public int Radius = 1;
 }

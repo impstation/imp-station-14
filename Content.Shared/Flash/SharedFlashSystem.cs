@@ -3,7 +3,6 @@ using Content.Shared.Charges.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Flash.Components;
-using Content.Shared.QB.Flash.Components;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Inventory;
@@ -25,6 +24,7 @@ using Content.Shared.Movement.Systems;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Throwing; // EE THROWING
+using Content.Shared.QB.Flash.Components; //QB add
 
 namespace Content.Shared.Flash;
 
@@ -149,6 +149,7 @@ public abstract class SharedFlashSystem : EntitySystem
     /// <param name="displayPopup">Whether or not to show a popup to the target player.</param>
     /// <param name="melee">Was this flash caused by a melee attack? Used for checking for revolutionary conversion.</param>
     /// <param name="stunDuration">The time the target will be stunned. If null the target will be slowed down instead.</param>
+    /// <param name="force">Whether flash protection should be ignored.</param>
     public void Flash(
         EntityUid target,
         EntityUid? user,
@@ -157,12 +158,18 @@ public abstract class SharedFlashSystem : EntitySystem
         float slowTo,
         bool displayPopup = true,
         bool melee = false,
-        TimeSpan? stunDuration = null)
+        TimeSpan? stunDuration = null,
+        bool force = false) //QB add
     {
+        if (HasComp<FlashWeaknessComponent>(target))
+        {
+            force = true;
+        }
+
         var attempt = new FlashAttemptEvent(target, user, used);
         RaiseLocalEvent(target, ref attempt, true);
 
-        if (attempt.Cancelled)
+        if (attempt.Cancelled && !force) //QB edit
             return;
 
         // don't paralyze, slowdown or convert to rev if the target is immune to flashes
@@ -199,7 +206,8 @@ public abstract class SharedFlashSystem : EntitySystem
     /// <param name="displayPopup">Whether or not to show a popup to the target player.</param>
     /// <param name="probability">Chance to be flashed. Rolled separately for each target in range.</param>
     /// <param name="sound">Additional sound to play at the source.</param>
-    public void FlashArea(EntityUid source, EntityUid? user, float range, TimeSpan flashDuration, float slowTo = 0.8f, bool displayPopup = false, float probability = 1f, SoundSpecifier? sound = null)
+    /// <param name="force">QB add- Whether flash protection should be ignored.</param>
+    public void FlashArea(EntityUid source, EntityUid? user, float range, TimeSpan flashDuration, float slowTo = 0.8f, bool displayPopup = false, float probability = 1f, SoundSpecifier? sound = null, bool force = false) //QB edit add force
     {
         var transform = Transform(source);
         var mapPosition = _transform.GetMapCoordinates(transform);
@@ -223,7 +231,7 @@ public abstract class SharedFlashSystem : EntitySystem
             if (!_examine.InRangeUnOccluded(entity, mapPosition, range, predicate: (e) => _damagedByFlashingQuery.HasComponent(e)))
                 continue;
 
-            Flash(entity, user, source, flashDuration, slowTo, displayPopup);
+            Flash(entity, user, source, flashDuration, slowTo, displayPopup, force: force); //QB Edit: added force parameter
         }
 
         _audio.PlayPredicted(sound, source, user, AudioParams.Default.WithVolume(1f).WithMaxDistance(3f));
@@ -250,9 +258,6 @@ public abstract class SharedFlashSystem : EntitySystem
 
     private void OnPermanentBlindnessFlashAttempt(Entity<PermanentBlindnessComponent> ent, ref FlashAttemptEvent args)
     {
-        if (HasComp<FlashWeaknessComponent>(args.Target)) //QB add
-            return; //QB add
-
         // check for total blindness
         if (ent.Comp.Blindness == 0)
             args.Cancelled = true;
@@ -260,17 +265,11 @@ public abstract class SharedFlashSystem : EntitySystem
 
     private void OnTemporaryBlindnessFlashAttempt(Entity<TemporaryBlindnessComponent> ent, ref FlashAttemptEvent args)
     {
-        if (HasComp<FlashWeaknessComponent>(args.Target)) //QB add
-            return; //QB add
-
         args.Cancelled = true;
     }
 
     private void OnFlashImmunityFlashAttempt(Entity<FlashImmunityComponent> ent, ref FlashAttemptEvent args)
     {
-        if (HasComp<FlashWeaknessComponent>(args.Target)) //QB add
-            return; //QB add
-        
         if (TryComp<MaskComponent>(ent, out var mask) && mask.IsToggled)
             return;
 

@@ -12,7 +12,6 @@
     - SpaceTrafficControlEventScheduler
     - SpaceTrafficControlPossibleHostileEventScheduler # imp, SpaceTrafficControlFriendlyEventScheduler to SpaceTrafficControlPossibleHostileEventScheduler
     - BasicRoundstartVariation
-
 - type: gamePreset
   id: KesslerSyndrome
   alias:
@@ -28,7 +27,6 @@
     - RampingStationEventScheduler
     - SpaceTrafficControlEventScheduler
     - BasicRoundstartVariation
-
 - type: gamePreset
   id: AllAtOnce
   alias:
@@ -275,35 +273,3 @@
   - KesslerSyndromeScheduler
   - SpaceTrafficControlEventScheduler
   - BasicRoundstartVariation
-
-- type: gamePreset # QB
-  id: Slasher
-  alias:
-    - secretslasher
-  name: Slasher
-  description: secret-description
-  showInVote: false
-  rules:
-    - DummyNonAntagChance
-    - Slasher
-    - SubGamemodesRule
-    - BasicStationEventScheduler
-    - MeteorSwarmScheduler
-    - SpaceTrafficControlEventScheduler
-    - BasicRoundstartVariation
-
-- type: gamePreset # QB
-  id: SecretSlasher
-  alias:
-    - secretslasher
-  name: secret-title
-  description: secret-description
-  showInVote: false
-  rules:
-    - DummyNonAntagChance
-    - Slasher
-    - SubGamemodesRule
-    - BasicStationEventScheduler
-    - MeteorSwarmScheduler
-    - SpaceTrafficControlEventScheduler
-    - BasicRoundstartVariation

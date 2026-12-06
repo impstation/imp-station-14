@@ -10,17 +10,17 @@ public sealed partial class SlasherGameRuleGhostOrbComponent : Component
 {
     /// <summary>Orb prototype launched from vents.</summary>
     [DataField]
-    public EntProtoId OrbPrototype { get; set; } = "SlasherGhostOrb";
+    public EntProtoId OrbPrototype = "SlasherGhostOrb";
 
     /// <summary>How many station vents to sample before selecting launch points.</summary>
     [DataField]
-    public int VentSampleCount { get; set; } = 5;
+    public int VentSampleCount = 5;
 
     /// <summary>How many ghost orbs to launch from the sampled vents.</summary>
     [DataField]
-    public int OrbCount { get; set; } = 3;
+    public int OrbCount = 3;
 
     /// <summary>Initial launch speed in meters per second.</summary>
     [DataField]
-    public float OrbSpeed { get; set; } = 12f;
+    public float OrbSpeed = 12f;
 }

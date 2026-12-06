@@ -73,9 +73,6 @@ public abstract class SharedCombatModeSystem : EntitySystem
         component.IsInCombatMode = value;
         Dirty(entity, component);
 
-        var ev = new CombatModeChangedEvent(value); //QB add
-        RaiseLocalEvent(entity, ev); //QB add
-
         if (component.CombatToggleActionEntity != null)
             _actionsSystem.SetToggled(component.CombatToggleActionEntity, component.IsInCombatMode);
 
@@ -108,5 +105,3 @@ public sealed partial class ToggleCombatActionEvent : InstantActionEvent
 {
 
 }
-
-public readonly record struct CombatModeChangedEvent(bool Enabled); //QB add

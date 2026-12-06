@@ -9,34 +9,34 @@ namespace Content.Shared.QB.Slasher;
 /// <summary>
 /// Gain-shroud event.
 /// </summary>
-public sealed partial class SlasherGainShroudEvent : InstantActionEvent { }
+public sealed partial class SlasherGainShroudEvent : InstantActionEvent;
 
 /// <summary>
 /// Lose-shroud event.
 /// </summary>
-public sealed partial class SlasherLoseShroudEvent : InstantActionEvent { }
+public sealed partial class SlasherLoseShroudEvent : InstantActionEvent;
 
 /// <summary>
 /// Rend event.
 /// </summary>
-public sealed partial class SlasherRendEvent : EntityTargetActionEvent { }
+public sealed partial class SlasherRendEvent : EntityTargetActionEvent;
 
 /// <summary>
 /// Rend do-after event.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed partial class SlasherRendDoAfterEvent : SimpleDoAfterEvent { }
+public sealed partial class SlasherRendDoAfterEvent : SimpleDoAfterEvent;
 
 /// <summary>
 /// Soul-harvest do-after event.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed partial class SlasherHarvestSoulDoAfterEvent : SimpleDoAfterEvent { }
+public sealed partial class SlasherHarvestSoulDoAfterEvent : SimpleDoAfterEvent;
 
 /// <summary>
 /// Meathook placement event.
 /// </summary>
-public sealed partial class SlasherPlaceMeathookEvent : WorldTargetActionEvent { }
+public sealed partial class SlasherPlaceMeathookEvent : WorldTargetActionEvent;
 
 /// <summary>
 /// Meathook placement do-after.
@@ -128,29 +128,29 @@ public sealed partial class SlasherPlaceEffigyDoAfterEvent : DoAfterEvent
 /// <summary>
 /// Dark-step teleport event.
 /// </summary>
-public sealed partial class SlasherDarkStepEvent : WorldTargetActionEvent { }
+public sealed partial class SlasherDarkStepEvent : WorldTargetActionEvent;
 
 /// <summary>
 /// Dark-heal event.
 /// </summary>
-public sealed partial class SlasherDarkHealEvent : InstantActionEvent { }
+public sealed partial class SlasherDarkHealEvent : InstantActionEvent;
 
 /// <summary>
 /// Effigy locator toggle event.
 /// </summary>
-public sealed partial class SlasherLocateEffigyEvent : InstantActionEvent { }
+public sealed partial class SlasherLocateEffigyEvent : InstantActionEvent;
 
 /// <summary>
 /// Effigy feed do-after event.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed partial class SlasherFeedEffigyDoAfterEvent : SimpleDoAfterEvent { }
+public sealed partial class SlasherFeedEffigyDoAfterEvent : SimpleDoAfterEvent;
 
 /// <summary>
 /// Effigy restore do-after event.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed partial class SlasherRestoreEffigyDoAfterEvent : SimpleDoAfterEvent { }
+public sealed partial class SlasherRestoreEffigyDoAfterEvent : SimpleDoAfterEvent;
 
 /// <summary>
 /// Fires when the effigy victory timer expires.

@@ -40,7 +40,9 @@ public sealed class SlasherShroudActionSystem : EntitySystem
         SubscribeLocalEvent<SlasherShroudActionComponent, SlasherGainShroudEvent>(OnGainShroud);
         SubscribeLocalEvent<SlasherUnshroudActionComponent, SlasherLoseShroudEvent>(OnLoseShroud);
         SubscribeLocalEvent<SlasherShroudComponent, ComponentStartup>(OnShroudStartup);
-        SubscribeLocalEvent<SlasherShroudComponent, CombatModeChangedEvent>(OnCombatModeChanged);
+        SubscribeLocalEvent<SlasherShroudComponent, ToggleCombatActionEvent>(
+            OnCombatModeChanged,
+            after: [typeof(SharedCombatModeSystem)]);
         SubscribeLocalEvent<SlasherShroudComponent, MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<FlashedComponent, ComponentStartup>(OnFlashed);
     }
@@ -59,12 +61,9 @@ public sealed class SlasherShroudActionSystem : EntitySystem
     /// Breaks shroud when combat mode is enabled.
     /// </summary>
     /// <param name="ent">Shroud entity and component data.</param>
-    /// <param name="args">Combat mode change event data.</param>
-    private void OnCombatModeChanged(Entity<SlasherShroudComponent> ent, ref CombatModeChangedEvent args)
+    /// <param name="args">Combat toggle action event data.</param>
+    private void OnCombatModeChanged(Entity<SlasherShroudComponent> ent, ref ToggleCombatActionEvent args)
     {
-        if (!args.Enabled)
-            return;
-
         TryBreakShroudForCombat(ent, ent.Comp);
     }
 

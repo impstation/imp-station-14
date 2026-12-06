@@ -43,6 +43,16 @@
     maxChaseRadius: 25
     changeVectorMinInterval: 9999
     changeVectorMaxInterval: 9999
+  - type: ChasingWalk
+    breakPulling: true
+    minSpeed: 4
+    maxSpeed: 4
+    impulseInterval: 0.25
+    maxChaseRadius: 25
+    changeVectorMinInterval: 9999
+    changeVectorMaxInterval: 9999
+    chasingComponent:
+    - type: HumanoidAppearance
   - type: SlasherFinalChaseTarget
     maxSearchRange: 25
     targetPulsePeriod: 0.5

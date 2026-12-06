@@ -17,11 +17,11 @@ public sealed partial class SlasherSoulHarvestedComponent : Component
     /// World time when this harvest lockout expires.
     /// </summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
-    public TimeSpan ExpiresAt { get; set; }
+    public TimeSpan ExpiresAt;
 
     /// <summary>
     /// Icon shown to slasher viewers while this lockout marker exists.
     /// </summary>
     [DataField]
-    public ProtoId<FactionIconPrototype> StatusIcon { get; set; } = "SlasherSoulHarvestedFaction";
+    public ProtoId<FactionIconPrototype> StatusIcon = "SlasherSoulHarvestedFaction";
 }

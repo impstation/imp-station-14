@@ -13,5 +13,5 @@ public sealed partial class SlasherCosmeticVariantComponent : Component
     /// Null if no cosmetic kit has been approved.
     /// </summary>
     [DataField]
-    public string? SelectedVariantGearId { get; set; }
+    public string? SelectedVariantGearId;
 }
