@@ -1,0 +1,65 @@
+<Document>
+  # Hooks
+  <GuideEntityEmbed Entity="SlasherMeatHook" Caption="WIP Sprite!"/>
+  Hooks are used by the Slasher to capture it's victims in order to extract Soul Fragments. As a Slasher, Hooks must be placed a fair distance away from the Effigy, and once you choose a spot, that's it. You get two!
+  
+  Hooks are indestructible once placed. There's no getting rid of them as Slasher, or Crew.
+
+  ## Soul Fragments
+  <GuideEntityEmbed Entity="SlasherSoulFragment" Caption="Soul Fragment"/>
+  Soul Fragments are obtained by capturing victims on Hooks. Each captured victim will yield a Soul Fragment, which is essential for the Slasher's round progression.
+  
+  There are some notable restrictions when it comes to Soul Fragments.
+
+  - Soul Fragments cannot be obtained from victims who are not captured on Hooks.
+  - Each victim only yields one Soul Fragment, before becoming unharvestable for a period of time.
+  - Soul Fragments can only be extracted when you have nothing in your hands. Or hand, for single-handed species.
+  - Soul Fragments cannot be dropped, as doing so will make them vanish.
+  - Soul Fragments disappear after a relatively short period of time.
+
+      ## Navigation
+<Table Columns="1">
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">
+      [textlink="Home" link="Slasher"]
+      </Box>
+    </ColorBox>
+  </Table>
+  <Table Columns="3">
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">
+        [bold]Core[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">
+        [bold]Tools[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">
+        [bold]Abilities[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="5">
+        <Box HorizontalAlignment="Left">- [textlink="Death is Not The End" link="SlasherGoal"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Effigy" link="SlasherEffigy"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Hooks" link="SlasherHooks"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Entity" link="SlasherEntity"]</Box>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="5">
+        <Box HorizontalAlignment="Left">- [textlink="Weapons" link="SlasherWeapons"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Outfits" link="SlasherOutfits"]</Box>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="5">
+        <Box HorizontalAlignment="Left">- [textlink="Actions" link="SlasherActions"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Inherent Abilities" link="SlasherInherent"]</Box>
+      </Box>
+    </ColorBox>
+  </Table>
+</Document>

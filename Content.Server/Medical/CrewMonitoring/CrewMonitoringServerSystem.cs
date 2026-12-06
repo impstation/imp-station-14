@@ -57,8 +57,12 @@ public sealed class CrewMonitoringServerSystem : EntitySystem
         if (sensorStatus == null)
             return;
 
-        sensorStatus.Timestamp = _gameTiming.CurTime;
-        component.SensorStatus[args.SenderAddress] = sensorStatus;
+        // QB Comment out start
+        // sensorStatus.Timestamp = _gameTiming.CurTime;
+        // component.SensorStatus[sensorStatus.Address] = sensorStatus;
+        // QB Comment out end
+        // QB- Keep all status updates going through one path so alert behavior remains consistent.
+        SetSensorStatusByAddress(uid, args.SenderAddress, sensorStatus, component);
     }
 
     /// <summary>
@@ -109,4 +113,21 @@ public sealed class CrewMonitoringServerSystem : EntitySystem
     {
         component.SensorStatus.Clear();
     }
+    //QB add
+    public void RemoveSensorStatusByAddress(EntityUid uid, string address, CrewMonitoringServerComponent? component = null)
+    {
+        if (!Resolve(uid, ref component))
+            return;
+
+        component.SensorStatus.Remove(address);
+    }
+
+    public void SetSensorStatusByAddress(EntityUid uid, string address, SuitSensorStatus status, CrewMonitoringServerComponent? component = null)
+    {
+        if (!Resolve(uid, ref component))
+            return;
+
+        status.Timestamp = _gameTiming.CurTime;
+        component.SensorStatus[address] = status;
+    } //QB add end
 }

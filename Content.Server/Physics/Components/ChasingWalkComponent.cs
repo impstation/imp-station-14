@@ -1,6 +1,7 @@
 
 using Content.Server.Administration.Systems;
 using Content.Server.Physics.Controllers;
+using Content.Server.QB.Slasher; //QB edit, add Slasher system access so the maze beast can do this too
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
@@ -9,7 +10,7 @@ namespace Content.Server.Physics.Components;
 /// <summary>
 /// A component which makes its entity chasing entity with selected component.
 /// </summary>
-[RegisterComponent, Access(typeof(ChasingWalkSystem), typeof(AdminVerbSystem)), AutoGenerateComponentPause]
+[RegisterComponent, Access(typeof(ChasingWalkSystem), typeof(AdminVerbSystem), typeof(SlasherFinalEntitySystem), typeof(SlasherFinalChaseTargetSystem)), AutoGenerateComponentPause] //QB edit, add Slasher system access so the maze beast can do this too
 public sealed partial class ChasingWalkComponent : Component
 {
     /// <summary>

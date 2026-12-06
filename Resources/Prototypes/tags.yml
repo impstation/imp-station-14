@@ -1292,6 +1292,9 @@
 - type: Tag
   id: Skewer # Food sequence key
 
+- type: Tag # QB add
+  id: SlasherEffigyLocator # Restricts the Slasher temporary effigy-locator hand to the locator pinpointer.
+
 - type: Tag # sliced fruit, vegetables, pizza etc.
   id: Slice # CargoBounty blacklist: BountyFruit, BountyVegetable, BountyBread, BountyPie
 

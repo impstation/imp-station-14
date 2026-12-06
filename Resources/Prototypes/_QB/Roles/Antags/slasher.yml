@@ -1,0 +1,109 @@
+- type: antag
+  id: Slasher
+  name: roles-antag-slasher-name
+  antagonist: true
+  setPreference: true
+  playTimeTracker: AntagSlasher
+  objective: roles-antag-slasher-objective
+  guides: [ Slasher ]
+
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleSlasher
+  name: Slasher Role
+  components:
+  - type: MindRole
+    antagPrototype: Slasher
+    roleType: SoloAntagonist
+  - type: GibImmune
+
+- type: startingGear
+  id: SlasherGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSlasher
+    mask: ClothingMaskSlasher
+    back: ClothingBackpackChameleonSlasher
+    pocket1: SlasherGearContainer
+    ears: ClothingHeadsetSlasher
+    gloves: ClothingHandsGlovesSlasher
+    shoes: ClothingShoesBootsSlasher
+    id: SlasherPDA
+  storage:
+    back:
+    - SlasherKnife
+    - SlasherHatchet
+    - SlasherChainsaw
+    - PinpointerSlasherEffigy
+    
+- type: startingGear
+  id: SlasherGearClown
+  parent: SlasherGear
+  equipment:
+    gloves: ClothingHandsGlovesSlasherClown
+    mask: ClothingMaskSlasherClownVoiceChameleon
+    jumpsuit: ClothingUniformJumpsuitSlasherClown
+    outerClothing: ClothingOuterCoatSlasherClown
+    shoes: ClothingShoesSlasherClown
+
+- type: startingGear
+  id: SlasherGearGriffy
+  parent: SlasherGear
+  equipment:
+    head: ClothingHeadSlasherGriffy
+    outerClothing: ClothingOuterSlasherGriffy
+
+- type: startingGear
+  id: SlasherGearCaptain
+  parent: SlasherGear
+  equipment:
+    head: ClothingHeadHatSlasherCaptain
+    outerClothing: ClothingOuterArmorSlasherCaptainCarapace
+    jumpsuit: ClothingUniformJumpsuitSlasherCaptain
+    gloves: ClothingHandsGlovesSlasherCaptain
+    shoes: ClothingShoesBootsSlasherCaptain
+
+- type: startingGear
+  id: SlasherGearSpaceman
+  parent: SlasherGear
+  equipment:
+    head: ClothingHeadHelmetSlasherSpaceman
+    mask: ClothingMaskSlasherSpaceman
+    jumpsuit: ClothingUniformJumpsuitSlasherSpaceman
+    outerClothing: ClothingOuterSuitSlasherSpaceman
+    gloves: ClothingHandsGlovesSlasherSpaceman
+    shoes: ClothingShoesBootsMagSlasherSpaceman
+    pocket2: QuantumTankSelector
+
+- type: loadout
+  id: LoadoutSlasherVoxTank
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: EffectSpeciesVox
+  storage:
+    back:
+    - NitrogenTankFilled
+
+- type: loadout
+  id: LoadoutSlasherDecapoidTank
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Aquatic
+  storage:
+    back:
+    - DecapoidVaporTankFilled
+
+- type: loadoutGroup
+  id: GroupSlasherSpeciesTank
+  name: loadout-group-vox-tank
+  hidden: true
+  loadouts:
+  - LoadoutSlasherVoxTank
+  - LoadoutSlasherDecapoidTank
+
+- type: roleLoadout
+  id: RoleSurvivalSlasher
+  groups:
+  - GroupSlasherSpeciesTank
+  - GroupBreathToolDecapoid
+
