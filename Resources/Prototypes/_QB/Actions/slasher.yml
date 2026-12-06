@@ -147,7 +147,7 @@
     raiseOnAction: true
     useDelay: 30
     icon:
-      sprite: _QB/Objects/Specific/Medical/firstaidkits.rsi
+      sprite: _Impstation/Objects/Specific/Medical/firstaidkits.rsi
       state: advkit
   - type: InstantAction
     event: !type:SlasherDarkHealEvent
