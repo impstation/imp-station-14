@@ -365,15 +365,15 @@
       collection: DeathGasp
    # imp edit start
     Sneeze:
-      collection: UnisexSneezes #placeholder
+      path: /Audio/_QB/Voice/Diona/sneeze.ogg # QB
     Cough:
-      collection: UnisexCoughs #placeholder
+      path: /Audio/_QB/Voice/Diona/cough.ogg # QB
     Yawn:
       collection: UnisexYawn #placeholder
     Sigh:
-      collection: UnisexSigh #placeholder
+      path: /Audio/_QB/Voice/Diona/sigh.ogg # QB
     Crying:
-      collection: UnisexCry #placeholder
+      path: /Audio/_QB/Voice/Diona/cry.ogg # QB
     Whistle:
       collection: Whistles
     Wuhey:
@@ -760,6 +760,8 @@
       params:
         volume: -3
         variation: 0.1
+    Rustle: # QB
+      path: /Audio/_QB/Voice/Diona/rustling.ogg
 
 - type: emoteSounds
   id: ReptilianBodyEmotes

@@ -120,11 +120,11 @@
           - MobLayer
   - type: Speech
     speechVerb: Plant
-    allowedEmotes: ['Chirp', 'Multichirp'] #imp edit, add Multichirp
+    allowedEmotes: ['Chirp', 'Multichirp', 'Rustle'] #imp edit, add Multichirp # QB add rustle
   - type: Vocal
     sounds:
-      Male: MaleDiona #imp edit, uses human sounds as a fallback for emotes that otherwise are missing sounds
-      Female: FemaleDiona #imp edit, uses human sounds as a fallback for emotes that otherwise are missing sounds
+      Male: UnisexDiona
+      Female: UnisexDiona
       Unsexed: UnisexDiona
   - type: TypingIndicator
     proto: diona
