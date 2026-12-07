@@ -39,22 +39,7 @@
     mode: 11
 
 - type: entity
-  parent: MarkerBase
-  id: AtmosFixAufeisPeakLow
-  name: Aufeis peaks Atmos Fix Marker
-  suffix: low
-  components:
-  - type: Sprite
-    layers:
-      - sprite: Markers/atmos.rsi
-        state: base
-        shader: unshaded
-  - type: AtmosFixMarker
-    mode: 12
-
-- type: entity
   name: Atmos Fix Toxic Pit Marker
-  suffix: high
   id: AtmosFixToxicPitHigh
   parent: MarkerBase
   components:
@@ -64,47 +49,16 @@
           state: base
           shader: unshaded
     - type: AtmosFixMarker
-      mode: 13
-
-- type: entity
-  name: Atmos Fix Toxic Pit Marker
-  suffix: medium
-  id: AtmosFixToxicPitMedium
-  parent: MarkerBase
-  components:
-    - type: Sprite
-      layers:
-        - sprite: Markers/atmos.rsi
-          state: base
-          shader: unshaded
-    - type: AtmosFixMarker
-      mode: 14
-
-- type: entity
-  name: Atmos Fix Toxic Pit Marker
-  suffix: low
-  id: AtmosFixToxicPitLow
-  parent: MarkerBase
-  components:
-    - type: Sprite
-      layers:
-        - sprite: Markers/atmos.rsi
-          state: base
-          shader: unshaded
-    - type: AtmosFixMarker
-      mode: 15
+      mode: 12
 
 - type: entity
   parent: GasPassiveVent
   id: GasPassiveVentInvisible
   name: gust of wind
-  suffix: invisible
+  suffix: invisible-ish
   placement:
     mode: AlignAtmosPipeLayers
   components:
-  - type: Tag
-    tags:
-    - HideContextMenu
     - type: Sprite
       drawdepth: FloorObjects
       sprite: _Impstation/Mobs/Aliens/slurgle.rsi # dont look at me
