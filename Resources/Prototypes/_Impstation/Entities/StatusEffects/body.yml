@@ -26,6 +26,6 @@
   id: StatusEffectChronicIllness
   components:
   - type: RepeatedInjectionStatusEffect
-    reagentId: Chronotoxin #change this
-    amount: 1 #change this
-    timeBetweenInjections: 5 # low for testing purposes, increase later
+    reagentId: Chronotoxin
+    amount: 1 # change this
+    timeBetweenInjections: 10 # low for testing purposes, increase later
