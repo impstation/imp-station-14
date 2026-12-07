@@ -1,0 +1,31 @@
+﻿- type: inventoryTemplate
+  id: snowman
+  slots:
+  - name: neck
+    slotTexture: neck
+    slotFlags: NECK
+    stripTime: 1
+    uiWindowPos: 0,2
+    strippingWindowPos: 0,1
+    displayName: Neck
+  - name: head
+    slotTexture: head
+    slotFlags: HEAD
+    stripTime: 1
+    uiWindowPos: 1,3
+    strippingWindowPos: 1,0
+    displayName: Head
+  - name: mask
+    stripTime: 1
+    slotTexture: mask
+    slotFlags: MASK
+    uiWindowPos: 1,2
+    strippingWindowPos: 1,1
+    displayName: Mask
+  - name: eyes
+    slotTexture: glasses
+    slotFlags: EYES
+    stripTime: 1
+    uiWindowPos: 0,3
+    strippingWindowPos: 0,0
+    displayName: Eyes

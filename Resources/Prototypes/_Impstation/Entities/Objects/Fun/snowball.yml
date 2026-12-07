@@ -1,0 +1,41 @@
+﻿# to do make this edible once solutions arent being refactored
+- type: entity
+  id: Snowball
+  parent: BaseItem
+  name: snowball
+  description: It's a perfect snowball, you could do anything with this provided you want to throw it at someone or build a snowman.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Fun/snowball.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.2
+        density: 5
+        mask:
+        - ItemMask
+        - MobMask
+        restitution: 0.3
+        friction: 0.2
+  - type: TriggerOnCollide
+    fixtureID: fix1
+    ignoreOtherNonHard: false
+  - type: EmitSoundOnTrigger
+    sound:
+      collection: FootstepSnow
+  - type: DeleteOnTrigger
+  - type: LandAtCursor
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Cold: 1
+    staminaCost: 5
+    soundHit:
+      collection: FootstepSnow
+  - type: Tag
+    tags:
+    - Snowball
