@@ -34,10 +34,6 @@
   id: LandMineDog
   categories: [ HideSpawnMenu ]
   components:
-  - type: ItemToggle
-    activated: true
-    onActivate: false
-  - type: Armable
   - type: Sprite
     drawdepth: Items
     sprite: _Impstation/Misc/cc/misc.rsi
