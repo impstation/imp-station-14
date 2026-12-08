@@ -106,6 +106,20 @@
     energy: 10000
   - type: Appearance
   - type: Supermatter
+    #IMP START: Mariah crystal, comment out after december
+    lightColorNormal: "#bae8ff"
+    collisionResultPrototype: PresentRandom
+    anomalyPrototype: RandomFestiveAnomalySpawner
+    anomalyNaturalChance: 3000
+    calmLoopSound:
+      path: /Audio/_Impstation/Effects/Weather/wind_loop.ogg
+    delamLoopSound:
+      path: /Audio/Effects/Weather/snowstorm.ogg
+    calmAccent:
+      collection: SupermatterAccentHerCalm
+    delamAccent:
+      collection: SupermatterAccentHerDelam
+    #IMP END: Mariah crystal comment out after december
   - type: AtmosDevice
     requireAnchored: false
     joinSystem: true
