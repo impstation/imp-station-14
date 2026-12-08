@@ -11,9 +11,11 @@
         - type: StationNameSetup
           mapNameTemplate:  'Aufeis'
         - type: StationEmergencyShuttle
-          emergencyShuttlePath: /Maps/_Impstation/Shuttles/emergency_snowpierce.yml
+          emergencyShuttlePath: /Maps/_Impstation/Shuttles/emergency_snowpiercer.yml
         - type: StationCargoShuttle
-          path: /Maps/_Impstation/Shuttles/cargo_drill.yml
+          path: /Maps/_Impstation/Shuttles/cargo_alice.yml
+        - type: StationArrivals
+          shuttlePath: /Maps/_Impstation/Shuttles/arrivals_track_scaler.yml
         - type: StationJobs
           availableJobs:
             # command

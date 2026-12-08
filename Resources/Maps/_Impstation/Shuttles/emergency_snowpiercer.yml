@@ -4,7 +4,7 @@ meta:
   engineVersion: 270.1.9
   forkId: ""
   forkVersion: ""
-  time: 12/08/2026 03:02:41
+  time: 12/08/2026 12:41:09
   entityCount: 623
 maps: []
 grids:
@@ -24,7 +24,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: grid
+      name: Evac - Snowpiercer
     - type: Transform
       pos: -0.57869387,2.1411083
       parent: invalid
@@ -54,6 +54,11 @@ entities:
     - type: Shuttle
       dampingModifier: 0.25
     - type: ImplicitRoof
+    - type: DeviceNetwork
+      deviceNetId: Wireless
+      configurators: []
+      deviceLists: []
+      transmitFrequencyId: ShuttleTimer
     - type: GridPathfinding
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
@@ -146,7 +151,6 @@ entities:
     - type: GasTileOverlay
     - type: ExplosionAirtightGrid
     - type: RadiationGridResistance
-    - type: EmergencyShuttle
 - proto: AirAlarm
   entities:
   - uid: 450
@@ -1378,7 +1382,7 @@ entities:
   - uid: 161
     components:
     - type: Transform
-      pos: 1.9934669,6.7145348
+      pos: 2.714131,28.291769
       parent: 1
 - proto: ComputerEmergencyShuttle
   entities:
@@ -3309,7 +3313,7 @@ entities:
   - uid: 162
     components:
     - type: Transform
-      pos: 1.5138097,6.894355
+      pos: 2.2644513,28.426634
       parent: 1
 - proto: VendingMachineMedical
   entities:
