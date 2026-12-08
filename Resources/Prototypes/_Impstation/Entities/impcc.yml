@@ -6,9 +6,6 @@
   description: A brightly colored scary hammer made of rubber.
   categories: [ HideSpawnMenu ]
   components:
-    - type: Sprite
-      sprite: Objects/Fun/rubber_hammer.rsi
-      state: icon
     - type: IncreaseDamageOnWield
       damage:
         types:
