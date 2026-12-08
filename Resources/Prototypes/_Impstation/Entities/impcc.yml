@@ -2,7 +2,6 @@
   parent: ToyHammer
   id: ToyHammerScary
   name: rubber hammer
-  suffix: scary
   description: A brightly colored scary hammer made of rubber.
   categories: [ HideSpawnMenu ]
   components:
@@ -24,7 +23,6 @@
 
 - type: entity
   name: dog
-  suffix: armed
   parent: LandMineExplosive
   id: LandMineDog
   categories: [ HideSpawnMenu ]
@@ -78,88 +76,6 @@
       - state: gleef-inhand-right
 
 - type: entity
-  id: MobGoliathNice
-  parent: MobGoliath
-  categories: [ HideSpawnMenu ]
-  name: goliath
-  components:
-  - type: NpcFactionMember
-    factions:
-    - Passive
-
-- type: entity
-  name: nice goliath spawner
-  id: SpawnMobGoliathNice
-  categories: [ HideSpawnMenu ]
-  parent: MarkerBase
-  components:
-  - type: Sprite
-    layers:
-    - state: green
-    - sprite: Mobs/Aliens/Asteroid/goliath.rsi
-      state: goliath
-  - type: ConditionalSpawner
-    prototypes:
-    - MobGoliathNice
-
-- type: entity
-  name: bombadilidiidae spawner
-  id: SpawnMobBombadillo
-  parent: MarkerBase
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    layers:
-    - state: green
-    - sprite: _Impstation/Mobs/Animals/bombadillo.rsi
-      state: idle
-  - type: ConditionalSpawner
-    prototypes:
-    - MobBombadillo
-
-- type: entity
-  name: light squid spawner
-  id: SpawnMobLightSquid
-  parent: MarkerBase
-  components:
-  - type: Sprite
-    layers:
-    - state: green
-    - sprite: _Impstation/Mobs/Animals/Magic/light.rsi
-      state: light
-  - type: ConditionalSpawner
-    prototypes:
-    - MobLightSquid
-
-- type: entity
-  parent: PuddleTemporary
-  id: PuddleBloodGraySmall
-  suffix: GrayBlood (100u)
-  components:
-  - type: SolutionContainerManager
-    solutions:
-      puddle:
-        maxVol: 1000
-        reagents:
-        - ReagentId: GrayBlood
-          Quantity: 100
-
-- type: entity
-  parent: Bucket
-  id: BucketFull
-  suffix: Water (250u)
-  name: bucket
-  description: It's a boring old bucket.
-  components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 250
-        reagents:
-          - ReagentId: Water
-            Quantity: 250
-
-- type: entity
   id: Woodcock
   parent: BannerBase
   name: American woodcock
@@ -168,15 +84,6 @@
   - type: Sprite
     sprite: _Impstation/Misc/cc/woodcock.rsi
     state: woodcock
-
-- type: entity
-  parent: WeaponTurretAllHostile
-  id: WeaponTurretCentComm
-  suffix: CentComm
-  components:
-  - type: TurretTargetSettings
-    exemptAccessLevels:
-    - CentralCommand
 
 - type: entity
   id: StarCore
@@ -327,32 +234,6 @@
       - MobInternSirval
 
 - type: entity
-  name: Boogie Bot Spawner
-  id: BoogieBotSpawner
-  parent: MarkerBase
-  components:
-  - type: Sprite
-    sprite: Markers/jobs.rsi
-    layers:
-      - state: green
-  - type: ConditionalSpawner
-    prototypes:
-      - MobBoogieBot
-
-- type: entity
-  id: BigGreenButtonNormal
-  parent: SignalButton
-  name: big green button
-  description: Press it... if you dare?
-  components:
-  - type: Appearance
-  - type: Sprite
-    drawdepth: SmallObjects
-    sprite: _Impstation/Structures/Specific/big_red_button.rsi
-    layers:
-    - state: green
-
-- type: entity
   id: LeechLamp
   parent: BaseStructure
   categories: [ HideSpawnMenu ]
@@ -387,7 +268,7 @@
     attackRate: 1
     damage:
       types:
-        Blune: 10
+        Blunt: 10
     soundHit:
       path: /Audio/Voice/Arachnid/arachnid_scream.ogg
     animation: WeaponArcBite
