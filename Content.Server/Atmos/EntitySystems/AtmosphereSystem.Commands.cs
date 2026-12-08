@@ -119,9 +119,8 @@ public sealed partial class AtmosphereSystem
         mixtures[11].AdjustMoles(Gas.WaterVapor, Atmospherics.MolesCellFreezer);
         mixtures[11].Temperature = Atmospherics.FreezerTemp;
 
-        // Toxic evil hell mixes for Aufeis
+        // Cold Plasma
         mixtures[12].AdjustMoles(Gas.Plasma, Atmospherics.OxygenMolesStandard);
-        mixtures[12].AdjustMoles(Gas.Ammonia, Atmospherics.OxygenMolesStandard);
         mixtures[12].Temperature = Atmospherics.FreezerTemp;
 
         // Force Invalidate & update air on all tiles

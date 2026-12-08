@@ -2,8 +2,8 @@
   id: Aufeis
   mapName: 'Aufeis'
   mapPath: /Maps/_Impstation/Aufeis.yml
-  minPlayers: 15
-  maxPlayers: 35
+  minPlayers: 25
+  maxPlayers: 55
   stations:
     Aufeis:
       stationProto: StandardNanotrasenStation
@@ -11,9 +11,9 @@
         - type: StationNameSetup
           mapNameTemplate:  'Aufeis'
         - type: StationEmergencyShuttle
-          emergencyShuttlePath: /Maps/_Impstation/Shuttles/emergency_chrysalis.yml
+          emergencyShuttlePath: /Maps/_Impstation/Shuttles/emergency_snowpierce.yml
         - type: StationCargoShuttle
-          path: /Maps/_Impstation/Shuttles/cargo_dew.yml
+          path: /Maps/_Impstation/Shuttles/cargo_drill.yml
         - type: StationJobs
           availableJobs:
             # command
@@ -26,9 +26,9 @@
             Quartermaster: [ 1, 1 ]
             HospitalityDirector: [ 1, 1 ]
             # service
-            Bartender: [ 2, 2 ]
-            Botanist: [ 1, 1 ]
-            Chef: [ 1, 1 ]
+            Bartender: [ 1, 1 ]
+            Botanist: [ 2, 2 ]
+            Chef: [ 2, 2 ]
             Clown: [ 1, 1 ]
             Janitor: [ 1, 1 ]
             Librarian: [ 1, 1 ]
@@ -38,23 +38,21 @@
             Chaplain: [ 1, 1 ]
             # engineering
             AtmosphericTechnician: [ 2, 2 ]
-            StationEngineer: [ 2, 2 ]
+            StationEngineer: [ 3, 3 ]
             TechnicalAssistant: [ 1, 1 ]
             # medical
-            Chemist: [ 2, 2 ]
-            MedicalDoctor: [ 2, 2 ]
+            Chemist: [ 1, 1 ]
+            MedicalDoctor: [ 3, 3 ]
             MedicalIntern: [ 1, 1 ]
             Paramedic: [ 1, 1 ]
             # science
             Borg: [ 2, 2 ]
             ResearchAssistant: [ 1, 1 ]
-            Scientist: [ 2, 2 ]
-            StationAi: [ 1, 1 ]
+            Scientist: [ 3, 3 ]
             # security - 8
             SecurityCadet: [ 1, 1 ]
-            SecurityOfficer: [ 2, 2 ]
+            SecurityOfficer: [ 3, 3 ]
             Warden: [ 1, 1 ]
-            Brigmedic: [ 1, 1 ]
             Detective: [ 1, 1 ]
             Lawyer: [ 1, 1 ]
             # supply
