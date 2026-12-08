@@ -16,8 +16,6 @@
       state: empty
     - map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
       state: slurgle
-  - type: Body
-    prototype: Mouse
   - type: NoSlip
   - type: StatusEffects
     allowed:

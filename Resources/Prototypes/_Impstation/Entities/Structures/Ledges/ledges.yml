@@ -9,9 +9,6 @@
   - type: Icon
     sprite: _Impstation/Structures/Ledges/ledgebasic.rsi
   - type: Ledge
-    InteractWhitelist:
-      components:
-      - MobState
 
 - type: entity
   parent: BaseLedge

@@ -21,7 +21,7 @@
     - MindRoleGhostRoleFreeAgentHarmless
   - type: GhostTakeoverAvailable
   - type: Speech
-    speechSounds: ArachnidSmall
+    speechSounds: Arachnid
     speechVerb: SmallMob
     allowedEmotes: ['Click', 'Chitter', 'Hiss', 'Squeak']
   - type: Vocal
@@ -172,7 +172,7 @@
     - map: [ "enum.DamageStateVisualLayers.Base" ]
       state: big-alive
   - type: Speech
-    speechSounds: ArachnidSmall
+    speechSounds: Arachnid
     speechVerb: SmallMob
     allowedEmotes: ['Click', 'Chitter', 'Hiss', 'Squeak']
   - type: Vocal

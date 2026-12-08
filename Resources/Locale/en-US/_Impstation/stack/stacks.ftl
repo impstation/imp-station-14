@@ -17,6 +17,7 @@ stack-dark-techmaint-floor = dark techmaint floor
 stack-cardboard-floor-tile = cardboard floor tile
 stack-decapoid-tile = imperial tile
 stack-decapoid-fancy-tile = imperial flourish tile
+snow-pile = snow pile
 
 # medical
 stack-simple-suture = simple suture
