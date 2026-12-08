@@ -92,9 +92,6 @@
     layers:
       - state: green
   - type: Ledge
-    InteractWhitelist:
-      components:
-      - MobState
 
 - type: entity
   parent: BaseLedgeInvisible
