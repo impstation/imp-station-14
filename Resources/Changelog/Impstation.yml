@@ -1,12 +1,4 @@
 ﻿Entries:
-- author: mqole
-  changes:
-  - message: A toggle in the Accessibility menu will now allow you to turn off the
-      static in the AI camera overlay.
-    type: Add
-  id: 2564
-  time: '2026-01-19T20:28:15.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4011
 - author: soup4food, Entings, Squamatic, Ecramox, and the Impstation Station Architect
     team
   changes:
@@ -4037,3 +4029,11 @@
   id: 3063
   time: '2026-12-09T13:26:27.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4817
+- author: tokiWren
+  changes:
+  - message: Methanol can now be made in a microwave (or analogous device) if you're
+      brave.
+    type: Tweak
+  id: 3064
+  time: '2026-12-09T14:25:53.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4800
