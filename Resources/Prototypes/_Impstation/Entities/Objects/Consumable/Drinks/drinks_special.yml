@@ -21,12 +21,12 @@
     interfaces:
       enum.TransferAmountUiKey.Key:
         type: TransferAmountBoundUserInterface
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: Ice
-          Quantity: 200
+  - type: Solution
+    id: drink
+    solution:
+      reagents:
+      - ReagentId: Ice
+        Quantity: 200
   - type: SolutionRegeneration
     solution: drink
     generated:

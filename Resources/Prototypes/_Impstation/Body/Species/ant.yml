@@ -150,8 +150,9 @@
       Male: UnisexAnt
       Female: UnisexAnt
       Unsexed: UnisexAnt
-  - type: Damageable
+  - type: Injurable
     damageContainer: Biological
+  - type: Damageable
     damageModifierSet: Ant
   - type: MobThresholds
     thresholds:
@@ -214,12 +215,12 @@
     flavors:
     - ants
   - type: Edible
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: Ants
-          Quantity: 5 #5 of ants = 1 of ant
+  - type: Solution
+    id: food
+    solution:
+      reagents:
+      - ReagentId: Ants
+        Quantity: 5 #5 of ants = 1 of ant
   - type: CanEscapeInventory
     baseResistTime: 2
   - type: Tag
@@ -360,12 +361,9 @@
   parent: [ OrganBaseStomach, OrganAntInternal, OrganHumanMetabolizer ]
   id: OrganAntStomach
   components:
-  - type: SolutionContainerManager #imp edit, needs fixing when solutions refactor is merged. something scary is happening here.
+  - type: SolutionManager
     solutions:
-      stomach:
-          maxVol: 50
-      food:
-        maxVol: 15
+    - SolutionStomach
 
 - type: entity
   parent: [ OrganBaseLiver, OrganAntInternal, OrganHumanMetabolizer ]

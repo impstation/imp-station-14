@@ -53477,39 +53477,39 @@ entities:
     - type: Transform
       pos: -73.57907,-11.228127
       parent: 2
-    - type: SolutionContainerManager
-      solutions:
-        food:
-          temperature: 293.15
-          canReact: True
-          maxVol: 55
-          name: null
-          reagents:
-          - data: []
-            ReagentId: Nutriment
-            Quantity: 42
-          - data: []
-            ReagentId: Vitamin
-            Quantity: 6
+    - type: Solution
+      id: food
+      solution:
+        temperature: 293.15
+        canReact: True
+        maxVol: 55
+        name: null
+        reagents:
+        - data: []
+          ReagentId: Nutriment
+          Quantity: 42
+        - data: []
+          ReagentId: Vitamin
+          Quantity: 6
   - uid: 9187
     components:
     - type: Transform
       pos: -33.671116,-32.486286
       parent: 2
-    - type: SolutionContainerManager
-      solutions:
-        food:
-          temperature: 293.15
-          canReact: True
-          maxVol: 55
-          name: null
-          reagents:
-          - data: []
-            ReagentId: Nutriment
-            Quantity: 42
-          - data: []
-            ReagentId: Vitamin
-            Quantity: 6
+    - type: Solution
+      id: food
+      solution:
+        temperature: 293.15
+        canReact: True
+        maxVol: 55
+        name: null
+        reagents:
+        - data: []
+          ReagentId: Nutriment
+          Quantity: 42
+        - data: []
+          ReagentId: Vitamin
+          Quantity: 6
 - proto: FoodPlateSmallPlastic
   entities:
   - uid: 4034
@@ -75645,7 +75645,7 @@ entities:
         Get some HV Cable and get the rows connected to the line. Next you'll want to get to a Solar Control Computer, setting the panel angle to match the sun angle, and adjusting the velocity so they keep followin the sun. I find settin it to 5-6 works well enough.
 
 
-        If some panels are broken, and there probably will be a few, you can pry out the broken glass to weld it then just pop the fixed glass back in there. Good as new. 
+        If some panels are broken, and there probably will be a few, you can pry out the broken glass to weld it then just pop the fixed glass back in there. Good as new.
 
         I wouldn't stress about gettin the solars all perfect. Basic setup is more than enough for this place.
 

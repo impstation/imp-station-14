@@ -225,13 +225,13 @@
       - cobwebs
     ignoreReagents:
       - Fiber
-  - type: SolutionContainerManager
-    solutions: # 45 (3 (fiber count of web) * 15 (to craft)) + 6 (magical crafting bonus)
-      food:
-        maxVol: 51
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 51
+  - type: Solution # imp edit - solution fix
+    id: food
+    solution: # 45 (3 (fiber count of web) * 15 (to craft)) + 6 (magical crafting bonus)
+      maxVol: 51
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 51
   - type: Construction
     graph: WebObjects
     node: elegantdress
@@ -443,13 +443,13 @@
       - cobwebs
     ignoreReagents:
       - Fiber
-  - type: SolutionContainerManager
-    solutions: # 45 (3 (fiber count of web) * 15 (to craft)) + 6 (magical crafting bonus)
-      food:
-        maxVol: 51
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 51
+  - type: Solution # imp edit - solution fix
+    id: food
+    solution: # 45 (3 (fiber count of web) * 15 (to craft)) + 6 (magical crafting bonus)
+      maxVol: 51
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 51
   - type: Construction
     graph: WebObjects
     node: stripeddress
@@ -661,13 +661,13 @@
       - cobwebs
     ignoreReagents:
       - Fiber
-  - type: SolutionContainerManager
-    solutions: # 45 (3 (fiber count of web) * 15 (to craft)) + 6 (magical crafting bonus)
-      food:
-        maxVol: 51
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 51
+  - type: Solution # imp edit - solution fix
+    id: food
+    solution: # 45 (3 (fiber count of web) * 15 (to craft)) + 6 (magical crafting bonus)
+      maxVol: 51
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 51
   - type: Construction
     graph: WebObjects
     node: turtledress

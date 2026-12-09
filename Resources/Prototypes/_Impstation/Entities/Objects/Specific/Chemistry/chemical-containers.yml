@@ -3,15 +3,15 @@
   id: JugCaramexinin
   name: caramexinin jug
   suffix: For Drinks, Full
-  description: A small portion of galaxythistle-derived sweetener. 5u in a coffee cup will prevent poisoning in animals!
+  description: A small portion of galaxythistle-derived sweetener. Mix it in a 1-5 ratio with coffee and it won't be poisonous to animals.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 150
-        reagents:
-        - ReagentId: Caramexinin
-          Quantity: 40
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 150
+      reagents:
+      - ReagentId: Caramexinin
+        Quantity: 40
   - type: Label
     currentLabel: reagent-name-caramexinin
 
@@ -22,13 +22,13 @@
   suffix: For Drinks, Full
   description: A jug of cocoa powder.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 150
-        reagents:
-        - ReagentId: CocoaPowder
-          Quantity: 150
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 150
+      reagents:
+      - ReagentId: CocoaPowder
+        Quantity: 150
   - type: Label
     currentLabel: reagent-name-cocoapowder
 
@@ -49,10 +49,10 @@
     sprite: _Impstation/Objects/Consumable/Drinks/Disposable/coffeecup.rsi
     state: icon
   - type: Appearance
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 30
 
 - type: entity
   name: large conical flask
@@ -72,10 +72,10 @@
   - type: Item
     size: Normal
     sprite: _Impstation/Objects/Specific/Chemistry/conical_large.rsi
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 100
+  - type: Solution
+    id: beaker
+    solution:
+      maxVol: 100
   - type: Appearance
   - type: SolutionContainerVisuals
     maxFillLevels: 6
@@ -124,9 +124,9 @@
   components:
   - type: Label
     currentLabel: space cleaner
-  - type: SolutionContainerManager
-    solutions:
-      drink: # imp, beaker isnt a functional component here
-        reagents:
-        - ReagentId: SpaceCleaner
-          Quantity: 200
+  - type: Solution
+    id: drink
+    solution:
+      reagents:
+      - ReagentId: SpaceCleaner
+        Quantity: 200

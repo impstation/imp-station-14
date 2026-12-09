@@ -7,16 +7,16 @@
   - type: Sprite
     sprite: _Impstation/Objects/Consumable/Drinks/Mug/noveltymug.rsi
     layers:
-      - state: icon-0
-        map: [ "icon" ]
-      - state: icon-label
-      - map: ["enum.SolutionContainerLayers.Fill"]
-        state: icon-3
-        visible: false
+    - state: icon-0
+      map: [ "icon" ]
+    - state: icon-label
+    - map: ["enum.SolutionContainerLayers.Fill"]
+      state: icon-3
+      visible: false
   - type: RandomSprite
     available:
-      - icon:
-          icon-0: Emagged
+    - icon:
+        icon-0: Emagged
   - type: RandomMetadata
     descriptionSegments: [NoveltyMugDescriptions]
   - type: PhysicalComposition
@@ -26,7 +26,7 @@
     fillBaseName: icon-
 
 - type: entity
-  parent: DrinkDisposableCup
+  parent: [ SolutionTiny, DrinkDisposableCup ]
   id: DrinkColoCup
   abstract: false
   name: Colo cup
@@ -66,26 +66,24 @@
   id: DrinkColoCupGrapeJuice
   suffix: grape juice
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: JuiceGrape
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: JuiceGrape
+        Quantity: 30
 
 - type: entity
   parent: DrinkTeacupEmpty
   id: DrinkNightTimeTeacup
   name: night time tea
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: Tea
-          Quantity: 10
-        - ReagentId: ChloralHydrate
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents: # yet another situation where i need to Get princess
+      - ReagentId: Tea
+        Quantity: 8.5
+      - ReagentId: ChloralHydrate
+        Quantity: 8.5
   - type: Icon
     sprite: Objects/Consumable/Drinks/teacup.rsi
     state: icon-vend-tea

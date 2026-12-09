@@ -46736,7 +46736,6 @@ entities:
   - uid: 7335
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -22.5,-54.5
       parent: 2
     - type: TechnologyDatabase
@@ -103580,17 +103579,17 @@ entities:
     - type: Transform
       pos: 83.77711,-18.753477
       parent: 2
-    - type: SolutionContainerManager
-      solutions:
-        spray:
-          temperature: 293.15
-          canReact: True
-          maxVol: 100
-          name: null
-          reagents:
-          - data: null
-            ReagentId: BuzzochloricBees
-            Quantity: 50
+    - type: Solution
+      id: spray
+      solution:
+        temperature: 293.15
+        canReact: True
+        maxVol: 100
+        name: null
+        reagents:
+        - data: null
+          ReagentId: BuzzochloricBees
+          Quantity: 50
 - proto: SprayBottleSpaceCleaner
   entities:
   - uid: 7182

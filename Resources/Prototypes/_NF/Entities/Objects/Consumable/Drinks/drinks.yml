@@ -4,13 +4,13 @@
   id: DrinkPumpkinSpiceLatte
   suffix: pumpkin spice latte
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: PumpkinSpiceLatte
-          Quantity: 30
+  - type: Solution # imp edit - solution fix
+    id: drink
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: PumpkinSpiceLatte
+        Quantity: 30
   - type: Icon
     sprite: _NF/Objects/Consumable/Drinks/pumpkinspicelatte.rsi
     state: icon
@@ -21,13 +21,13 @@
   id: DrinkGinAndSonic
   suffix: gin and sonic
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: GinAndSonic
-          Quantity: 30
+  - type: Solution # imp edit - solution fix
+    id: drink
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: GinAndSonic
+        Quantity: 30
   - type: Icon
     sprite: _NF/Objects/Consumable/Drinks/ginandsonic.rsi
     state: icon
@@ -37,13 +37,13 @@
   id: DrinkPineappleBlast
   suffix: pineapple blast
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: PineappleBlast
-          Quantity: 30
+  - type: Solution # imp edit - solution fix
+    id: drink
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: PineappleBlast
+        Quantity: 30
   - type: Icon
     sprite: _NF/Objects/Consumable/Drinks/pineappleblast.rsi
     state: icon
@@ -53,13 +53,13 @@
   id: DrinkTorpedoJuice
   suffix: torpedo juice
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: TorpedoJuice
-          Quantity: 30
+  - type: Solution # imp edit - solution fix
+    id: drink
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: TorpedoJuice
+        Quantity: 30
   - type: Icon
     sprite: _NF/Objects/Consumable/Drinks/torpedojuice.rsi
     state: icon
@@ -69,13 +69,13 @@
   id: DrinkBeesKnees
   suffix: bee's knees
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: BeesKnees
-          Quantity: 30
+  - type: Solution # imp edit - solution fix
+    id: drink
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: BeesKnees
+        Quantity: 30
   - type: Icon
     sprite: _NF/Objects/Consumable/Drinks/beesknees.rsi
     state: icon
@@ -92,10 +92,10 @@
   - type: Clothing
     sprite: _NF/Clothing/Head/Hats/condiment_cup.rsi
   - type: CondimentCup
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 10
+  - type: Solution # imp edit - solution fix
+    id: drink
+    solution:
+      maxVol: 10
 
 # mystery liquid bottle
 - type: entity

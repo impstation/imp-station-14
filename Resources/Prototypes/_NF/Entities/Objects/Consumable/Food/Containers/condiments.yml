@@ -8,10 +8,10 @@
   - type: Edible
     solution: food
     destroyOnEmpty: false
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
+  - type: Solution # imp edit - solution fix
+    id: food
+    solution:
+      maxVol: 50
   - type: RefillableSolution
     solution: food
   - type: Spillable
@@ -40,12 +40,12 @@
   parent: BaseFoodCondimentSqueezeBottle
   id: FoodCondimentSqueezeBottleKetchup
   components:
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: Ketchup
-          Quantity: 50
+  - type: Solution # imp edit - solution fix
+    id: food
+    solution:
+      reagents:
+      - ReagentId: Ketchup
+        Quantity: 50
   - type: Sprite
     state: squeeze-bottle-ketchup
   - type: Icon
@@ -58,12 +58,12 @@
   parent: BaseFoodCondimentSqueezeBottle
   id: FoodCondimentSqueezeBottleMustard
   components:
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: Mustard
-          Quantity: 50
+  - type: Solution # imp edit - solution fix
+    id: food
+    solution:
+      reagents:
+      - ReagentId: Mustard
+        Quantity: 50
   - type: Sprite
     state: squeeze-bottle-mustard
   - type: Icon
@@ -106,13 +106,13 @@
           False: {state: "icon_empty"}
   - type: Item
     size: Small
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Soysauce
-          Quantity: 30
+  - type: Solution # imp edit - solution fix
+    id: drink
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Soysauce
+        Quantity: 30
   - type: SolutionTransfer
     playTransferSound: false
     canChangeTransferAmount: true

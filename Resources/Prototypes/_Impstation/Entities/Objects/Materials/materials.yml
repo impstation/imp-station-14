@@ -36,15 +36,15 @@
   - type: Appearance
   - type: Edible
     requiresSpecialDigestion: true
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 5
-        - ReagentId: THC
-          Quantity: 5
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 5
+      - ReagentId: THC
+        Quantity: 5
   - type: Extractable
     juiceSolution:
       reagents:
@@ -104,15 +104,15 @@
   - type: Appearance
   - type: Edible
     requiresSpecialDigestion: true
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 5
-        - ReagentId: THC
-          Quantity: 5
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 5
+      - ReagentId: THC
+        Quantity: 5
   - type: Extractable
     juiceSolution:
       reagents:

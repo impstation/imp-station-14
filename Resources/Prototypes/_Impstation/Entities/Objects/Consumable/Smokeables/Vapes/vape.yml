@@ -191,10 +191,10 @@
   name: DIY cart
   description: A vape cartridge you can fill with anything!
   components:
-  - type: SolutionContainerManager
-    solutions:
-      smokable:
-        maxVol: 30
+  - type: Solution
+    id: smokable
+    solution:
+      maxVol: 30
   - type: DrawableSolution
     solution: smokable
   - type: InjectableSolution
@@ -208,13 +208,11 @@
   name: Cloud 9
   description: A vape cartridge containing nothing but pure cotton.
   components:
-    - type: SolutionContainerManager
-      solutions:
-        smokable:
-          maxVol: 15
-          reagents:
-          - ReagentId: Sugar
-            Quantity: 15
+    - type: Solution
+      solution:
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 15
 
 - type: entity
   parent: BaseVapeCart
@@ -222,13 +220,11 @@
   name: Vape World No Mercy
   description: A vape cartridge containing nothing but pure water.
   components:
-    - type: SolutionContainerManager
-      solutions:
-        smokable:
-          maxVol: 15
-          reagents:
-          - ReagentId: Water
-            Quantity: 15
+    - type: Solution
+      solution:
+        reagents:
+        - ReagentId: Water
+          Quantity: 15
     - type: VapeCart
       gasReductionFactor: 0.5
       ignoreDamage: true  # for mass vaping events
@@ -239,17 +235,15 @@
   name: Icky-Ew
   description: This is just as bad as the shit they got on Galpatrica 7.
   components:
-    - type: SolutionContainerManager
-      solutions:
-        smokable:
-          maxVol: 15
-          reagents:
-          - ReagentId: Sugar
-            Quantity: 10
-          - ReagentId: TheDrink
-            Quantity: 1
-          - ReagentId: Ammonia
-            Quantity: 4
+    - type: Solution
+      solution:
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 10
+        - ReagentId: TheDrink
+          Quantity: 1
+        - ReagentId: Ammonia
+          Quantity: 4
     - type: VapeCart
       gasReductionFactor: 0.25
 
@@ -259,15 +253,13 @@
   name: The Holy Prefill
   description: Legend has it that if you chainsmoke these rare carts, you'll get into heaven.
   components:
-    - type: SolutionContainerManager
-      solutions:
-        smokable:
-          maxVol: 15
-          reagents:
-          - ReagentId: Sugar
-            Quantity: 10
-          - ReagentId: TheeHorsepussy
-            Quantity: 5
+    - type: Solution
+      solution:
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 10
+        - ReagentId: TheeHorsepussy
+          Quantity: 5
     - type: VapeCart
       gasReductionFactor: 0.5
       flavorMultiplicationFactor: 2.25  # even with perfect inputs, it's REALLY hard to proc the main effect
@@ -278,15 +270,13 @@
   name: Paleonicotinoids
   description: Your new old nic fix.
   components:
-    - type: SolutionContainerManager
-      solutions:
-        smokable:
-          maxVol: 15
-          reagents:
-          - ReagentId: Sugar
-            Quantity: 10
-          - ReagentId: Nicotine
-            Quantity: 5
+    - type: Solution
+      solution:
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 10
+        - ReagentId: Nicotine
+          Quantity: 5
 
 - type: entity
   parent: BaseVapeCart
@@ -294,12 +284,10 @@
   name: Cloud 10
   description: this shit is strong bro be careful
   components:
-    - type: SolutionContainerManager
-      solutions:
-        smokable:
-          maxVol: 15
-          reagents:
-          - ReagentId: Sugar
-            Quantity: 10
-          - ReagentId: THC
-            Quantity: 5
+    - type: Solution
+      solution:
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 10
+        - ReagentId: THC
+          Quantity: 5
