@@ -21,6 +21,14 @@ public sealed class FalseAlarmRule : StationEventSystem<FalseAlarmRuleComponent>
 
         base.Started(uid, component, gameRule, args); // imp
 
+        if (component.AnnouncementRule is { } announcementRule)
+        {
+            var announcementId = _announcer.GetAnnouncementId(announcementRule.Id);
+            _announcer.SendAnnouncement(announcementId, Filter.Broadcast(),
+                _announcer.GetEventLocaleString(announcementId), colorOverride: Color.Gold);
+            return;
+        }
+
         var allEv = _event.AllEvents()
             .Where(p => p.Value.StartAnnouncement) // imp where
             .Select(p => p.Key).ToList(); // imp key

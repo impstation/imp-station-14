@@ -10,41 +10,12 @@ namespace Content.Server.QB.Slasher.Events;
 /// <summary>
 /// Injects temporary fake crew-monitor statuses into active monitoring servers as a Slasher pulse effect.
 /// </summary>
-public sealed class SlasherGameRuleMassCasualitySystem : GameRuleSystem<SlasherGameRuleMassCasualityComponent>
+public sealed class SlasherGameRuleMassCasualitySystem : SlasherPulseGameRuleSystem<SlasherGameRuleMassCasualityComponent>
 {
     private readonly List<PhantomInjection> _activeInjections = new();
 
     [Dependency] private readonly CrewMonitoringServerSystem _crewMonitor = default!;
     [Dependency] private readonly SingletonDeviceNetServerSystem _singletonServers = default!;
-
-    /// <summary>
-    /// Maintains active phantom entries by re-sending packets until their expiration time.
-    /// </summary>
-    /// <param name="frameTime">Frame delta in seconds.</param>
-    public override void Update(float frameTime)
-    {
-        base.Update(frameTime);
-
-        var now = Timing.CurTime;
-        for (var i = _activeInjections.Count - 1; i >= 0; i--)
-        {
-            var entry = _activeInjections[i];
-            if (!Exists(entry.ServerUid) || now >= entry.ExpiresAt)
-            {
-                _crewMonitor.RemoveSensorStatusByAddress(entry.ServerUid, entry.Address);
-
-                _activeInjections.RemoveAt(i);
-                continue;
-            }
-
-            if (now < entry.NextSendAt)
-                continue;
-
-            InjectPhantom(entry.ServerUid, entry.Address, entry.Status);
-            entry.NextSendAt = now + TimeSpan.FromSeconds(2);
-            _activeInjections[i] = entry;
-        }
-    }
 
     /// <summary>
     /// Seeds phantom casualties using current server snapshots and weighted status rolls.
@@ -71,7 +42,7 @@ public sealed class SlasherGameRuleMassCasualitySystem : GameRuleSystem<SlasherG
         if (templates.Count == 0)
             return;
 
-        var count = RobustRandom.Next(component.MinEntries, component.MaxEntries + 1);
+        var count = RobustRandom.Next(component.Entries.Min, component.Entries.Max + 1);
         var duration = TimeSpan.FromSeconds(component.DurationSeconds);
 
         for (var i = 0; i < count; i++)
@@ -116,8 +87,61 @@ public sealed class SlasherGameRuleMassCasualitySystem : GameRuleSystem<SlasherG
                     address,
                     fake,
                     Timing.CurTime + duration,
-                    Timing.CurTime + TimeSpan.FromSeconds(2)));
+                    Timing.CurTime + TimeSpan.FromSeconds(2))
+                {
+                    RuleUid = uid,
+                });
             }
+        }
+    }
+
+    /// <summary>Refreshes or expires the fake sensor entries owned by this pulse.</summary>
+    protected override void ActiveTick(EntityUid uid, SlasherGameRuleMassCasualityComponent component, GameRuleComponent gameRule, float frameTime)
+    {
+        base.ActiveTick(uid, component, gameRule, frameTime);
+
+        var now = Timing.CurTime;
+        for (var i = _activeInjections.Count - 1; i >= 0; i--)
+        {
+            var entry = _activeInjections[i];
+            if (entry.RuleUid != uid)
+                continue;
+
+            if (!Exists(entry.ServerUid) || now >= entry.ExpiresAt)
+            {
+                if (Exists(entry.ServerUid))
+                    _crewMonitor.RemoveSensorStatusByAddress(entry.ServerUid, entry.Address);
+
+                _activeInjections.RemoveAt(i);
+                continue;
+            }
+
+            if (now < entry.NextSendAt)
+                continue;
+
+            InjectPhantom(entry.ServerUid, entry.Address, entry.Status);
+            entry.NextSendAt = now + TimeSpan.FromSeconds(2);
+            _activeInjections[i] = entry;
+        }
+    }
+
+    /// <summary>
+    /// Removes all phantom monitor entries when the pulse rule stops.
+    /// </summary>
+    protected override void Ended(EntityUid uid, SlasherGameRuleMassCasualityComponent component, GameRuleComponent gameRule, GameRuleEndedEvent args)
+    {
+        base.Ended(uid, component, gameRule, args);
+
+        for (var i = _activeInjections.Count - 1; i >= 0; i--)
+        {
+            var entry = _activeInjections[i];
+            if (entry.RuleUid != uid)
+                continue;
+
+            if (Exists(entry.ServerUid))
+                _crewMonitor.RemoveSensorStatusByAddress(entry.ServerUid, entry.Address);
+
+            _activeInjections.RemoveAt(i);
         }
     }
 
@@ -223,13 +247,14 @@ public sealed class SlasherGameRuleMassCasualitySystem : GameRuleSystem<SlasherG
         Dead,
     }
 
-    /// <summary>
-    /// Event payload record for struct.
-    /// </summary>
     private record struct PhantomInjection(
         EntityUid ServerUid,
         string Address,
         SuitSensorStatus Status,
         TimeSpan ExpiresAt,
-        TimeSpan NextSendAt);
+        TimeSpan NextSendAt)
+    {
+        // Pulses can overlap, so each rule refreshes and removes only its own entries.
+        public EntityUid RuleUid { get; init; }
+    }
 }

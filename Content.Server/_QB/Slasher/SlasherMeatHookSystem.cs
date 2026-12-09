@@ -284,10 +284,7 @@ public sealed class SlasherMeatHookSystem : EntitySystem
         }
     }
 
-    /// <summary>
-    /// Runs periodic meathook stabilization/healing for currently hooked victims.
-    /// </summary>
-    /// <param name="frameTime">Frame delta time in seconds.</param>
+    /// <summary>Expires harvest lockouts and stabilizes victims who are still hooked.</summary>
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -318,11 +315,7 @@ public sealed class SlasherMeatHookSystem : EntitySystem
         }
     }
 
-    /// <summary>
-    /// Initializes hook visuals and victim runtime healing state when a body is inserted into the hook container.
-    /// </summary>
-    /// <param name="ent">Hook entity and hook component data.</param>
-    /// <param name="args">Container insertion event data.</param>
+    /// <summary>Sets the hook's harvest indicator and starts stabilizing the victim.</summary>
     private void OnVictimHooked(Entity<SlasherMeatHookComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         if (!TryComp<SlasherMeatHookSpikeComponent>(ent, out var spikeComp) || args.Container.ID != spikeComp.ContainerId)
@@ -347,11 +340,7 @@ public sealed class SlasherMeatHookSystem : EntitySystem
         healing.TargetBloodLevel = ent.Comp.TargetBloodLevel;
     }
 
-    /// <summary>
-    /// Clears hook visuals and removes victim runtime healing state when body is removed from hook container.
-    /// </summary>
-    /// <param name="ent">Hook entity and hook component data.</param>
-    /// <param name="args">Container removal event data.</param>
+    /// <summary>Clears the hook indicator and stops stabilizing the released victim.</summary>
     private void OnVictimUnhooked(Entity<SlasherMeatHookComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (!TryComp<SlasherMeatHookSpikeComponent>(ent, out var spikeComp) || args.Container.ID != spikeComp.ContainerId)
@@ -362,6 +351,7 @@ public sealed class SlasherMeatHookSystem : EntitySystem
         RemComp<SlasherMeatHookHealingComponent>(args.Entity);
     }
 
+    /// <summary>Shows the hook's current state and any interaction hints available to the examiner.</summary>
     private void OnExamined(Entity<SlasherMeatHookComponent> ent, ref ExaminedEvent args)
     {
         if (!HasComp<SlasherRoleComponent>(args.Examiner)
@@ -387,6 +377,7 @@ public sealed class SlasherMeatHookSystem : EntitySystem
         BeginHarvestSequence(ent, args.User, spike.BodyContainer.ContainedEntity);
     }
 
+    /// <summary>Adds the harvest verb for eligible Slashers inspecting an occupied hook.</summary>
     private void OnGetVerbs(Entity<SlasherMeatHookComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanInteract || !args.CanAccess || !HasComp<SlasherRoleComponent>(args.User))
@@ -416,6 +407,7 @@ public sealed class SlasherMeatHookSystem : EntitySystem
         });
     }
 
+    /// <summary>Checks the victim's harvest eligibility before starting the do-after.</summary>
     private void BeginHarvestSequence(Entity<SlasherMeatHookComponent> ent, EntityUid user, EntityUid? victim)
     {
         if (!victim.HasValue)
@@ -532,6 +524,7 @@ public sealed class SlasherMeatHookSystem : EntitySystem
         args.PushMarkup(Loc.GetString("slasher-meathook-harvested-examine"));
     }
 
+    /// <summary>Returns a placement charge when the hook could not be placed.</summary>
     private void RefundPlacementCharge(EntityUid actionEntity)
     {
         if (!TryComp<LimitedChargesComponent>(actionEntity, out var charges))
@@ -650,6 +643,7 @@ public sealed class SlasherMeatHookSystem : EntitySystem
         return new SlasherMeatHookComponent();
     }
 
+    /// <summary>Checks whether the proposed placement violates the spacing between hooks.</summary>
     private bool IsTooCloseToExistingHook(EntityCoordinates spawnCoords, float minimumHookDistance)
     {
         var hookQuery = EntityQueryEnumerator<SlasherMeatHookComponent, TransformComponent>();

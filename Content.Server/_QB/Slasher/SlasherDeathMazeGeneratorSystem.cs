@@ -129,8 +129,6 @@ public sealed class SlasherDeathMazeGeneratorSystem : EntitySystem
     /// Samples hallway tiles for spawn fallback selection, intersecting with reachable tiles if cached.
     /// Falls back to radial line casting if no cache is available.
     /// </summary>
-    /// <param name="gridUid">The death-maze grid entity.</param>
-    /// <param name="gridComp">The death-maze grid component.</param>
     /// <param name="reachableTiles">Set of tiles reachable from the maze center.</param>
     /// <param name="centerTile">The maze center tile coordinate.</param>
     /// <param name="config">The active Slasher death-maze configuration component for sampling configuration.</param>
@@ -163,9 +161,6 @@ public sealed class SlasherDeathMazeGeneratorSystem : EntitySystem
     /// Returns whether a tile can be used as a valid death-maze path or spawn tile.
     /// Checks for empty tiles, space, and collision blocking.
     /// </summary>
-    /// <param name="gridUid">The death-maze grid entity.</param>
-    /// <param name="gridComp">The death-maze grid component.</param>
-    /// <param name="tile">The tile coordinate to validate.</param>
     /// <returns>True if the tile is walkable and usable for spawns or paths.</returns>
     public bool IsValidTile(EntityUid gridUid, MapGridComponent gridComp, Vector2i tile)
     {
@@ -184,8 +179,6 @@ public sealed class SlasherDeathMazeGeneratorSystem : EntitySystem
     /// Removes all non-protected entities and clears all tiles on the given grid,
     /// returning it to a blank canvas for regeneration.
     /// </summary>
-    /// <param name="gridUid">The grid entity to normalize.</param>
-    /// <param name="gridComp">The grid component.</param>
     public void NormalizeCanvas(EntityUid gridUid, MapGridComponent gridComp)
     {
         var entQuery = EntityQueryEnumerator<TransformComponent>();
@@ -218,7 +211,6 @@ public sealed class SlasherDeathMazeGeneratorSystem : EntitySystem
     /// Returns true if the entity is a protected death-maze marker that should
     /// survive canvas normalization or hallway carving.
     /// </summary>
-    /// <param name="uid">The entity to test.</param>
     /// <returns>True if the entity is a protected death-maze marker.</returns>
     public bool IsProtectedEntity(EntityUid uid)
     {
@@ -231,7 +223,6 @@ public sealed class SlasherDeathMazeGeneratorSystem : EntitySystem
     /// Configures gravity and atmosphere for a new death-maze map.
     /// Sets inherent gravity and establishes breathable air mixture.
     /// </summary>
-    /// <param name="mapUid">The map entity to configure.</param>
     private void ConfigureMapEnvironment(EntityUid mapUid, SlasherDeathMazeConfigComponent config)
     {
 
@@ -255,8 +246,6 @@ public sealed class SlasherDeathMazeGeneratorSystem : EntitySystem
     /// Seeds a new grid canvas with empty tiles for procedural maze carving.
     /// Initializes atmosphere for the grid.
     /// </summary>
-    /// <param name="gridUid">The grid entity to seed.</param>
-    /// <param name="gridComp">The grid component.</param>
     private void CreateCanvas(EntityUid gridUid, MapGridComponent gridComp, SlasherDeathMazeConfigComponent config)
     {
         var tiles = new List<(Vector2i, Tile)>((config.CanvasHalfSize * 2 + 1) * (config.CanvasHalfSize * 2 + 1));
@@ -280,8 +269,6 @@ public sealed class SlasherDeathMazeGeneratorSystem : EntitySystem
     /// <summary>
     /// Applies floor tiles to carved spaces and spawns wall entities around the perimeter.
     /// </summary>
-    /// <param name="gridUid">The death-maze grid entity.</param>
-    /// <param name="gridComp">The death-maze grid component.</param>
     /// <param name="carved">Set of tiles that were carved (hallways and rooms).</param>
     /// <param name="hallwayTiles">Subset of carved tiles that are hallway-only (not rooms).</param>
     /// <param name="roomFloorDef">Tile definition to use for room floors.</param>
@@ -309,10 +296,7 @@ public sealed class SlasherDeathMazeGeneratorSystem : EntitySystem
     /// <summary>
     /// Spawns wall entities around the perimeter of carved space.
     /// </summary>
-    /// <param name="gridUid">The death-maze grid entity.</param>
-    /// <param name="gridComp">The death-maze grid component.</param>
     /// <param name="carved">Set of tiles that were carved (floor space).</param>
-    /// <param name="floorDef">Floor tile definition (used for reference).</param>
     private void ApplyWallRules(
         EntityUid gridUid,
         MapGridComponent gridComp,
@@ -356,10 +340,7 @@ public sealed class SlasherDeathMazeGeneratorSystem : EntitySystem
     /// Places or maintains a wall entity at the given tile coordinate.
     /// Skips placement if a tile already exists or a protected entity occupies the space.
     /// </summary>
-    /// <param name="gridUid">The death-maze grid entity.</param>
-    /// <param name="gridComp">The death-maze grid component.</param>
     /// <param name="tile">The tile coordinate to place the wall at.</param>
-    /// <param name="floorDef">Floor tile definition (used for reference).</param>
     private void EnsureWallAtTile(EntityUid gridUid, MapGridComponent gridComp, Vector2i tile, ContentTileDefinition floorDef)
     {
 
@@ -381,9 +362,6 @@ public sealed class SlasherDeathMazeGeneratorSystem : EntitySystem
     /// <summary>
     /// Tests whether a tile contains any protected death-maze marker entities.
     /// </summary>
-    /// <param name="gridUid">The grid entity.</param>
-    /// <param name="gridComp">The grid component.</param>
-    /// <param name="tile">The tile to check.</param>
     /// <returns>True if the tile contains a protected entity.</returns>
     private bool ContainsProtectedAnchoredEntity(EntityUid gridUid, MapGridComponent gridComp, Vector2i tile)
     {
@@ -400,10 +378,6 @@ public sealed class SlasherDeathMazeGeneratorSystem : EntitySystem
     /// <summary>
     /// Carves a single hallway tile, removing non-protected entities and updating the floor.
     /// </summary>
-    /// <param name="gridUid">The death-maze grid entity.</param>
-    /// <param name="gridComp">The death-maze grid component.</param>
-    /// <param name="tile">The tile to carve.</param>
-    /// <param name="floorDef">Floor tile definition to apply.</param>
     private void CarveHallTile(EntityUid gridUid, MapGridComponent gridComp, Vector2i tile, ContentTileDefinition floorDef)
     {
         var anchored = _map.GetAnchoredEntities(gridUid, gridComp, tile);
@@ -426,9 +400,6 @@ public sealed class SlasherDeathMazeGeneratorSystem : EntitySystem
     /// <summary>
     /// Ensures the maze origin tile (0,0) is accessible and carved as a hallway.
     /// </summary>
-    /// <param name="gridUid">The death-maze grid entity.</param>
-    /// <param name="gridComp">The death-maze grid component.</param>
-    /// <param name="floorDef">Floor tile definition to apply.</param>
     private void EnsureAccessibleOrigin(EntityUid gridUid, MapGridComponent gridComp, ContentTileDefinition floorDef)
     {
         CarveHallTile(gridUid, gridComp, new Vector2i(0, 0), floorDef);
@@ -552,8 +523,6 @@ public sealed class SlasherDeathMazeGeneratorSystem : EntitySystem
     /// <summary>
     /// Spawns room fill markers at the center of maximum-sized rooms for entity distribution.
     /// </summary>
-    /// <param name="gridUid">The death-maze grid entity.</param>
-    /// <param name="gridComp">The death-maze grid component.</param>
     /// <param name="rooms">List of rooms to process for marker spawning.</param>
     private void SpawnRoomFillMarkers(EntityUid gridUid, MapGridComponent gridComp, List<MazeRoomFootprint> rooms, SlasherDeathMazeConfigComponent config)
     {
@@ -572,8 +541,6 @@ public sealed class SlasherDeathMazeGeneratorSystem : EntitySystem
     /// Builds sampled hallway tiles via radial line casting from the maze center.
     /// Used for fallback spawn placement when no explicit spawn markers exist.
     /// </summary>
-    /// <param name="gridUid">The death-maze grid entity.</param>
-    /// <param name="gridComp">The death-maze grid component.</param>
     /// <param name="reachableTiles">Set of tiles reachable from the maze center.</param>
     /// <param name="centerTile">The maze center tile coordinate.</param>
     /// <param name="config">The active Slasher death-maze configuration component for sampling configuration.</param>
@@ -618,8 +585,6 @@ public sealed class SlasherDeathMazeGeneratorSystem : EntitySystem
     /// Tests whether a hallway tile has blocking boundaries or walls on both perpendicular sides.
     /// Used to identify open hallway corridors suitable for spawning.
     /// </summary>
-    /// <param name="gridUid">The death-maze grid entity.</param>
-    /// <param name="gridComp">The death-maze grid component.</param>
     /// <param name="tile">The tile to test.</param>
     /// <param name="direction">The direction of the hallway (to determine perpendicular sides).</param>
     /// <returns>True if both sides have blocking boundaries or empty space.</returns>
@@ -635,8 +600,6 @@ public sealed class SlasherDeathMazeGeneratorSystem : EntitySystem
     /// <summary>
     /// Tests whether a tile is blocked by a boundary or is empty/space (impassable).
     /// </summary>
-    /// <param name="gridUid">The death-maze grid entity.</param>
-    /// <param name="gridComp">The death-maze grid component.</param>
     /// <param name="tile">The tile to test.</param>
     /// <returns>True if the tile is blocking or out of bounds.</returns>
     private bool IsBlockingBoundaryOrWallTile(EntityUid gridUid, MapGridComponent gridComp, Vector2i tile)

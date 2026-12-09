@@ -12,6 +12,7 @@
     - SpaceTrafficControlEventScheduler
     - SpaceTrafficControlPossibleHostileEventScheduler # imp, SpaceTrafficControlFriendlyEventScheduler to SpaceTrafficControlPossibleHostileEventScheduler
     - BasicRoundstartVariation
+
 - type: gamePreset
   id: KesslerSyndrome
   alias:
@@ -27,6 +28,7 @@
     - RampingStationEventScheduler
     - SpaceTrafficControlEventScheduler
     - BasicRoundstartVariation
+
 - type: gamePreset
   id: AllAtOnce
   alias:

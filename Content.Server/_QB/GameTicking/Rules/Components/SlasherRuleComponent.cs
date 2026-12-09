@@ -13,7 +13,7 @@ public sealed partial class SlasherRuleComponent : Component
     /// <summary>
     /// Shuttle map used to spawn each slasher's private spawn area.
     /// </summary>
-    [DataField("spawnShuttlePath", customTypeSerializer: typeof(ResPathSerializer)), ViewVariables(VVAccess.ReadWrite)]
+    [DataField]
     public ResPath SpawnShuttlePath = new("/Maps/_QB/Nonstations/slasher.yml");
 
     /// <summary>

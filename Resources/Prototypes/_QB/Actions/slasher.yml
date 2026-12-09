@@ -155,22 +155,7 @@
     healAmount: 50
     ambientDarkThreshold: 0.5
 
-# - type: entity
-#   parent: BaseAction
-#   id: ActionSlasherLocateEffigy
-#   components:
-#   - type: Action
-#     itemIconStyle: BigAction
-#     raiseOnAction: true
-#     icon:
-#       sprite: Structures/Specific/Anomalies/shadow_anom.rsi
-#       state: anom
-#     iconOn:
-#       sprite: Structures/Specific/Anomalies/shadow_anom.rsi
-#       state: pulse
-#   - type: InstantAction
-#     event: !type:SlasherLocateEffigyEvent
-#   - type: SlasherLocateEffigyAction
+
 
 - type: entity
   parent: BaseAction

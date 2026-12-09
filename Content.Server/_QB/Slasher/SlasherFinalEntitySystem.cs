@@ -28,6 +28,7 @@ public sealed class SlasherFinalEntitySystem : EntitySystem
         SubscribeLocalEvent<SlasherFinalEntityComponent, StartCollideEvent>(OnStartCollide);
     }
 
+    /// <summary>Applies the boss's movement settings when it enters the map.</summary>
     private void OnMapInit(Entity<SlasherFinalEntityComponent> ent, ref MapInitEvent args)
     {
         var targeter = EnsureComp<SlasherFinalChaseTargetComponent>(ent);

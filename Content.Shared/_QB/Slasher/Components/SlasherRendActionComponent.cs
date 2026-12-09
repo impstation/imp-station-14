@@ -1,5 +1,7 @@
 using Content.Shared.Damage;
+using Content.Shared.Tag;
 using Robust.Shared.Audio;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.QB.Slasher.Components;
 
@@ -50,11 +52,11 @@ public sealed partial class SlasherRendActionComponent : Component
     /// Tag identifying wall-like structures that can be rend targeted.
     /// </summary>
     [DataField]
-    public string WallTag = "Wall";
+    public ProtoId<TagPrototype> WallTag = "Wall";
 
     /// <summary>
     /// Tag identifying window-like structures that can be rend targeted.
     /// </summary>
     [DataField]
-    public string WindowTag = "Window";
+    public ProtoId<TagPrototype> WindowTag = "Window";
 }

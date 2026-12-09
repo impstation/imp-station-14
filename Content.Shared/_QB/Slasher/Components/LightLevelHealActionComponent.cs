@@ -1,3 +1,6 @@
+using Robust.Shared.Prototypes;
+using Content.Shared.Damage.Prototypes;
+
 namespace Content.Shared.QB.Slasher.Components;
 
 /// <summary>
@@ -6,6 +9,19 @@ namespace Content.Shared.QB.Slasher.Components;
 [RegisterComponent]
 public sealed partial class LightLevelHealActionComponent : Component
 {
+    /// <summary>
+    /// Damage groups healed by this action.
+    /// </summary>
+    [DataField]
+    public List<ProtoId<DamageGroupPrototype>> HealedDamageGroups = new()
+    {
+        "Brute",
+        "Burn",
+        "Toxin",
+        "Airloss",
+        "Radiation",
+    };
+
     /// <summary>
     /// Total healing applied when the action succeeds.
     /// </summary>

@@ -6,20 +6,14 @@ using Content.Shared.GameTicking.Components;
 namespace Content.Server.QB.Slasher.Events;
 
 /// <summary>
-/// Sends creepy fax printouts to command and randomized additional station fax machines.
+/// Sends a fax printout to command and a randomized subset of additional station fax machines.
 /// </summary>
-public sealed class SlasherGameRuleSpookyFaxSystem : SlasherPulseGameRuleSystem<SlasherGameRuleSpookyFaxComponent>
+public sealed class FaxSendRule : SlasherPulseGameRuleSystem<FaxSendRuleComponent>
 {
     [Dependency] private readonly FaxSystem _fax = default!;
 
-    /// <summary>
-    /// Selects target fax machines on the pulse station and delivers one randomized spooky printout.
-    /// </summary>
-    /// <param name="uid">Rule entity UID.</param>
-    /// <param name="component">Rule configuration component.</param>
-    /// <param name="gameRule">Base game-rule component.</param>
-    /// <param name="args">Rule start event data.</param>
-    protected override void Started(EntityUid uid, SlasherGameRuleSpookyFaxComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    /// <inheritdoc/>
+    protected override void Started(EntityUid uid, FaxSendRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
         base.Started(uid, component, gameRule, args);
 
@@ -42,6 +36,7 @@ public sealed class SlasherGameRuleSpookyFaxSystem : SlasherPulseGameRuleSystem<
         SendPrintouts(selected, printout);
     }
 
+    /// <summary>Collects fax machines on the station selected for this pulse.</summary>
     private List<EntityUid> GetStationFaxes(EntityUid? chosenStation)
     {
         var stationFaxes = new List<EntityUid>();
@@ -57,7 +52,8 @@ public sealed class SlasherGameRuleSpookyFaxSystem : SlasherPulseGameRuleSystem<
         return stationFaxes;
     }
 
-    private HashSet<EntityUid> SelectTargetFaxes(List<EntityUid> stationFaxes, SlasherGameRuleSpookyFaxComponent component)
+    /// <summary>Includes command faxes and samples additional recipients from the same station.</summary>
+    private HashSet<EntityUid> SelectTargetFaxes(List<EntityUid> stationFaxes, FaxSendRuleComponent component)
     {
         var selected = new HashSet<EntityUid>();
         foreach (var faxUid in stationFaxes)
@@ -88,6 +84,7 @@ public sealed class SlasherGameRuleSpookyFaxSystem : SlasherPulseGameRuleSystem<
         return selected;
     }
 
+    /// <summary>Sends the same printout to each selected fax machine.</summary>
     private void SendPrintouts(HashSet<EntityUid> selected, FaxPrintout printout)
     {
         foreach (var faxUid in selected)

@@ -3,10 +3,10 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.QB.Slasher.Events;
 
 /// <summary>
-/// Configuration for the spooky fax effigy pulse rule.
+/// Configuration for a randomized fax send rule.
 /// </summary>
-[RegisterComponent, Access(typeof(SlasherGameRuleSpookyFaxSystem))]
-public sealed partial class SlasherGameRuleSpookyFaxComponent : Component
+[RegisterComponent, Access(typeof(FaxSendRule))]
+public sealed partial class FaxSendRuleComponent : Component
 {
     /// <summary>Minimum number of random non-captain faxes to target.</summary>
     [DataField]
@@ -20,7 +20,7 @@ public sealed partial class SlasherGameRuleSpookyFaxComponent : Component
     [DataField]
     public string PrintoutTitle = "priority transmission";
 
-    /// <summary>Locale keys for spooky fax body messages. One key is chosen per pulse and reused for every selected fax.</summary>
+    /// <summary>Locale keys for fax body messages. One key is chosen per pulse and reused for every selected fax.</summary>
     [DataField]
     public List<string> MessageLocaleKeys = new()
     {

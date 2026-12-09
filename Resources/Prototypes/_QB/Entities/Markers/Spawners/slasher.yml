@@ -72,22 +72,17 @@
       tags:
       - Maints
 
-# Deterministic anomaly spawners used by SlasherAnomalyBurstPulse.
+# Weighted anomaly spawner used by AnomalySpawnPulse.
+
 - type: entity
-  id: SlasherAnomalySpawnerFlesh
+  id: SlasherRandomAnomalySpawner
   parent: MarkerBase
   components:
   - type: RandomSpawner
     chance: 1
     prototypes:
     - AnomalyFlesh
-
-- type: entity
-  id: SlasherAnomalySpawnerShadow
-  parent: MarkerBase
-  components:
-  - type: RandomSpawner
-    chance: 1
-    prototypes:
+    - AnomalyFlesh
     - AnomalyShadow
+    offset: 0.15
 

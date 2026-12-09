@@ -52,7 +52,7 @@
     changeVectorMinInterval: 9999
     changeVectorMaxInterval: 9999
     chasingComponent:
-    - type: HumanoidAppearance
+    - type: Body
   - type: SlasherFinalChaseTarget
     maxSearchRange: 25
     targetPulsePeriod: 0.5

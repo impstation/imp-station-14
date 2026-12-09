@@ -1,109 +1,104 @@
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking.Rules;
-using Content.Shared.QB.Slasher.Components;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Gibbing;
 using Content.Shared.Maps;
+using Content.Shared.Mind;
 using Content.Shared.Physics;
-using Robust.Server.Player;
+using Content.Shared.QB.Slasher.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
-using Robust.Shared.Timing;
 
 namespace Content.Server.QB.Slasher.Events;
 
-/// <summary>
-/// Spawns a random "Urist" near a random non-slasher player and gibs it after a short delay.
-/// </summary>
-public sealed class SlasherGameRuleUristGibSystem : GameRuleSystem<SlasherGameRuleUristGibComponent>
+public sealed class SlasherGameRuleUristGibSystem : SlasherPulseGameRuleSystem<SlasherGameRuleUristGibComponent>
 {
     [Dependency] private readonly GibbingSystem _gibbing = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly IMapManager _mapManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] private readonly SharedMindSystem _mind = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 
-    /// <summary>
-    /// Picks a target player, spawns a random configured Urist prototype nearby, and schedules its gib.
-    /// </summary>
-    /// <param name="uid">Rule entity UID.</param>
-    /// <param name="component">Rule configuration component.</param>
-    /// <param name="gameRule">Base game-rule component.</param>
-    /// <param name="args">Rule start event data.</param>
+    /// <summary>Spawns a screaming decoy near living crew and schedules its gib.</summary>
     protected override void Started(EntityUid uid, SlasherGameRuleUristGibComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
         base.Started(uid, component, gameRule, args);
 
-        if (component.UristPrototypes.Count == 0)
+        if (component.UristPrototypes.Count == 0 || !TryGetPulseStation(out var station))
             return;
 
         var candidates = new List<EntityUid>();
-        foreach (var session in _playerManager.Sessions)
+        foreach (var mind in _mind.GetAliveHumans())
         {
-            if (session.AttachedEntity is { } ent)
-            {
-                if (HasComp<SlasherRoleComponent>(ent))
-                    continue;
+            if (mind.Comp.OwnedEntity is not { } crew || TerminatingOrDeleted(crew) ||
+                HasComp<SlasherRoleComponent>(crew) || !IsOnPulseStation(crew, station))
+                continue;
 
-                candidates.Add(ent);
-            }
+            candidates.Add(crew);
         }
 
         if (candidates.Count == 0)
             return;
 
         var target = candidates[RobustRandom.Next(candidates.Count)];
-        var spawnCoords = ResolveSpawnNearTarget(target, component.SpawnRange);
+        var spawnCoords = ResolveSpawnNearTarget(target, Math.Max(0, component.SpawnRange));
         var uristProto = component.UristPrototypes[RobustRandom.Next(component.UristPrototypes.Count)];
-
         var urist = Spawn(uristProto, spawnCoords);
         _chat.TryEmoteWithChat(urist, "Scream");
 
-        Timer.Spawn(component.GibDelay, () =>
-        {
-            if (Deleted(urist))
-                return;
-
-            _gibbing.Gib(urist);
-        });
+        component.SpawnedUrist = urist;
+        component.GibAt = Timing.CurTime + component.GibDelay;
     }
 
-    /// <summary>
-    /// Finds a valid nearby tile around the target, falling back to target coordinates if none are suitable.
-    /// </summary>
-    /// <param name="target">Target entity UID.</param>
-    /// <param name="range">Tile search radius.</param>
-    /// <returns>Spawn coordinates near the target.</returns>
+    /// <summary>Gibs the decoy once the scream has had time to play, then ends the rule.</summary>
+    protected override void ActiveTick(EntityUid uid, SlasherGameRuleUristGibComponent component, GameRuleComponent gameRule, float frameTime)
+    {
+        if (component.SpawnedUrist is { } urist && !TerminatingOrDeleted(urist))
+        {
+            if (Timing.CurTime < component.GibAt)
+                return;
+
+            component.SpawnedUrist = null;
+            _gibbing.Gib(urist);
+        }
+
+        GameTicker.EndGameRule(uid, gameRule);
+    }
+
+    /// <summary>Removes a decoy left behind if the rule ends early.</summary>
+    protected override void Ended(EntityUid uid, SlasherGameRuleUristGibComponent component, GameRuleComponent gameRule, GameRuleEndedEvent args)
+    {
+        base.Ended(uid, component, gameRule, args);
+
+        if (component.SpawnedUrist is { } urist && !TerminatingOrDeleted(urist))
+            QueueDel(urist);
+
+        component.SpawnedUrist = null;
+    }
+
+    /// <summary>Picks a clear tile near the target, falling back to the target's coordinates.</summary>
     private EntityCoordinates ResolveSpawnNearTarget(EntityUid target, int range)
     {
         var targetMap = _transform.GetMapCoordinates(target);
         if (!_mapManager.TryFindGridAt(targetMap, out var gridUid, out var gridComp))
             return Transform(target).Coordinates;
 
-        var baseTile = _map.WorldToTile(gridUid, gridComp, targetMap.Position);
-        var attempts = Math.Max(8, range * 8);
-
-        for (var i = 0; i < attempts; i++)
+        var candidates = new List<TileRef>();
+        var area = new Circle(targetMap.Position, range);
+        foreach (var tile in _map.GetTilesIntersecting(gridUid, gridComp, area))
         {
-            var offsetX = RobustRandom.Next(-range, range + 1);
-            var offsetY = RobustRandom.Next(-range, range + 1);
-            var tile = new Vector2i(baseTile.X + offsetX, baseTile.Y + offsetY);
-
-            if (!_map.TryGetTileRef(gridUid, gridComp, tile, out var tileRef)
-                || tileRef.Tile.IsEmpty
-                || _turf.IsSpace(tileRef)
-                || _turf.IsTileBlocked(tileRef, CollisionGroup.Impassable))
-            {
-                continue;
-            }
-
-            return _map.GridTileToLocal(gridUid, gridComp, tile).SnapToGrid();
+            if (!_turf.IsSpace(tile) && !_turf.IsTileBlocked(tile, CollisionGroup.Impassable))
+                candidates.Add(tile);
         }
 
-        return Transform(target).Coordinates;
+        if (candidates.Count == 0)
+            return Transform(target).Coordinates;
+
+        var chosen = candidates[RobustRandom.Next(candidates.Count)];
+        return _map.GridTileToLocal(gridUid, gridComp, chosen.GridIndices).SnapToGrid();
     }
 }

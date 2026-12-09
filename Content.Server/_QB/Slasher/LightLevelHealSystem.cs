@@ -20,17 +20,6 @@ public sealed class LightLevelHealSystem : EntitySystem
 {
     private const string DarkHealFailLoc = "slasher-dark-heal-fail";
     private const string DarkHealNoDamageLoc = "slasher-dark-heal-no-damage";
-    /// <summary>
-    /// Damage groups affected by dark heal.
-    /// </summary>
-    private static readonly ProtoId<DamageGroupPrototype>[] HealedDamageGroups =
-    {
-        "Brute",
-        "Burn",
-        "Toxin",
-        "Airloss",
-    };
-
     [Dependency] private readonly LuminanceAtCoordinateSystem _luminance = default!;
     [Dependency] private readonly BloodstreamSystem _bloodstream = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
@@ -76,9 +65,9 @@ public sealed class LightLevelHealSystem : EntitySystem
         }
 
         var remaining = FixedPoint2.New(ent.Comp.HealAmount);
-        var remainingGroups = HealedDamageGroups.Length;
+        var remainingGroups = ent.Comp.HealedDamageGroups.Count;
 
-        foreach (var group in HealedDamageGroups)
+        foreach (var group in ent.Comp.HealedDamageGroups)
         {
             if (remaining <= FixedPoint2.Zero)
                 break;

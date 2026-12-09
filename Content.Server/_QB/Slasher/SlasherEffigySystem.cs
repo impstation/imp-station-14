@@ -52,8 +52,6 @@ namespace Content.Server.QB.Slasher;
 /// </summary>
 public sealed class SlasherEffigySystem : EntitySystem
 {
-    private readonly ISawmill _sawmill = Logger.GetSawmill("slasher.effigy");
-
     /// <summary>
     /// Enumeration values for PlacementFailureReason.
     /// </summary>
@@ -67,12 +65,7 @@ public sealed class SlasherEffigySystem : EntitySystem
         Blocked,
     }
 
-    // Matches Funky Station Cosmic Cult pattern: hidden entity uses only the role-specific flag bit.
-    // PVS check is (viewerMask & entityMetaMask) == entityMetaMask, where entityMetaMask = 1 | Layer.
-    // A Slasher viewer (mask = Normal|Slasher = 17) can see an entity with MetaMask 17 (layer 16).
-    /// <summary>
-    /// Visibility layer used while the effigy is hidden from non-Slashers.
-    /// </summary>
+    // The hidden effigy requires the Slasher visibility bit in addition to normal PVS visibility.
     private static readonly ushort HiddenEffigyVisibilityLayer = SlasherEffigyComponent.LayerMask;
 
     /// <summary>
@@ -152,7 +145,6 @@ public sealed class SlasherEffigySystem : EntitySystem
 
         var now = _timing.CurTime;
 
-        // Hide any revealed effigy whose vulnerability timer has elapsed.
         var query = EntityQueryEnumerator<SlasherEffigyComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
@@ -424,14 +416,12 @@ public sealed class SlasherEffigySystem : EntitySystem
         SetEffigyHiddenLayer(effigy);
         _appearance.SetData(effigy, SlasherEffigyVisuals.Status, SlasherEffigyStatus.Hidden);
 
-        // Mirror placement into the active slasher rule and update crew-side tracking tools.
         rule.Comp.ActiveEffigy = effigy;
         rule.Comp.EffigyPlacedEver = true;
         rule.Comp.EffigyDestroyed = false;
         rule.Comp.FragmentInsertions = 0;
-        _sawmill.Info($"Slasher {ToPrettyString(ent.Owner)} placed effigy {ToPrettyString(effigy)} at {spawnCoords}.");
+        Log.Info($"Slasher {ToPrettyString(ent.Owner)} placed effigy {ToPrettyString(effigy)} at {spawnCoords}.");
         UpdateEffigyPinpointers(effigy);
-        UpdateLocateEffigyAvailability(effigy);
         ConsumePlaceEffigyAction(ent, actionEntity);
         EnsureMeathookActionGranted(ent);
     }
@@ -589,7 +579,7 @@ public sealed class SlasherEffigySystem : EntitySystem
             || !Exists(activeEffigy))
             return;
 
-        // The reveal window begins as soon as the insertion attempt starts, not on completion.
+        // Reveal during the do-after so crew can interrupt the feed.
         var doAfterArgs = new DoAfterArgs(EntityManager,
             args.User,
             ent.Comp.InsertDoAfterDuration,
@@ -690,7 +680,6 @@ public sealed class SlasherEffigySystem : EntitySystem
         if (healPerFragment <= 0f || healGroups.Length == 0 || !TryComp<DamageableComponent>(user, out var damageable))
             return;
 
-        // Split the configured healing evenly across the configured damage groups.
         var healTotal = FixedPoint2.New(healPerFragment);
         var healPerGroup = healTotal / healGroups.Length;
         foreach (var group in healGroups)
@@ -756,7 +745,6 @@ public sealed class SlasherEffigySystem : EntitySystem
         if (!ent.Revealed || args.DamageDelta is null)
             return;
 
-        // Get previously stored damage or initialize to 0
         if (!_effigyLastDamage.TryGetValue(uid, out var lastDamage))
             lastDamage = FixedPoint2.Zero;
 
@@ -794,9 +782,7 @@ public sealed class SlasherEffigySystem : EntitySystem
         rule.Comp.EffigyDestroyed = true;
         rule.Comp.ActiveEffigy = null;
         UpdateEffigyPinpointers(null);
-        UpdateLocateEffigyAvailability(null);
 
-        // Tell each Slasher their effigy was destroyed.
         var slashers = EntityQueryEnumerator<SlasherRoleComponent>();
         while (slashers.MoveNext(out var uid, out _))
             _popup.PopupEntity(Loc.GetString("slasher-effigy-destroyed"), uid, uid, PopupType.LargeCaution);
@@ -808,7 +794,7 @@ public sealed class SlasherEffigySystem : EntitySystem
         _popup.PopupEntity(Loc.GetString("slasher-effigy-destroyed-others"), ent,
             stationFilter, true, PopupType.LargeCaution);
 
-        _sawmill.Info($"Slasher effigy was destroyed: {ToPrettyString(ent.Owner)}");
+        Log.Info($"Slasher effigy was destroyed: {ToPrettyString(ent.Owner)}");
 
         slashers = EntityQueryEnumerator<SlasherRoleComponent>();
         while (slashers.MoveNext(out var uid, out _))
@@ -878,7 +864,6 @@ public sealed class SlasherEffigySystem : EntitySystem
 
         ApplyEffigyState(ent, announceReveal: false);
 
-        // Pulses are rolled on successful insertion completion, not on hide.
     }
 
     /// <summary>
@@ -1026,7 +1011,6 @@ public sealed class SlasherEffigySystem : EntitySystem
         rule.Comp.EffigyPlacedEver = false;
         rule.Comp.FinalPhaseTriggered = false;
         UpdateEffigyPinpointers(null);
-        UpdateLocateEffigyAvailability(null);
 
         // Remove failure state from all Slashers so they can place a new effigy.
         var slashers = EntityQueryEnumerator<SlasherRoleComponent>();
@@ -1060,19 +1044,6 @@ public sealed class SlasherEffigySystem : EntitySystem
             && actionEntity is { } addedAction)
         {
             role.ActionEntities.Add(addedAction);
-        }
-    }
-
-    /// <summary>
-    /// Notifies every Slasher whether an effigy locator should currently be available.
-    /// </summary>
-    private void UpdateLocateEffigyAvailability(EntityUid? effigy)
-    {
-        var slashers = EntityQueryEnumerator<SlasherRoleComponent>();
-        while (slashers.MoveNext(out var uid, out _))
-        {
-            var ev = new SlasherEffigyLocatorChangedEvent(effigy);
-            RaiseLocalEvent(uid, ref ev);
         }
     }
 

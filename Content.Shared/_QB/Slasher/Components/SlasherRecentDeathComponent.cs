@@ -8,18 +8,18 @@ namespace Content.Shared.QB.Slasher.Components;
 /// Tracks when a humanoid most recently entered dead state for Slasher hook target gating.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
-[AutoGenerateComponentState]
+[AutoGenerateComponentState, AutoGenerateComponentPause(Dirty = true)]
 public sealed partial class SlasherRecentDeathComponent : Component
 {
     /// <summary>
     /// Timestamp of the most recent transition into dead state.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField, AutoPausedField]
     public TimeSpan? TimeOfDeath;
 
     /// <summary>
     /// Maximum age of a corpse that is still valid for meathook insertion.
     /// </summary>
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField]
+    [DataField, AutoNetworkedField]
     public TimeSpan RecentDeathWindow = TimeSpan.FromMinutes(3);
 }

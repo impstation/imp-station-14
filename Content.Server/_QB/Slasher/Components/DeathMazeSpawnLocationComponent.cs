@@ -10,6 +10,6 @@ public sealed partial class DeathMazeSpawnLocationComponent : Component
     /// Marks this marker as the maze center reference point (0,0).
     /// Center markers are excluded from crew spawn selection.
     /// </summary>
-    [DataField("isCenter")]
+    [DataField]
     public bool IsCenter;
 }

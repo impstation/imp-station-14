@@ -6,6 +6,7 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.Eye;
 using Content.Shared.QB.Slasher.Prototypes;
 using Robust.Shared.Audio;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.QB.Slasher.Components;
 
@@ -13,7 +14,7 @@ namespace Content.Shared.QB.Slasher.Components;
 /// Effigy shared state.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
-[AutoGenerateComponentState]
+[AutoGenerateComponentState, AutoGenerateComponentPause]
 public sealed partial class SlasherEffigyComponent : Component
 {
     /// <summary>
@@ -22,9 +23,11 @@ public sealed partial class SlasherEffigyComponent : Component
     /// </summary>
     public const int LayerMask  = (int)VisibilityFlags.Slasher;
 
+    /// <summary>Whether the effigy is currently visible to crew.</summary>
     [DataField, AutoNetworkedField]
     public bool Revealed;
 
+    /// <summary>Number of successful fragment insertions shown in the effigy's ritual progress.</summary>
     [DataField, AutoNetworkedField]
     public int Insertions;
 
@@ -115,23 +118,25 @@ public sealed partial class SlasherEffigyComponent : Component
     [DataField]
     public bool BreakOnHandInteract = true;
 
-    /// <summary>Server-only re-hide time. Not networked.</summary>
+    /// <summary>Server deadline for hiding the effigy again, or null when no reveal is timed.</summary>
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan? VulnerableUntil;
 
     /// <summary>
     /// Server-only: when true, the effigy is permanently revealed and should never auto-hide.
     /// Used once the ritual reaches the final two-fragments phase.
     /// </summary>
+    [DataField]
     public bool PermanentlyRevealed;
 
     // --- Pulse effect configuration ---
 
-    /// <summary>Chance (0–1) that a stationwide pulse effect fires when the effigy re-hides.</summary>
+    /// <summary>Chance (0–1) to roll a stationwide pulse after a successful feed.</summary>
     [DataField]
     public float PulseChance = 1f;
 
     /// <summary>
-    /// Progress fraction required before hide pulses upgrade from one pulse to two.
+    /// Ritual progress at which a successful feed can trigger two pulses.
     /// </summary>
     [DataField]
     public float DoublePulseProgressThreshold = 0.5f;

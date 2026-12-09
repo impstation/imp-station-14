@@ -62,6 +62,7 @@ public sealed partial class SlasherPlaceMeathookDoAfterEvent : DoAfterEvent
 	[DataField]
 	public bool RemoveActionOnSuccess;
 
+	/// <summary>Creates an empty event for deserialization.</summary>
 	private SlasherPlaceMeathookDoAfterEvent()
 	{
 	}
@@ -106,6 +107,7 @@ public sealed partial class SlasherPlaceEffigyDoAfterEvent : DoAfterEvent
 	[DataField]
 	public NetEntity ActionEntity;
 
+	/// <summary>Creates an empty event for deserialization.</summary>
 	private SlasherPlaceEffigyDoAfterEvent()
 	{
 	}
@@ -134,11 +136,6 @@ public sealed partial class SlasherDarkStepEvent : WorldTargetActionEvent;
 /// Dark-heal event.
 /// </summary>
 public sealed partial class SlasherDarkHealEvent : InstantActionEvent;
-
-/// <summary>
-/// Effigy locator toggle event.
-/// </summary>
-public sealed partial class SlasherLocateEffigyEvent : InstantActionEvent;
 
 /// <summary>
 /// Effigy feed do-after event.

@@ -8,6 +8,11 @@
   components:
   - type: TimedDespawn
     lifetime: 6
+  - type: TriggerOnSpawn
+  - type: LaunchOnTrigger
+    impulse: 14
+    keysIn:
+    - trigger
   - type: Sprite
     drawdepth: Effects
     noRot: true

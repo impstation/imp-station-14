@@ -1,4 +1,5 @@
 using Content.Server.QB.Slasher;
+using Robust.Shared.GameStates;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Server.QB.Slasher.Components;
@@ -6,32 +7,26 @@ namespace Content.Server.QB.Slasher.Components;
 /// <summary>
 /// Stores timing and search settings for the Slasher final boss target-selection pass.
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, AutoGenerateComponentPause]
 [Access(typeof(SlasherFinalChaseTargetSystem), typeof(SlasherFinalEntitySystem))]
 public sealed partial class SlasherFinalChaseTargetComponent : Component
 {
     /// <summary>
-    /// Unused chase-strength legacy field kept for YAML compatibility.
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public float BaseRange = 20f;
-
-    /// <summary>
     /// Spatial query radius for finding nearby crew.
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    [DataField]
     public float MaxSearchRange = 25f;
 
     /// <summary>
     /// How often to refresh the chase target.
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
+    [DataField]
     public TimeSpan TargetPulsePeriod = TimeSpan.FromSeconds(0.5);
 
     /// <summary>
     /// Last time this entity refreshed its chase target. Managed by SlasherFinalChaseTargetSystem.
     /// </summary>
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     [Access(typeof(SlasherFinalChaseTargetSystem), typeof(SlasherFinalEntitySystem))]
     public TimeSpan LastPulseTime = default!;
 }

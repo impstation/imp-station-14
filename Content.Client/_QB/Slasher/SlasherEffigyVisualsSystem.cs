@@ -14,12 +14,14 @@ public sealed class SlasherEffigyVisualsSystem : EntitySystem
     [Dependency] private readonly AppearanceSystem _appearance = default!;
     [Dependency] private readonly SpriteSystem _sprite = default!;
 
+    /// <summary>Listens for the effigy's replicated appearance changes.</summary>
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<SlasherEffigyComponent, AppearanceChangeEvent>(OnAppearanceChange);
     }
 
+    /// <summary>Dims the hidden effigy for clients that can still see it.</summary>
     private void OnAppearanceChange(Entity<SlasherEffigyComponent> ent, ref AppearanceChangeEvent args)
     {
         if (args.Sprite == null)

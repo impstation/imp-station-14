@@ -1,11 +1,13 @@
 using Robust.Shared.Audio;
+using Robust.Shared.GameStates;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Server.QB.Slasher.Components;
 
 /// <summary>
 /// Plays periodic heartbeat audio while a Slasher remains in combat mode.
 /// </summary>
-[RegisterComponent, Access(typeof(SlasherCombatHeartbeatSystem))]
+[RegisterComponent, Access(typeof(SlasherCombatHeartbeatSystem)), AutoGenerateComponentPause]
 public sealed partial class SlasherCombatHeartbeatComponent : Component
 {
     /// <summary>
@@ -23,6 +25,6 @@ public sealed partial class SlasherCombatHeartbeatComponent : Component
     /// <summary>
     /// Next scheduled heartbeat timestamp; beats fire when current time reaches this value.
     /// </summary>
-    [ViewVariables]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan NextBeatTime;
 }

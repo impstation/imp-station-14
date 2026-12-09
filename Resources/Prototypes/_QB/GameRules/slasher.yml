@@ -17,6 +17,7 @@
     - SlasherPlaceMeathooksObjective
     - SlasherFeedSoulFragmentsObjective
     - SlasherDoNotKillFlavorObjective
+  # RuleGrids uses this map to supply spawn locations during antagonist selection.
   - type: LoadMapRule
     mapPath: /Maps/_QB/Nonstations/slasher.yml
   - type: RuleGrids

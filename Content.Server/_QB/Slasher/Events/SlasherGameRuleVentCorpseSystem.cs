@@ -8,13 +8,12 @@ using Robust.Shared.Map;
 namespace Content.Server.QB.Slasher.Events;
 
 /// <summary>
-/// Spawns configured crew corpses at eligible vent coordinates on a random station.
+/// Spawns crew lookalikes at vents on the pulse station.
 /// </summary>
 public sealed class SlasherGameRuleVentCorpseSystem : SlasherPulseGameRuleSystem<SlasherGameRuleVentCorpseComponent>
 {
     [Dependency] private readonly SpawnCrewCorpseSystem _spawnCrewCorpse = default!;
     [Dependency] private readonly StationSystem _station = default!;
-    private readonly ISawmill _sawmill = Logger.GetSawmill("slasher.ventcorpses");
 
     /// <summary>
     /// Collects vent locations for the selected station and delegates corpse spawning.
@@ -29,18 +28,15 @@ public sealed class SlasherGameRuleVentCorpseSystem : SlasherPulseGameRuleSystem
 
         if (!TryComp<SpawnCrewCorpseComponent>(uid, out var spawnComp))
         {
-            _sawmill.Error($"{ToPrettyString(uid)} is missing {nameof(SpawnCrewCorpseComponent)} required by {nameof(SlasherGameRuleVentCorpseSystem)}.");
+            Log.Error($"{ToPrettyString(uid)} is missing {nameof(SpawnCrewCorpseComponent)} required by {nameof(SlasherGameRuleVentCorpseSystem)}.");
             return;
         }
 
         if (!TryGetPulseStation(out var chosenStation))
         {
-            _sawmill.Warning($"{ToPrettyString(uid)} could not resolve a Slasher pulse station; skipping vent corpse pulse.");
+            Log.Warning($"{ToPrettyString(uid)} could not resolve a Slasher pulse station; skipping vent corpse pulse.");
             return;
         }
-
-        if (chosenStation == null)
-            return;
 
         var vents = new List<EntityCoordinates>();
         var ventsQuery = EntityQueryEnumerator<GasVentPumpComponent, TransformComponent>();
@@ -57,7 +53,7 @@ public sealed class SlasherGameRuleVentCorpseSystem : SlasherPulseGameRuleSystem
 
         if (vents.Count == 0)
         {
-            _sawmill.Warning($"{ToPrettyString(uid)} found no vents on station {ToPrettyString(chosenStation.Value)}; skipping vent corpse pulse.");
+            Log.Warning($"{ToPrettyString(uid)} found no vents on station {ToPrettyString(chosenStation.Value)}; skipping vent corpse pulse.");
             return;
         }
 

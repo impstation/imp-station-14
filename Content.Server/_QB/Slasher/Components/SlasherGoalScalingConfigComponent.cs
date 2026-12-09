@@ -1,3 +1,5 @@
+using Content.Shared.Destructible.Thresholds;
+
 namespace Content.Server.QB.Slasher.Components;
 
 /// <summary>
@@ -7,26 +9,14 @@ namespace Content.Server.QB.Slasher.Components;
 public sealed partial class SlasherGoalScalingConfigComponent : Component
 {
     /// <summary>
-    /// Minimum fragment goal when scaling by player count.
+    /// Fragment goals at the low and high ends of the player-count range.
     /// </summary>
     [DataField]
-    public int MinInsertions = 6;
+    public MinMax Insertions = new(6, 10);
 
     /// <summary>
-    /// Maximum fragment goal when scaling by player count.
+    /// Player counts between which the fragment goal scales.
     /// </summary>
     [DataField]
-    public int MaxInsertions = 10;
-
-    /// <summary>
-    /// Minimum player count used for target-insertion scaling.
-    /// </summary>
-    [DataField]
-    public int MinPlayersForGoal = 15;
-
-    /// <summary>
-    /// Maximum player count used for target-insertion scaling.
-    /// </summary>
-    [DataField]
-    public int MaxPlayersForGoal = 40;
+    public MinMax PlayersForGoal = new(15, 40);
 }

@@ -23,6 +23,7 @@ public sealed partial class SlasherDarkStepDoAfterEvent : DoAfterEvent
     [DataField]
     public NetEntity? Rift;
 
+    /// <summary>Creates an empty event for deserialization.</summary>
     private SlasherDarkStepDoAfterEvent()
     {
     }

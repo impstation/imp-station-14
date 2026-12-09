@@ -52,8 +52,6 @@ public record struct SlasherDeathMazeEnteredEvent(EntityUid MazeGrid, EntityCoor
 /// </summary>
 public sealed class SlasherDeathTeleportSystem : EntitySystem
 {
-    private readonly ISawmill _sawmill = Logger.GetSawmill("slasher.deathmaze");
-
     private static readonly Vector2i[] CardinalDirections =
     [
         new Vector2i(1, 0),
@@ -320,26 +318,7 @@ public sealed class SlasherDeathTeleportSystem : EntitySystem
         _xform.DropNextTo(replacement, slasher);
     }
 
-    /// <summary>
-    /// Loads a fresh copy of the active rule's configured spawn shuttle for this Slasher
-    /// and teleports them to a mapped marker.
-    /// Called once per Slasher at round start so each has their own private shuttle.
-    /// </summary>
-    public bool TryTeleportToSpawnShuttle(EntityUid slasher)
-    {
-        if (!TryGetActiveRule(out var rule))
-            return false;
-
-        return TryTeleportToSpawnShuttle(slasher, rule.Comp1.SpawnShuttlePath);
-    }
-
-    /// <summary>
-    /// Loads a fresh copy of the specified spawn shuttle map and teleports the Slasher
-    /// to its mapped shuttle spawn marker.
-    /// </summary>
-    /// <param name="slasher">The slasher entity to move.</param>
-    /// <param name="shuttlePath">Shuttle map path to load.</param>
-    /// <returns>True if the shuttle was loaded and the slasher was moved to a valid marker.</returns>
+    /// <summary>Loads a private shuttle for each Slasher after antagonist selection.</summary>
     public bool TryTeleportToSpawnShuttle(EntityUid slasher, Robust.Shared.Utility.ResPath shuttlePath)
     {
         if (shuttlePath == default)
@@ -357,15 +336,18 @@ public sealed class SlasherDeathTeleportSystem : EntitySystem
             break;
         }
 
-        if (gridUid == EntityUid.Invalid)
+        if (gridUid == EntityUid.Invalid || !TryComp<MapGridComponent>(gridUid, out _))
+        {
+            _map.DeleteMap(mapId);
             return false;
+        }
 
         _map.SetPaused(mapId, false);
-        if (!TryComp<MapGridComponent>(gridUid, out _))
-            return false;
-
         if (!TryGetSpawnShuttleMarkerSpawn(gridUid, out var spawn) || !spawn.IsValid(EntityManager))
+        {
+            _map.DeleteMap(mapId);
             return false;
+        }
 
         _xform.SetCoordinates(slasher, spawn);
         return true;
@@ -514,9 +496,9 @@ public sealed class SlasherDeathTeleportSystem : EntitySystem
         {
             var success = TryGetEmergencyFallbackSpawn(gridUid, gridComp, selection, avoid, out destination);
             if (success)
-                _sawmill.Warning($"Death-maze reachability validation failed ({validationFailureReason}). Using emergency fallback. Grid={gridUid}, Selection={selection}.");
+                Log.Warning($"Death-maze reachability validation failed ({validationFailureReason}). Using emergency fallback. Grid={gridUid}, Selection={selection}.");
             else
-                _sawmill.Error($"Death-maze reachability validation failed ({validationFailureReason}) and emergency fallback also failed. Grid={gridUid}, Selection={selection}.");
+                Log.Error($"Death-maze reachability validation failed ({validationFailureReason}) and emergency fallback also failed. Grid={gridUid}, Selection={selection}.");
 
             return success;
         }
@@ -554,7 +536,7 @@ public sealed class SlasherDeathTeleportSystem : EntitySystem
         if (!TryGetOrCreateDeathMazeGrid(out var gridUid, out var gridComp)
             || !TryGetActiveRule(out var rule))
         {
-            _sawmill.Warning($"Failed to resolve separated death-maze spawns. Grid={gridUid}, Count={desiredCount}, Selection={selection}.");
+            Log.Warning($"Failed to resolve separated death-maze spawns. Grid={gridUid}, Count={desiredCount}, Selection={selection}.");
             return selected;
         }
 
@@ -563,7 +545,7 @@ public sealed class SlasherDeathTeleportSystem : EntitySystem
         if (!TryGetReachableDeathMazeTiles(gridUid, gridComp, rule.Comp2, out var reachableTiles, out _, out var centerTile, out var validationFailureReason))
         {
             // Mirror single-spawn behavior: if validation fails, still try to provide usable fallback points.
-            _sawmill.Warning($"Separated death-maze spawn validation failed ({validationFailureReason}). Using emergency fallback batch. Grid={gridUid}, Count={desiredCount}, Selection={selection}.");
+            Log.Warning($"Separated death-maze spawn validation failed ({validationFailureReason}). Using emergency fallback batch. Grid={gridUid}, Count={desiredCount}, Selection={selection}.");
 
             var attempts = Math.Max(64, desiredCount * 16);
             for (var i = 0; i < attempts && selected.Count < desiredCount; i++)
@@ -618,7 +600,6 @@ public sealed class SlasherDeathTeleportSystem : EntitySystem
         if (selected.Count >= desiredCount)
             return selected;
 
-        // Fill remaining slots from fallback tiles.
         var fallback = BuildFallbackTileList(gridUid, gridComp, reachableTiles, sampledHallTiles, centerTile, selection, avoid);
         _random.Shuffle(fallback);
         foreach (var candidate in fallback)

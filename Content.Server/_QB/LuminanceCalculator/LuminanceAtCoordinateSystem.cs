@@ -31,6 +31,7 @@ public sealed class LuminanceAtCoordinateSystem : EntitySystem
     private float _standardPvsRange;
     private float _priorityPvsRange;
 
+    /// <summary>Loads the visibility ranges used to filter contributing lights and tracks configuration changes.</summary>
     public override void Initialize()
     {
         base.Initialize();
@@ -40,6 +41,7 @@ public sealed class LuminanceAtCoordinateSystem : EntitySystem
         _cfg.OnValueChanged(CVars.NetPvsPriorityRange, value => RecalculatePvsRanges(null, value), true);
     }
 
+    /// <summary>Refreshes the cached ranges used for ordinary and high-priority lights.</summary>
     private void RecalculatePvsRanges(float? standardPvsRange, float? priorityPvsRange)
     {
         if (standardPvsRange.HasValue)
@@ -51,6 +53,7 @@ public sealed class LuminanceAtCoordinateSystem : EntitySystem
         _priorityPvsRange = Math.Max(_standardPvsRange, _priorityPvsRange);
     }
 
+    /// <summary>Estimates point-light brightness at the given position and compares it with the action threshold.</summary>
     public LuminanceCheckResult Evaluate(
         MapCoordinates mapCoords,
         float ambientThreshold,
@@ -77,6 +80,7 @@ public sealed class LuminanceAtCoordinateSystem : EntitySystem
             ambientThreshold);
     }
 
+    /// <summary>Applies the requested comparison, allowing a small tolerance for equality.</summary>
     private static bool CompareLuminance(
         float pointLuminance,
         float ambientThreshold,
@@ -93,6 +97,7 @@ public sealed class LuminanceAtCoordinateSystem : EntitySystem
         };
     }
 
+    /// <summary>Adds a visible light's contribution, weighted by color, energy, and distance.</summary>
     private void TryAccumulateLightContribution(
         MapCoordinates mapCoords,
         PointLightComponent light,
@@ -129,6 +134,7 @@ public sealed class LuminanceAtCoordinateSystem : EntitySystem
         pointLuminance += lightLuminance * light.Energy * attenuation;
     }
 
+    /// <summary>Checks the light against its visibility range when PVS filtering is enabled.</summary>
     private static bool IsLightInPvsRange(
         System.Numerics.Vector2 delta,
         PointLightComponent light,
@@ -147,6 +153,7 @@ public sealed class LuminanceAtCoordinateSystem : EntitySystem
             && MathF.Abs(delta.Y) <= pvsRange;
     }
 
+    /// <summary>Identifies active, large, shadow-casting lights that use the priority visibility range.</summary>
     private static bool IsHighPriorityLight(PointLightComponent light)
     {
         return light is { Enabled: true, CastShadows: true, Radius: > 7, LifeStage: <= ComponentLifeStage.Running };

@@ -4,122 +4,130 @@ using Content.Shared.QB.Slasher.Components;
 using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
 using Content.Shared.GameTicking.Components;
-using Robust.Server.Player;
+using Content.Shared.Mind;
+using Content.Shared.Station.Components;
+using Robust.Shared.Map;
 
 namespace Content.Server.QB.Slasher.Events;
 
 /// <summary>
-/// Periodically toggles doors near random non-slasher players for a fixed number of cycles.
+/// Periodically toggles doors near selected non-slasher players for the duration of the event.
 /// </summary>
-public sealed class SlasherGameRuleDoorMaliceSystem : GameRuleSystem<SlasherGameRuleDoorMaliceComponent>
+public sealed class SlasherGameRuleDoorMaliceSystem : SlasherPulseGameRuleSystem<SlasherGameRuleDoorMaliceComponent>
 {
     [Dependency] private readonly SharedDoorSystem _door = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] private readonly SharedMindSystem _mind = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 
-    /// <summary>
-    /// Initializes cycle timing so the first door-malice pass runs on the next active tick.
-    /// </summary>
-    /// <param name="uid">Rule entity UID.</param>
-    /// <param name="component">Rule configuration component.</param>
-    /// <param name="gameRule">Base game-rule component.</param>
-    /// <param name="args">Rule start event data.</param>
+    /// <summary>Chooses the station and the crew this pulse will follow.</summary>
     protected override void Started(EntityUid uid, SlasherGameRuleDoorMaliceComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
         base.Started(uid, component, gameRule, args);
-        // Schedule the first sparse cycle to fire immediately on the next ActiveTick.
-        component.NextCycleAt = Timing.CurTime;
-        component.CyclesDone = 0;
-        component.DoorsSelected = false;
+        if (!TryGetPulseStation(out var station) || station is not { } stationUid)
+            return;
+
+        component.TargetStation = stationUid;
+        SelectTargetPlayers(component, stationUid);
+        component.NextPulseAt = Timing.CurTime;
         component.AffectedDoors.Clear();
     }
 
-    /// <summary>
-    /// Executes door toggling cycles until the configured count is reached, then ends the rule.
-    /// </summary>
-    /// <param name="uid">Rule entity UID.</param>
-    /// <param name="component">Rule runtime state/configuration.</param>
-    /// <param name="gameRule">Base game-rule component.</param>
-    /// <param name="frameTime">Frame delta in seconds.</param>
+    /// <summary>Runs the next door pulse when its interval elapses.</summary>
     protected override void ActiveTick(EntityUid uid, SlasherGameRuleDoorMaliceComponent component, GameRuleComponent gameRule, float frameTime)
     {
         base.ActiveTick(uid, component, gameRule, frameTime);
 
-        // End the rule once all cycles are done.
-        if (component.CyclesDone >= component.CycleCount)
-        {
-            GameTicker.EndGameRule(uid, gameRule);
-            return;
-        }
-
-        if (Timing.CurTime < component.NextCycleAt)
+        if (Timing.CurTime < component.NextPulseAt)
             return;
 
-        if (!component.DoorsSelected)
-            SelectAffectedDoors(component);
-
-        foreach (var doorUid in component.AffectedDoors)
-        {
-            if (Deleted(doorUid) || !HasComp<DoorComponent>(doorUid))
-                continue;
-
-            _door.TryToggleDoor(doorUid);
-        }
-
-        component.CyclesDone++;
-        component.NextCycleAt = Timing.CurTime + TimeSpan.FromSeconds(component.CycleIntervalSeconds);
+        PulseNearbyDoors(uid, component);
+        component.NextPulseAt = Timing.CurTime + TimeSpan.FromSeconds(component.PulseIntervalSeconds);
     }
 
     /// <summary>
-    /// Chooses a fixed set of doors near a small set of random crew and keeps them for the whole pulse.
+    /// Chooses a fixed set of non-slasher players for the pulse duration.
     /// </summary>
-    private void SelectAffectedDoors(SlasherGameRuleDoorMaliceComponent component)
+    private void SelectTargetPlayers(SlasherGameRuleDoorMaliceComponent component, EntityUid station)
     {
-        component.DoorsSelected = true;
-
-        var players = GetNonSlasherPlayers();
+        component.TargetPlayers.Clear();
+        var players = GetNonSlasherPlayers(station);
         if (players.Count == 0)
             return;
 
         RobustRandom.Shuffle(players);
         var selectedPlayerCount = Math.Clamp(component.TargetPlayerCount, 1, players.Count);
+        for (var i = 0; i < selectedPlayerCount; i++)
+        {
+            if (Exists(players[i]))
+                component.TargetPlayers.Add(players[i]);
+        }
+    }
+
+    /// <summary>Looks up doors around each target's current location and tracks those touched for cleanup.</summary>
+    private void PulseNearbyDoors(EntityUid uid, SlasherGameRuleDoorMaliceComponent component)
+    {
+        if (component.TargetStation is not { } station)
+            return;
+
         var radiusSq = component.DoorRadius * component.DoorRadius;
         var doorPositions = new List<(EntityUid Uid, Vector2 Position)>();
 
-        PopulateDoorPositions(doorPositions);
-
-        for (var i = 0; i < selectedPlayerCount; i++)
+        foreach (var player in component.TargetPlayers)
         {
-            var player = players[i];
+            if (!Exists(player) || !IsOnPulseStation(player, station))
+                continue;
+
+            if (!TryComp<TransformComponent>(player, out var xform) || xform.MapID == MapId.Nullspace)
+                continue;
+
+            doorPositions.Clear();
+            foreach (var door in _lookup.GetEntitiesInRange(player, component.DoorRadius))
+            {
+                if (HasComp<DoorComponent>(door) && IsOnPulseStation(door, station))
+                    doorPositions.Add((door, _transform.GetWorldPosition(door)));
+            }
+
             var playerPos = _transform.GetWorldPosition(player);
             var nearbyDoors = GetNearbyDoors(playerPos, radiusSq, doorPositions);
-
             if (nearbyDoors.Count == 0)
                 continue;
 
             RobustRandom.Shuffle(nearbyDoors);
             var selectedDoorCount = Math.Clamp(component.DoorsPerPlayer, 1, nearbyDoors.Count);
 
-            for (var doorIndex = 0; doorIndex < selectedDoorCount; doorIndex++)
+            for (var i = 0; i < selectedDoorCount; i++)
             {
-                component.AffectedDoors.Add(nearbyDoors[doorIndex]);
+                var doorUid = nearbyDoors[i];
+                if (TerminatingOrDeleted(doorUid) || !TryComp<DoorComponent>(doorUid, out _) ||
+                    Transform(doorUid).MapID != xform.MapID || !IsOnPulseStation(doorUid, station))
+                    continue;
+
+                _door.TryToggleDoor(doorUid);
+                component.AffectedDoors.Add(doorUid);
             }
         }
     }
 
-    /// <summary>
-    /// Builds a list of currently attached non-slasher player entities.
-    /// </summary>
-    /// <returns>List of candidate player entity UIDs.</returns>
-    private List<EntityUid> GetNonSlasherPlayers()
+    /// <summary>Builds the target pool from living crew on the selected station.</summary>
+    private List<EntityUid> GetNonSlasherPlayers(EntityUid station)
     {
         var players = new List<EntityUid>();
-        foreach (var session in _playerManager.Sessions)
+        foreach (var mind in _mind.GetAliveHumans())
         {
-            if (session.AttachedEntity is not { } playerEnt)
+            if (mind.Comp.OwnedEntity is not { } playerEnt || TerminatingOrDeleted(playerEnt))
                 continue;
 
             if (HasComp<SlasherRoleComponent>(playerEnt))
+                continue;
+
+            if (!TryComp<TransformComponent>(playerEnt, out var xform) || xform.MapID == MapId.Nullspace)
+                continue;
+
+            if (!TryComp<StationMemberComponent>(xform.GridUid, out var stationMember))
+                continue;
+
+            if (stationMember.Station != station)
                 continue;
 
             players.Add(playerEnt);
@@ -128,26 +136,7 @@ public sealed class SlasherGameRuleDoorMaliceSystem : GameRuleSystem<SlasherGame
         return players;
     }
 
-    /// <summary>
-    /// Caches world-space positions for all door entities.
-    /// </summary>
-    /// <param name="doorPositions">Destination list for door UID/position tuples.</param>
-    private void PopulateDoorPositions(List<(EntityUid Uid, Vector2 Position)> doorPositions)
-    {
-        var doorQuery = AllEntityQuery<DoorComponent, TransformComponent>();
-        while (doorQuery.MoveNext(out var doorUid, out _, out _))
-        {
-            doorPositions.Add((doorUid, _transform.GetWorldPosition(doorUid)));
-        }
-    }
-
-    /// <summary>
-    /// Filters cached doors to those within the squared radius around the supplied player position.
-    /// </summary>
-    /// <param name="playerPos">Player world position.</param>
-    /// <param name="radiusSq">Squared search radius.</param>
-    /// <param name="doorPositions">Cached door UID/position tuples.</param>
-    /// <returns>Door UIDs within range.</returns>
+    /// <summary>Filters the door candidates by distance from the player's position.</summary>
     private static List<EntityUid> GetNearbyDoors(
         Vector2 playerPos,
         float radiusSq,
@@ -163,21 +152,14 @@ public sealed class SlasherGameRuleDoorMaliceSystem : GameRuleSystem<SlasherGame
         return nearbyDoors;
     }
 
-    /// <summary>
-    /// Closes any tracked doors that remain open when the rule ends.
-    /// </summary>
-    /// <param name="uid">Rule entity UID.</param>
-    /// <param name="component">Rule runtime state/configuration.</param>
-    /// <param name="gameRule">Base game-rule component.</param>
-    /// <param name="args">Rule end event data.</param>
+    /// <summary>Closes any open doors this pulse touched.</summary>
     protected override void Ended(EntityUid uid, SlasherGameRuleDoorMaliceComponent component, GameRuleComponent gameRule, GameRuleEndedEvent args)
     {
         base.Ended(uid, component, gameRule, args);
 
-        // Close any doors that were left open.
         foreach (var doorUid in component.AffectedDoors)
         {
-            if (!TryComp<DoorComponent>(doorUid, out var door) || door.State != DoorState.Open)
+            if (TerminatingOrDeleted(doorUid) || !TryComp<DoorComponent>(doorUid, out var door) || door.State != DoorState.Open)
                 continue;
 
             _door.TryClose(doorUid, door);

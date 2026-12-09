@@ -11,12 +11,14 @@ public sealed class SlasherSoulHarvestedSystem : EntitySystem
 {
     [Dependency] private readonly IPrototypeManager _prototype = default!;
 
+    /// <summary>Registers the icon provider for victims with an active harvest lockout.</summary>
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<SlasherSoulHarvestedComponent, GetStatusIconsEvent>(OnGetStatusIcon);
     }
 
+    /// <summary>Adds the harvest lockout icon to the victim's available status icons.</summary>
     private void OnGetStatusIcon(Entity<SlasherSoulHarvestedComponent> ent, ref GetStatusIconsEvent args)
     {
         if (_prototype.TryIndex(ent.Comp.StatusIcon, out var iconPrototype))

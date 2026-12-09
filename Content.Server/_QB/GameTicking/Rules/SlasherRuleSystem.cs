@@ -8,8 +8,6 @@ using Content.Server.RoundEnd;
 using Content.Shared.QB.Slasher.Components;
 using Content.Shared.CombatMode.Pacification;
 using Content.Shared.GameTicking.Components;
-using Content.Shared.Hands.Components;
-using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -42,7 +40,6 @@ public sealed class SlasherRuleSystem : GameRuleSystem<SlasherRuleComponent>
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly RoundEndSystem _roundEnd = default!;
     [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly SlasherDeathTeleportSystem _deathTeleport = default!;
     [Dependency] private readonly SlasherEffigySystem _effigy = default!;
 
@@ -50,7 +47,6 @@ public sealed class SlasherRuleSystem : GameRuleSystem<SlasherRuleComponent>
     // Slot is null for inhand/storage items that have no suppressible slot.
     private HashSet<string> _starterKitPrototypeIds = new();
     private Dictionary<string, string> _starterKitProtoToSlot = new();
-    private EntityQuery<ContainerManagerComponent> _containerQuery;
     private bool _initialized;
 
     /// <summary>
@@ -63,31 +59,11 @@ public sealed class SlasherRuleSystem : GameRuleSystem<SlasherRuleComponent>
 
         _initialized = true;
         base.Initialize();
-        _containerQuery = GetEntityQuery<ContainerManagerComponent>();
         (_starterKitPrototypeIds, _starterKitProtoToSlot) = BuildStarterKitPrototypeSet();
 
-        SubscribeLocalEvent<SlasherRuleComponent, AntagPrereqSetupEvent>(OnAntagPrereqSetup);
         SubscribeLocalEvent<SlasherRuleComponent, AfterAntagEntitySelectedEvent>(OnAfterAntagSelected);
         // Evaluate evac completion after SlasherDeathTeleportSystem handles failed-state deaths.
         SubscribeLocalEvent<SlasherRoleComponent, SlasherFailedDeathProcessedEvent>(OnSlasherFailedDeathProcessed);
-    }
-
-    /// <summary>
-    /// Clears occupied hands before antag gear is equipped.
-    /// This prevents multi-handed inhand gear from colliding with pre-existing hand contents.
-    /// </summary>
-    /// <param name="ent">Active slasher rule entity and component.</param>
-    /// <param name="args">Pre-setup event payload for the selected antag entity.</param>
-    private void OnAntagPrereqSetup(Entity<SlasherRuleComponent> ent, ref AntagPrereqSetupEvent args)
-    {
-        if (!TryComp<HandsComponent>(args.Session?.AttachedEntity, out var hands))
-            return;
-
-        var uid = args.Session!.AttachedEntity!.Value;
-        foreach (var hand in _hands.EnumerateHands((uid, hands)))
-        {
-            _hands.TryDrop((uid, hands), hand, checkActionBlocker: false, doDropInteraction: false);
-        }
     }
 
     /// <summary>
@@ -173,7 +149,7 @@ public sealed class SlasherRuleSystem : GameRuleSystem<SlasherRuleComponent>
         }
 
         // Primary scan: items inside the slasher's containers (hands, inventory, backpack, etc.).
-        if (_containerQuery.TryGetComponent(slasher, out var rootManager))
+        if (TryComp<ContainerManagerComponent>(slasher, out var rootManager))
         {
             var containerStack = new Stack<ContainerManagerComponent>();
             containerStack.Push(rootManager);
@@ -186,7 +162,7 @@ public sealed class SlasherRuleSystem : GameRuleSystem<SlasherRuleComponent>
                     {
                         TryTagStarterKitEntity(entity, ownerMind);
 
-                        if (_containerQuery.TryGetComponent(entity, out var nestedManager))
+                        if (TryComp<ContainerManagerComponent>(entity, out var nestedManager))
                             containerStack.Push(nestedManager);
                     }
                 }
@@ -375,14 +351,14 @@ public sealed class SlasherRuleSystem : GameRuleSystem<SlasherRuleComponent>
             players++;
         }
 
-        if (config.MaxPlayersForGoal <= config.MinPlayersForGoal)
-            return config.MaxInsertions;
+        if (config.PlayersForGoal.Max <= config.PlayersForGoal.Min)
+            return config.Insertions.Max;
 
-        var clampedPlayers = Math.Clamp(players, config.MinPlayersForGoal, config.MaxPlayersForGoal);
-        var progress = (float)(clampedPlayers - config.MinPlayersForGoal) /
-                       (config.MaxPlayersForGoal - config.MinPlayersForGoal);
+        var clampedPlayers = Math.Clamp(players, config.PlayersForGoal.Min, config.PlayersForGoal.Max);
+        var progress = (float)(clampedPlayers - config.PlayersForGoal.Min) /
+                       (config.PlayersForGoal.Max - config.PlayersForGoal.Min);
 
-        var scaled = config.MinInsertions + (config.MaxInsertions - config.MinInsertions) * progress;
-        return Math.Clamp((int)MathF.Round(scaled), config.MinInsertions, config.MaxInsertions);
+        var scaled = config.Insertions.Min + (config.Insertions.Max - config.Insertions.Min) * progress;
+        return Math.Clamp((int)MathF.Round(scaled), config.Insertions.Min, config.Insertions.Max);
     }
 }

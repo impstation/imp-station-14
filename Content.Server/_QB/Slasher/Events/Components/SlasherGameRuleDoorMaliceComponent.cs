@@ -1,9 +1,12 @@
+using Robust.Shared.GameStates;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
+
 namespace Content.Server.QB.Slasher.Events;
 
 /// <summary>
 /// Configuration for the door malice effigy pulse rule.
 /// </summary>
-[RegisterComponent, Access(typeof(SlasherGameRuleDoorMaliceSystem))]
+[RegisterComponent, Access(typeof(SlasherGameRuleDoorMaliceSystem)), AutoGenerateComponentPause]
 public sealed partial class SlasherGameRuleDoorMaliceComponent : Component
 {
     /// <summary>Radius (in tiles) around each player to look for doors.</summary>
@@ -18,23 +21,23 @@ public sealed partial class SlasherGameRuleDoorMaliceComponent : Component
     [DataField]
     public int DoorsPerPlayer = 2;
 
-    /// <summary>Total number of toggle cycles to perform.</summary>
+    /// <summary>Seconds between door toggle pulses.</summary>
     [DataField]
-    public int CycleCount = 3;
+    public float PulseIntervalSeconds = 1f;
 
-    /// <summary>Seconds between toggle cycles.</summary>
+    /// <summary>Doors to check when the event closes any doors it left open.</summary>
     [DataField]
-    public float CycleIntervalSeconds = 0.8f;
+    public HashSet<EntityUid> AffectedDoors = new();
 
-    /// <summary>Runtime: doors toggled during the pulse.</summary>
-    public readonly HashSet<EntityUid> AffectedDoors  = new();
+    /// <summary>Players whose current positions determine where each pulse looks for doors.</summary>
+    [DataField]
+    public HashSet<EntityUid> TargetPlayers = new();
 
-    /// <summary>Runtime: whether the pulse has already chosen its door targets.</summary>
-    public bool DoorsSelected;
+    /// <summary>Station selected at startup and used for every tick of this pulse.</summary>
+    [DataField]
+    public EntityUid? TargetStation;
 
-    /// <summary>Runtime: how many toggle cycles have been completed.</summary>
-    public int CyclesDone;
-
-    /// <summary>Runtime: game time at which the next toggle cycle fires.</summary>
-    public TimeSpan NextCycleAt;
+    /// <summary>Game time of the next door pulse.</summary>
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextPulseAt;
 }

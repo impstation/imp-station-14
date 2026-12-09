@@ -152,6 +152,7 @@ public sealed class SlasherChainsawSystem : EntitySystem
         _itemToggle.TryDeactivate((uid, toggle), predicted: false, showPopup: false);
     }
 
+    /// <summary>Chooses the held sprite prefix for the chainsaw's current state.</summary>
     private string? GetHeldPrefix(Entity<SlasherChainsawComponent> ent)
     {
         return TryComp<ItemToggleComponent>(ent, out var toggle) && toggle.Activated

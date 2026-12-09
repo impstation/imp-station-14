@@ -31,6 +31,10 @@ ent-SlasherPlaceMeathooksObjective = Place 2 meat hooks.
     .desc = Set up 2 hooks to begin harvesting victims.
 ent-SlasherFeedSoulFragmentsObjective = Feed soul fragments to your effigy.
     .desc = Insert enough fragments to complete your ritual.
+ent-SlasherDoNotKillFlavorObjective = { slasher-objective-condition-do-not-kill-title }
+    .desc = { slasher-objective-condition-do-not-kill-description }
+
+slasher-vent-corpse-name = unidentified corpse
 
 slasher-round-end-slasher-major = Slasher Major - The ritual was completed.
 slasher-round-end-slasher-major-plural = Slasher Major - The ritual was completed.

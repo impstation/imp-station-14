@@ -9,17 +9,19 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Revenant.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
+using Content.Shared.Mind;
 
 namespace Content.Server.QB.Slasher.Events;
 
 /// <summary>
-/// Applies a global haunting pulse to living crew: flash effect, haunted marker, and ambience audio.
+/// Flashes living crew on the pulse station and plays haunting ambience.
 /// </summary>
 public sealed class SlasherGameRuleRevenantSpookSystem : SlasherPulseGameRuleSystem<SlasherGameRuleRevenantSpookComponent>
 {
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedFlashSystem _flash = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly SharedMindSystem _mind = default!;
 
     /// <summary>
     /// Finds eligible witnesses on the pulse station and applies the configured haunt effects.
@@ -36,9 +38,11 @@ public sealed class SlasherGameRuleRevenantSpookSystem : SlasherPulseGameRuleSys
             return;
 
         var witnesses = new List<EntityUid>();
-        var mobQuery = EntityQueryEnumerator<MobStateComponent, HumanoidAppearanceComponent>();
-        while (mobQuery.MoveNext(out var mobUid, out _, out _))
+        foreach (var mind in _mind.GetAliveHumans())
         {
+            if (mind.Comp.OwnedEntity is not { } mobUid)
+                continue;
+
             if (!IsOnPulseStation(mobUid, chosenStation))
                 continue;
 
@@ -57,7 +61,6 @@ public sealed class SlasherGameRuleRevenantSpookSystem : SlasherPulseGameRuleSys
         foreach (var witness in witnesses)
         {
             _flash.Flash(witness, null, null, component.FlashDuration, slowTo: 0.8f, displayPopup: false);
-            EnsureComp<HauntedComponent>(witness);
         }
 
         _audio.PlayGlobal(component.HauntSound, Filter.Broadcast(), true);
