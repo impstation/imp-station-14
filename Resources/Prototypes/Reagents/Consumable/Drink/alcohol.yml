@@ -497,7 +497,7 @@
         factor: 3
       - !type:AdjustReagent
         reagent: Ethanol
-        amount: 0.3
+        amount: 0.07 #imp edit, nerfed down from 0.3 to 0.07
   fizziness: 0.8
 
 # Mixed Alcohol
@@ -2412,7 +2412,7 @@
         factor: 2
       - !type:AdjustReagent
         reagent: Ethanol
-        amount: 0.3
+        amount: 0.15 #imp edit, changed from 0.3 to 0.15 since now champagne is 0.07
 
 - type: reagent
   id: EspressoMartini
