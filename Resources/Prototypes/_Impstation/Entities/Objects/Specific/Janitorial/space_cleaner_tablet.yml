@@ -14,14 +14,15 @@
   - type: BadFood
   - type: Solution
     id: food #Thusd Bodge. you'll never see these reagents so they can be aaaaanything to simulate my yucky
-    maxVol: 10
-    reagents:
-    - ReagentId: Ammonia # don't eat this. why are you eating it. stop.
-      Quantity: 6
-    - ReagentId: SodiumPolyacrylate #this is a dried little puck. yucky ew!
-      Quantity: 3
-    - ReagentId: SoapReagent
-      Quantity: 1 #mouth clean :)
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Ammonia # don't eat this. why are you eating it. stop.
+        Quantity: 6
+      - ReagentId: SodiumPolyacrylate #this is a dried little puck. yucky ew!
+        Quantity: 3
+      - ReagentId: SoapReagent
+        Quantity: 1 #mouth clean :)
   - type: SolutionManager
     solutions: #eating it, dissolving it, and grinding it will all do different things.  i am so wise
     - SolutionSpaceCleanerDissolvable
@@ -38,21 +39,23 @@
   parent: SolutionTiny
   components:
   - type: Solution
-    maxVol: 25
     id: dissolve
-    reagents: #if added to 5u water like instructed, reacts nicely yadda yadda you get the idea
-    - ReagentId: SpaceCleaner
-      Quantity: 20
-    - ReagentId: Ammonia
-      Quantity: 5
+    solution:
+      maxVol: 25
+      reagents: #if added to 5u water like instructed, reacts nicely yadda yadda you get the idea
+      - ReagentId: SpaceCleaner
+        Quantity: 20
+      - ReagentId: Ammonia
+        Quantity: 5
 
 - type: entity
   id: SolutionSpaceCleanerGrindable
   parent: SolutionTiny
   components:
   - type: Solution
-    maxVol: 25
     id: grind
-    reagents: #grinds into pure space cleaner
-    - ReagentId: SpaceCleaner
-      Quantity: 25
+    solution:
+      maxVol: 25
+      reagents: #grinds into pure space cleaner
+      - ReagentId: SpaceCleaner
+        Quantity: 25
