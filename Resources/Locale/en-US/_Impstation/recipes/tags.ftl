@@ -60,11 +60,13 @@ construction-graph-tag-floatingflora-p = pink floating flora
 construction-graph-tag-floatingflora-y = yellow floating flora
 construction-graph-tag-pompom = pompoms
 construction-graph-tag-log = tower-cap log
+construction-graph-tag-snowball = snowball
 
 # unique
 construction-graph-tag-memorial-ash = your vaporized loved one
 construction-graph-tag-light-sun = the sun
 
 # food
+construction-graph-tag-carrot = carrot
 construction-graph-tag-frosting-spacemans = spacemans frosting
 construction-graph-tag-frosting-vanilla = vanilla frosting

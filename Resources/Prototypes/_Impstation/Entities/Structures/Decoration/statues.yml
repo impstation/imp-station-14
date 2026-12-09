@@ -91,6 +91,7 @@
 
 # a snowman is a type of statue
 # ignore how long this is i was experiencing whimsy
+# ideally these would also make a sound when you walk through them but i cant figure it out
 - type: entity
   id: StatueSnowmanBase
   parent: [BaseStructureDynamic, StripableInventoryBase]
@@ -134,10 +135,12 @@
         mask:
         - MachineMask
         layer:
-        - MidImpassable
+        - Mobs
         - BulletImpassable
+  - type: SpeedModifierContacts
+    walkSpeedModifier: 0.8
+    sprintSpeedModifier: 0.5
   - type: InteractionOutline
-# to do: construction graphs, damage, melt on fire damage, internal container for storing and item, drop all compinents and containers on destrcution
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: Moth # whatever
@@ -154,10 +157,14 @@
         damage: 30
       behaviors:
       - !type:SpawnEntitiesBehavior
-        spawn: # to do
-          Ash:
+        spawn:
+          FoodCarrot:
             min: 1
             max: 1
+          Coal:
+            min: 2
+            max: 2
+      - !type:EmptyAllContainersBehaviour
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
     - trigger:
@@ -165,6 +172,14 @@
         damageType: Heat
         damage: 10
       behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          FoodCarrot:
+            min: 1
+            max: 1
+          Coal:
+            min: 2
+            max: 2
       - !type:SpillBehavior
         solution: food
       - !type:DoActsBehavior
@@ -183,8 +198,8 @@
       types:
         Heat: 2
   - type: FireVisuals
-    sprite: Mobs/Effects/onfire.rsi
-    normalState: Generic_mob_burning # to do
+    sprite: _Impstation/Mobs/Effects/onfire.rsi
+    normalState: melting
   - type: SecretStash
     tryInsertItemSound: /Audio/Effects/Footsteps/snowstep1.ogg
     tryRemoveItemSound: /Audio/Effects/Footsteps/snowstep2.ogg
@@ -209,6 +224,9 @@
     - map: [ "head" ]
     - map: [ "mask" ]
     - map: [ "eyes" ]
+    - type: Construction
+      graph: SnowmanAllulalo
+      node: SnowmanAllulalo
 
 - type: entity
   id: StatueSnowmanAnomalocarid
@@ -229,6 +247,9 @@
     - map: [ "head" ]
     - map: [ "mask" ]
     - map: [ "eyes" ]
+    - type: Construction
+      graph: SnowmanAnomalocarid
+      node: SnowmanAnomalocarid
 
 - type: entity
   id: StatueSnowmanRobot
@@ -249,6 +270,9 @@
     - map: [ "head" ]
     - map: [ "mask" ]
     - map: [ "eyes" ]
+  - type: Construction
+    graph: SnowmanRobot
+    node: SnowmanRobot
 
 - type: entity
   id: StatueSnowmanDwarf
@@ -269,6 +293,9 @@
     - map: [ "head" ]
     - map: [ "mask" ]
     - map: [ "eyes" ]
+  - type: Construction
+    graph: SnowmanDwarf
+    node: SnowmanDwarf
 
 - type: entity
   id: StatueSnowmanGastropoid
@@ -289,6 +316,9 @@
     - map: [ "head" ]
     - map: [ "mask" ]
     - map: [ "eyes" ]
+  - type: Construction
+    graph: SnowmanGastropoid
+    node: SnowmanGastropoid
 
 - type: entity
   id: StatueSnowmanHuman
@@ -309,6 +339,9 @@
     - map: [ "head" ]
     - map: [ "mask" ]
     - map: [ "eyes" ]
+  - type: Construction
+    graph: SnowmanHuman
+    node: SnowmanHuman
 
 - type: entity
   id: StatueSnowmanLizard
@@ -329,6 +362,9 @@
     - map: [ "head" ]
     - map: [ "mask" ]
     - map: [ "eyes" ]
+  - type: Construction
+    graph: SnowmanLizard
+    node: SnowmanLizard
 
 - type: entity
   id: StatueSnowmanMoth
@@ -349,6 +385,9 @@
     - map: [ "head" ]
     - map: [ "mask" ]
     - map: [ "eyes" ]
+  - type: Construction
+    graph: SnowmanMoth
+    node: SnowmanMoth
 
 - type: entity
   id: StatueSnowmanSlime
@@ -369,6 +408,9 @@
     - map: [ "head" ]
     - map: [ "mask" ]
     - map: [ "eyes" ]
+  - type: Construction
+    graph: SnowmanSlime
+    node: SnowmanSlime
 
 - type: entity
   id: StatueSnowmanSpider
@@ -389,6 +431,9 @@
     - map: [ "head" ]
     - map: [ "mask" ]
     - map: [ "eyes" ]
+  - type: Construction
+    graph: SnowmanSpider
+    node: SnowmanSpider
 
 - type: entity
   id: StatueSnowmanSquare
@@ -409,6 +454,9 @@
     - map: [ "head" ]
     - map: [ "mask" ]
     - map: [ "eyes" ]
+  - type: Construction
+    graph: SnowmanSqure
+    node: SnowmanSquare
 
 - type: entity
   id: StatueSnowmanThaven
@@ -429,6 +477,9 @@
     - map: [ "head" ]
     - map: [ "mask" ]
     - map: [ "eyes" ]
+  - type: Construction
+    graph: SnowmanThaven
+    node: SnowmanThaven
 
 - type: entity
   id: StatueSnowmanUngu
@@ -449,6 +500,9 @@
     - map: [ "head" ]
     - map: [ "mask" ]
     - map: [ "eyes" ]
+  - type: Construction
+    graph: SnowmanUngu
+    node: SnowmanUngu
 
 - type: entity
   id: StatueSnowmanVox
@@ -469,6 +523,9 @@
     - map: [ "head" ]
     - map: [ "mask" ]
     - map: [ "eyes" ]
+  - type: Construction
+    graph: SnowmanVox
+    node: SnowmanVox
 
 - type: entity
   id: StatueSnowmanGray
@@ -489,3 +546,6 @@
     - map: [ "head" ]
     - map: [ "mask" ]
     - map: [ "eyes" ]
+  - type: Construction
+    graph: SnowmanGray
+    node: SnowmanGray
