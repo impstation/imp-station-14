@@ -25,6 +25,7 @@ using Content.Shared.Construction.Components;
 using Content.Shared.Eye;
 using Content.Shared.Flash.Components;
 using Content.Shared.Maps;
+using Content.Shared.Mind;
 using Content.Shared.Physics;
 using Content.Shared.Pinpointer;
 using Content.Shared.Popups;
@@ -95,6 +96,7 @@ public sealed class SlasherEffigySystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly IMapManager _mapManager = default!;
+    [Dependency] private readonly SharedMindSystem _mind = default!;
     [Dependency] private readonly PinpointerSystem _pinpointer = default!;
     [Dependency] private readonly SlasherEffigyPulseSystem _pulse = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
@@ -1049,7 +1051,7 @@ public sealed class SlasherEffigySystem : EntitySystem
 
     /// <summary>
     /// Applies the final-two-fragments phase effects:
-    /// permanent effigy reveal, Medium vision for all crew, and forced Code White.
+    /// permanent effigy reveal, Medium vision for living non-Slasher humanoids, and forced Code White.
     /// </summary>
     private void TriggerFinalPhase(Entity<SlasherEffigyComponent> effigy)
     {
@@ -1063,17 +1065,12 @@ public sealed class SlasherEffigySystem : EntitySystem
         if (stationUid != null)
             _alert.SetLevel(stationUid.Value, "white", playSound: true, announce: true, force: true);
 
-        // Apply Medium to all crew on the station regardless of health state.
-        var crew = EntityQueryEnumerator<ActorComponent>();
-        while (crew.MoveNext(out var uid, out _))
+        foreach (var mind in _mind.GetAliveHumans())
         {
-            if (HasComp<SlasherRoleComponent>(uid))
+            if (mind.Comp.OwnedEntity is not { } body || HasComp<SlasherRoleComponent>(body))
                 continue;
 
-            if (stationUid != null && _station.GetOwningStation(uid) != stationUid)
-                continue;
-
-            EnsureComp<MediumComponent>(uid);
+            EnsureComp<MediumComponent>(body);
         }
     }
 }

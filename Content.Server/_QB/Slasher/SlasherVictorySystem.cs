@@ -9,8 +9,8 @@ using Content.Shared.QB.Slasher;
 using Content.Shared.QB.Slasher.Components;
 using Content.Shared.Audio;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.Mind;
 using Robust.Server.Audio;
-using Robust.Server.Player;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
@@ -25,6 +25,7 @@ namespace Content.Server.QB.Slasher;
 public sealed class SlasherVictorySystem : EntitySystem
 {
     [Dependency] private readonly GameTicker _gameTicker = default!;
+    [Dependency] private readonly SharedMindSystem _mind = default!;
     [Dependency] private readonly RoundEndSystem _roundEnd = default!;
     [Dependency] private readonly SlasherDeathTeleportSystem _deathTeleport = default!;
     [Dependency] private readonly SharedTransformSystem _xform = default!;
@@ -55,10 +56,10 @@ public sealed class SlasherVictorySystem : EntitySystem
         // 2. Global screen-flash via the existing revenant-spook pulse event rule.
         _gameTicker.StartGameRule("SlasherRevenantSpookPulse");
 
-        // 3. Everyone except Slashers gains flash weakness.
+        // 3. Living humanoid players except Slashers gain flash weakness.
         ApplyCrewFlashWeakness();
 
-        // 4. Teleport all living players into valid death-maze tiles.
+        // 4. Teleport living humanoid players into valid death-maze tiles.
         TeleportAllPlayersToDeathMaze();
 
         // 5. Spawn the final entity at death-maze origin.
@@ -69,15 +70,14 @@ public sealed class SlasherVictorySystem : EntitySystem
     }
 
     /// <summary>
-    /// Applies flash weakness to all living players except Slashers,
+    /// Applies flash weakness to living humanoid players except Slashers,
     /// making them vulnerable to visual stuns during the victory sequence.
     /// </summary>
     private void ApplyCrewFlashWeakness()
     {
-        var crewQuery = EntityQueryEnumerator<ActorComponent, TransformComponent>();
-        while (crewQuery.MoveNext(out var uid, out _, out _))
+        foreach (var mind in _mind.GetAliveHumans())
         {
-            if (HasComp<SlasherRoleComponent>(uid))
+            if (mind.Comp.OwnedEntity is not { } uid || HasComp<SlasherRoleComponent>(uid))
                 continue;
 
             EnsureComp<FlashWeaknessComponent>(uid);
@@ -85,16 +85,16 @@ public sealed class SlasherVictorySystem : EntitySystem
     }
 
     /// <summary>
-    /// Teleports all living players (including Slashers) to valid death-maze spawn locations.
+    /// Teleports living humanoid players, including Slashers, to valid death-maze spawn locations.
     /// Uses separated spawn selection to distribute players throughout the maze.
     /// </summary>
     private void TeleportAllPlayersToDeathMaze()
     {
         var players = new List<EntityUid>();
-        var query = EntityQueryEnumerator<ActorComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out _, out _))
+        foreach (var mind in _mind.GetAliveHumans())
         {
-            players.Add(uid);
+            if (mind.Comp.OwnedEntity is { } uid)
+                players.Add(uid);
         }
 
         var spawns = _deathTeleport.GetSeparatedDeathMazeSpawns(

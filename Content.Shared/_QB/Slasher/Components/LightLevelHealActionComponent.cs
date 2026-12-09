@@ -19,7 +19,6 @@ public sealed partial class LightLevelHealActionComponent : Component
         "Burn",
         "Toxin",
         "Airloss",
-        "Radiation",
     };
 
     /// <summary>
