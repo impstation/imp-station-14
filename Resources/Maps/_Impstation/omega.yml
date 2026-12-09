@@ -1,10 +1,10 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 270.1.8
+  engineVersion: 270.1.9
   forkId: ""
   forkVersion: ""
-  time: 12/08/2026 01:01:12
+  time: 12/09/2026 13:55:44
   entityCount: 18596
 maps:
 - 1
@@ -7720,7 +7720,7 @@ entities:
       pos: -7.5,-22.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -92328.266
+      secondsUntilStateChange: -92448.61
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -8076,7 +8076,7 @@ entities:
       pos: 12.5,21.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -89087.875
+      secondsUntilStateChange: -89208.22
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -8657,7 +8657,7 @@ entities:
       pos: -38.5,13.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -82572.1
+      secondsUntilStateChange: -82692.445
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -51650,7 +51650,7 @@ entities:
       pos: 1.5,-20.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -44002.504
+      secondsUntilStateChange: -44122.848
       state: Closing
   - uid: 6280
     components:
@@ -52214,7 +52214,7 @@ entities:
       pos: 12.5,25.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -49531.64
+      secondsUntilStateChange: -49651.984
       state: Closing
     - type: Firelock
       emergencyCloseCooldown: 286.3997156
@@ -52491,7 +52491,7 @@ entities:
       pos: -40.5,-22.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -92291.86
+      secondsUntilStateChange: -92412.2
       state: Closing
   - uid: 6397
     components:
@@ -101299,13 +101299,8 @@ entities:
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
-      pos: -11.5,-39.5
+      pos: -11.5,-40.5
       parent: 2
-    - type: SurveillanceCamera
-      setupAvailableNetworks:
-      - SurveillanceCameraGeneral
-      nameSet: True
-      id: Entrance 2
   - uid: 11638
     components:
     - type: Transform
