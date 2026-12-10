@@ -222,18 +222,6 @@ public sealed class MindlessCloneSystem : EntitySystem
         // delay starting the typing "DoAfter" until the clone (or the mindswapped original) is done being stunned.
         // we do this on mindswapped clones too because otherwise their TypingIndicators don't show up properly.
         ent.Comp.NextDelayTime = _gameTiming.CurTime + stunTime;
-
-        // fix their blood
-        if (!TryComp<BloodstreamComponent>(ent, out var cloneBlood))
-            return;
-
-        var bloodSolutionComp = cloneBlood.BloodSolution;
-        if (bloodSolutionComp == null)
-            return;
-
-        bloodSolutionComp.Value.Comp.Solution.RemoveAllSolution();
-
-        _bloodstream.TryModifyBloodLevel((ent, cloneBlood), cloneBlood.BloodReferenceSolution.Volume);
     }
 
     private void DelayBehavior(EntityUid uid, MindlessCloneComponent comp)
@@ -378,6 +366,21 @@ public sealed class MindlessCloneSystem : EntitySystem
             }
         }
 
+        // fix their blood now that Bloodstream copied over.
+        if (!TryComp<BloodstreamComponent>(clone, out var cloneBlood))
+            return false;
+
+        var bloodSolutionComp = cloneBlood.BloodSolution;
+        if (bloodSolutionComp == null)
+            return false;
+
+        // fuck the Blood
+        bloodSolutionComp.Value.Comp.Solution.RemoveAllSolution();
+
+        // we want target species blood! BloodReferenceSolution is set to the target's at this point
+        _bloodstream.TryModifyBloodLevel((clone, cloneBlood), cloneBlood.BloodReferenceSolution.Volume);
+
+        // fix their metadata
         var originalName = Name(original);
 
         _metaData.SetEntityName(clone, originalName);
