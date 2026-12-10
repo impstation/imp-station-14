@@ -28,7 +28,7 @@
         completed:
         - !type:SnapToGrid { }
         steps:
-        - material: SnowPile
+        - material: FloorSnowPile
           amount: 5
           doAfter: 2
     - node: SnowballDispenser
