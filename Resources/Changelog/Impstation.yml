@@ -1,13 +1,4 @@
 ﻿Entries:
-- author: mqole
-  changes:
-  - message: Its an Upmerge again! Check the upstream changelog for all details.
-    type: Add
-  - message: Several recipes that use blood have been modified to require stirring.
-    type: Tweak
-  id: 2568
-  time: '2026-01-23T01:33:13.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3971
 - author: Ecramox
   changes:
   - message: Shuttle and Steel Maint tiles are now officially good
@@ -4024,3 +4015,13 @@
   id: 3067
   time: '2026-12-09T23:27:24.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4812
+- author: PyralNoir
+  changes:
+  - message: 'U''kt! J''q''uu! Added new Decapoid themed shuttle: "Crawler", available
+      for purchase from cargo.'
+    type: Add
+  - message: Old static wreck design changed to match new updated visuals.
+    type: Tweak
+  id: 3068
+  time: '2026-12-10T00:38:36.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4813
