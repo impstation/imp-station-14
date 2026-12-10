@@ -17,6 +17,24 @@
       entity: SnowballDispenser
 
 - type: constructionGraph
+  id: SnowballDispenserAlt
+  start: start
+  graph:
+    - node: start
+      actions:
+      - !type:DestroyEntity {}
+      edges:
+      - to: SnowballDispenser
+        completed:
+        - !type:SnapToGrid { }
+        steps:
+        - material: SnowPile
+          amount: 5
+          doAfter: 2
+    - node: SnowballDispenser
+      entity: SnowballDispenser
+
+- type: constructionGraph
   id: Snowman
   start: start
   graph:
