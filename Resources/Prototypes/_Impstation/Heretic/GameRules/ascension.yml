@@ -1,0 +1,9 @@
+- type: entity
+  id: HereticAscensionRule
+  parent: BaseGameRule
+  components:
+  - type: AscensionRule
+  - type: GameRule
+    delay:
+      min:  10
+      max:  15

@@ -51,6 +51,10 @@
     price: 50
   - type: AcousticData # VDS
     absorption: 12
+  - type: HealOnBuckle # imp, yes sleeping is part of HealOnBuckle
+    damage:
+      types:
+        Blunt: -0.005
 
 #Starts unanchored, cannot be rotated while anchored
 - type: entity

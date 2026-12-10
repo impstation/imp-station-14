@@ -23,7 +23,10 @@
     predictable: false
     soundDeactivate:
       path: /Audio/Items/Lighters/zippo_close.ogg
-  - type: CheapLighter
-    soundActivate:
+  - type: ItemToggleActiveSound # imp
+    activeSound:
       path: /Audio/_Funkystation/Items/Lighters/zippo_fancy_open.ogg
-    failChance: 0
+  #- type: CheapLighter
+  #  soundActivate:
+  #    path: /Audio/_Funkystation/Items/Lighters/zippo_fancy_open.ogg
+  #  failChance: 0

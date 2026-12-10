@@ -1,0 +1,54 @@
+﻿- type: entity
+  abstract: true
+  id: BaseWrappedGift
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Misc/ParcelWrap/wrapped_gift.rsi
+  - type: WrappedParcel
+    unwrapTrash: PresentTrash
+
+- type: entity
+  parent: ParcelWrap
+  id: GiftWrap
+  name: gift wrap
+  description: Festive paper used to contain jolly items for gift-giving.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Misc/ParcelWrap/gift_wrap.rsi
+    state: icon
+  - type: ParcelWrap
+    parcelPrototype: WrappedGift
+
+- type: entity
+  parent: GiftWrap
+  id: GiftWrapAdmeme
+  name: bluespace gift wrap
+  suffix: Admeme
+  description: Festive paper used to contain jolly items for gift-giving. This one seems to be able to store an unusual amount of space within it.
+  components:
+  - type: ParcelWrap
+    whitelist: null
+    blacklist: null
+    canSelfUnwrap: false
+
+- type: entity
+  parent: [BaseWrappedGift, WrappedParcel]
+  id: WrappedGift
+  name: wrapped gift
+  description: Something wrapped up in festive paper. I wonder what's inside...
+
+- type: entity
+  parent: [BaseWrappedGift, WrappedParcelHumanoid]
+  id: WrappedGiftHumanoid
+  name: wrapped gift
+  description: Something wrapped up in festive paper. It's suspiciously human-shaped.
+
+- type: entity
+  parent: [BaseWrappedGift, WrappedParcelCrate]
+  id: WrappedGiftCrate
+  description: A crate wrapped up in festive paper.
+
+- type: entity
+  parent: [BaseWrappedGift, WrappedParcelLocker]
+  id: WrappedGiftLocker
+  description: A locker wrapped up in festive paper.

@@ -97,10 +97,10 @@
   - type: SolutionContainerManager
     solutions:
       pen:
-        maxVol: 5
+        maxVol: 8
         reagents:
         - ReagentId: Romerol
-          Quantity: 5
+          Quantity: 8
 
 - type: entity
   parent: ChemicalMedipen
