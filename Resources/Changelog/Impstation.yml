@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Ecramox
-  changes:
-  - message: Shuttle and Steel Maint tiles are now officially good
-    type: Tweak
-  id: 2569
-  time: '2026-01-23T02:01:55.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4016
 - author: msTheowo
   changes:
   - message: You can get guns in the mail now.
@@ -4025,3 +4018,11 @@
   id: 3068
   time: '2026-12-10T00:38:36.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4813
+- author: crocodilecarousel
+  changes:
+  - message: DracuLighter and Commemorative Flippo no longer play their audio when
+      they shouldn't
+    type: Fix
+  id: 3069
+  time: '2026-12-10T09:00:37.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4818
