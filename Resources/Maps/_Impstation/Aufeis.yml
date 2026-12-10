@@ -4,8 +4,8 @@ meta:
   engineVersion: 270.1.9
   forkId: ""
   forkVersion: ""
-  time: 12/10/2026 12:11:47
-  entityCount: 24941
+  time: 12/10/2026 20:07:09
+  entityCount: 24937
 maps:
 - 1
 grids:
@@ -26476,13 +26476,6 @@ entities:
     components:
     - type: Transform
       pos: -6.5,20.5
-      parent: 2
-- proto: BoxBatozineDart
-  entities:
-  - uid: 24679
-    components:
-    - type: Transform
-      pos: 29.487669,18.601654
       parent: 2
 - proto: BoxBodyBag
   entities:
@@ -106944,16 +106937,6 @@ entities:
     - type: Transform
       pos: 16.27116,-38.471024
       parent: 1
-- proto: MagicRing
-  entities:
-  - uid: 9960
-    components:
-    - type: Transform
-      pos: 8.730101,31.84607
-      parent: 2
-    missingComponents:
-    - FingerprintMask
-    - Thieving
 - proto: MailBag
   entities:
   - uid: 155
@@ -107108,28 +107091,6 @@ entities:
     components:
     - type: Transform
       pos: 44.62345,71.52209
-      parent: 2
-    - type: PluralName
-      nameSomeOf: wood
-      overrideName: wood
-    - type: Grammar
-      attributes:
-        indefinite: some planks of
-  - uid: 24678
-    components:
-    - type: Transform
-      pos: 34.239746,22.510147
-      parent: 2
-    - type: PluralName
-      nameSomeOf: wood
-      overrideName: wood
-    - type: Grammar
-      attributes:
-        indefinite: some planks of
-  - uid: 24689
-    components:
-    - type: Transform
-      pos: 33.770424,22.41631
       parent: 2
     - type: PluralName
       nameSomeOf: wood
