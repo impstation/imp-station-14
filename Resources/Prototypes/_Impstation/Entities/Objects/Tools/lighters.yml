@@ -21,7 +21,8 @@
       shader: unshaded
   - type: ItemToggle
     predictable: false
-    soundActivate:
-      path: /Audio/_Impstation/Items/Lighters/toccata_fugue_open.ogg
     soundDeactivate:
       path: /Audio/Items/Lighters/zippo_close.ogg
+  - type: ItemToggleActiveSound
+    activeSound:
+      path: /Audio/_Impstation/Items/Lighters/toccata_fugue_open.ogg
