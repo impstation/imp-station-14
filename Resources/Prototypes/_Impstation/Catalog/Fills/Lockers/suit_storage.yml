@@ -1,0 +1,27 @@
+#HARDSUITS
+#Atmospherics hardsuit w/ engineering access
+- type: entity
+  parent: SuitStorageAtmos
+  id: SuitStorageAtmosEngineering
+  suffix: Atmospheric Technician, Engineering Access
+  components:
+  - type: AccessReader
+    access: [["Atmospherics"], ["Engineering"]]
+
+#RD's hardsuit
+- type: entity
+  parent: SuitStorageRD
+  id: SuitStorageRDScience
+  suffix: Research Director, Science Access
+  components:
+  - type: AccessReader
+    access: [["ResearchDirector"], ["Research"]]
+
+#Salvage hardsuit
+- type: entity
+  parent: SuitStorageSalv
+  id: SuitStorageSalvCargo
+  suffix: Salvage, Cargo Access
+  components:
+  - type: AccessReader
+    access: [["Salvage"], ["Cargo"]]
