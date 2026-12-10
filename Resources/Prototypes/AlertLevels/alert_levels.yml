@@ -53,7 +53,7 @@
         path: /Audio/Misc/delta.ogg
         params:
           volume: -3
-      disableSelection: true
+      # disableSelection: true Imp removal
       color: DarkRed
       emergencyLightColor: Orange
       forceEnableEmergencyLights: true
@@ -147,5 +147,13 @@
       disableSelection: true
       color: LightBlue
       emergencyLightColor: LightBlue
+      forceEnableEmergencyLights: true
+      shuttleTime: 600
+    cobalt:
+      announcement: alert-level-cobalt-announcement
+      selectable: false
+      sound: /Audio/_Impstation/Misc/cobalt.ogg
+      color: DeepSkyBlue
+      emergencyLightColor: DeepSkyBlue
       forceEnableEmergencyLights: true
       shuttleTime: 600
