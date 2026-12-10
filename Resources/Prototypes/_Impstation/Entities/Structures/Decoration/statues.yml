@@ -122,6 +122,14 @@
         showEnts: False
         occludes: False
         ent: null
+      mask: !type:ContainerSlot
+        showEnts: False
+        occludes: False
+        ent: null
+      eyes: !type:ContainerSlot
+        showEnts: False
+        occludes: False
+        ent: null
       stash: !type:ContainerSlot {}
   - type: Inventory
     templateId: snowman
