@@ -1,16 +1,65 @@
-# Courier
+# Engineering
+# Atmos tech w/ engineering access
 - type: entity
-  id: LockerCourier
-  parent: LockerBaseSecure
-  name: courier's locker
+  id: LockerAtmosphericsEngineering
+  parent: LockerBase
+  name: atmospheric technician's locker
+  suffix: Engineering
+  components:
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: eng_secure
+    stateDoorOpen: generic_open_2
+    stateDoorClosed: atmos_door_engi
+  - type: AccessReader
+    access: [["Atmospherics"], ["Engineering"]]
+
+# Medical
+# Chemical w/ medical access
+- type: entity
+  id: LockerChemistryMedical
+  parent: LockerBase
+  name: chemical locker
+  suffix: Medical
+  components:
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: med
+    stateDoorOpen: generic_open_4
+    stateDoorClosed: chemical_door_med
+  - type: AccessReader
+    access: [["Chemistry"], ["Medical"]]
+
+# Security
+# Belongings
+- type: entity
+  id: LockerBelongings
+  parent: LockerSecurity
+  name: belongings locker
+  description: To safely store detainee and prisoner belongings during their stay.
   components:
   - type: EntityStorageVisuals
-    stateBaseClosed: courier
+    stateBaseClosed: belongings
     stateDoorOpen: generic_open_2
-    stateDoorClosed: courier_door
+    stateDoorClosed: belongings_door
   - type: AccessReader
-    access: [["Courier"]]
+    access: [["Security"]]
 
+# Griffy
+- type: entity
+  id: LockerGriffy
+  parent: LockerBaseSecure
+  name: griffy suit locker
+  description: A standard-issue Nanotrasen mascot storage unit.
+  components:
+  - type: EntityStorageVisuals
+    stateBaseClosed: sec_griffy
+    stateDoorOpen: generic_open_2
+    stateDoorClosed: sec_griffy_door
+  - type: AccessReader
+    access: [["Security"]]
+
+# Service
 # HD
 - type: entity
   id: LockerHospitalityDirector
@@ -51,34 +100,50 @@
   - type: AccessReader
     access: [["Musician"]]
 
-# Belongings
+# Zookeeper
 - type: entity
-  id: LockerBelongings
-  parent: LockerSecurity
-  name: belongings locker
-  description: To safely store detainee and prisoner belongings during their stay.
-  components:
-  - type: EntityStorageVisuals
-    stateBaseClosed: belongings
-    stateDoorOpen: generic_open_2
-    stateDoorClosed: belongings_door
-  - type: AccessReader
-    access: [["Security"]]
-
-# Griffy
-- type: entity
-  id: LockerGriffy
+  id: LockerZookeeper
   parent: LockerBaseSecure
-  name: griffy suit locker
-  description: A standard-issue Nanotrasen mascot storage unit.
+  name: zookeeper locker
   components:
   - type: EntityStorageVisuals
-    stateBaseClosed: sec_griffy
-    stateDoorOpen: generic_open_2
-    stateDoorClosed: sec_griffy_door
+    stateBaseClosed: zookeeper
+    stateDoorOpen: generic_open
+    stateDoorClosed: zookeeper_door
   - type: AccessReader
-    access: [["Security"]]
+    access: [["Zoo"]]
 
+# Supply
+# Courier
+- type: entity
+  id: LockerCourier
+  parent: LockerBaseSecure
+  name: courier's locker
+  components:
+  - type: EntityStorageVisuals
+    stateBaseClosed: courier
+    stateDoorOpen: generic_open_2
+    stateDoorClosed: courier_door
+  - type: AccessReader
+    access: [["Courier"]]
+
+# Salvage w/ cargo access
+- type: entity
+  id: LockerSalvageSpecialistCargo
+  parent: LockerBase
+  name: salvage specialist's equipment
+  description: Nevermind the pickaxe.
+  suffix: Cargo
+  components:
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: cargo
+    stateDoorOpen: generic_open
+    stateDoorClosed: mining_door_cargo
+  - type: AccessReader
+    access: [["Salvage"], ["Cargo"]]
+
+# ERT/CentComm
 # CBURN
 - type: entity
   id: LockerCBURN
@@ -92,16 +157,3 @@
     stateDoorClosed: cburn_door
   - type: AccessReader
     access: [["CentralCommand"]]
-
-# Zookeeper
-- type: entity
-  id: LockerZookeeper
-  parent: LockerBaseSecure
-  name: zookeeper locker
-  components:
-  - type: EntityStorageVisuals
-    stateBaseClosed: zookeeper
-    stateDoorOpen: generic_open
-    stateDoorClosed: zookeeper_door
-  - type: AccessReader
-    access: [["Zoo"]]
