@@ -233,7 +233,8 @@ public sealed partial class AnomalySystem : SharedAnomalySystem
             return msg;
         }
 
-        var msgEv = new ScannerBuildMessageEvent(); //QB edit start
+        // QB add start
+        var msgEv = new ScannerBuildMessageEvent();
         RaiseLocalEvent(scanned, ref msgEv);
         if (msgEv.Message != null)
             return msgEv.Message;
@@ -245,7 +246,7 @@ public sealed partial class AnomalySystem : SharedAnomalySystem
         }
 
         var anomaly = scanned;
-        //QB edit end
+        // QB add end
         TryComp<SecretDataAnomalyComponent>(anomaly, out var secret);
 
         //Severity
@@ -379,9 +380,11 @@ public sealed partial class AnomalySystem : SharedAnomalySystem
     #endregion
 }
 
-[ByRefEvent] //QB add
+// QB add start
+[ByRefEvent]
 public sealed class ScannerBuildMessageEvent
 {
     public FormattedMessage? Message;
     public TimeSpan? NextPulseTime;
 }
+// QB add end

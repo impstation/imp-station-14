@@ -149,7 +149,7 @@ public abstract class SharedFlashSystem : EntitySystem
     /// <param name="displayPopup">Whether or not to show a popup to the target player.</param>
     /// <param name="melee">Was this flash caused by a melee attack? Used for checking for revolutionary conversion.</param>
     /// <param name="stunDuration">The time the target will be stunned. If null the target will be slowed down instead.</param>
-    /// <param name="force">Whether flash protection should be ignored.</param>
+    /// <param name="force">QB add. Whether flash protection should be ignored.</param>
     public void Flash(
         EntityUid target,
         EntityUid? user,
@@ -161,10 +161,12 @@ public abstract class SharedFlashSystem : EntitySystem
         TimeSpan? stunDuration = null,
         bool force = false) //QB add
     {
+        // QB add start
         if (HasComp<FlashWeaknessComponent>(target))
         {
             force = true;
         }
+        // QB add end
 
         var attempt = new FlashAttemptEvent(target, user, used);
         RaiseLocalEvent(target, ref attempt, true);

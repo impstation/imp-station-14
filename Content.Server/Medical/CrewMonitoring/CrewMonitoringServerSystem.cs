@@ -8,7 +8,7 @@ using Content.Shared.DeviceNetwork.Components;
 
 namespace Content.Server.Medical.CrewMonitoring;
 
-public sealed class CrewMonitoringServerSystem : EntitySystem
+public sealed partial class CrewMonitoringServerSystem : EntitySystem // QB edit
 {
     [Dependency] private readonly SuitSensorSystem _sensors = default!;
     [Dependency] private readonly IGameTiming _gameTiming = default!;
@@ -62,7 +62,7 @@ public sealed class CrewMonitoringServerSystem : EntitySystem
         // component.SensorStatus[sensorStatus.Address] = sensorStatus;
         // QB Comment out end
         // QB- Keep all status updates going through one path so alert behavior remains consistent.
-        SetSensorStatusByAddress(uid, args.SenderAddress, sensorStatus, component);
+        SetSensorStatusByAddress(uid, args.SenderAddress, sensorStatus, component); // QB edit
     }
 
     /// <summary>
@@ -113,21 +113,4 @@ public sealed class CrewMonitoringServerSystem : EntitySystem
     {
         component.SensorStatus.Clear();
     }
-    //QB add
-    public void RemoveSensorStatusByAddress(EntityUid uid, string address, CrewMonitoringServerComponent? component = null)
-    {
-        if (!Resolve(uid, ref component))
-            return;
-
-        component.SensorStatus.Remove(address);
-    }
-
-    public void SetSensorStatusByAddress(EntityUid uid, string address, SuitSensorStatus status, CrewMonitoringServerComponent? component = null)
-    {
-        if (!Resolve(uid, ref component))
-            return;
-
-        status.Timestamp = _gameTiming.CurTime;
-        component.SensorStatus[address] = status;
-    } //QB add end
 }

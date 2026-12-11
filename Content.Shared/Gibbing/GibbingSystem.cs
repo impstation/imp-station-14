@@ -35,13 +35,14 @@ public sealed class GibbingSystem : EntitySystem
         if (!_net.IsServer)
             return new();
 
-        //Global cancellation hook: keeps all gib entry points (including direct destructible gibs)
+        // QB add start
+        // Global cancellation hook: keeps all gib entry points (including direct destructible gibs)
         // consistent with systems that need to redirect death behavior.
         var attemptEv = new AttemptEntityGibCancelEvent(ent);
         RaiseLocalEvent(ent, ref attemptEv);
         if (attemptEv.Cancelled)
             return new();
-        // end QB Add
+        // QB add end
 
         if (!_destructible.DestroyEntity(ent))
             return new();

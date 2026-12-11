@@ -49,7 +49,8 @@ public abstract class SharedAnomalyScannerSystem : EntitySystem
         if (args.Target is not { } target)
             return;
 
-        var scanEv = new TryScanEntityEvent(); //QB edit start
+        // QB edit start
+        var scanEv = new TryScanEntityEvent();
         RaiseLocalEvent(target, ref scanEv);
 
         if (scanEv.RejectionLocale != null)
@@ -58,8 +59,9 @@ public abstract class SharedAnomalyScannerSystem : EntitySystem
             return;
         }
 
-        if (!HasComp<AnomalyComponent>(target) && !scanEv.Accepted) //QB edit end
+        if (!HasComp<AnomalyComponent>(target) && !scanEv.Accepted)
             return;
+        // QB edit end
 
         if (!args.CanReach)
             return;
@@ -94,9 +96,11 @@ public abstract class SharedAnomalyScannerSystem : EntitySystem
 
 }
 
+// QB add start
 [ByRefEvent]
 public sealed class TryScanEntityEvent
 {
     public bool Accepted;
     public string? RejectionLocale;
 }
+// QB add end

@@ -7,7 +7,7 @@ using Content.Shared.DoAfter;
 namespace Content.Server.Anomaly;
 
 /// <inheritdoc cref="SharedAnomalyScannerSystem"/>
-public sealed class AnomalyScannerSystem : SharedAnomalyScannerSystem
+public sealed partial class AnomalyScannerSystem : SharedAnomalyScannerSystem // QB edit
 {
     [Dependency] private readonly SecretDataAnomalySystem _secretData = default!;
     [Dependency] private readonly AnomalySystem _anomaly = default!;
@@ -38,16 +38,15 @@ public sealed class AnomalyScannerSystem : SharedAnomalyScannerSystem
 
         TryComp<AppearanceComponent>(scanner, out var appearanceComp);
 
-        if (!Resolve(target, ref anomalyComp, false)) //QB edit start
+        // QB add start
+        if (!Resolve(target, ref anomalyComp, false))
         {
-            Appearance.SetData(scanner, AnomalyScannerVisuals.HasAnomaly, false, appearanceComp);
-            Appearance.SetData(scanner, AnomalyScannerVisuals.AnomalyStability, AnomalyStabilityVisuals.Stable, appearanceComp);
-            Appearance.SetData(scanner, AnomalyScannerVisuals.AnomalySeverity, 0, appearanceComp);
-            Appearance.SetData(scanner, AnomalyScannerVisuals.AnomalyNextPulse, 0, appearanceComp);
+            ResetScannerAppearance(scanner, appearanceComp);
             return;
         }
 
-        var anomaly = target; //QB edit end
+        var anomaly = target;
+        // QB add end
         TryComp<SecretDataAnomalyComponent>(anomaly, out var secretDataComp);
 
         Appearance.SetData(scanner, AnomalyScannerVisuals.HasAnomaly, true, appearanceComp);
@@ -73,7 +72,8 @@ public sealed class AnomalyScannerSystem : SharedAnomalyScannerSystem
         if (TryComp<AnomalyComponent>(component.ScannedAnomaly, out var anomalyComponent))
             nextPulse = anomalyComponent.NextPulseTime;
 
-        var msg = _anomaly.GetScannerMessage(component); //QB edit start
+        // QB edit start
+        var msg = _anomaly.GetScannerMessage(component);
         if (nextPulse == null && component.ScannedAnomaly.HasValue)
         {
             var msgEv = new ScannerBuildMessageEvent();
@@ -81,25 +81,11 @@ public sealed class AnomalyScannerSystem : SharedAnomalyScannerSystem
             nextPulse = msgEv.NextPulseTime;
         }
 
-        var state = new AnomalyScannerUserInterfaceState(msg, nextPulse); //QB edit end
+        var state = new AnomalyScannerUserInterfaceState(msg, nextPulse);
+        // QB edit end
         UI.SetUiState(uid, AnomalyScannerUiKey.Key, state);
     }
 
-    public void ClearScanTarget(EntityUid scanner, AnomalyScannerComponent? scannerComp = null) //QB edit start
-    {
-        if (!Resolve(scanner, ref scannerComp))
-            return;
-
-        scannerComp.ScannedAnomaly = null;
-        UpdateScannerUi(scanner, scannerComp);
-
-        TryComp<AppearanceComponent>(scanner, out var appearanceComp);
-        Appearance.SetData(scanner, AnomalyScannerVisuals.HasAnomaly, false, appearanceComp);
-        Appearance.SetData(scanner, AnomalyScannerVisuals.AnomalyStability, AnomalyStabilityVisuals.Stable, appearanceComp);
-        Appearance.SetData(scanner, AnomalyScannerVisuals.AnomalySeverity, 0, appearanceComp);
-        Appearance.SetData(scanner, AnomalyScannerVisuals.AnomalyNextPulse, 0, appearanceComp);
-    }
-    //QB edit end
     /// <inheritdoc />
     public override void Update(float frameTime)
     {
@@ -121,14 +107,16 @@ public sealed class AnomalyScannerSystem : SharedAnomalyScannerSystem
 
         base.OnDoAfter(uid, component, args);
 
-        var scanTarget = args.Args.Target.Value; //QB edit start
+        // QB edit start
+        var scanTarget = args.Args.Target.Value;
         var scanEv = new TryScanEntityEvent();
         RaiseLocalEvent(scanTarget, ref scanEv);
 
         if (!TryComp<AnomalyComponent>(scanTarget, out _) && !scanEv.Accepted)
             return;
 
-        UpdateScannerWithNewAnomaly(uid, scanTarget, component); //QB edit end
+        UpdateScannerWithNewAnomaly(uid, scanTarget, component);
+        // QB edit end
     }
 
     private void OnScannerAnomalyHealthChanged(ref AnomalyHealthChangedEvent args)

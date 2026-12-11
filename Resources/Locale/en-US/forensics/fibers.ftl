@@ -29,5 +29,5 @@ fibers-olive = olive
 fibers-silver = silver
 fibers-gold = gold
 
-#QB Add, Slasher
+# QB add (Slasher)
 fibers-bloody = bloody

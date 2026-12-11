@@ -36,7 +36,7 @@ public sealed partial class AdminVerbSystem
     private static readonly EntProtoId DefaultConspiratorRule = "Conspirators"; // Harmony
     private static readonly EntProtoId DefaultWizardRule = "Wizard";
     private static readonly EntProtoId DefaultNinjaRule = "NinjaSpawn";
-    private static readonly EntProtoId DefaultSlasherRule = "Slasher"; //QB
+    private static readonly EntProtoId DefaultSlasherRule = "Slasher"; // QB add
     private static readonly ProtoId<StartingGearPrototype> PirateGearId = "PirateGear";
 
     // All antag verbs have names so invokeverb works.
@@ -161,8 +161,8 @@ public sealed partial class AdminVerbSystem
         };
         args.Verbs.Add(thief);
 
-        //QB Start
-        var slasherName = Loc.GetString("roles-antag-slasher-name"); //QB
+        // QB add start
+        var slasherName = Loc.GetString("roles-antag-slasher-name");
         Verb slasher = new()
         {
             Text = slasherName,
@@ -176,7 +176,7 @@ public sealed partial class AdminVerbSystem
             Message = string.Join(": ", slasherName, Loc.GetString("admin-verb-make-slasher")),
         };
         args.Verbs.Add(slasher);
-        //QB end
+        // QB add end
 
         var changelingName = Loc.GetString("admin-verb-text-make-changeling");
         Verb changeling = new()
