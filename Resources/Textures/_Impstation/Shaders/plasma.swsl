@@ -1,0 +1,182 @@
+uniform highp float cutoff;
+uniform highp float sparkCutoff;
+uniform highp float noiseSpeed;
+
+const highp vec4[6] colors = vec4[6](
+    vec4(245, 188, 217, 255) / 255,
+    vec4(247, 110, 201, 255) / 255,
+    vec4(255, 26, 217, 255) / 255,
+    vec4(204, 0, 204, 255) / 255,
+    vec4(106, 0, 128, 255) /255,
+    vec4(34, 0, 51, 255) / 255
+);
+
+// Credit: https://godotshaders.com/snippet/voronoi/
+highp vec2 random(highp vec2 uv) {
+	return vec2(fract(sin(dot(uv.xy,
+		vec2(12.9898,78.233))) * 43758.5453123));
+}
+
+// Credit: https://godotshaders.com/snippet/voronoi/
+highp float worley(highp vec2 uv, highp float columns, highp float rows, highp float speed) {
+	
+	highp vec2 index_uv = floor(vec2(uv.x * columns, uv.y * rows));
+	highp vec2 fract_uv = fract(vec2(uv.x * columns, uv.y * rows));
+	
+	highp float minimum_dist = 1.0;  
+	highp vec2 minimum_point;
+
+	for (int y= -1; y <= 1; y++) {
+		for (int x= -1; x <= 1; x++) {
+			highp vec2 neighbor = vec2(float(x),float(y));
+			highp vec2 point = random(index_uv + neighbor);
+            point = vec2( cos(TIME * point.x * speed), sin(TIME * point.y * speed) ) * 0.5 + 0.5;
+    
+			highp vec2 diff = neighbor + point - fract_uv;
+			highp float dist = length(diff);
+			
+            if(dist < minimum_dist) {
+				minimum_dist = dist;
+				minimum_point = point;
+			}
+		}
+	}
+	
+	return minimum_dist;
+}
+
+// Credit: https://stackoverflow.com/a/17897228
+highp vec3 rgb2hsv(highp vec3 c)
+{
+    highp vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
+    highp vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
+    highp vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r));
+
+    highp float d = q.x - min(q.w, q.y);
+    highp float e = 1.0 * (10^-10);
+    return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);
+}
+
+// Finds the closest color to the input in the array and returns it
+highp vec4 closestColor(highp vec4 icolor)
+{
+    highp float lastClosest = 1;
+    highp vec3 input = rgb2hsv(icolor.rgb);
+    highp int colorToReturn = 0;
+    for(int i = 0; i < colors.length(); i++)
+    {
+        highp vec3 curColor = rgb2hsv(colors[i].rgb);
+
+        highp float brightDiff = abs(input.z - curColor.z);
+        if(brightDiff < lastClosest) 
+        {
+            lastClosest = brightDiff;
+            colorToReturn = i;
+        }
+    }
+
+    return colors[colorToReturn];
+}
+
+// Finds the closest color to the input in the array and returns its index
+highp int getColorIndex(highp vec4 icolor)
+{
+    highp float lastClosest = 1;
+    highp vec3 input = rgb2hsv(icolor.rgb);
+    highp int colorToReturn = 0;
+    for(int i = 0; i < colors.length(); i++)
+    {
+        highp vec3 curColor = rgb2hsv(colors[i].rgb);
+
+        highp float brightDiff = abs(input.z - curColor.z);
+        if(brightDiff < lastClosest) 
+        {
+            lastClosest = brightDiff;
+            colorToReturn = i;
+        }
+    }
+    if(icolor.a < 0.1) colorToReturn = 0;
+    return colorToReturn;
+}
+
+// Gets the adjacent color to the input index and returns it
+highp vec4 getNearestAdjacentColor(highp vec4 icolor, highp int change)
+{
+    highp int index = getColorIndex(icolor);
+
+    index += change;
+    index = clamp(index, 0, colors.length()-1);
+    
+    return colors[index];
+}
+
+// Returns true if AY surrounding pixels are transparent
+// ignoreNeighbours sets it to only check the pixel it's on
+bool checkForTransparency(bool ignoreNeighbours)
+{
+    vec2 uv = UV;
+    highp vec4 color = zTexture(uv);
+
+    if(ignoreNeighbours) return color.a <= 0;
+    
+    highp vec2 pixel_size = 1.0 / vec2(textureSize(TEXTURE, 0));
+
+    for(int y = -1; y <= 1; y++)
+    for(int x = -1; x <= 1; x++)
+    {
+        highp vec2 offset = vec2(float(x), float(y));
+        highp vec4 tex = texture(TEXTURE, UV + offset * pixel_size);
+        if(tex.a <= 0.5)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+// Returns True if ALL surrounding pixels are transparent
+bool checkForFullTransparency(bool checkAllSurrounding)
+{
+    vec2 uv = UV;
+    highp vec2 pixel_size = 1.0 / vec2(textureSize(TEXTURE, 0));
+
+    for(int y = -1; y <= 1; y++)
+    for(int x = -1; x <= 1; x++)
+    {
+        highp vec2 offset = vec2(float(x), float(y));
+        highp vec4 tex = texture(TEXTURE, UV + offset * pixel_size);
+        if(tex.a > 0.5)
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+void fragment()
+{
+    bool colorChanged = false;
+    
+    highp vec2 pixelRes = floor(UV * (1.0 / TEXTURE_PIXEL_SIZE));
+
+    COLOR = texture(TEXTURE, UV);
+
+    if(!checkForFullTransparency(false))
+    {
+        highp float result = worley((pixelRes) / 4, 0.5, 0.5, noiseSpeed);
+
+        if(result > cutoff && !checkForTransparency(true)) colorChanged = true;
+
+        if (colorChanged) COLOR = getNearestAdjacentColor(COLOR, 1);
+        colorChanged = false;
+
+        highp float result2 = worley((pixelRes) / 5, 0.5, 0.5, noiseSpeed * 6);
+
+        if(result2 > sparkCutoff) colorChanged = true;
+
+        if(colorChanged) COLOR = colors[1];
+        colorChanged = false;
+    }
+}

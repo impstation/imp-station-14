@@ -189,7 +189,7 @@
     sound: !type:SoundPathSpecifier
       path: /Audio/Magic/blink.ogg
     icon:
-      sprite: Objects/Materials/Sheets/other.rsi
+      sprite: _Impstation/Objects/Materials/Sheets/other.rsi # Impstation: Materials Resprite
       state: plastic_3
   - type: TargetAction
     range: 4
@@ -214,7 +214,7 @@
     sound: !type:SoundPathSpecifier
       path: /Audio/Magic/blink.ogg
     icon:
-      sprite: Objects/Materials/Sheets/other.rsi
+      sprite: _Impstation/Objects/Materials/Sheets/other.rsi # Impstation: Materials Resprite
       state: plasma_3
   - type: TargetAction
     range: 4
@@ -289,7 +289,7 @@
     sound: !type:SoundPathSpecifier
       path: /Audio/Magic/blink.ogg
     icon:
-      sprite: Objects/Materials/Sheets/other.rsi
+      sprite: _Impstation/Objects/Materials/Sheets/other.rsi # Impstation: Materials Resprite
       state: uranium_3
   - type: TargetAction
     range: 4

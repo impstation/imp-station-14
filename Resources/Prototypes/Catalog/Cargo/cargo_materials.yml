@@ -21,7 +21,7 @@
 - type: cargoProduct
   id: MaterialPlastic
   icon:
-    sprite: Objects/Materials/Sheets/other.rsi
+    sprite: _Impstation/Objects/Materials/Sheets/other.rsi # Impstation: Materials Resprite
     state: plastic_3
   product: CrateMaterialPlastic
   cost: 2000
@@ -81,7 +81,7 @@
 - type: cargoProduct
   id: MaterialPlasma
   icon:
-    sprite: Objects/Materials/Sheets/other.rsi
+    sprite: _Impstation/Objects/Materials/Sheets/other.rsi # Impstation: Materials Resprite
     state: plasma_3
   product: CrateMaterialPlasma
   cost: 2200 #imp edit to prevent abritrage - was 2k.
@@ -101,7 +101,7 @@
 - type: cargoProduct
   id: PaperMaterial
   icon:
-    sprite: Objects/Materials/Sheets/other.rsi
+    sprite: _Impstation/Objects/Materials/Sheets/other.rsi # Impstation: Materials Resprite
     state: paper_3
   product: CrateMaterialPaper
   cost: 185
@@ -111,7 +111,7 @@
 - type: cargoProduct
   id: MaterialBasic
   icon:
-    sprite: Objects/Materials/Sheets/other.rsi
+    sprite: _Impstation/Objects/Materials/Sheets/other.rsi # Impstation: Materials Resprite
     state: generic_materials
   product: CrateMaterialBasicResource
   cost: 1660

@@ -1,0 +1,9 @@
+- type: shader
+  id: Plasma
+  kind: source
+  path: "/Textures/_Impstation/Shaders/plasma.swsl"
+  params:
+    cutoff: 0.65
+    sparkCutoff: 0.95
+    noiseSpeed: 1
+

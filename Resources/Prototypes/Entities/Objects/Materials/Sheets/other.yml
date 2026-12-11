@@ -5,9 +5,9 @@
   description: A sheet of material, used often on the station in various applications.
   components:
   - type: Sprite
-    sprite: Objects/Materials/Sheets/other.rsi
+    sprite: _Impstation/Objects/Materials/Sheets/other.rsi # Impstation: Materials Resprite
   - type: Item
-    sprite: Objects/Materials/Sheets/other.rsi
+    sprite: _Impstation/Objects/Materials/Sheets/other.rsi # Impstation: Materials Resprite
     size: Normal
   - type: Tag
     tags:
@@ -102,6 +102,7 @@
     state: plasma_3
     layers:
     - state: plasma_3
+      shader: Plasma
       map: ["base"]
   - type: Item
     heldPrefix: plasma
