@@ -121,6 +121,8 @@
     - type: SentienceTarget
       flavorKind: station-event-random-sentience-flavor-organic
       weight: 0.05
+    - type: TemperatureDamage
+      coldDamageThreshold: 233
 
 - type: entity
   name: space boar
@@ -156,6 +158,9 @@
     - type: Insulated
     - type: Respirator
       minSaturation: 5.0
+    - type: NpcFactionMember
+      factions:
+      - SimpleHostile
 
 - type: entity
   name: BROS
