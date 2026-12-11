@@ -88,3 +88,472 @@
   - type: Construction
     graph: MannequinSkeleton
     node: mannequinglow
+
+# a snowman is a type of statue
+# ignore how long this is i was experiencing whimsy
+# ideally these would also make a sound when you walk through them but i cant figure it out
+- type: entity
+  id: StatueSnowmanBase
+  parent: [BaseStructureDynamic, StripableInventoryBase]
+  name: snowurist
+  description: A vaguely humanoid shape made of snow.
+  abstract: true
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Structures/Decoration/snowmen.rsi
+    state: snow_human
+    noRot: true
+    layers:
+    - map: [ "snowman" ]
+      sprite: _Impstation/Structures/Decoration/snowmen.rsi
+      state: snow_human
+    - map: [ "neck" ]
+    - map: [ "head" ]
+    - map: [ "mask" ]
+    - map: [ "eyes" ]
+  - type: ContainerContainer
+    containers:
+      neck: !type:ContainerSlot
+        showEnts: False
+        occludes: False
+        ent: null
+      head: !type:ContainerSlot
+        showEnts: False
+        occludes: False
+        ent: null
+      mask: !type:ContainerSlot
+        showEnts: False
+        occludes: False
+        ent: null
+      eyes: !type:ContainerSlot
+        showEnts: False
+        occludes: False
+        ent: null
+      stash: !type:ContainerSlot {}
+  - type: Inventory
+    templateId: snowman
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - Mobs
+        - BulletImpassable
+  - type: SpeedModifierContacts
+    walkSpeedModifier: 0.8
+    sprintSpeedModifier: 0.5
+  - type: InteractionOutline
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Moth # whatever
+  - type: Destructible
+    thresholds:
+    - trigger: # Excess damage, don't spawn entities
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          FoodCarrot:
+            min: 1
+            max: 1
+          Coal:
+            min: 1
+            max: 1
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Heat
+        damage: 10
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          FoodCarrot:
+            min: 1
+            max: 1
+          Coal:
+            min: 1
+            max: 1
+      - !type:SpillBehavior
+        solution: food
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: Water
+          Quantity: 25
+  - type: Flammable
+    fireSpread: false
+    alwaysCombustible: true
+    canExtinguish: false
+    damage:
+      types:
+        Heat: 2
+  - type: FireVisuals
+    sprite: _Impstation/Mobs/Effects/onfire.rsi
+    normalState: melting
+  - type: SecretStash
+    tryInsertItemSound: /Audio/Effects/Footsteps/snowstep1.ogg
+    tryRemoveItemSound: /Audio/Effects/Footsteps/snowstep2.ogg
+    secretStashName: secret-stash-snowman
+
+- type: entity
+  id: StatueSnowmanAllulalo
+  parent: StatueSnowmanBase
+  name: snowallulalo
+  description: A pile of snow that evokes the image of some kind of small bird or perhaps raptor. It is only three apples tall.
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Structures/Decoration/snowmen.rsi
+    state: snow_allu
+    noRot: true
+    layers:
+    - map: [ "snowman" ]
+      sprite: _Impstation/Structures/Decoration/snowmen.rsi
+      state: snow_allu
+    - map: [ "neck" ]
+    - map: [ "head" ]
+    - map: [ "mask" ]
+    - map: [ "eyes" ]
+  - type: Construction
+    graph: Snowman
+    node: SnowmanAllulalo
+
+- type: entity
+  id: StatueSnowmanAnomalocarid
+  parent: StatueSnowmanBase
+  name: snowanomalocarid
+  description: Someone has masterfully kebab'd snowballs together into what might be some kind of tall bug effigy.
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Structures/Decoration/snowmen.rsi
+    state: snow_anom
+    noRot: true
+    layers:
+    - map: [ "snowman" ]
+      sprite: _Impstation/Structures/Decoration/snowmen.rsi
+      state: snow_anom
+    - map: [ "neck" ]
+    - map: [ "head" ]
+    - map: [ "mask" ]
+    - map: [ "eyes" ]
+  - type: Construction
+    graph: Snowman
+    node: SnowmanAnomalocarid
+
+- type: entity
+  id: StatueSnowmanRobot
+  parent: StatueSnowmanBase
+  name: snowborg
+  description: 01010011 01101110 01101111 01110111 01101101 01100001 01101110 00100000 01101111 01100110 00100000 01100001 00100000 01110011 01110101 01110000 01100101 01110010 01101001 01101111 01110010 00100000 01100011 01101111 01101110 01110011 01110100 01110010 01110101 01100011 01110100 00101110
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Structures/Decoration/snowmen.rsi
+    state: snow_borg
+    noRot: true
+    layers:
+    - map: [ "snowman" ]
+      sprite: _Impstation/Structures/Decoration/snowmen.rsi
+      state: snow_borg
+    - map: [ "neck" ]
+    - map: [ "head" ]
+    - map: [ "mask" ]
+    - map: [ "eyes" ]
+  - type: Construction
+    graph: Snowman
+    node: SnowmanRobot
+
+- type: entity
+  id: StatueSnowmanDwarf
+  parent: StatueSnowmanBase
+  name: snowdwarf
+  description: Like a snowhuman but a little smaller, and a little better at keeping a beer cold.
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Structures/Decoration/snowmen.rsi
+    state: snow_dwarf
+    noRot: true
+    layers:
+    - map: [ "snowman" ]
+      sprite: _Impstation/Structures/Decoration/snowmen.rsi
+      state: snow_dwarf
+    - map: [ "neck" ]
+    - map: [ "head" ]
+    - map: [ "mask" ]
+    - map: [ "eyes" ]
+  - type: Construction
+    graph: Snowman
+    node: SnowmanDwarf
+
+- type: entity
+  id: StatueSnowmanGastropoid
+  parent: StatueSnowmanBase
+  name: snowgastropoid
+  description: This could be mistaken for a pile of snow were it not for the very cute eyes and face tentacles.
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Structures/Decoration/snowmen.rsi
+    state: snow_gastro
+    noRot: true
+    layers:
+    - map: [ "snowman" ]
+      sprite: _Impstation/Structures/Decoration/snowmen.rsi
+      state: snow_gastro
+    - map: [ "neck" ]
+    - map: [ "head" ]
+    - map: [ "mask" ]
+    - map: [ "eyes" ]
+  - type: Construction
+    graph: Snowman
+    node: SnowmanGastropoid
+
+- type: entity
+  id: StatueSnowmanHuman
+  parent: StatueSnowmanBase
+  name: snowhuman
+  description: A picturesque snowman like everyone's seen in cartoons and seasonal ads.
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Structures/Decoration/snowmen.rsi
+    state: snow_human
+    noRot: true
+    layers:
+    - map: [ "snowman" ]
+      sprite: _Impstation/Structures/Decoration/snowmen.rsi
+      state: snow_human
+    - map: [ "neck" ]
+    - map: [ "head" ]
+    - map: [ "mask" ]
+    - map: [ "eyes" ]
+  - type: Construction
+    graph: Snowman
+    node: SnowmanHuman
+
+- type: entity
+  id: StatueSnowmanLizard
+  parent: StatueSnowmanBase
+  name: snowlizard
+  description: The builder has forgone a body in favor of a long tail. Maybe they just got too cold to finish it.
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Structures/Decoration/snowmen.rsi
+    state: snow_lizard
+    noRot: true
+    layers:
+    - map: [ "snowman" ]
+      sprite: _Impstation/Structures/Decoration/snowmen.rsi
+      state: snow_lizard
+    - map: [ "neck" ]
+    - map: [ "head" ]
+    - map: [ "mask" ]
+    - map: [ "eyes" ]
+  - type: Construction
+    graph: Snowman
+    node: SnowmanLizard
+
+- type: entity
+  id: StatueSnowmanMoth
+  parent: StatueSnowmanBase
+  name: snowmoth
+  description: A snowman in the shape of a mothperson. It looks really easily melted...
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Structures/Decoration/snowmen.rsi
+    state: snow_moth
+    noRot: true
+    layers:
+    - map: [ "snowman" ]
+      sprite: _Impstation/Structures/Decoration/snowmen.rsi
+      state: snow_moth
+    - map: [ "neck" ]
+    - map: [ "head" ]
+    - map: [ "mask" ]
+    - map: [ "eyes" ]
+  - type: Construction
+    graph: Snowman
+    node: SnowmanMoth
+
+- type: entity
+  id: StatueSnowmanSlime
+  parent: StatueSnowmanBase
+  name: snowslime
+  description: It's basically just a big snowball, but it's pretty cute.
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Structures/Decoration/snowmen.rsi
+    state: snow_slime
+    noRot: true
+    layers:
+    - map: [ "snowman" ]
+      sprite: _Impstation/Structures/Decoration/snowmen.rsi
+      state: snow_slime
+    - map: [ "neck" ]
+    - map: [ "head" ]
+    - map: [ "mask" ]
+    - map: [ "eyes" ]
+  - type: Construction
+    graph: Snowman
+    node: SnowmanSlime
+
+- type: entity
+  id: StatueSnowmanSpider
+  parent: StatueSnowmanBase
+  name: snowspider
+  description: A snowman with eight jolly legs.
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Structures/Decoration/snowmen.rsi
+    state: snow_spider
+    noRot: true
+    layers:
+    - map: [ "snowman" ]
+      sprite: _Impstation/Structures/Decoration/snowmen.rsi
+      state: snow_spider
+    - map: [ "neck" ]
+    - map: [ "head" ]
+    - map: [ "mask" ]
+    - map: [ "eyes" ]
+  - type: Construction
+    graph: Snowman
+    node: SnowmanSpider
+
+- type: entity
+  id: StatueSnowmanSquare
+  parent: StatueSnowmanBase
+  name: snowsquare
+  description: A snow sculpture made almost perfectly angular. Someone has more clumsily carved a little face on it.
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Structures/Decoration/snowmen.rsi
+    state: snow_square
+    noRot: true
+    layers:
+    - map: [ "snowman" ]
+      sprite: _Impstation/Structures/Decoration/snowmen.rsi
+      state: snow_square
+    - map: [ "neck" ]
+    - map: [ "head" ]
+    - map: [ "mask" ]
+    - map: [ "eyes" ]
+  - type: Construction
+    graph: Snowman
+    node: SnowmanSquare
+
+- type: entity
+  id: StatueSnowmanThaven
+  parent: StatueSnowmanBase
+  name: snowthaven
+  description: A snowman with carrots for ears.
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Structures/Decoration/snowmen.rsi
+    state: snow_thaven
+    noRot: true
+    layers:
+    - map: [ "snowman" ]
+      sprite: _Impstation/Structures/Decoration/snowmen.rsi
+      state: snow_thaven
+    - map: [ "neck" ]
+    - map: [ "head" ]
+    - map: [ "mask" ]
+    - map: [ "eyes" ]
+  - type: Construction
+    graph: Snowman
+    node: SnowmanThaven
+
+- type: entity
+  id: StatueSnowmanUngu
+  parent: StatueSnowmanBase
+  name: snowungu
+  description: It's a huge snowman with a cute snout and... and udders.
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Structures/Decoration/snowmen.rsi
+    state: snow_ungu
+    noRot: true
+    layers:
+    - map: [ "snowman" ]
+      sprite: _Impstation/Structures/Decoration/snowmen.rsi
+      state: snow_ungu
+    - map: [ "neck" ]
+    - map: [ "head" ]
+    - map: [ "mask" ]
+    - map: [ "eyes" ]
+  - type: Construction
+    graph: Snowman
+    node: SnowmanUngu
+
+- type: entity
+  id: StatueSnowmanVox
+  parent: StatueSnowmanBase
+  name: snowvox
+  description: A holly jolly snowvox. It doesn't actually need to breath but someone's set a nitrogen tank on its back anyway.
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Structures/Decoration/snowmen.rsi
+    state: snow_vox
+    noRot: true
+    layers:
+    - map: [ "snowman" ]
+      sprite: _Impstation/Structures/Decoration/snowmen.rsi
+      state: snow_vox
+    - map: [ "neck" ]
+    - map: [ "head" ]
+    - map: [ "mask" ]
+    - map: [ "eyes" ]
+  - type: Construction
+    graph: Snowman
+    node: SnowmanVox
+
+- type: entity
+  id: StatueSnowmanGray
+  parent: StatueSnowmanBase
+  name: snowgray
+  description: Noot gray, zwoo!
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Impstation/Structures/Decoration/snowmen.rsi
+    state: snow_gray
+    noRot: true
+    layers:
+    - map: [ "snowman" ]
+      sprite: _Impstation/Structures/Decoration/snowmen.rsi
+      state: snow_gray
+    - map: [ "neck" ]
+    - map: [ "head" ]
+    - map: [ "mask" ]
+    - map: [ "eyes" ]
+  - type: Construction
+    graph: Snowman
+    node: SnowmanGray
