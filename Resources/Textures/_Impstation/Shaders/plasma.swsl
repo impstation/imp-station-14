@@ -26,11 +26,13 @@ highp float worley(highp vec2 uv, highp float columns, highp float rows, highp f
 	highp float minimum_dist = 1.0;  
 	highp vec2 minimum_point;
 
+    highp float deltaTime = round(TIME * 10.0) / 10.0; 
+
 	for (int y= -1; y <= 1; y++) {
 		for (int x= -1; x <= 1; x++) {
 			highp vec2 neighbor = vec2(float(x),float(y));
 			highp vec2 point = random(index_uv + neighbor);
-            point = vec2( cos(TIME * point.x * speed), sin(TIME * point.y * speed) ) * 0.5 + 0.5;
+            point = vec2( cos(deltaTime * point.x * speed), sin(deltaTime * point.y * speed) ) * 0.5 + 0.5;
     
 			highp vec2 diff = neighbor + point - fract_uv;
 			highp float dist = length(diff);
