@@ -70,6 +70,8 @@
     residueAdjective: residue-slippery
   - type: CleansDecals # imp
     solution: soap
+  - type: StealTarget #imp
+    stealGroup: Soap
 
 - type: entity
   parent: BaseSoap
