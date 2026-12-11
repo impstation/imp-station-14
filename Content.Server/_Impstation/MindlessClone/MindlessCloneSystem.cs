@@ -1,9 +1,16 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using Content.Server.Chat.Systems;
 using Content.Server.Humanoid;
 using Content.Server.Mind;
 using Content.Server.Pointing.Components;
 using Content.Server.Preferences.Managers;
+using Content.Shared.Body;
+using Content.Shared.Body.Components;
+using Content.Shared.Body.Systems;
+using Content.Shared.Chat;
 using Content.Shared.Chat.TypingIndicator;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Cloning;
 using Content.Shared.Examine;
 using Content.Shared.Eye;
@@ -28,10 +35,6 @@ using Robust.Shared.Random;
 using Robust.Shared.Replays;
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Timing;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using Content.Shared.Body;
-using Content.Shared.Chat;
 
 // yes, all of these are really necessary. Christ almighty.
 
@@ -64,12 +67,13 @@ public sealed class MindlessCloneSystem : EntitySystem
     [Dependency] private readonly StatusEffectsSystem _statusEffect = default!;
     [Dependency] private readonly TagSystem _tagSystem = default!;
     [Dependency] private readonly VisibilitySystem _visibilitySystem = default!;
+    [Dependency] private readonly SharedBloodstreamSystem _bloodstream = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<MindlessCloneComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<MindlessCloneComponent, MapInitEvent>(OnMapInit, after: [typeof(SharedSolutionContainerSystem)]);
         SubscribeLocalEvent<MindlessCloneComponent, ExaminedEvent>(OnExamined);
     }
 
@@ -362,6 +366,21 @@ public sealed class MindlessCloneSystem : EntitySystem
             }
         }
 
+        // fix their blood now that Bloodstream copied over.
+        if (!TryComp<BloodstreamComponent>(clone, out var cloneBlood))
+            return false;
+
+        var bloodSolutionComp = cloneBlood.BloodSolution;
+        if (bloodSolutionComp == null)
+            return false;
+
+        // fuck the Blood
+        bloodSolutionComp.Value.Comp.Solution.RemoveAllSolution();
+
+        // we want target species blood! BloodReferenceSolution is set to the target's at this point
+        _bloodstream.TryModifyBloodLevel((clone, cloneBlood), cloneBlood.BloodReferenceSolution.Volume);
+
+        // fix their metadata
         var originalName = Name(original);
 
         _metaData.SetEntityName(clone, originalName);
