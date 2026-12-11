@@ -127,6 +127,8 @@
     - type: Grammar
       attributes:
         gender: male
+    - type: TemperatureDamage
+      coldDamageThreshold: 233
 
 - type: entity
   name: space boar
@@ -162,6 +164,9 @@
     - type: Insulated
     - type: Respirator
       minSaturation: 5.0
+    - type: NpcFactionMember
+      factions:
+      - SimpleHostile
 
 - type: entity
   name: BROS

@@ -25,4 +25,5 @@ secret-stash-toilet = toilet cistern
 secret-stash-plushie = plushie
 secret-stash-cake = cake
 secret-stash-hamster = hamster
-# imp edit added hamster
+secret-stash-snowman = snowman
+# imp edit added hamster, snowman

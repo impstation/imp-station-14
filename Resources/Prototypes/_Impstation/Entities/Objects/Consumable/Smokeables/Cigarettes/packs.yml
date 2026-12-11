@@ -55,6 +55,23 @@
           amount: 10
 
 - type: entity
+  id: CigPackDevilShrimp
+  parent: CigPackBase
+  name: Devilish Dan's Dirty Deeds Done Doobily ShrimpSmokes
+  description: The Space FDA definitely doesn't know about these.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Consumable/Smokeables/Cigarettes/Packs/devilishshrimparettes.rsi
+  - type: Item
+    sprite: _Impstation/Objects/Consumable/Smokeables/Cigarettes/Packs/devilishshrimparettes.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: CigaretteDevilShrimp
+          amount: 10
+
+- type: entity
   id: CigPackMixedRejects
   parent: [CigPackMixedBase, Tier2Contraband]
   name: Dan's soaked smokes rejects
@@ -95,3 +112,20 @@
           prob: 0.75
         - id: CigaretteTazinide
           prob: 0.75
+
+- type: entity
+  id: CigPackDog
+  parent: [CigPackBase, Tier1Contraband]
+  name: Dog Cigarette Packet
+  description: A white carton simply labeled "Dog Cigarettes".
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Consumable/Smokeables/Cigarettes/Packs/dog.rsi
+  - type: Item
+    sprite: _Impstation/Objects/Consumable/Smokeables/Cigarettes/Packs/dog.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: CigaretteDog
+          amount: 10

@@ -1031,13 +1031,52 @@
     - Honk
     - Carpetium
     - JuiceThatMakesYouWeh
-    #imp edit start
+    # Imp Edit Start
     - ForeverWeed
     - Testosterone
     - Estradiol
     - Genderfluid
     - JuiceThatMakesYouUngh
-    #imp edit end
+    randomReagentBlacklist:
+    - Aloxadone
+    - AmbuzolPlus
+    - Arcryox
+    - Barozine
+    - Batozine
+    - Necrosol
+    - Opporozidone
+    - PolypyryliumOligomers
+    - Siderlac
+    - Stellibinin
+    - Subjuzine
+    - Synaptizine
+    - Stimulants
+    - Nocturine
+    - DanPersonalHotsauce
+    - Echion
+    - HottestSauce
+    - Amatoxin
+    - Bungotoxin
+    - CarpoToxin
+    - CorgiJuice
+    - Hemorrhinol
+    - Lead
+    - Lexorin
+    - Romerol
+    - Tazinide
+    - Toxin
+    - Vestine
+    - Sedin
+    - DinoBlood
+    - Rororium
+    - ArtifactGlue
+    - Holium
+    - Medium
+    - PhilosophersJuice
+    - Plasma
+    - Tritium
+    - Aloe
+    # Imp Edit End
   - type: Edible
     edible: Drink
     solution: anomaly
@@ -1219,7 +1258,7 @@
   components:
   - type: Sprite
     drawdepth: Mobs
-    sprite: Structures/Specific/Anomalies/santa_anom.rsi
+    sprite: _Impstation/Structures/Specific/Anomalies/santa_anom.rsi # Impstation: Christmas Resprite
     layers:
     - state: anom
       map: ["enum.AnomalyVisualLayers.Base"]
@@ -1229,7 +1268,7 @@
   - type: PointLight
     radius: 8.0
     energy: 8.5
-    color: "#db8127"
+    color: "#5dba5d" # Impstation: Christmas Resprite
   - type: Anomaly
     animationTime: 6
     offset: 0, 0

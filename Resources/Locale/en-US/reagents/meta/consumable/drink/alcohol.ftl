@@ -53,11 +53,11 @@ reagent-name-whiskey = whiskey
 reagent-desc-whiskey = A type of distilled alcoholic beverage made from fermented grain mash.
 
 reagent-name-wine = wine
-reagent-desc-wine = A premium alcoholic beverage made from distilled grape juice.
-
+reagent-desc-wine = A premium alcoholic beverage made from fermented grape juice.
+# imp edit (reagent desc) #changed distilled -> fermented
 reagent-name-champagne = champagne
-reagent-desc-champagne = A premium sparkling wine
-
+reagent-desc-champagne = A premium sparkling wine.
+# imp edit (reagent desc) #there was no period at the end.
 reagent-name-acid-spit = acidspit
 reagent-desc-acid-spit = A drink for the daring, can be deadly if incorrectly prepared!
 
@@ -361,3 +361,6 @@ reagent-desc-zombiecocktail = It gets in your head. Your he-eyeh-ead.
 
 reagent-name-bacchus-blessing = bacchus's blessing
 reagent-desc-bacchus-blessing = You didn't think it was possible for a liquid to be so utterly revolting. Are you sure about this...?
+
+reagent-name-slab-special = Slab Special
+reagent-desc-slab-special = Europan submariners' drink of choice.

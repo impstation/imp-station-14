@@ -1,8 +1,22 @@
 - type: emote
   id: Sneeze
   name: chat-emote-name-sneeze
+  icon: _Impstation/Interface/Emotes/sneeze.png #imp
   category: Vocal
   chatMessages: ["chat-emote-msg-sneeze"]
+  # imp addition begin
+  whitelist:
+    components:
+    - Vocal
+  blacklist:
+    tags:
+    - SiliconEmotes
+  chatTriggers:
+    - sneeze
+    - sneezes
+    - sneezed
+    - achoo
+  # imp addition end
 
 - type: emote
   id: Cough

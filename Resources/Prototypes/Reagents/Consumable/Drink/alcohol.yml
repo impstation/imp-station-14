@@ -221,6 +221,12 @@
           inverted: true
       - !type:Drunk
         boozePower: 2
+      #IMP - ethanol is used as a treatment for methanol poisoning!
+      - !type:AdjustReagent
+        probability: 0.25
+        reagent: Methanol
+        amount: -1
+      #END OF IMP CHANGES
 
 - type: reagent
   id: Gin
@@ -491,7 +497,7 @@
         factor: 3
       - !type:AdjustReagent
         reagent: Ethanol
-        amount: 0.3
+        amount: 0.07 #imp edit, nerfed down from 0.3 to 0.07
   fizziness: 0.8
 
 # Mixed Alcohol
@@ -1499,6 +1505,11 @@
       - !type:AdjustReagent
         reagent: Ethanol
         amount: 0.25
+      #IMP
+      - !type:AdjustReagent
+        reagent: Methanol
+        amount: 0.25
+      #END OF IMP CHANGES
 
 - type: reagent
   id: Neurotoxin
@@ -2401,7 +2412,7 @@
         factor: 2
       - !type:AdjustReagent
         reagent: Ethanol
-        amount: 0.3
+        amount: 0.15 #imp edit, changed from 0.3 to 0.15 since now champagne is 0.07
 
 - type: reagent
   id: EspressoMartini

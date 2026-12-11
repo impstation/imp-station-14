@@ -1,0 +1,311 @@
+﻿- type: constructionGraph
+  id: SnowballDispenser
+  start: start
+  graph:
+    - node: start
+      actions:
+      - !type:DestroyEntity {}
+      edges:
+      - to: SnowballDispenser
+        completed:
+        - !type:SnapToGrid { }
+        steps:
+        - material: FloorTileAstroSnow
+          amount: 5
+          doAfter: 2
+    - node: SnowballDispenser
+      entity: SnowballDispenser
+
+- type: constructionGraph
+  id: Snowman
+  start: start
+  graph:
+    - node: start
+      actions:
+      - !type:DestroyEntity {}
+      edges:
+      - to: SnowmanHuman
+        steps:
+        - tag: Snowball
+          icon:
+            sprite: _Impstation/Objects/Fun/snowball.rsi
+            state: icon
+          name: construction-graph-tag-snowball
+          doAfter: 2
+        - tag: Carrot
+          icon:
+            sprite: Objects/Specific/Hydroponics/carrot.rsi
+            state: produce
+          name: construction-graph-tag-carrot
+          doAfter: 2
+        - material: Coal
+          amount: 2
+          doAfter: 2
+      - to: SnowmanAllulalo
+        steps:
+        - tag: Snowball
+          icon:
+            sprite: _Impstation/Objects/Fun/snowball.rsi
+            state: icon
+          name: construction-graph-tag-snowball
+          doAfter: 2
+        - tag: Carrot
+          icon:
+            sprite: Objects/Specific/Hydroponics/carrot.rsi
+            state: produce
+          name: construction-graph-tag-carrot
+          doAfter: 2
+        - material: Coal
+          amount: 2
+          doAfter: 2
+      - to: SnowmanAnomalocarid
+        steps:
+        - tag: Snowball
+          icon:
+            sprite: _Impstation/Objects/Fun/snowball.rsi
+            state: icon
+          name: construction-graph-tag-snowball
+          doAfter: 2
+        - tag: Carrot
+          icon:
+            sprite: Objects/Specific/Hydroponics/carrot.rsi
+            state: produce
+          name: construction-graph-tag-carrot
+          doAfter: 2
+        - material: Coal
+          amount: 2
+          doAfter: 2
+      - to: SnowmanRobot
+        steps:
+        - tag: Snowball
+          icon:
+            sprite: _Impstation/Objects/Fun/snowball.rsi
+            state: icon
+          name: construction-graph-tag-snowball
+          doAfter: 2
+        - tag: Carrot
+          icon:
+            sprite: Objects/Specific/Hydroponics/carrot.rsi
+            state: produce
+          name: construction-graph-tag-carrot
+          doAfter: 2
+        - material: Coal
+          amount: 2
+          doAfter: 2
+      - to: SnowmanDwarf
+        steps:
+        - tag: Snowball
+          icon:
+            sprite: _Impstation/Objects/Fun/snowball.rsi
+            state: icon
+          name: construction-graph-tag-snowball
+          doAfter: 2
+        - tag: Carrot
+          icon:
+            sprite: Objects/Specific/Hydroponics/carrot.rsi
+            state: produce
+          name: construction-graph-tag-carrot
+          doAfter: 2
+        - material: Coal
+          amount: 2
+          doAfter: 2
+      - to: SnowmanGastropoid
+        steps:
+        - tag: Snowball
+          icon:
+            sprite: _Impstation/Objects/Fun/snowball.rsi
+            state: icon
+          name: construction-graph-tag-snowball
+          doAfter: 2
+        - tag: Carrot
+          icon:
+            sprite: Objects/Specific/Hydroponics/carrot.rsi
+            state: produce
+          name: construction-graph-tag-carrot
+          doAfter: 2
+        - material: Coal
+          amount: 2
+          doAfter: 2
+      - to: SnowmanLizard
+        steps:
+        - tag: Snowball
+          icon:
+            sprite: _Impstation/Objects/Fun/snowball.rsi
+            state: icon
+          name: construction-graph-tag-snowball
+          doAfter: 2
+        - tag: Carrot
+          icon:
+            sprite: Objects/Specific/Hydroponics/carrot.rsi
+            state: produce
+          name: construction-graph-tag-carrot
+          doAfter: 2
+        - material: Coal
+          amount: 2
+          doAfter: 2
+      - to: SnowmanMoth
+        steps:
+        - tag: Snowball
+          icon:
+            sprite: _Impstation/Objects/Fun/snowball.rsi
+            state: icon
+          name: construction-graph-tag-snowball
+          doAfter: 2
+        - tag: Carrot
+          icon:
+            sprite: Objects/Specific/Hydroponics/carrot.rsi
+            state: produce
+          name: construction-graph-tag-carrot
+          doAfter: 2
+        - material: Coal
+          amount: 2
+          doAfter: 2
+      - to: SnowmanSlime
+        steps:
+        - tag: Snowball
+          icon:
+            sprite: _Impstation/Objects/Fun/snowball.rsi
+            state: icon
+          name: construction-graph-tag-snowball
+          doAfter: 2
+        - tag: Carrot
+          icon:
+            sprite: Objects/Specific/Hydroponics/carrot.rsi
+            state: produce
+          name: construction-graph-tag-carrot
+          doAfter: 2
+        - material: Coal
+          amount: 2
+          doAfter: 2
+      - to: SnowmanSpider
+        steps:
+        - tag: Snowball
+          icon:
+            sprite: _Impstation/Objects/Fun/snowball.rsi
+            state: icon
+          name: construction-graph-tag-snowball
+          doAfter: 2
+        - tag: Carrot
+          icon:
+            sprite: Objects/Specific/Hydroponics/carrot.rsi
+            state: produce
+          name: construction-graph-tag-carrot
+          doAfter: 2
+        - material: Coal
+          amount: 2
+          doAfter: 2
+      - to: SnowmanSquare
+        steps:
+        - tag: Snowball
+          icon:
+            sprite: _Impstation/Objects/Fun/snowball.rsi
+            state: icon
+          name: construction-graph-tag-snowball
+          doAfter: 2
+        - tag: Carrot
+          icon:
+            sprite: Objects/Specific/Hydroponics/carrot.rsi
+            state: produce
+          name: construction-graph-tag-carrot
+          doAfter: 2
+        - material: Coal
+          amount: 2
+          doAfter: 2
+      - to: SnowmanThaven
+        steps:
+        - tag: Snowball
+          icon:
+            sprite: _Impstation/Objects/Fun/snowball.rsi
+            state: icon
+          name: construction-graph-tag-snowball
+          doAfter: 2
+        - tag: Carrot
+          icon:
+            sprite: Objects/Specific/Hydroponics/carrot.rsi
+            state: produce
+          name: construction-graph-tag-carrot
+          doAfter: 2
+        - material: Coal
+          amount: 2
+          doAfter: 2
+      - to: SnowmanUngu
+        steps:
+        - tag: Snowball
+          icon:
+            sprite: _Impstation/Objects/Fun/snowball.rsi
+            state: icon
+          name: construction-graph-tag-snowball
+          doAfter: 2
+        - tag: Carrot
+          icon:
+            sprite: Objects/Specific/Hydroponics/carrot.rsi
+            state: produce
+          name: construction-graph-tag-carrot
+          doAfter: 2
+        - material: Coal
+          amount: 2
+          doAfter: 2
+      - to: SnowmanVox
+        steps:
+        - tag: Snowball
+          icon:
+            sprite: _Impstation/Objects/Fun/snowball.rsi
+            state: icon
+          name: construction-graph-tag-snowball
+          doAfter: 2
+        - tag: Carrot
+          icon:
+            sprite: Objects/Specific/Hydroponics/carrot.rsi
+            state: produce
+          name: construction-graph-tag-carrot
+          doAfter: 2
+        - material: Coal
+          amount: 2
+          doAfter: 2
+      - to: SnowmanGray
+        steps:
+        - tag: Snowball
+          icon:
+            sprite: _Impstation/Objects/Fun/snowball.rsi
+            state: icon
+          name: construction-graph-tag-snowball
+          doAfter: 2
+        - tag: Carrot
+          icon:
+            sprite: Objects/Specific/Hydroponics/carrot.rsi
+            state: produce
+          name: construction-graph-tag-carrot
+          doAfter: 2
+        - material: Coal
+          amount: 2
+          doAfter: 2
+    - node: SnowmanHuman
+      entity: StatueSnowmanHuman
+    - node: SnowmanAllulalo
+      entity: StatueSnowmanAllulalo
+    - node: SnowmanAnomalocarid
+      entity: StatueSnowmanAnomalocarid
+    - node: SnowmanRobot
+      entity: StatueSnowmanRobot
+    - node: SnowmanDwarf
+      entity: StatueSnowmanDwarf
+    - node: SnowmanGastropoid
+      entity: StatueSnowmanGastropoid
+    - node: SnowmanLizard
+      entity: StatueSnowmanLizard
+    - node: SnowmanMoth
+      entity: StatueSnowmanMoth
+    - node: SnowmanSlime
+      entity: StatueSnowmanSlime
+    - node: SnowmanSpider
+      entity: StatueSnowmanSpider
+    - node: SnowmanSquare
+      entity: StatueSnowmanSquare
+    - node: SnowmanThaven
+      entity: StatueSnowmanThaven
+    - node: SnowmanUngu
+      entity: StatueSnowmanUngu
+    - node: SnowmanVox
+      entity: StatueSnowmanVox
+    - node: SnowmanGray
+      entity: StatueSnowmanGray

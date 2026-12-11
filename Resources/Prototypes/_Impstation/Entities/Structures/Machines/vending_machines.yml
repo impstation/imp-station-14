@@ -358,3 +358,35 @@
     radius: 1.5
     energy: 1.6
     color: "#6cfffa"
+
+- type: entity
+  parent: VendingMachineNutri
+  id: VendingMachineNutriService
+  suffix: Service Access
+  components:
+  - type: AccessReader
+    access: [["Hydroponics"], ["Service"]]
+
+- type: entity
+  parent: VendingMachineHydrobe
+  id: VendingMachineHydrobeService
+  suffix: Service Access
+  components:
+  - type: AccessReader
+    access: [["Hydroponics"], ["Service"]]
+
+- type: entity
+  parent: VendingMachineChefDrobe
+  id: VendingMachineChefDrobeService
+  suffix: Service Access
+  components:
+  - type: AccessReader
+    access: [["Kitchen"], ["Service"]]
+
+- type: entity
+  parent: VendingMachineChemDrobe
+  id: VendingMachineChemDrobeService
+  suffix: Medical Access
+  components:
+  - type: AccessReader
+    access: [["Chemistry"], ["Medical"]]
