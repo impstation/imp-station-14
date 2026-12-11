@@ -368,19 +368,42 @@
 - type: entity
   id: FoodEggChickenFertilized
   parent: FoodEgg
-  suffix: Fertilized, Chicken
+  suffix: Fertilized, Hen # Imp Edit, replace Chicken with Hen
   components:
-  - type: Timer
-  - type: TimedSpawner
-    prototypes:
-    - MobChicken
-    - MobChicken1
-    - MobChicken2
-    intervalSeconds: 20
-    minimumEntitiesSpawned: 1
-    maximumEntitiesSpawned: 1
-  - type: TimedDespawn #delete the egg after the chicken spawns
-    lifetime: 21
+  # Imp Edit Start
+  - type: Sprite
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/eggs.rsi
+    layers:
+      - state: henEgg
+        map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: Icon
+    state: henEgg
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/eggs.rsi
+  - type: Gestating
+    deleteSelfOnSpawn: true
+    entityToSpawn: MobHenChick
+  - type: Tag
+    tags:
+    - Egg
+    - Meat
+    - Incubated
+  - type: Incubatable
+  - type: RandomSprite
+    available:
+      - enum.DamageStateVisualLayers.Base:
+          henEgg: ""
+  #- type: Timer
+  #- type: TimedSpawner
+  #  prototypes:
+  #  - MobChicken
+  #  - MobChicken1
+  #  - MobChicken2
+  #  intervalSeconds: 20
+  #  minimumEntitiesSpawned: 1
+  #  maximumEntitiesSpawned: 1
+  #- type: TimedDespawn #delete the egg after the chicken spawns
+  #  lifetime: 21
+  # Imp Edit End
 
 - type: entity
   name: cockroach

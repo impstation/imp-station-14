@@ -44,9 +44,9 @@
     - Rooster
   possibleInfants: !type:GroupSelector
     children:
-    - id: HenEgg
+    - id: FoodEggChickenFertilized
       weight: 10
-    - id: RoosterEgg
+    - id: FoodEggRoosterFertilized
       weight: 1
 
 - type: breedSettings
