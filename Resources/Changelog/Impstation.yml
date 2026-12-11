@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: ATDoop
-  changes:
-  - message: Anomalocarids now have sprites for every winter coat hood!
-    type: Add
-  id: 2577
-  time: '2026-01-26T05:28:13.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3942
 - author: sev7ves
   changes:
   - message: The time between rounds has been reduced to 12:30 minutes. Round end
@@ -4024,3 +4017,15 @@
   id: 3076
   time: '2026-12-11T05:59:48.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4824
+- author: rebe83
+  changes:
+  - message: Diona and nymphs now have a rustle body emote. *rustles.
+    type: Add
+  - message: Diona now use only unisex audio / voices.
+    type: Tweak
+  - message: Diona now have unique audio for sigh, sneeze, cough, yawn instead of
+      placeholders
+    type: Fix
+  id: 3077
+  time: '2026-12-11T07:45:54.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4811
