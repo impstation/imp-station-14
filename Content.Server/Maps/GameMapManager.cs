@@ -193,7 +193,7 @@ public sealed class GameMapManager : IGameMapManager
     {
         return map.MaxPlayers >= _playerManager.PlayerCount &&
                map.MinPlayers <= _playerManager.PlayerCount &&
-               map.Conditions.All(x => x.Check(map)) &&
+               map.Conditions.All(x => x.Check(map, _entityManager)) && // imp, added _entityManager
                _entityManager.System<GameTicker>().IsMapEligible(map);
     }
 
@@ -218,6 +218,7 @@ public sealed class GameMapManager : IGameMapManager
     {
         _log.Info($"map queue: {string.Join(", ", _previousMaps)}");
 
+        // imp edit start, modified to not tie break by alphabetical order 
         var eligible = CurrentlyEligibleMaps()
             .Select(x => (proto: x, weight: GetMapRotationQueuePriority(x.ID)))
             .OrderByDescending(x => x.weight)
@@ -229,7 +230,6 @@ public sealed class GameMapManager : IGameMapManager
         Debug.Assert(eligible.Length != 0, $"couldn't select a map with {nameof(GetFirstInRotationQueue)}()! No eligible maps and no fallback maps!");
 
         var weight = eligible[0].weight;
-        // imp edit start
         var eligibleWithCorrectWeight = eligible.Where(x => x.Item2 == weight).ToArray();
         return _random.Pick(eligibleWithCorrectWeight).proto;
         // imp edit end
