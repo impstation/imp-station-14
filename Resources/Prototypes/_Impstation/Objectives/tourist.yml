@@ -380,6 +380,9 @@
     icon:
       sprite: Structures/Piping/Atmospherics/thermomachine.rsi
       state: freezerOff
+  - type: NumberObjective
+    min: 1
+    max: 1
     title: tourist-objective-condition-freezer-title
     description: tourist-objective-condition-freezer-description
   - type: TouristPhotosCondition
