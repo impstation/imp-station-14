@@ -1,0 +1,174 @@
+# Slasher hotbar actions
+
+- type: entity
+  parent: BaseAction
+  id: ActionSlasherGainShroud
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    raiseOnAction: true
+    icon: # Placeholder icon - use chameleon implant sprite until a dedicated Slasher icon exists
+      sprite: Actions/Implants/implants.rsi
+      state: chameleon
+    useDelay: 120
+    startDelay: true
+  - type: InstantAction
+    event: !type:SlasherGainShroudEvent
+  - type: SlasherShroudAction
+    bleedAmount: 2
+    bleedReapplyDelay: 3
+    bleedCapRatio: 0.5
+    movementVisibilityRate: .05
+    minVisibility: -1
+
+- type: entity
+  parent: BaseAction
+  id: ActionSlasherRend
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    raiseOnAction: true
+    icon: Interface/Actions/harm.png # Placeholder icon — replace with a dedicated Slasher rend icon
+    useDelay: 300
+    startDelay: true
+  - type: TargetAction
+    range: 1.5
+    checkCanAccess: false # allow targeting structures that block normal line-of-sight
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - Door
+      tags:
+      - Wall
+      - Window
+    event: !type:SlasherRendEvent
+  - type: SlasherRendAction
+    rendDelay: 10
+    distanceThreshold: 1.5
+    rendStartSound:
+      path: /Audio/Machines/airlock_creaking.ogg
+    rendCompleteSound:
+      collection: MetalCrunch
+    windowRendCompleteSound:
+      collection: GlassBreak
+    rendDamage:
+      types:
+        Structural: 9999
+
+- type: entity
+  parent: BaseAction
+  id: ActionSlasherLoseShroud
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    raiseOnAction: true
+    icon: # Placeholder icon - use chameleon implant sprite until a dedicated Slasher icon exists
+      sprite: Actions/Implants/implants.rsi
+      state: chameleon
+    useDelay: 5
+  - type: InstantAction
+    event: !type:SlasherLoseShroudEvent
+  - type: SlasherUnshroudAction
+
+- type: entity
+  parent: BaseAction
+  id: ActionSlasherPlaceMeathook
+  components:
+  - type: LimitedCharges
+    maxCharges: 2
+  - type: Action
+    itemIconStyle: BigAction
+    raiseOnAction: true
+    useDelay: 10
+    icon:
+      sprite: Structures/meat_spike.rsi
+      state: spike
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - MapGrid
+  - type: WorldTargetAction
+    event: !type:SlasherPlaceMeathookEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionSlasherPlaceEffigy
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    raiseOnAction: true
+    useDelay: 10
+    icon:
+      sprite: Structures/Specific/Anomalies/shadow_anom.rsi
+      state: anom
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - MapGrid
+  - type: WorldTargetAction
+    event: !type:SlasherPlaceEffigyEvent
+  - type: SlasherPlaceEffigyAction
+
+- type: entity
+  parent: BaseAction
+  id: ActionSlasherDarkStep
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    raiseOnAction: true
+    useDelay: 30
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: jaunt
+  - type: TargetAction
+    checkCanAccess: false
+    range: 12
+  - type: WorldTargetAction
+    event: !type:SlasherDarkStepEvent
+  - type: LightLevelTeleportAction
+    channelTime: 2.5
+    ambientDarkThreshold: 0.5
+
+- type: entity
+  parent: BaseAction
+  id: ActionSlasherDarkHeal
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    raiseOnAction: true
+    useDelay: 30
+    icon:
+      sprite: _Impstation/Objects/Specific/Medical/firstaidkits.rsi
+      state: advkit
+  - type: InstantAction
+    event: !type:SlasherDarkHealEvent
+  - type: LightLevelHealAction
+    healAmount: 50
+    ambientDarkThreshold: 0.5
+
+
+
+- type: entity
+  parent: BaseAction
+  id: ActionSlasherWeaponRecall
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    raiseOnAction: true
+    useDelay: 10
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: item_recall
+  - type: InstantAction
+    event: !type:OnWeaponRecallActionEvent
+  - type: WeaponRecall
+

@@ -1,0 +1,170 @@
+# Slasher-exclusive melee weapons.
+# These are spawned as part of SlasherGear and are not obtainable by normal crew.
+
+# Chainsaw is split from the admeme version
+- type: entity
+  name: slasher's chainsaw
+  parent: BaseItem
+  id: SlasherChainsaw
+  description: The Slasher's Chainsaw, no fuel needed. Welding fuel is used as lubricant for extra damage.
+  components:
+  - type: MultiHandedItem
+  - type: Sharp
+  - type: ItemToggle
+    predictable: false
+    onActivate: false
+    onUse: false
+    soundActivate:
+      path: /Audio/Weapons/chainsawwield.ogg
+      params:
+        volume: -3
+    verbToggleOn: slasher-chainsaw-verb-start
+    verbToggleOff: slasher-chainsaw-verb-stop
+    popupActivate: slasher-chainsaw-popup-started
+    popupDeactivate: slasher-chainsaw-popup-stopped
+  - type: Imp_DoAfterItemToggle
+    doAfterTime: 3
+    needHand: true
+    breakOnMove: true
+    breakOnDamage: true
+  - type: ItemToggleActiveSound
+    activeSound:
+      path: /Audio/Weapons/chainsawidle.ogg
+      params:
+        volume: -5
+  - type: ItemToggleMeleeWeapon
+    activatedSoundOnHit:
+      path: /Audio/Weapons/chainsaw.ogg
+      params:
+        volume: -3
+    activatedSoundOnHitNoDamage:
+      path: /Audio/Weapons/chainsaw.ogg
+      params:
+        volume: -6
+    activatedDamage:
+      types:
+        Slash: 6
+        Blunt: 2
+        Structural: 16
+  - type: Sprite
+    sprite: _QB/Slasher/Objects/Weapons/Melee/chainsaw.rsi
+    layers:
+    - state: icon
+      map: [ "enum.ToggleableVisuals.Layer" ]
+  - type: MeleeWeapon
+    autoAttack: true
+    angle: 0
+    wideAnimationRotation: -135
+    attackRate: 1.2
+    damage:
+      types:
+        Slash: 3
+        Blunt: 2
+        Structural: 6
+    soundHit: !type:SoundCollectionSpecifier
+      collection: MetalThud
+  - type: Item
+    size: Huge
+    sprite: _QB/Slasher/Objects/Weapons/Melee/chainsaw.rsi
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
+          True: { state: active }
+          False: { state: icon }
+  - type: RefillableSolution
+    solution: Welder
+  - type: SolutionItemStatus
+    solution: Welder
+  - type: SolutionRefuel
+    fuelSolutionName: Welder
+    fuelReagent: WeldingFuel
+  - type: SolutionContainerManager
+    solutions:
+      Welder:
+        reagents:
+        - ReagentId: WeldingFuel
+          Quantity: 300
+        maxVol: 300
+  - type: DisarmMalus
+  - type: UseDelay
+    delay: 1
+  - type: SlasherChainsaw
+    inactiveAttackRate: 1.2
+    activeAttackRate: 4
+    fueledDamageMultiplier: 1.5
+    fuelConsumptionPerSecond: 10
+    inactiveHeldPrefix:
+    activeHeldPrefix: active
+  - type: SlasherItemOwnership
+
+# Knife for when you can't 2 hand. A gift for Allu. Also flavor for quieter Slashers
+- type: entity
+  name: puncture knife
+  parent: CombatKnife
+  id: SlasherKnife
+  description: A puncturing knife.
+  components:
+  - type: Sprite
+    sprite: _QB/Slasher/Objects/Weapons/Melee/machete.rsi
+    state: icon
+  - type: Item
+    sprite: _QB/Slasher/Objects/Weapons/Melee/machete.rsi
+    storedSprite:
+      state: storage
+      sprite: _QB/Slasher/Objects/Weapons/Melee/machete.rsi
+  - type: MeleeWeapon
+    damage:
+      types:
+        Piercing: 15
+    resistanceBypass: true
+    angle: 0
+    animation: WeaponArcThrust
+    wideAnimationRotation: -135
+  - type: DamageOtherOnHit
+    ignoreResistances: true
+    damage:
+      types:
+        Piercing: 10
+
+# Stamina Destroyer 9000
+- type: entity
+  name: slasher's hatchet
+  parent: BaseItem
+  id: SlasherHatchet
+  description: A hatchet. It stuns you when it hits you. It is very good at doing that.
+  components:
+  - type: Tag
+    tags:
+    - BotanyHatchet
+  - type: Sharp
+  - type: Sprite
+    sprite: _QB/Slasher/Objects/Weapons/Melee/hatchet.rsi
+    state: icon
+  - type: MeleeWeapon
+    wideAnimationRotation: 135
+    swingLeft: true
+    damage:
+      types:
+        Slash: 18
+    soundHit: !type:SoundCollectionSpecifier
+      collection: MetalThud
+  - type: Item
+    sprite: _QB/Slasher/Objects/Weapons/Melee/hatchet.rsi
+    storedSprite:
+      state: storage
+      sprite: _QB/Slasher/Objects/Weapons/Melee/hatchet.rsi
+  - type: StaminaDamageOnCollide
+    damage: 90 # This Insta-slows people
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: LandAtCursor
+  - type: DamageOtherOnHit
+    staminaCost: 0
+    damage:
+      types:
+        Slash: 8
+  - type: DisarmMalus
+  - type: ThrowingAngle
+    angle: 135

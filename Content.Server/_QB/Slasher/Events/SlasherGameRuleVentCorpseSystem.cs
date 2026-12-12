@@ -1,0 +1,62 @@
+using Content.Server.QB.SpawnCrewCorpses;
+using Content.Server.Atmos.Piping.Unary.Components;
+using Content.Server.GameTicking.Rules;
+using Content.Server.Station.Systems;
+using Content.Shared.GameTicking.Components;
+using Robust.Shared.Map;
+
+namespace Content.Server.QB.Slasher.Events;
+
+/// <summary>
+/// Spawns crew lookalikes at vents on the pulse station.
+/// </summary>
+public sealed class SlasherGameRuleVentCorpseSystem : SlasherPulseGameRuleSystem<SlasherGameRuleVentCorpseComponent>
+{
+    [Dependency] private readonly SpawnCrewCorpseSystem _spawnCrewCorpse = default!;
+    [Dependency] private readonly StationSystem _station = default!;
+
+    /// <summary>
+    /// Collects vent locations for the selected station and delegates corpse spawning.
+    /// </summary>
+    /// <param name="uid">Rule entity UID.</param>
+    /// <param name="component">Rule configuration component.</param>
+    /// <param name="gameRule">Base game-rule component.</param>
+    /// <param name="args">Rule start event data.</param>
+    protected override void Started(EntityUid uid, SlasherGameRuleVentCorpseComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    {
+        base.Started(uid, component, gameRule, args);
+
+        if (!TryComp<SpawnCrewCorpseComponent>(uid, out var spawnComp))
+        {
+            Log.Error($"{ToPrettyString(uid)} is missing {nameof(SpawnCrewCorpseComponent)} required by {nameof(SlasherGameRuleVentCorpseSystem)}.");
+            return;
+        }
+
+        if (!TryGetPulseStation(out var chosenStation))
+        {
+            Log.Warning($"{ToPrettyString(uid)} could not resolve a Slasher pulse station; skipping vent corpse pulse.");
+            return;
+        }
+
+        var vents = new List<EntityCoordinates>();
+        var ventsQuery = EntityQueryEnumerator<GasVentPumpComponent, TransformComponent>();
+        while (ventsQuery.MoveNext(out var ventUid, out _, out var xform))
+        {
+            if (_station.GetOwningStation(ventUid) != chosenStation.Value)
+                continue;
+
+            if (xform.MapID == MapId.Nullspace)
+                continue;
+
+            vents.Add(xform.Coordinates);
+        }
+
+        if (vents.Count == 0)
+        {
+            Log.Warning($"{ToPrettyString(uid)} found no vents on station {ToPrettyString(chosenStation.Value)}; skipping vent corpse pulse.");
+            return;
+        }
+
+        _spawnCrewCorpse.SpawnCrewCorpses(vents, spawnComp);
+    }
+}

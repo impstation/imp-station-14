@@ -1,0 +1,57 @@
+<Document>
+# The Maze
+
+Slashers are bound to the maze and will always return after being defeated as long as their [textlink="Effigy" link="SlasherEffigy"] is present.
+
+Their gear is similarly bound to them, traveling with them to and from the maze, ensuring they are always equipped for their return.
+
+In order to return, however, Slasher must navigate The Maze, a dark network of hallways and rooms to find a portal back onto their target station.
+
+The Maze is also the endgame of the Slasher, their entire purpose is to execute the Ritual, to send crewmembers to their end in the Maze.
+
+    ## Navigation
+<Table Columns="1">
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">
+      [textlink="Home" link="Slasher"]
+      </Box>
+    </ColorBox>
+  </Table>
+  <Table Columns="3">
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">
+        [bold]Core[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">
+        [bold]Tools[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">
+        [bold]Abilities[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="5">
+        <Box HorizontalAlignment="Left">- [textlink="Death is Not The End" link="SlasherGoal"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Effigy" link="SlasherEffigy"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Hooks" link="SlasherHooks"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Entity" link="SlasherEntity"]</Box>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="5">
+        <Box HorizontalAlignment="Left">- [textlink="Weapons" link="SlasherWeapons"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Outfits" link="SlasherOutfits"]</Box>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="5">
+        <Box HorizontalAlignment="Left">- [textlink="Actions" link="SlasherActions"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Inherent Abilities" link="SlasherInherent"]</Box>
+      </Box>
+    </ColorBox>
+  </Table>
+</Document>
