@@ -299,3 +299,58 @@
     - type: ConditionalSpawner
       prototypes:
         - MobTurtle
+
+- type: entity
+  name: nice goliath spawner
+  id: SpawnMobGoliathNice
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: Mobs/Aliens/Asteroid/goliath.rsi
+      state: goliath
+  - type: ConditionalSpawner
+    prototypes:
+    - MobGoliathNice
+
+- type: entity
+  name: bombadilidiidae spawner
+  id: SpawnMobBombadillo
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Impstation/Mobs/Animals/bombadillo.rsi
+      state: idle
+  - type: ConditionalSpawner
+    prototypes:
+    - MobBombadillo
+
+- type: entity
+  name: light squid spawner
+  id: SpawnMobLightSquid
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Impstation/Mobs/Animals/Magic/light.rsi
+      state: light
+  - type: ConditionalSpawner
+    prototypes:
+    - MobLightSquid
+
+- type: entity
+  name: Boogie Bot Spawner
+  id: BoogieBotSpawner
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+      - state: green
+  - type: ConditionalSpawner
+    prototypes:
+      - MobBoogieBot

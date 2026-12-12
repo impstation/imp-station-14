@@ -1,0 +1,8 @@
+- type: entity
+  id: MobGoliathNice
+  parent: MobGoliath
+  name: goliath
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Passive

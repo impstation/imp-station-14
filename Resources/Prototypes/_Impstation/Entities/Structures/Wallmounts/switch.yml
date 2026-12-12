@@ -29,7 +29,7 @@
     - state: locked
       map: ["enum.LockVisualLayers.Lock"]
   - type: Destructible
-    thresholds: 
+    thresholds:
     - trigger:
         !type:DamageTrigger
         damage: 5
@@ -157,7 +157,7 @@
     graph: RedButtonEmergencyGraph
     node: RedButtonLockedEmergencyNode
   - type: Destructible
-    thresholds: 
+    thresholds:
     - trigger:
         !type:DamageTrigger
         damage: 5
@@ -195,3 +195,16 @@
     level: green
   - type: WirelessNetworkConnection
     range: 0
+
+- type: entity
+  id: BigGreenButtonNormal
+  parent: SignalButton
+  name: big green button
+  description: Press it... if you dare?
+  components:
+  - type: Appearance
+  - type: Sprite
+    drawdepth: SmallObjects
+    sprite: _Impstation/Structures/Specific/big_red_button.rsi
+    layers:
+    - state: green

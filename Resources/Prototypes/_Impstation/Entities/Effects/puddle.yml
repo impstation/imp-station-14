@@ -13,6 +13,19 @@
 
 - type: entity
   parent: PuddleTemporary
+  id: PuddleBloodGraySmall
+  suffix: GrayBlood (100u)
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      puddle:
+        maxVol: 1000
+        reagents:
+        - ReagentId: GrayBlood
+          Quantity: 100
+  
+- type: entity
+  parent: PuddleTemporary
   id: PuddleDriedZombieBlood
   suffix: Dried Zombie Blood (30u)
   components:
