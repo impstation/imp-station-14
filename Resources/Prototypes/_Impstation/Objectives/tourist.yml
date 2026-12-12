@@ -291,6 +291,150 @@
       - MobCrabAtmos
       - MobKangarooWillow
 
+# station crew
+- type: entity
+  parent: [BasePhotographObjective]
+  id: PhotographCrewObjective
+  components:
+  - type: Objective
+    difficulty: 1
+    icon:
+      sprite: Objects/Fun/figurines.rsi
+      state: hop
+  - type: NumberObjective
+    min: 10
+    max: 18
+    title: tourist-objective-condition-crew-title
+    description: tourist-objective-condition-crew-description
+  - type: TouristPhotosCondition
+    targetPrototypes: # I think this is all of them
+      - MobHuman
+      - MobDwarf
+      - MobSlimePerson
+      - MobArachnid
+      - MobMoth
+      - MobVox
+      - MobDiona
+      - MobThaven
+      - MobKodepiia
+      - MobGastropoid
+      - MobAllulalo
+      - MobUngu
+      - MobAnomalocarid
+      - MobVulpkanin
+      - MobDecapoid
+      - MobGray
+      - MobGoblin
+      - MobSkeletonPerson
+      - MobGingerbread
+      - MobApid
+      - MobAnt
+
+# pests
+- type: entity
+  parent: [BasePhotographObjective]
+  id: PhotographPestsObjective
+  components:
+  - type: Objective
+    difficulty: 1
+    icon:
+      sprite: Mobs/Animals/mouse.rsi
+      state: icon-0
+  - type: NumberObjective
+    min: 5
+    max: 10
+    title: tourist-objective-condition-pests-title
+    description: tourist-objective-condition-pests-description
+  - type: TouristPhotosCondition
+    targetPrototypes: # Mostly just vent mobs that arent directly hostile
+      - MobMouse
+      - MobMouse1
+      - MobMouse2
+      - MobMouseCancer
+      - MobNukieMouse
+      - MobCorgiMouse
+      - MobRatKing
+      - MobRatServant
+      - MobSnail
+      - MobSnailSpeed
+      - MobSnailMoth
+      - MobSnailInstantDeath
+      - MobMothroach
+      - MobMoproach
+      - MobCockroach
+      - MobLepidodent
+      - MobDuctSpider
+      - MobPleebnar
+      - MobYoungKodepiia
+      - MobBoar
+      - MobLightOppa
+      - MobNightOppa
+
+# freezer
+- type: entity
+  parent: [BasePhotographObjective]
+  id: PhotographFreezerObjective
+  components:
+  - type: Objective
+    difficulty: 1
+    icon:
+      sprite: Structures/Piping/Atmospherics/thermomachine.rsi
+      state: freezerOff
+  - type: NumberObjective
+    min: 1
+    max: 1
+    title: tourist-objective-condition-freezer-title
+    description: tourist-objective-condition-freezer-description
+  - type: TouristPhotosCondition
+    targetPrototypes: # Yes tourist... go into the hungry chefs freezer...
+      - GasThermoMachineFreezer
+      - GasThermoMachineFreezerEnabled
+      - GasThermoMachineHellfireFreezer
+
+# sec guns
+- type: entity
+  parent: [BasePhotographObjective]
+  id: PhotographSecGunsObjective
+  components:
+  - type: Objective
+    difficulty: 2
+    icon:
+      sprite: Objects/Weapons/Guns/Pistols/mk58.rsi
+      state: icon
+  - type: NumberObjective
+    min: 4
+    max: 8
+    title: tourist-objective-condition-sec-guns-title
+    description: tourist-objective-condition-sec-guns-description
+  - type: TouristPhotosCondition
+    targetPrototypes: # I DIDN"T REALIZE HOW MANY SEC GUNS EXIST IM SORRY
+      - WeaponPistolMk58
+      - WeaponPistolP2
+      - WeaponPistolMk92HB
+      - WeaponPistolMk93
+      - WeaponSECDerringer
+      - WeaponPistolFreelancer
+      - WeaponPistolSturm
+      - WeaponShotgunKammerer
+      - WeaponShotgunEnforcer
+      - WeaponRifleLecter
+      - WeaponRifleDaito
+      - WeaponSubMachineGunDrozd
+      - WeaponRifleAk
+      - WeaponLaserCarbine
+      - WeaponLaserCannon
+      - WeaponEnergyShotgun
+      - WeaponEnergyMagnum
+      - WeaponSubMachineGunWt550
+      - WeaponStarflareSMG
+      - WeaponRifleMule
+      - WeaponRevolverInspector
+      - WeaponAdvancedLaser
+      - WeaponBlasterMagnum
+      - WeaponBlasterPistol
+      - WeaponBlasterCannon
+      - WeaponXrayCannon
+      - WeaponTemperatureGun
 
 # --Souvenir objectives--
 - type: entity
@@ -413,6 +557,116 @@
   - type: Objective
     difficulty: 1.5
 
+# kitchen knife
+- type: stealTargetGroup
+  id: KitchenKnife
+  name: steal-target-groups-kitchen-knife
+  sprite:
+    sprite: Objects/Weapons/Melee/kitchen_knife.rsi
+    state: icon
+
+- type: entity
+  parent: BaseTouristStealObjective
+  id: KitchenKnifeStealObjective
+  components:
+  - type: StealCondition
+    stealGroup: KitchenKnife
+    descriptionText: tourist-objective-condition-kitchen-knife-description
+  - type: Objective
+    difficulty: 1
+
+# drink shaker
+- type: stealTargetGroup
+  id: DrinkShaker
+  name: steal-target-groups-drink-shaker
+  sprite:
+    sprite: Objects/Consumable/Drinks/shaker.rsi
+    state: icon
+
+- type: entity
+  parent: BaseTouristStealObjective
+  id: DrinkShakerStealObjective
+  components:
+  - type: StealCondition
+    stealGroup: DrinkShaker
+    descriptionText: tourist-objective-condition-drink-shaker-description
+  - type: Objective
+    difficulty: 1
+
+# instrument
+- type: stealTargetGroup
+  id: Instrument
+  name: steal-target-groups-instrument
+  sprite:
+    sprite: Objects/Fun/Instruments/rockguitar.rsi
+    state: icon
+
+- type: entity
+  parent: BaseTouristStealObjective
+  id: InstrumentStealObjective
+  components:
+  - type: StealCondition
+    stealGroup: Instrument
+    descriptionText: tourist-objective-condition-instrument-description
+  - type: Objective
+    difficulty: 0.5
+
+# handcuffs
+- type: stealTargetGroup
+  id: Handcuffs
+  name: steal-target-groups-handcuffs
+  sprite:
+    sprite: Objects/Misc/handcuffs.rsi
+    state: handcuff
+
+- type: entity
+  parent: BaseTouristStealObjective
+  id: HandcuffsStealObjective
+  components:
+  - type: StealCondition
+    stealGroup: Handcuffs
+    descriptionText: tourist-objective-condition-handcuffs-description
+  - type: Objective
+    difficulty: 1.5
+
+# flash
+- type: stealTargetGroup
+  id: Flash
+  name: steal-target-groups-flash
+  sprite:
+    sprite: Objects/Weapons/Melee/flash.rsi
+    state: flash
+
+- type: entity
+  parent: BaseTouristStealObjective
+  id: FlashStealObjective
+  components:
+  - type: StealCondition
+    stealGroup: Flash
+    minCollectionSize: 2
+    maxCollectionSize: 3
+    descriptionText: tourist-objective-condition-flash-description
+  - type: Objective
+    difficulty: 1.5
+
+# soap
+- type: stealTargetGroup
+  id: Soap
+  name: steal-target-groups-soap
+  sprite:
+    sprite: Objects/Specific/Janitorial/soap.rsi
+    state: deluxe-4
+
+- type: entity
+  parent: BaseTouristStealObjective
+  id: SoapStealObjective
+  components:
+  - type: StealCondition
+    stealGroup: Soap
+    descriptionText: tourist-objective-condition-soap-description
+  - type: Objective
+    difficulty: 0.5
+
 # nuke disk (i'm very afraid to put this in)
 - type: entity
   parent: BaseTouristStealObjective
@@ -437,8 +691,8 @@
       state: stamp-cap
     difficulty: 1.5
   - type: NumberObjective
-    min: 10
-    max: 20
+    min: 5
+    max: 10
     title: objective-condition-stamp-title
     description: objective-condition-stamp-description
   - type: StampedPapersCondition
@@ -481,13 +735,127 @@
       components:
       - AutoCompleteCondition
 
+# find new outfit
+- type: entity
+  parent: BaseTouristObjective
+  id: TouristNewOutfitGimmickObjective
+  name: Find something new to wear
+  description: You are tired of this outfit, find something stylish to wear! This objective is not tracked and will automatically succeed.
+  components:
+  - type: Objective
+    difficulty: 0.5
+    unique: true
+    icon:
+      sprite: Clothing/Uniforms/Jumpsuit/hawaired.rsi
+      state: icon
+  - type: AutoCompleteCondition
+  - type: ObjectiveBlacklistRequirement
+    blacklist:
+      components:
+      - AutoCompleteCondition
+
+# get a pet
+- type: entity
+  parent: BaseTouristObjective
+  id: TouristPetGimmickObjective
+  name: Find a pet to bring home
+  description: It's been a bit lonely back home... Find a new best friend to take home! This objective is not tracked and will automatically succeed.
+  components:
+  - type: Objective
+    difficulty: 1
+    unique: true
+    icon:
+      sprite: Objects/Storage/petcarrier.rsi
+      state: icon
+  - type: AutoCompleteCondition
+  - type: ObjectiveBlacklistRequirement
+    blacklist:
+      components:
+      - AutoCompleteCondition
+
+# try out food
+- type: entity
+  parent: BaseTouristObjective
+  id: TouristFoodGimmickObjective
+  name: Eat unique food
+  description: You would never say no to food! Try out as many unique dishes as you can! This objective is not tracked and will automatically succeed.
+  components:
+  - type: Objective
+    difficulty: 1
+    unique: true
+    icon:
+      sprite: Objects/Consumable/Food/burger.rsi
+      state: cheese
+  - type: AutoCompleteCondition
+  - type: ObjectiveBlacklistRequirement
+    blacklist:
+      components:
+      - AutoCompleteCondition
+
+# leave a mess
+- type: entity
+  parent: BaseTouristObjective
+  id: TouristMessGimmickObjective
+  name: Leave a mess
+  description: Why would someone clean up after themselves? That's what the janitors are paid for! This objective is not tracked and will automatically succeed.
+  components:
+  - type: Objective
+    difficulty: 0.5
+    unique: true
+    icon:
+      sprite: Objects/Specific/Janitorial/trashbag.rsi
+      state: icon-3
+  - type: AutoCompleteCondition
+  - type: ObjectiveBlacklistRequirement
+    blacklist:
+      components:
+      - AutoCompleteCondition
+
+# generous tipper
+- type: entity
+  parent: BaseTouristObjective
+  id: TouristTipperGimmickObjective
+  name: Generous tipper
+  description: You love giving out generous tips. Make sure you show your appreciation for services with anything you have! This objective is not tracked and will automatically succeed.
+  components:
+  - type: Objective
+    difficulty: 1
+    unique: true
+    icon:
+      sprite: Objects/Economy/cash.rsi
+      state: cash_1000
+  - type: AutoCompleteCondition
+  - type: ObjectiveBlacklistRequirement
+    blacklist:
+      components:
+      - AutoCompleteCondition
+
+# birthday!
+- type: entity
+  parent: BaseTouristObjective
+  id: TouristBirthdayGimmickObjective
+  name: It's your birthday!
+  description: Happy birthday! You deserve gifts and special treatment, and you make this well known to others. This objective is not tracked and will automatically succeed.
+  components:
+  - type: Objective
+    difficulty: 0.5
+    unique: true
+    icon:
+      sprite: Objects/Consumable/Food/Baked/cake.rsi
+      state: birthday
+  - type: AutoCompleteCondition
+  - type: ObjectiveBlacklistRequirement
+    blacklist:
+      components:
+      - AutoCompleteCondition
+
 # --Tourist objective weighting/groups--
 - type: weightedRandom
   id: TouristObjectiveGroups
   weights:
     TouristObjectiveGroupPhoto: 1
     TouristObjectiveGroupSouvenir: 0.7
-    TouristObjectiveGroupOther: 1
+    TouristObjectiveGroupOther: 0.7
 
 - type: weightedRandom
   id: TouristObjectiveGroupPhoto
@@ -502,6 +870,9 @@
     PhotographHeadsCloaksObjective: 1
     PhotographPetsObjective: 1
     PhotographEngineObjective: 0.7
+    PhotographCrewObjective: 1
+    PhotographPestsObjective: 1
+    PhotographSecGunsObjective: 0.6
 
 - type: weightedRandom
   id: TouristObjectiveGroupSouvenir
@@ -512,11 +883,23 @@
     StunBatonStealObjective: 1
     AppraisalToolStealObjective: 1
     ClownMaskStealObjective: 1
-    TouristNukeDiskStealObjective: 0.05
+    KitchenKnifeStealObjective: 1
+    DrinkShakerStealObjective: 1
+    InstrumentStealObjective: 1
+    HandcuffsStealObjective: 1
+    FlashStealObjective: 1
+    SoapStealObjective: 1
+    TouristNukeDiskStealObjective: 0.13
 
 - type: weightedRandom
   id: TouristObjectiveGroupOther
   weights:
     TouristStampObjective: 1
-    TouristDieGimmickObjective: 0.5
-    TouristAnnoyServiceGimmickObjective: 0.5
+    TouristDieGimmickObjective: 1
+    TouristAnnoyServiceGimmickObjective: 1
+    TouristNewOutfitGimmickObjective: 1
+    TouristPetGimmickObjective: 1
+    TouristFoodGimmickObjective: 1
+    TouristMessGimmickObjective: 1
+    TouristTipperGimmickObjective: 1
+    TouristBirthdayGimmickObjective: 0.6

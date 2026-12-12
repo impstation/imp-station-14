@@ -70,8 +70,12 @@
         - ItemMask
         restitution: 0.3
         friction: 0.2
-  - type: ThrowingAngle # imp
+  # imp edits #
+  - type: ThrowingAngle
     angle: 225
+  - type: StealTarget
+    stealGroup: KitchenKnife
+  # end imp edits #
 
 - type: entity
   name: butcher's cleaver
@@ -118,6 +122,8 @@
     staminaCost: 7.5
   - type: ThrowingAngle
     angle: 315
+  - type: StealTarget
+    stealGroup: KitchenKnife
   # end imp edits #
 
 - type: entity
