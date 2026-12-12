@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 270.1.8
+  engineVersion: 270.1.9
   forkId: ""
   forkVersion: ""
-  time: 11/26/2026 18:01:57
-  entityCount: 13608
+  time: 12/10/2026 13:05:53
+  entityCount: 13633
 maps:
 - 1
 grids:
@@ -4016,6 +4016,10 @@ entities:
     - type: Transform
       pos: -21.5,50.5
       parent: 2
+    - type: DeviceList
+      devices:
+      - 11291
+      - 11290
     - type: Fixtures
       fixtures: {}
 - proto: AirCanister
@@ -4903,7 +4907,7 @@ entities:
       pos: -9.5,11.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -302671.84
+      secondsUntilStateChange: -302916.7
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -15721,6 +15725,106 @@ entities:
     - type: Transform
       pos: -33.5,84.5
       parent: 2
+  - uid: 12973
+    components:
+    - type: Transform
+      pos: 13.5,47.5
+      parent: 2
+  - uid: 12974
+    components:
+    - type: Transform
+      pos: 13.5,48.5
+      parent: 2
+  - uid: 12976
+    components:
+    - type: Transform
+      pos: 13.5,46.5
+      parent: 2
+  - uid: 12978
+    components:
+    - type: Transform
+      pos: 13.5,45.5
+      parent: 2
+  - uid: 12980
+    components:
+    - type: Transform
+      pos: -11.5,3.5
+      parent: 2
+  - uid: 12981
+    components:
+    - type: Transform
+      pos: -25.5,6.5
+      parent: 2
+  - uid: 12982
+    components:
+    - type: Transform
+      pos: -25.5,7.5
+      parent: 2
+  - uid: 12983
+    components:
+    - type: Transform
+      pos: -25.5,8.5
+      parent: 2
+  - uid: 12984
+    components:
+    - type: Transform
+      pos: -25.5,9.5
+      parent: 2
+  - uid: 12985
+    components:
+    - type: Transform
+      pos: -26.5,9.5
+      parent: 2
+  - uid: 12987
+    components:
+    - type: Transform
+      pos: -27.5,9.5
+      parent: 2
+  - uid: 12989
+    components:
+    - type: Transform
+      pos: -28.5,9.5
+      parent: 2
+  - uid: 12990
+    components:
+    - type: Transform
+      pos: -29.5,9.5
+      parent: 2
+  - uid: 12991
+    components:
+    - type: Transform
+      pos: -30.5,9.5
+      parent: 2
+  - uid: 12993
+    components:
+    - type: Transform
+      pos: -31.5,9.5
+      parent: 2
+  - uid: 12994
+    components:
+    - type: Transform
+      pos: -32.5,9.5
+      parent: 2
+  - uid: 12995
+    components:
+    - type: Transform
+      pos: -34.5,9.5
+      parent: 2
+  - uid: 12996
+    components:
+    - type: Transform
+      pos: -35.5,9.5
+      parent: 2
+  - uid: 12997
+    components:
+    - type: Transform
+      pos: -36.5,9.5
+      parent: 2
+  - uid: 12998
+    components:
+    - type: Transform
+      pos: -11.5,4.5
+      parent: 2
   - uid: 13042
     components:
     - type: Transform
@@ -18694,10 +18798,30 @@ entities:
     - type: Transform
       pos: -6.5,-5.5
       parent: 2
+  - uid: 12967
+    components:
+    - type: Transform
+      pos: 14.5,40.5
+      parent: 2
+  - uid: 12968
+    components:
+    - type: Transform
+      pos: 15.5,40.5
+      parent: 2
+  - uid: 12972
+    components:
+    - type: Transform
+      pos: 15.5,41.5
+      parent: 2
   - uid: 12977
     components:
     - type: Transform
       pos: -6.5,-6.5
+      parent: 2
+  - uid: 12979
+    components:
+    - type: Transform
+      pos: 30.5,42.5
       parent: 2
   - uid: 13000
     components:
@@ -32392,27 +32516,6 @@ entities:
     - type: Transform
       pos: 32.5,45.5
       parent: 2
-    - type: Lock
-      locked: False
-    - type: EntityStorage
-      air:
-        volume: 200
-        immutable: False
-        temperature: 293.14673
-        moles:
-          Oxygen: 1.7459903
-          Nitrogen: 6.568249
-    - type: ContainerContainer
-      containers:
-        entity_storage: !type:Container
-          showEnts: False
-          occludes: True
-          ents:
-          - invalid
-        paper_label: !type:ContainerSlot
-          showEnts: False
-          occludes: True
-          ent: null
 - proto: CrateBaseSecure
   entities:
   - uid: 2588
@@ -52235,6 +52338,9 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -24.5,48.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 11289
     - type: AtmosPipeColor
       color: '#0055CCFF'
 - proto: GasVentScrubber
@@ -52986,6 +53092,9 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -24.5,47.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 11289
     - type: AtmosPipeColor
       color: '#990000FF'
 - proto: GeigerCounter
@@ -71060,6 +71169,13 @@ entities:
     components:
     - type: Transform
       pos: -14.5,12.5
+      parent: 2
+- proto: SpawnPointWarden
+  entities:
+  - uid: 12999
+    components:
+    - type: Transform
+      pos: -31.5,65.5
       parent: 2
 - proto: SpawnPointWardenWeapon
   entities:
