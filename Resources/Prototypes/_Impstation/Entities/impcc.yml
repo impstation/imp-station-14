@@ -286,17 +286,6 @@
         - state: plushie_goldbug-inhand-left
       right:
         - state: plushie_goldbug-inhand-right
-  - type: Edible
-    requiresSpecialDigestion: false
-    useSound:
-      path: /Audio/Voice/Arachnid/arachnid_scream.ogg
-  - type: GoobAbsorbable #delicious
-    biomassRestored: 0.1
-  - type: FlavorProfile
-    flavors:
-      - whimsy
-  - type: Extractable
-    grindableSolutionName: bugblood
   - type: SolutionContainerManager
     solutions:
       food:
