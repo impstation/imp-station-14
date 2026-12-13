@@ -1,5 +1,11 @@
 ### Interaction Popup component
 
+## poking players
+
+poke-generic = You poke {THE($target)}.
+poke-generic-others = { CAPITALIZE(THE($user)) } pokes {THE($target)}.
+poke-generic-target = { CAPITALIZE(THE($user)) } pokes you.
+
 ## Petting animals
 
 petting-success-nicecarp = You pet {THE($target)} on {POSS-ADJ($target)} friendly wet head.
