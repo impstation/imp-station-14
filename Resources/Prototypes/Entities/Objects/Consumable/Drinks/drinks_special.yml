@@ -134,6 +134,8 @@
     mixerType: None
     reactionTypes:
     - Shake
+  - type: StealTarget #imp
+    stealGroup: DrinkShaker
 
 - type: entity
   parent: DrinkShaker

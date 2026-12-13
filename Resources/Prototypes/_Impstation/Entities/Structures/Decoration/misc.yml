@@ -1,0 +1,52 @@
+﻿- type: entity
+  id: SnowballDispenser
+  parent: BaseStructure
+  name: pile of snow
+  description: A big, cold pile of snow. You could make some nice snowballs out of this stuff.
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _Impstation/Structures/Decoration/snowpile.rsi
+    state: snowpile
+  - type: Damageable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: ContainerContainer
+    containers:
+      bin-container: !type:Container
+  - type: Bin
+    initialContents:
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    whitelist:
+      requireAll: true
+      tags:
+      - Snowball
+  - type: Construction
+    graph: SnowballDispenser
+    node: SnowballDispenser
