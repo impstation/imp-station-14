@@ -14,3 +14,20 @@
     sprite: _Impstation/Objects/Consumable/Drinks/Disposable/danswaterbottle.rsi
   - type: Label
     currentLabel: reagent-name-water
+
+- type: entity
+  parent: [DrinkVisualsAllFilled, DrinkBottlePlasticSmallBaseFull]
+  id: DrinkBerryBottleFull
+  name: berry juice bottle
+  description: Berry juice of dubious freshness.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        reagents:
+        - ReagentId: JuiceBerry
+          Quantity: 30
+  - type: Sprite
+    sprite: Objects/Consumable/Drinks/waterbottle.rsi
+  - type: Label
+    currentLabel: reagent-name-juice-berry

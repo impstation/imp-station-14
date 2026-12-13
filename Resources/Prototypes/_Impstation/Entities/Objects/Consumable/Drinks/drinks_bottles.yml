@@ -24,6 +24,20 @@
     solution: drink
 
 - type: entity
+  parent: [DrinkCommandFlaskFull]
+  id: DrinkCommandFlaskBerryFull
+  name: command flask
+  description: A brass flask with a white leather wrap, because you get paid enough to deserve it.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: JuiceBerry
+          Quantity: 30
+
+- type: entity
   parent: [DrinkVisualsAllFilled, DrinkBottlePlasticBaseFull]
   id: DrinkAsteradeBottleFull
   abstract: true
@@ -335,7 +349,7 @@
   components:
   - type: Item
     size: Small
-    shape: 
+    shape:
     - 0,0,1,1
   - type: SolutionContainerManager
     solutions:
@@ -357,10 +371,10 @@
   suffix: Decapoid, Extended
   name: extended-capacity water bottle
   description: A tall bottle of clean water designed with claw-based ergonomics in mind. Fresh from the mineral-aquifers of Nest Krr'kik.
-  components: 
+  components:
   - type: Item
     size: Small
-    shape: 
+    shape:
     - 0,0,0,2
   - type: SolutionContainerManager
     solutions:
