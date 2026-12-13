@@ -350,8 +350,8 @@
   - type: Sprite
     sprite: Markers/jobs.rsi
     layers:
-      - state: green
-      - sprite: _Impstation/Mobs/Silicon/Bots/boogiebot.rsi
+    - state: green
+    - sprite: _Impstation/Mobs/Silicon/Bots/boogiebot.rsi
       state: boogiebot
   - type: ConditionalSpawner
     prototypes:
