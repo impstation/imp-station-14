@@ -2,8 +2,8 @@
   parent: ToyHammer
   id: ToyHammerScary
   name: rubber hammer
+  suffix: Admeme, DO NOT MAP
   description: A brightly colored scary hammer made of rubber.
-  categories: [ HideSpawnMenu ]
   components:
     - type: IncreaseDamageOnWield
       damage:
@@ -25,7 +25,7 @@
   name: dog
   parent: LandMineExplosive
   id: LandMineDog
-  categories: [ HideSpawnMenu ]
+  suffix: Admeme, DO NOT MAP
   components:
   - type: Sprite
     drawdepth: Items
@@ -137,7 +137,7 @@
 - type: entity
   parent: ImmovableRod
   id: ImmovableImp
-  categories: [ HideSpawnMenu ]
+  suffix: Admeme, DO NOT MAP
   name: imp plushie
   description: Hey, it's this stoner!
   suffix: Keep tiles, Still, No despawn
@@ -257,7 +257,7 @@
   parent: PlushieBug
   id: PlushieGoldBug
   name: golden bug plushie
-  categories: [ HideSpawnMenu ]
+  suffix: Admeme, DO NOT MAP
   description: You need it. You need it more than anything.
   components:
   - type: Sprite
