@@ -5,9 +5,11 @@ using Content.Shared.Climbing.Events;
 
 namespace Content.Shared._Impstation.Ledges;
 
-//this is kind of just turnstile system with all the access reading stuff trimmed out and the way collision is handled flipped around
-//turnstile has one direction you're allowed to go through and blocks the rest
-//ledge has one direction you're blocked
+/// <summary>
+///this is kind of just turnstile system with all the access reading stuff trimmed out and the way collision is handled flipped around
+///turnstile has one direction you're allowed to go through and blocks the rest
+///ledge has one direction you're blocked
+/// </summary>
 public abstract partial class SharedLedgeSystem : EntitySystem
 {
     [Dependency] private readonly SharedTransformSystem _transform = default!;
@@ -16,29 +18,27 @@ public abstract partial class SharedLedgeSystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<LedgeComponent, PreventCollideEvent>(OnPreventCollide);
-        //SubscribeLocalEvent<LedgeComponent, StartCollideEvent>(OnStartCollide);
         SubscribeLocalEvent<LedgeComponent, EndCollideEvent>(OnEndCollide);
-        //SubscribeLocalEvent<LedgeComponent, ClimbedOnEvent>(OnClimb);
     }
-
+    /// <summary>
+    /// lets stuff through if it's currently going through or isn't whitelisted to interact and lets stuff through if its not traveling in the block direction
+    /// </summary>
     private void OnPreventCollide(Entity<LedgeComponent> ent, ref PreventCollideEvent args)
     {
         if (args.Cancelled || !args.OurFixture.Hard || !args.OtherFixture.Hard)
             return;
 
-        //lets stuff through if it's currently going through or isn't whitelisted to interact
         if (ent.Comp.CollideExceptions.Contains(args.OtherEntity) || _entityWhitelist.IsWhitelistFail(ent.Comp.InteractWhitelist, args.OtherEntity))
         {
             args.Cancelled = true;
             return;
         }
 
-        //lets stuff through if its not traveling in the block direction
         if (!BlockDirection(ent, args.OtherEntity))
         {
             ent.Comp.CollideExceptions.Add(args.OtherEntity);
             args.Cancelled = true;
-            Dirty(ent);           
+            Dirty(ent);
         }
         else
             Dirty(ent);
@@ -53,11 +53,17 @@ public abstract partial class SharedLedgeSystem : EntitySystem
         }
     }
 
+    /// <summary>
+    /// lets you climb up the ledge passing the blocker
+    /// </summary>
     private void OnClimb(Entity<LedgeComponent> ent, ref ClimbedOnEvent args)
     {
         ent.Comp.CollideExceptions.Add(args.Climber);
     }
 
+    /// <summary>
+    /// Uses the approach and rotate angles to decide where to block
+    /// </summary>
     protected bool BlockDirection(Entity<LedgeComponent> ent, EntityUid other)
     {
         var xform = Transform(ent);
