@@ -1,19 +1,9 @@
-# Base Anomalite
 - type: entity
   parent: [ BaseMobAnimal, BaseMob, MobDamageable, MobAtmosExposed, MobBloodstream ]
   id: MobFruitDragon
   name: Dragon Fruit
   description: Looking at it is making you feel parental.
   components:
-  - type: MultiHandedItem
-  - type: Item
-    size: Large
-    sprite: _Impstation/Mobs/Aliens/dragonfruit.rsi
-    inhandVisuals:
-      left:
-      - state: inhand
-      right:
-      - state: inhand
   - type: Sprite
     sprite: _Impstation/Mobs/Aliens/dragonfruit.rsi
     noRot: true
@@ -121,3 +111,16 @@
       Starving: 10
       Dead: 0
   - type: PleebnarGibbable
+  - type: ActiveListener
+    range: 5
+  - type: ParrotSpeech
+    minimumWait: 200
+    maximumWait: 400
+    learnChance: 0.2
+    requiresMind: true
+    blacklist:
+      components:
+      - ParrotSpeech
+  - type: Vocalizer
+  - type: DatasetVocalizer
+    dataset: FruitDragon
