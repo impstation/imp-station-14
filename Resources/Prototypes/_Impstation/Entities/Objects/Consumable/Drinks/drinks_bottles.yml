@@ -407,3 +407,40 @@
     solution: drink
   - type: Label
     currentLabel: funny water
+
+- type: entity
+  parent: [ DrinkBaseMaterialCardboard, DrinkBase, DrinkVisualsOpenable ]
+  id: DrinkBerryBottleFull
+  name: berry juice carton
+  description: Berry juice of dubious freshness.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: JuiceBerry
+          Quantity: 30
+  - type: Item
+    size: Small
+  - type: Openable
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+    closeable: false
+  - type: GenericVisualizer
+    visuals:
+      enum.OpenableVisuals.Opened:
+        enum.OpenableVisuals.Layer:
+          True: {state: "juice_box"}
+          False: {state: "juice_box_closed"}
+  - type: Sprite
+    sprite: _Impstation/Objects/Storage/boxes.rsi
+    layers:
+    - state: juice_box
+      map: ["enum.OpenableVisuals.Layer"]
+  - type: Label
+    currentLabel: reagent-name-juice-berry
+  - type: Tag
+    tags:
+    - DrinkBottle
+    - BoxCardboard
