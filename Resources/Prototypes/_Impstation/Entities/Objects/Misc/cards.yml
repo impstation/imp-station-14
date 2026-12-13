@@ -1441,7 +1441,6 @@
         - id: YumYumTippyTrumpcard
           weight: 0.01
 
-
 - type: entity
   parent: BaseItem
   id: CardBaseTippyTrump
@@ -1479,6 +1478,10 @@
         reagents:
         - ReagentId: Fiber
           Quantity: 1
+  - type: IdCard
+    jobTitle: job-name-visitor
+    canMicrowave: false
+    rename: false
 
 - type: entity
   parent: CardBaseTippyTrump
@@ -1503,8 +1506,9 @@
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: yumyum
   - type: StaticPrice # to do, make announceOnSale or something
-    price: 10000
-
+    price: 100000
+  - type: PresetIdCard
+    job: CentralCommandOfficial
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityLegendary ]
@@ -1516,6 +1520,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_gondal
+  - type: PresetIdCard
+    job: Visitor
+    name: Gondal
 
 - type: entity
   parent: [ GondalTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1535,6 +1542,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_vrex
+  - type: PresetIdCard
+    job: Visitor
+    name: V-Rex
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityLegendary ]
@@ -1546,6 +1556,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_dragon
+  - type: PresetIdCard
+    job: Visitor
+    name: Dragon
 
 - type: entity
   parent: [ DragonTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1565,6 +1578,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_eeep
+  - type: PresetIdCard
+    job: Visitor
+    name: Eeep
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityRare ]
@@ -1576,6 +1592,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_eeeplet
+  - type: PresetIdCard
+    job: Visitor
+    name: Eeeplet
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityRare ]
@@ -1587,6 +1606,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_repli
+  - type: PresetIdCard
+    job: Visitor
+    name: Replicator
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityCommon ]
@@ -1598,6 +1620,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_orbbees
+  - type: PresetIdCard
+    job: Visitor
+    name: Beeroboros
 
 - type: entity
   parent: [ OrbBeeTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1617,6 +1642,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_behonker
+  - type: PresetIdCard
+    job: Clown
+    name: Behonker
 
 - type: entity
   parent: [ BehonkerTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1636,6 +1664,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_rock
+  - type: PresetIdCard
+    job: Visitor
+    name: Groteseque
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityRare ]
@@ -1647,6 +1678,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_rking
+  - type: PresetIdCard
+    job: Janitor
+    name: Rat King
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityCommon ]
@@ -1658,6 +1692,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_rs
+  - type: PresetIdCard
+    job: Passenger
+    name: Rat Servant
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -1669,17 +1706,23 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_gorilla
+  - type: PresetIdCard
+    job: Visitor
+    name: Gorilla
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
   id: ForkliftTippyTrumpcard
-  suffix: Forklift
+  suffix: Cargorilla
   components:
   - type: Card
-    name: UnCommon Forklift card. Robustness - 7, Validity - 3, Whimsy 2
+    name: UnCommon Cargorilla card. Robustness - 7, Validity - 3, Whimsy 2
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_forklift
+  - type: PresetIdCard
+    job: CargoTechnician
+    name: Cargorilla
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -1691,6 +1734,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_hivelord
+  - type: PresetIdCard
+    job: Visitor
+    name: Hivelord
 
 - type: entity
   parent: [ HivelordTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1710,6 +1756,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_golaith
+  - type: PresetIdCard
+    job: Visitor
+    name: Golaith
 
 - type: entity
   parent: [ GoliathTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1729,6 +1778,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_basilisk
+  - type: PresetIdCard
+    job: Visitor
+    name: Basilisk
 
 - type: entity
   parent: [ BasiliskTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1748,6 +1800,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_smspider
+  - type: PresetIdCard
+    job: StationEngineer
+    name: SM Spider
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityRare ]
@@ -1759,6 +1814,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_penguin
+  - type: PresetIdCard
+    job: Visitor
+    name: Grenade Penguin
 
 - type: entity
   parent: [ GrenadePenguinTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1778,6 +1836,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_rouny
+  - type: PresetIdCard
+    job: Visitor
+    name: Rouny
 
 - type: entity
   parent: [ RounyTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1797,6 +1858,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_rev
+  - type: PresetIdCard
+    job: Visitor
+    name: Revenant
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -1808,6 +1872,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_shiva
+  - type: PresetIdCard
+    job: SecurityOfficer
+    name: Shiva
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityRare ]
@@ -1819,6 +1886,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_lr
+  - type: PresetIdCard
+    job: Visitor
+    name: Laser Raptor
 
 - type: entity
   parent: [ LaserRaptorTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1838,6 +1908,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_llr
+  - type: PresetIdCard
+    job: Visitor
+    name: Laser-less laser Raptor
 
 - type: entity
   parent: [ LaserlessRaptorTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1857,6 +1930,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_ssnake
+  - type: PresetIdCard
+    job: Visitor
+    name: Space Snake
 
 - type: entity
   parent: [ SpaceSnakeTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1876,6 +1952,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_sbear
+  - type: PresetIdCard
+    job: Visitor
+    name: Space Bear
 
 - type: entity
   parent: [ SpaceBearTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1895,6 +1974,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_watcher
+  - type: PresetIdCard
+    job: Visitor
+    name: Watcher
 
 - type: entity
   parent: [ WatcherTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1914,6 +1996,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_sroo
+  - type: PresetIdCard
+    job: Visitor
+    name: Space Kangaroo
 
 - type: entity
   parent: [ SpaceKangarooTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1933,6 +2018,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_bomb
+  - type: PresetIdCard
+    job: Visitor
+    name: Bombadilidiiae
 
 - type: entity
   parent: [ BombadilidiidaeTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1952,6 +2040,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_roo
+  - type: PresetIdCard
+    job: Boxer
+    name: Willow
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityCommon ]
@@ -1963,6 +2054,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_bros
+  - type: PresetIdCard
+    job: Visitor
+    name: BROS
 
 - type: entity
   parent: [ BROSTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -1982,6 +2076,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_sorb
+  - type: PresetIdCard
+    job: Visitor
+    name: SORB
 
 - type: entity
   parent: [ SORBTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -2001,6 +2098,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_foes
+  - type: PresetIdCard
+    job: Visitor
+    name: FOES
 
 - type: entity
   parent: [ FOESTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -2020,6 +2120,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_seof
+  - type: PresetIdCard
+    job: Visitor
+    name: SEOF
 
 - type: entity
   parent: [ SEOFTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -2039,6 +2142,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_cspider
+  - type: PresetIdCard
+    job: Clown
+    name: Clown Spider
 
 - type: entity
   parent: [ ClownSpiderTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -2058,6 +2164,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_snake
+  - type: PresetIdCard
+    job: Visitor
+    name: Snake
 
 - type: entity
   parent: [ SnakeTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -2077,6 +2186,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_carp
+  - type: PresetIdCard
+    job: Visitor
+    name: Carp
 
 - type: entity
   parent: [ CarpTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -2089,13 +2201,16 @@
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
   id: PunTippyTrumpcard
-  suffix: Punpun
+  suffix: Pun Pun
   components:
   - type: Card
-    name: UnCommon Punpun card. Robustness - 5, Validity - 4, Whimsy 3
+    name: UnCommon Pun Pun card. Robustness - 5, Validity - 4, Whimsy 3
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_pun
+  - type: PresetIdCard
+    job: Bartender
+    name: Pun Pun
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityRare ]
@@ -2107,6 +2222,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_honkbot
+  - type: PresetIdCard
+    job: Clown
+    name: HonkBot
 
 - type: entity
   parent: [ HonkBotTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -2126,6 +2244,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_golly
+  - type: PresetIdCard
+    job: Passenger
+    name: Gollylad
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2137,6 +2258,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_ren
+  - type: PresetIdCard
+    job: Captain
+    name: Renault
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2148,6 +2272,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_killer
+  - type: PresetIdCard
+    job: Botanist
+    name: Tomato Killer
 
 - type: entity
   parent: [ KillerTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -2178,6 +2305,9 @@
           tt_crab5: ""
           tt_crab6: ""
           tt_crab7: ""
+  - type: PresetIdCard
+    job: Visitor
+    name: Ore Crab
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2189,17 +2319,23 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_babykode
+  - type: PresetIdCard
+    job: Visitor
+    name: Baby Kode
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
   id: SpaceTickTippyTrumpcard
-  suffix: Tick
+  suffix: Space Tick
   components:
   - type: Card
     name: UnCommon Space Tick card. Robustness - 4, Validity - 6, Whimsy 2
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_tick
+  - type: PresetIdCard
+    job: Visitor
+    name: Space Tick
 
 - type: entity
   parent: [ SpaceTickTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -2219,6 +2355,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_dolby
+  - type: PresetIdCard
+    job: Chemist
+    name: Dolby
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2230,6 +2369,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_tck
+  - type: PresetIdCard
+    job: Salvage
+    name: Tck'tck
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2241,6 +2383,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_tckut
+  - type: PresetIdCard
+    job: SecurityOfficer
+    name: Tck'ut
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2259,6 +2404,9 @@
           tt_gslime: ""
           tt_tslime: ""
           tt_yslime: ""
+  - type: PresetIdCard
+    job: Visitor
+    name: Slime
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2270,6 +2418,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_boar
+  - type: PresetIdCard
+    job: Visitor
+    name: Boar
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2281,6 +2432,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_wizspore
+  - type: PresetIdCard
+    job: Visitor
+    name: Wizspores
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityRare ]
@@ -2292,6 +2446,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_cmouse
+  - type: PresetIdCard
+    job: Visitor
+    name: Radioactive Mouse
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityCommon ]
@@ -2303,6 +2460,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_deer
+  - type: PresetIdCard
+    job: Visitor
+    name: Banana Deer
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2320,6 +2480,9 @@
       - enum.DamageStateVisualLayers.Base:
           tt_loppa: ""
           tt_doppa: ""
+  - type: PresetIdCard
+    job: Visitor
+    name: Oppa
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityCommon ]
@@ -2331,6 +2494,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_serval
+  - type: PresetIdCard
+    job: Passenger
+    name: Serval
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2342,6 +2508,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_apid
+  - type: PresetIdCard
+    job: Passenger
+    name: Apid
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityCommon ]
@@ -2359,6 +2528,9 @@
       - enum.DamageStateVisualLayers.Base:
           tt_snail: ""
           tt_bsnail: ""
+  - type: PresetIdCard
+    job: Passenger
+    name: Snail
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2370,6 +2542,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_pleeb
+  - type: PresetIdCard
+    job: Passenger
+    name: Snail
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2381,6 +2556,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_box
+  - type: PresetIdCard
+    job: CargoTechnician
+    name: Luggage
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2392,6 +2570,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_hamlet
+  - type: PresetIdCard
+    job: AdministrativeAssistant
+    name: Hamlet
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRaritySuperRare ]
@@ -2403,6 +2584,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_finfin
+  - type: PresetIdCard
+    job: Passenger
+    name: Finfin
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityRare ]
@@ -2414,6 +2598,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_griffy
+  - type: PresetIdCard
+    job: SecurityOfficer
+    name: Griffy
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityCommon ]
@@ -2425,6 +2612,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_mcgriff
+  - type: PresetIdCard
+    job: SecurityOfficer
+    name: McGriff
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2436,6 +2626,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_shrimp
+  - type: PresetIdCard
+    job: Visitor
+    name: Weird Shrimp
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityCommon ]
@@ -2447,6 +2640,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_mouse
+  - type: PresetIdCard
+    job: Visitor
+    name: Mouse
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityCommon ]
@@ -2458,6 +2654,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_moth
+  - type: PresetIdCard
+    job: Visitor
+    name: Mothroach
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2469,6 +2668,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_mop
+  - type: PresetIdCard
+    job: Janitor
+    name: Moproach
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityCommon ]
@@ -2480,6 +2682,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_lepidodent
+  - type: PresetIdCard
+    job: Visitor
+    name: Lepidodent
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityRare ]
@@ -2491,6 +2696,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_glock
+  - type: PresetIdCard
+    job: Visitor
+    name: Glockroach
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityCommon ]
@@ -2502,6 +2710,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_ian
+  - type: PresetIdCard
+    job: HeadOfPersonnel
+    name: Ian
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityCommon ]
@@ -2513,6 +2724,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_ncat
+  - type: PresetIdCard
+    job: ChiefMedicalOfficer
+    name: Bingus
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityCommon ]
@@ -2524,6 +2738,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_top
+  - type: PresetIdCard
+    job: AtmosphericTechnician
+    name: Tropico
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityCommon ]
@@ -2535,6 +2752,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_smile
+  - type: PresetIdCard
+    job: Scientist
+    name: Smile
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityCommon ]
@@ -2546,6 +2766,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_kisser
+  - type: PresetIdCard
+    job: Botanist
+    name: Kisser Tomato
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2557,6 +2780,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_slurva
+  - type: PresetIdCard
+    job: Visitor
+    name: Slurva
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2568,6 +2794,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_rancho
+  - type: PresetIdCard
+    job: Visitor
+    name: Trantula
 
 - type: entity
   parent: [ TarantulaTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -2587,6 +2816,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_pipi
+  - type: PresetIdCard
+    job: ChiefMedicalOfficer
+    name: Pipi
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
@@ -2613,6 +2845,9 @@
           tt_canom: ""
           tt_ranom: ""
           tt_sanom: ""
+  - type: PresetIdCard
+    job: Scientist
+    name: Anomalite
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityLegendary ]
@@ -2624,6 +2859,9 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_augury
+  - type: PresetIdCard
+    job: Visitor
+    name: Augury
 
 - type: entity
   parent: [ AuguryTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -2636,13 +2874,16 @@
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
   id: OmenTippyTrumpcard
-  suffix: Bad omen
+  suffix: Bad Omen
   components:
   - type: Card
-    name: UnCommon Bad omen card. Robustness - 3, Validity - 5, Whimsy 4
+    name: UnCommon Bad Omen card. Robustness - 3, Validity - 5, Whimsy 4
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_omen
+  - type: PresetIdCard
+    job: Visitor
+    name: Bad Omen
 
 - type: entity
   parent: [ OmenTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -2655,24 +2896,30 @@
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityUnCommon ]
   id: MonarchTippyTrumpcard
-  suffix: Monarch ray
+  suffix: Monarch Ray
   components:
   - type: Card
-    name: UnCommon Monarch ray card. Robustness - 5, Validity - 6, Whimsy 2
+    name: UnCommon Monarch Ray card. Robustness - 5, Validity - 6, Whimsy 2
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_monarch
+  - type: PresetIdCard
+    job: Visitor
+    name: Monarch Ray
 
 - type: entity
   parent: [ CardBaseTippyTrump, TippyTrumpRarityLegendary ]
   id: TerrelliTippyTrumpcard
-  suffix: Terrelli fish
+  suffix: Terrelli Fish
   components:
   - type: Card
-    name: Legendary Terrelli fish card. Robustness - 7, Validity - 5, Whimsy 7
+    name: Legendary Terrelli Fish card. Robustness - 7, Validity - 5, Whimsy 7
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_terrelli
+  - type: PresetIdCard
+    job: Visitor
+    name: Terrelli Fish
 
 - type: entity
   parent: [ TerrelliTippyTrumpcard, CardBaseTippyTrumpSyndicate ]
@@ -2692,3 +2939,6 @@
   - type: Sprite
     sprite: _EstacaoPirata/Objects/Misc/cards.rsi
     state: tt_cube
+  - type: PresetIdCard
+    job: AdministrativeAssistant
+    name: Tck'ju'q'tp

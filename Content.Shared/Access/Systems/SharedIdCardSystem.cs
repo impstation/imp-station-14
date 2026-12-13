@@ -268,7 +268,8 @@ public abstract class SharedIdCardSystem : EntitySystem
     {
         if (!Resolve(uid, ref id))
             return;
-        if (!id.RenameEntity)
+
+        if (!id.RenameEntity) // Imp add
             return;
 
         var jobSuffix = string.IsNullOrWhiteSpace(id.LocalizedJobTitle) ? string.Empty : $" ({id.LocalizedJobTitle})";
