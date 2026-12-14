@@ -1,0 +1,9 @@
+- type: entity
+  id: CrateServicePersonnel
+  description: Contains a box of blank ID cards, bank cards, and PDAs.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        children:
+        - id: BoxBankCard

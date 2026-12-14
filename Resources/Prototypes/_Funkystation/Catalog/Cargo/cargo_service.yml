@@ -1,0 +1,65 @@
+﻿# Washing Machine
+- type: cargoProduct
+  id: ServiceWashingMachineKit
+  icon:
+    sprite: _Funkystation/Structures/Machines/washing_machine.rsi
+    state: base
+  product: CrateServiceWashingMachineSet
+  cost: 1500
+  category: cargoproduct-category-name-service
+  group: market
+
+# Document Printer
+- type: cargoProduct
+  id: ServiceDocumentPrinterKit
+  icon:
+    sprite: _Funkystation/Structures/Machines/document_printer.rsi
+    state: icon
+  product: CrateServiceDocumentPrinterSet
+  cost: 900
+  category: cargoproduct-category-name-service
+  group: market
+
+# Paper Shredder
+- type: cargoProduct
+  id: ServicePaperShredderKit
+  icon:
+    sprite: _Funkystation/Structures/Machines/shredder.rsi
+    state: icon
+  product: CrateServicePaperShredderSet
+  cost: 700
+  category: cargoproduct-category-name-service
+  group: market
+
+# Laundry Cart
+- type: cargoProduct
+  id: ServiceLaundryCart
+  icon:
+    sprite: _Funkystation/Objects/Specific/Janitorial/laundry_cart.rsi
+    state: icon-cart
+  product: LaundryCart
+  cost: 300
+  category: cargoproduct-category-name-service
+  group: market
+
+# Laundry Bags
+- type: cargoProduct
+  id: ServiceLaundryBags
+  icon:
+    sprite: _Funkystation/Objects/Specific/Janitorial/laundry_bag.rsi
+    state: icon
+  product: BoxServiceLaundryBag
+  cost: 100
+  category: cargoproduct-category-name-service
+  group: market
+
+# Payment Squares
+- type: cargoProduct
+  id: ServicePaymentSquares
+  icon:
+    sprite: _Impstation/Objects/Economy/pay-square.rsi
+    state: icon
+  product: CrateServicePaymentSquares
+  cost: 1000
+  category: cargoproduct-category-name-service
+  group: market

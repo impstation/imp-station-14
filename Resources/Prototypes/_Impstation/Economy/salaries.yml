@@ -1,0 +1,99 @@
+# amounts stack when a job has multiple entries Ok?
+- type: paymentSalary
+  id: NormalJobSalary
+  salary: 50
+  roles:
+  - CargoTechnician
+  - FunkyCourier
+  - SalvageSpecialist
+  - Bartender
+  - Botanist
+  - Chaplain
+  - Chef
+  - Clown
+  - Janitor
+  - Lawyer
+  - Librarian
+  - Mime
+  - Musician
+  - Reporter
+  - ServiceWorker
+  - TechnicalAssistant
+  - ResearchAssistant
+  - MedicalIntern
+
+- type: paymentSalary
+  id: TechJobSalary
+  salary: 100
+  roles:
+  - AtmosphericTechnician
+  - StationEngineer
+  - Chemist
+  - MedicalDoctor
+  - Psychologist
+  - Paramedic
+  - Scientist
+
+- type: paymentSalary
+  id: HazardSalary
+  salary: 50
+  roles:
+  - SalvageSpecialist
+  - Clown
+  - TechnicalAssistant
+  - AtmosphericTechnician
+  - StationEngineer
+  - ChiefEngineer
+  - Paramedic
+  - SecurityCadet
+  - SecurityOfficer
+  - Detective
+  - Warden
+  - FunkyCommandant
+  - FunkyLieutenant
+  - HeadOfSecurity
+  - Scientist
+  - ResearchAssistant
+  - ResearchDirector
+  - Captain
+
+- type: paymentSalary
+  id: SecuritySalary
+  salary: 150
+  roles:
+  - SecurityCadet
+  - SecurityOfficer
+  - Detective
+  - Warden
+  - FunkyCommandant
+  - FunkyLieutenant
+  - FunkyDispatcher
+
+- type: paymentSalary
+  id: SecurityLeadSalary
+  salary: 50
+  roles:
+  - FunkyCommandant
+  - FunkyLieutenant
+
+- type: paymentSalary
+  id: CommandSalary
+  salary: 250
+  roles:
+  - HeadOfSecurity
+  - ResearchDirector
+  - ChiefEngineer
+  - ChiefMedicalOfficer
+  - HeadOfPersonnel
+  - Quartermaster
+  - FunkyCorporateLiaison
+  - FunkyExecutiveOfficer
+  - FunkyHospitalityDirector
+  - FunkyInternalAffairsAgent
+
+- type: paymentSalary
+  id: CeoSalary
+  salary: 400
+  roles:
+  - Captain
+  - FunkyMagistrate

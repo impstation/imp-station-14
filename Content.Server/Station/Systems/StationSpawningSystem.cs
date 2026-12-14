@@ -1,8 +1,10 @@
+using Content.Server._Impstation.PersonalEconomy;
 using Content.Server.Access.Systems;
 using Content.Server.Humanoid;
 using Content.Server.Mind;
 using Content.Server.PDA;
 using Content.Server.Station.Components;
+using Content.Shared._Impstation.PersonalEconomy.Components;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.CCVar;
@@ -16,6 +18,7 @@ using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Roles;
 using Content.Shared.Station;
+using Content.Shared.Storage;
 using JetBrains.Annotations;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
@@ -34,17 +37,20 @@ namespace Content.Server.Station.Systems;
 [PublicAPI]
 public sealed class StationSpawningSystem : SharedStationSpawningSystem
 {
-    [Dependency] private readonly SharedAccessSystem _accessSystem = default!;
-    [Dependency] private readonly ActorSystem _actors = default!;
-    [Dependency] private readonly IdCardSystem _cardSystem = default!;
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoidSystem = default!;
-    [Dependency] private readonly IdentitySystem _identity = default!;
-    [Dependency] private readonly MetaDataSystem _metaSystem = default!;
-    [Dependency] private readonly PdaSystem _pdaSystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly MindSystem _mindSystem = default!;
+    [Dependency] private SharedAccessSystem _accessSystem = default!;
+    [Dependency] private ActorSystem _actors = default!;
+    [Dependency] private IdCardSystem _cardSystem = default!;
+    [Dependency] private IConfigurationManager _configurationManager = default!;
+    [Dependency] private HumanoidProfileSystem _humanoidProfile = default!;
+    [Dependency] private SharedVisualBodySystem _visualBody = default!;
+    [Dependency] private IdentitySystem _identity = default!;
+    [Dependency] private MetaDataSystem _metaSystem = default!;
+    [Dependency] private PdaSystem _pdaSystem = default!;
+    [Dependency] private MindSystem _mindSystem = default!;
+    [Dependency] private ServerBankingSystem _banking = default!; // funky
     [Dependency] private readonly GrammarSystem _grammar = default!; // imp
+
+    protected override bool DeferMissingSlotStorage => true; // funky, see SharedStationSpawningSystem
 
     /// <summary>
     /// Attempts to spawn a player character onto the given station.
@@ -208,6 +214,27 @@ public sealed class StationSpawningSystem : SharedStationSpawningSystem
         if (_prototypeManager.Resolve(jobPrototype.Icon, out var jobIcon))
             _cardSystem.TryChangeJobIcon(cardId, jobIcon, card);
 
+        // funky edit start - set up bank cards for players that spawn with PDAs
+        Entity<BankCardComponent>? bankCard = null;
+        if (pdaComponent?.BankCardSlot?.ContainerSlot?.ContainedEntity is { } containedCard
+            && TryComp<BankCardComponent>(containedCard, out var containedComp))
+        {
+            bankCard = (containedCard, containedComp);
+        }
+        else if (HasComp<StorageComponent>(idUid))
+        {
+            bankCard = _banking.GiveBankCard(entity);
+        }
+
+        if (bankCard is { } realCardRealTrue)
+        {
+            var accountNumber = _banking.CreateCardAccount(realCardRealTrue, characterName, _banking.GetSalaryForJob(jobPrototype.ID));
+
+            if (TryGetPrimaryDepartment(jobPrototype.ID, out var department, out var isCommand))
+                _banking.SetAccountDepartment(accountNumber, department, isCommand);
+        }
+        // funky edit end
+
         var extendedAccess = false;
         if (station != null)
         {
@@ -221,6 +248,42 @@ public sealed class StationSpawningSystem : SharedStationSpawningSystem
             _pdaSystem.SetOwner(idUid.Value, pdaComponent, entity, characterName);
     }
 
+    // funky start
+    private bool TryGetPrimaryDepartment(string jobId, out string department, out bool isCommand)
+    {
+        department = string.Empty;
+        isCommand = false;
+        string? fallback = null;
+        var found = false;
+
+        foreach (var dept in ProtoMan.EnumeratePrototypes<DepartmentPrototype>())
+        {
+            if (!dept.Roles.Contains(jobId))
+                continue;
+
+            // non-primary departments (Command, CentralCommand) mark a job as command
+            if (!dept.Primary)
+            {
+                isCommand = true;
+                fallback ??= dept.ID;
+                continue;
+            }
+
+            // prefer a primary department for grouping
+            department = dept.ID;
+            found = true;
+        }
+
+        if (!found)
+        {
+            if (fallback == null)
+                return false;
+            department = fallback;
+        }
+
+        return true;
+    }
+    // funky end
 
     #endregion Player spawning helpers
 }
