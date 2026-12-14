@@ -2,8 +2,9 @@
   parent: [ BaseMobAnimal, BaseMob, MobDamageable, MobAtmosExposed, MobBloodstream ]
   id: MobFruitDragon
   name: Dragon Fruit
-  description: Looking at it is making you feel parental.
+  description: Looking at it is making you feel parental, it's trying to crawl onto your head.
   components:
+  - type: SelfUnremovableClothing
   - type: Sprite
     sprite: _Impstation/Mobs/Aliens/dragonfruit.rsi
     noRot: true
@@ -56,30 +57,21 @@
   - type: Destructible
     thresholds:
     - trigger:
-        !type:DamageTypeTrigger
-        damageType: Blunt
-        damage: 60
+        !type:DamageTrigger
+        damage: 20
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: Pops
-    - trigger:
-        !type:DamageTypeTrigger
-        damageType: Heat
-        damage: 200
-      behaviors:
       - !type:SpawnEntitiesBehavior
-        spawnInContainer: true
         spawn:
-          Ash:
+          FoodMeatDragonCutlet:
             min: 1
             max: 1
-      - !type:BurnBodyBehavior { }
       - !type:PlaySoundBehavior
         sound:
-          collection: MeatLaserImpact
+          path: /Audio/_Impstation/Animals/fruit_dragon_die.ogg
+          params:
+            volume: 2
   - type: StandingState
   - type: MovementAlwaysTouching
   - type: MovementIgnoreGravity
@@ -112,11 +104,11 @@
       Dead: 0
   - type: PleebnarGibbable
   - type: ActiveListener
-    range: 5
+    range: 10
   - type: ParrotSpeech
     minimumWait: 200
     maximumWait: 400
-    learnChance: 0.2
+    learnChance: 0.5
     requiresMind: true
     blacklist:
       components:
@@ -124,3 +116,19 @@
   - type: Vocalizer
   - type: DatasetVocalizer
     dataset: FruitDragon
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - head
+  - type: Spellbook
+    spellActions:
+      ActionBabyFireball: null
+  - type: Item
+    size: Large
+    sprite: _Impstation/Mobs/Aliens/dragonfruit.rsi
+    inhandVisuals:
+      left:
+      - state: inhand
+      right:
+      - state: inhand
+  - type: MultiHandedItem

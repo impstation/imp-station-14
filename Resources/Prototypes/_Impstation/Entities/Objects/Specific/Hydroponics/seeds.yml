@@ -164,3 +164,23 @@
       seedId: pompombush
     - type: Sprite
       sprite: _Impstation/Objects/Specific/Hydroponics/pompombush.rsi
+
+- type: entity
+  parent: SeedBase
+  name: dragonfruit seed
+  id: DragonFruitSeeds
+  components:
+    - type: Seed
+      seedId: dragonfruit
+    - type: Sprite
+      sprite: _Impstation/Objects/Specific/Hydroponics/dragonfruit.rsi
+
+- type: entity
+  parent: SeedBase
+  name: talkshroom spores
+  id: TalkshroomSeeds
+  components:
+    - type: Seed
+      seedId: talkshroom
+    - type: Sprite
+      sprite: _Impstation/Objects/Specific/Hydroponics/talkshroom.rsi

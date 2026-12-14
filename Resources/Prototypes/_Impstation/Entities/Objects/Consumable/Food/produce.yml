@@ -481,3 +481,40 @@
     - state: floating_flora_folded_b
       map: ["foldedLayer"]
       visible: false
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodTalkshroom
+  name: talkshroom
+  description:
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Specific/Hydroponics/talkshroom.rsi
+    state: produce
+  - type: Item
+    size: Normal
+  - type: Produce
+    seedId: talkshroom
+  - type: LandAtCursor
+  - type: FlavorProfile
+    flavors:
+      - dirt
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+  - type: Clothing
+    quickEquip: false
+    sprite: __Impstation/Objects/Specific/Hydroponics/talkshroom.rsi
+    clothingVisuals:
+      head:
+      - map: ["enum.DamageStateVisualLayers.Base"]
+        state: stage-2
+        offset: "0,0.6"
+    slots:
+    - HEAD
+  - type: TypingIndicatorClothing
+    proto: shroom
