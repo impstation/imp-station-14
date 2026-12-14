@@ -22,8 +22,8 @@ thaven-mood-detest-silicons-desc = Speaking to them is demeaning, and should be 
 thaven-mood-dinner-floor-name = Dinner Etiquette
 thaven-mood-dinner-floor-desc = Food and drink must only be consumed off of the floor, as is proper.
 
-thaven-mood-hug-bad-name = TOUCH? EUGH.
-thaven-mood-hug-bad-desc = Patting someone on the back is a grave insult where you come from.
+thaven-mood-pat-bad-name = TOUCH? EUGH.
+thaven-mood-pat-bad-desc = Patting someone on the back is a grave insult where you come from.
 
 thaven-mood-always-alone-name = Lone Wolf
 thaven-mood-always-alone-desc = Other people will only slow you down. You should strive to be alone whenever possible.
