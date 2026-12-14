@@ -8,7 +8,7 @@
     icon:
       sprite: _Impstation/Objects/Storage/Briefcases/briefcase_cybersun.rsi
       state: icon
-  - type: TriggerOnAction
+  - type: TriggerOnActionPerformed
   - type: DeleteOnTrigger
   - type: TargetAction
     range: 3

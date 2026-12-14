@@ -4,16 +4,16 @@ using Content.Shared.Trigger;
 
 namespace Content.Shared._Impstation.Trigger.Systems;
 
-public sealed class TriggerOnActionSystem : TriggerOnXSystem
+public sealed class TriggerOnActionPerformedSystem : TriggerOnXSystem
 {
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<TriggerOnActionComponent, ActionPerformedEvent>(OnActionPerformed);
+        SubscribeLocalEvent<TriggerOnActionPerformedComponent, ActionPerformedEvent>(OnActionPerformed);
     }
 
-    private void OnActionPerformed(Entity<TriggerOnActionComponent> ent, ref ActionPerformedEvent args)
+    private void OnActionPerformed(Entity<TriggerOnActionPerformedComponent> ent, ref ActionPerformedEvent args)
     {
         Trigger.Trigger(ent, args.Performer, ent.Comp.KeyOut);
     }
