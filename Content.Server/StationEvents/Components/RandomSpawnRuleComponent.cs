@@ -21,6 +21,13 @@ public sealed partial class RandomSpawnRuleComponent : Component
 
     /// <summary>
     /// Imp.
+    /// Spawn effect to be spawned on the same tile as the entity spawned. Does not follow the entity.
+    /// </summary>
+    [DataField]
+    public EntProtoId? SpawnEffect;
+
+    /// <summary>
+    /// Imp.
     /// Variation in the amount of entities to spawn.
     /// </summary>
     [DataField]
@@ -32,6 +39,13 @@ public sealed partial class RandomSpawnRuleComponent : Component
     /// </summary>
     [DataField]
     public bool EmptyTilesOnly;
+
+    /// <summary>
+    /// Imp.
+    /// Announcement to be played when a station event with this rule is added.
+    /// </summary>
+    [DataField]
+    public LocId? Announcement;
 
     // Moffstation - Start - Syndicate dead drop
     /// <summary>
