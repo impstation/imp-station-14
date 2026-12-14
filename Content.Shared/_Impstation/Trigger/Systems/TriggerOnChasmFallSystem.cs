@@ -4,16 +4,16 @@ using Content.Shared.Trigger;
 
 namespace Content.Shared._Impstation.Trigger.Systems;
 
-public sealed class TriggerOnChasmFallAttemptSystem : TriggerOnXSystem
+public sealed class TriggerOnChasmFallSystem : TriggerOnXSystem
 {
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<TriggerOnChasmFallAttemptComponent, ChasmFallAttemptEvent>(OnChasmFallAttempt);
+        SubscribeLocalEvent<TriggerOnChasmFallComponent, ChasmFallEvent>(OnChasmFall);
     }
 
-    private void OnChasmFallAttempt(Entity<TriggerOnChasmFallAttemptComponent> ent, ref ChasmFallAttemptEvent args)
+    private void OnChasmFall(Entity<TriggerOnChasmFallComponent> ent, ref ChasmFallEvent args)
     {
         Trigger.Trigger(ent, args.Target, ent.Comp.KeyOut);
     }

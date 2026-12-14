@@ -56,7 +56,7 @@
     unitsDestroyedPerSecond: 10
   - type: AcousticData # VDS. the fucking chasm ate my sound
     absorption: 30
-  - type: TriggerOnChasmFallAttempt # imp
+  - type: TriggerOnChasmFall # imp
   - type: DeleteOnTrigger # Imp
     targetUser: true
 

@@ -43,10 +43,8 @@ public sealed class ChasmSystem : EntitySystem
                 continue;
 
             // Imp start
-            var ev = new ChasmFallAttemptEvent(uid);
+            var ev = new ChasmFallEvent(uid);
             RaiseLocalEvent(chasm.Chasm, ref ev);
-            if (ev.Cancelled)
-                continue;
 
             _blocker.UpdateCanMove(uid);
             RemCompDeferred(uid, chasm);
@@ -100,4 +98,4 @@ public sealed class ChasmSystem : EntitySystem
 }
 
 [ByRefEvent] // imp
-public record struct ChasmFallAttemptEvent(EntityUid Target, bool Cancelled = false); // imp
+public record struct ChasmFallEvent(EntityUid Target); // imp
