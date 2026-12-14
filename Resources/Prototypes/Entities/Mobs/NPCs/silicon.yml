@@ -526,6 +526,6 @@
     rootTask:
       task: HugBotCompound
   - type: InteractionPopup
-    interactSuccessString: poke-generic # imp change start
+    interactSuccessString: pat-generic # imp change start
     interactSuccessSound: /Audio/Effects/soft_thump.ogg
-    messagePerceivedByOthers: poke-generic-others # imp change end
+    messagePerceivedByOthers: pat-generic-others # imp change end

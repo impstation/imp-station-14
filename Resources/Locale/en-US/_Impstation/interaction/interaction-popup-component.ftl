@@ -1,10 +1,10 @@
 ### Interaction Popup component
 
-## poking players
+## patting players
 
-poke-generic = You poke {THE($target)}.
-poke-generic-others = { CAPITALIZE(THE($user)) } pokes {THE($target)}.
-poke-generic-target = { CAPITALIZE(THE($user)) } pokes you.
+pat-generic = You pat {THE($target)} on the back.
+pat-generic-others = { CAPITALIZE(THE($user)) } pats {THE($target)} on the back.
+pat-generic-target = { CAPITALIZE(THE($user)) } pats you on the back.
 
 ## Petting animals
 
