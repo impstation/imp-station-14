@@ -1,0 +1,19 @@
+# Diona
+- type: emote
+  id: Rustle
+  name: chat-emote-name-rustle
+  category: Hands # I guess??
+  available: false
+  icon: _Impstation/Interface/Emotes/chirp.png #placeholder
+  whitelist:
+    tags:
+    - DionaHivemind
+  blacklist:
+    tags:
+    - SiliconEmotes
+  chatMessages: ["chat-emote-msg-rustle"]
+  chatTriggers:
+    - rustle
+    - rustles
+    - rustled
+    - rustling
