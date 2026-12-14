@@ -1,54 +1,4 @@
 ﻿Entries:
-- author: ATDoop
-  changes:
-  - message: Anomalocarids now have sprites for every winter coat hood!
-    type: Add
-  id: 2577
-  time: '2026-01-26T05:28:13.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3942
-- author: sev7ves
-  changes:
-  - message: The time between rounds has been reduced to 12:30 minutes. Round end
-      time halved to 2:30 minutes.
-    type: Tweak
-  id: 2578
-  time: '2026-01-27T23:15:20.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4045
-- author: ATDoop
-  changes:
-  - message: Anomalocarids have 12 more markings! (mostly antennae)
-    type: Add
-  id: 2579
-  time: '2026-01-28T19:23:42.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3945
-- author: Simul-ad-Astra
-  changes:
-  - message: Crew have been reporting passengers adopting a new station pet
-    type: Add
-  id: 2580
-  time: '2026-01-28T19:35:06.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4047
-- author: ATDoop
-  changes:
-  - message: The pirate captain's hardsuit has been resprited!
-    type: Tweak
-  id: 2581
-  time: '2026-01-28T19:59:21.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3973
-- author: FlippenPage
-  changes:
-  - message: medium now actually works as advertised.
-    type: Fix
-  id: 2582
-  time: '2026-01-28T22:05:21.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3746
-- author: ComedyIdiot
-  changes:
-  - message: weh.wmv found dead in the streets.
-    type: Remove
-  id: 2583
-  time: '2026-01-28T22:08:58.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4044
 - author: mousesweater
   changes:
   - message: lobby arts have been pruned to fit current design principles. you served
@@ -4024,3 +3974,67 @@
   id: 3076
   time: '2026-12-11T05:59:48.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4824
+- author: rebe83
+  changes:
+  - message: Diona and nymphs now have a rustle body emote. *rustles.
+    type: Add
+  - message: Diona now use only unisex audio / voices.
+    type: Tweak
+  - message: Diona now have unique audio for sigh, sneeze, cough, yawn instead of
+      placeholders
+    type: Fix
+  id: 3077
+  time: '2026-12-11T07:45:54.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4811
+- author: snaviian
+  changes:
+  - message: More minor Geode changes.
+    type: Tweak
+  id: 3078
+  time: '2026-12-11T13:16:34.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4825
+- author: Yental
+  changes:
+  - message: Omegas cargo shuttle has been transformed into an Orb as punishment for
+      cargos many crimes
+    type: Add
+  - message: Find my Omega changes (its SM related mostly)
+    type: Tweak
+  id: 3079
+  time: '2026-12-11T16:18:39.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4810
+- author: coyragon96
+  changes:
+  - message: Almost doubled the number of tourist objectives and slightly changed
+      an existing one!
+    type: Add
+  id: 3080
+  time: '2026-12-12T12:14:46.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4829
+- author: ATDoop
+  changes:
+  - message: Pleebnars can now gib ants.
+    type: Tweak
+  id: 3081
+  time: '2026-12-12T22:17:48.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4831
+- author: starlighthowls
+  changes:
+  - message: Kisser and Killer tomatoes now butcher into more seeds.
+    type: Tweak
+  - message: The giant mouse trap, cindy-cat mask and bee suit are now available to
+      all traitors.
+    type: Tweak
+  id: 3082
+  time: '2026-12-13T00:40:28.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4734
+- author: Starlighthowls, Mqole, Mothrii
+  changes:
+  - message: '[experimental] Evac shuttles will now dock at IMP Central Station, a
+      transport and Central Command hub.'
+    type: Add
+  - message: '[experimental] Round end timer is a tiny bit longer.'
+    type: Tweak
+  id: 3083
+  time: '2026-12-14T00:25:36.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4610
