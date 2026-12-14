@@ -97,3 +97,13 @@
   cost: 1500
   category: cargoproduct-category-name-fun
   group: market
+
+- type: cargoProduct
+  id: FunGiftWrap
+  icon:
+    sprite: _Impstation/Objects/Misc/ParcelWrap/gift_wrap.rsi
+    state: icon
+  product: CrateFunGiftWrap
+  cost: 750
+  category: cargoproduct-category-name-fun
+  group: market

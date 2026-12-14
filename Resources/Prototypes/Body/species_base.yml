@@ -133,6 +133,8 @@
   - type: ParcelWrapOverride
     parcelPrototype: WrappedParcelHumanoid
     wrapDelay: 5
+    wrapTypes: # imp addition
+      WrappedGift: WrappedGiftHumanoid
   - type: Stripping
   - type: UserInterface
     interfaces:
