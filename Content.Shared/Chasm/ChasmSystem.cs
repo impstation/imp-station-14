@@ -92,13 +92,8 @@ public sealed class ChasmSystem : EntitySystem
 
     private void OnUpdateCanMove(EntityUid uid, ChasmFallingComponent component, UpdateCanMoveEvent args)
     {
-        // Imp start
-        if (_timing.CurTime >= component.NextDeletionTime)
-        {
-            args.Uncancel();
+        if (_timing.CurTime >= component.NextDeletionTime) // imp
             return;
-        }
-        // Imp
 
         args.Cancel();
     }
