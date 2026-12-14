@@ -1,13 +1,12 @@
+using Content.Server.Pinpointer;
 using Content.Server.Radio.EntitySystems;
 using Content.Shared.Access.Components;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.PDA;
-using Content.Server.Pinpointer;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
-using System.Threading.Channels;
 
 namespace Content.Server.CartridgeLoader.Cartridges;
 
@@ -56,7 +55,7 @@ public sealed class SOSCartridgeSystem : EntitySystem
                 //If theres nothing in id slot, send message anonymously
                 if (idContainer.ContainedEntities.Count == 0)
                 {
-                    _radio.SendRadioMessage(uid, component.DefaultName
+                    _radio.SendRadioMessage(uid, Loc.GetString(component.DefaultName)
                                                  + " "
                                                  + Loc.GetString(component.HelpMessage,
                                                  ("location", FormattedMessage.RemoveMarkupOrThrow(_navMap.GetNearestBeaconString((uid, pdaXform))))),
