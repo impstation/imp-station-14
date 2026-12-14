@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: ComedyIdiot
-  changes:
-  - message: weh.wmv found dead in the streets.
-    type: Remove
-  id: 2583
-  time: '2026-01-28T22:08:58.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4044
 - author: mousesweater
   changes:
   - message: lobby arts have been pruned to fit current design principles. you served
@@ -4035,3 +4028,13 @@
   id: 3082
   time: '2026-12-13T00:40:28.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4734
+- author: Starlighthowls, Mqole, Mothrii
+  changes:
+  - message: '[experimental] Evac shuttles will now dock at IMP Central Station, a
+      transport and Central Command hub.'
+    type: Add
+  - message: '[experimental] Round end timer is a tiny bit longer.'
+    type: Tweak
+  id: 3083
+  time: '2026-12-14T00:25:36.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4610
