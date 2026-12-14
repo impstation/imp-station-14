@@ -8,11 +8,12 @@
     icon:
       sprite: _Impstation/Objects/Storage/Briefcases/briefcase_cybersun.rsi
       state: icon
-    removeActionAfterUse: true
+  - type: TriggerOnAction
+  - type: DeleteOnTrigger
   - type: TargetAction
     range: 3
   - type: WorldTargetAction
     event: !type:WorldSpawnSpellEvent
-      prototypes: 
-      - id: HeadRevolutionaryBriefcase 
+      prototypes:
+      - id: HeadRevolutionaryBriefcase
       - id: RedspaceLifeline

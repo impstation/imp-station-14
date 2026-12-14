@@ -330,6 +330,9 @@
       components:
       - type: Revolutionary
       - type: HeadRevolutionary
+      - type: ActionGrant # imp
+        actions: # imp
+        - ActionSpawnRevolutionaryBriefcase # imp
       mindRoles:
       - MindRoleHeadRevolutionary
   - type: DynamicRuleCost
