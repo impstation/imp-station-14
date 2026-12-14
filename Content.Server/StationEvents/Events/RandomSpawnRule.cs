@@ -19,13 +19,14 @@ public sealed class RandomSpawnRule : StationEventSystem<RandomSpawnRuleComponen
     // imp start
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly AnnouncerSystem _announcer = default!;
-    // imp end
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    // imp end
     // Moffstation - Start - Syndicate dead drop
     [Dependency] private readonly NavMapSystem _navMap = default!;
     [Dependency] private readonly RadioSystem _radio = default!;
     // Moffstation - End
 
+    // Imp start
     /// <summary>
     /// Imp summary.
     /// Announcement sent in system since EE announcement system dosen't support delays or specifying the announcement through yaml.
