@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 270.1.8
+  engineVersion: 270.1.9
   forkId: ""
   forkVersion: ""
-  time: 11/30/2026 16:27:24
-  entityCount: 15613
+  time: 12/02/2026 14:55:32
+  entityCount: 15629
 maps:
 - 1
 grids:
@@ -231,7 +231,7 @@ entities:
           version: 7
         0,-3:
           ind: 0,-3
-          tiles: FQAAAAAAABUAAAAAAAAVAAAAAAAAAAAAAAAAABcAAAAAAAAZAAAAAAAAGQAAAAAAABkAAAAAAAAZAAAAAAAAFwAAAAAAABkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAcAAAAAAAAFQAAAAAAAAAAAAAAAAAZAAAAAAAAGQAAAAAAABkAAAAAAAAXAAAAAAAAGQAAAAAAABkAAAAAAAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAHAAAAAAAABUAAAAAAAAAAAAAAAAAAAAAAAAAABcAAAAAAAAXAAAAAAAAFwAAAAAAABkAAAAAAAAZAAAAAAAAGQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAABwAAAAAAAAVAAAAAAAAFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAAAAAAAAAAAAACcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAcAAAAAAAAFQAAAAAAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAnAAAAAAAAJwAAAAAAACcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAHAAAAAAAABUAAAAAAAAVAAAAAAAAFQAAAAAAAAAAAAAAAAAXAAAAAAAAGQAAAAAAABkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA1AAAAAAAAFQAAAAAAABUAAAAAAAAVAAAAAAAAFQAAAAAAABUAAAAAAAAAAAAAAAAAGQAAAAAAABcAAAAAAAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUAAAAAAAAVAAAAAAAAFQAAAAAAABUAAAAAAAAAAAAAAAAAAAAAAAAAABcAAAAAAAAZAAAAAAAAGQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFQAAAAAAABUAAAAAAAAVAAAAAAAAFQAAAAAAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUAAAAAAAAVAAAAAAAAFQAAAAAAABUAAAAAAAAVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAAAAAAAAFQAAAAAAABUAAAAAAAAVAAAAAAAAFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFQAAAAAAABUAAAAAAAAVAAAAAAAAFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+          tiles: FQAAAAAAABUAAAAAAAAVAAAAAAAAAAAAAAAAABcAAAAAAAAZAAAAAAAAGQAAAAAAABkAAAAAAAAZAAAAAAAAFwAAAAAAABkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAcAAAAAAAAFQAAAAAAAAAAAAAAAAAZAAAAAAAAGQAAAAAAABkAAAAAAAAXAAAAAAAAGQAAAAAAABkAAAAAAAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAHAAAAAAAABUAAAAAAAAAAAAAAAAAAAAAAAAAABcAAAAAAAAXAAAAAAAAFwAAAAAAABkAAAAAAAAZAAAAAAAAGQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAABwAAAAAAAAVAAAAAAAAFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAAAAAAAAAAAAACcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAcAAAAAAAAFQAAAAAAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAnAAAAAAAAJwAAAAAAACcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAHAAAAAAAABUAAAAAAAAVAAAAAAAAFQAAAAAAAAAAAAAAAAAXAAAAAAAAGQAAAAAAABkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA1AAAAAAAAFQAAAAAAABUAAAAAAAAVAAAAAAAAFQAAAAAAABUAAAAAAAAVAAAAAAAAGQAAAAAAABcAAAAAAAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUAAAAAAAAVAAAAAAAAFQAAAAAAABUAAAAAAAAAAAAAAAAAAAAAAAAAABcAAAAAAAAZAAAAAAAAGQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFQAAAAAAABUAAAAAAAAVAAAAAAAAFQAAAAAAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUAAAAAAAAVAAAAAAAAFQAAAAAAABUAAAAAAAAVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAAAAAAAAFQAAAAAAABUAAAAAAAAVAAAAAAAAFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFQAAAAAAABUAAAAAAAAVAAAAAAAAFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
           version: 7
         -2,-4:
           ind: -2,-4
@@ -4649,7 +4649,7 @@ entities:
       pos: 11.5,-39.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -8788.111
+      secondsUntilStateChange: -11027.66
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -38358,6 +38358,11 @@ entities:
     - type: Transform
       pos: 8.3124895,-18.290718
       parent: 2
+  - uid: 15627
+    components:
+    - type: Transform
+      pos: 6.540499,-13.303034
+      parent: 2
 - proto: ClothingHeadHatBeretWarden
   entities:
   - uid: 7203
@@ -41171,6 +41176,14 @@ entities:
     components:
     - type: Transform
       pos: -10.5,49.5
+      parent: 2
+- proto: ComputerShipyard
+  entities:
+  - uid: 4841
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -12.5,28.5
       parent: 2
 - proto: ComputerShuttleCargo
   entities:
@@ -47152,6 +47165,13 @@ entities:
     - type: Transform
       pos: 0.41021168,-43.730877
       parent: 2
+- proto: DrinkMoonshineGlass
+  entities:
+  - uid: 15626
+    components:
+    - type: Transform
+      pos: 6.274874,-13.631159
+      parent: 2
 - proto: DrinkMugGreen
   entities:
   - uid: 1649
@@ -49725,13 +49745,6 @@ entities:
     components:
     - type: Transform
       pos: -15.5,28.5
-      parent: 2
-- proto: FishingRodBase
-  entities:
-  - uid: 15612
-    components:
-    - type: Transform
-      pos: -46.403202,-13.580582
       parent: 2
 - proto: Flash
   entities:
@@ -71829,6 +71842,64 @@ entities:
     - type: Transform
       pos: -1.0654553,-44.577003
       parent: 2
+  - uid: 15625
+    components:
+    - type: MetaData
+      desc: A worn-out looking moth plushie. Squeak!
+      name: tattered moth plushie
+    - type: Transform
+      pos: 6.618624,-13.599909
+      parent: 2
+    - type: EmitSoundOnUse
+      sound: !type:SoundPathSpecifier
+        params:
+          variation: null
+          playOffsetSeconds: 0
+          loop: False
+          referenceDistance: 1
+          rolloffFactor: 1
+          maxDistance: 15
+          pitch: 1
+          volume: 0
+        path: /Audio/_Impstation/Voice/Moth/mothyawn.ogg
+    - type: EmitSoundOnActivate
+      sound: !type:SoundPathSpecifier
+        params:
+          variation: null
+          playOffsetSeconds: 0
+          loop: False
+          referenceDistance: 1
+          rolloffFactor: 1
+          maxDistance: 15
+          pitch: 1
+          volume: 0
+        path: /Audio/_Impstation/Voice/Moth/mothyawn.ogg
+    - type: EmitSoundOnTrigger
+      sound: !type:SoundPathSpecifier
+        params:
+          variation: null
+          playOffsetSeconds: 0
+          loop: False
+          referenceDistance: 1
+          rolloffFactor: 1
+          maxDistance: 15
+          pitch: 1
+          volume: 0
+        path: /Audio/_Impstation/Voice/Moth/mothyawn.ogg
+    - type: EmitSoundOnCollide
+      sound: !type:SoundPathSpecifier
+        params:
+          variation: null
+          playOffsetSeconds: 0
+          loop: False
+          referenceDistance: 1
+          rolloffFactor: 1
+          maxDistance: 15
+          pitch: 1
+          volume: 0
+        path: /Audio/Voice/Moth/moth_scream.ogg
+    - type: Speech
+      speechVerb: Moth
 - proto: PlushieOdds
   entities:
   - uid: 4482
@@ -76587,6 +76658,21 @@ entities:
       parent: 2
 - proto: Screen
   entities:
+  - uid: 4842
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -42.5,-1.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 4941
+    components:
+    - type: Transform
+      pos: 1.5,29.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
   - uid: 6746
     components:
     - type: Transform
@@ -76600,6 +76686,114 @@ entities:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: 69.5,-1.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 12195
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -11.5,30.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 15612
+    components:
+    - type: Transform
+      pos: 4.5,-2.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 15614
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -3.5,3.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 15615
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -8.5,-1.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 15616
+    components:
+    - type: Transform
+      pos: -7.5,-13.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 15617
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -20.5,-18.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 15618
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -2.5,-23.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 15619
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 5.5,-36.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 15620
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 19.5,2.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 15621
+    components:
+    - type: Transform
+      pos: 42.5,2.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 15622
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -17.5,9.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 15623
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: 10.5,18.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 15624
+    components:
+    - type: Transform
+      pos: 24.5,-6.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 15628
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 25.5,14.5
       parent: 2
     - type: Fixtures
       fixtures: {}
@@ -77881,6 +78075,14 @@ entities:
       parent: 2
     - type: Fixtures
       fixtures: {}
+  - uid: 15629
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 14.5,11.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
 - proto: SignDirectionalBar
   entities:
   - uid: 5106
@@ -78929,14 +79131,6 @@ entities:
     - type: Transform
       pos: -11.5,-5.5
       parent: 2
-- proto: SolidSecretDoor
-  entities:
-  - uid: 4941
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: 7.5,-13.5
-      parent: 2
 - proto: SpaceBladePizza
   entities:
   - uid: 1515
@@ -79273,11 +79467,6 @@ entities:
     components:
     - type: Transform
       pos: 24.5,33.5
-      parent: 2
-  - uid: 12195
-    components:
-    - type: Transform
-      pos: 47.5,-33.5
       parent: 2
   - uid: 12200
     components:
@@ -84353,11 +84542,6 @@ entities:
     - type: Transform
       pos: -15.653177,27.336086
       parent: 2
-  - uid: 4841
-    components:
-    - type: Transform
-      pos: -12.727822,28.351711
-      parent: 2
 - proto: TreasureCoinDiamond
   entities:
   - uid: 4838
@@ -84402,11 +84586,6 @@ entities:
     - type: Transform
       pos: -15.700052,27.898586
       parent: 2
-  - uid: 4830
-    components:
-    - type: Transform
-      pos: -12.434427,28.695461
-      parent: 2
   - uid: 4831
     components:
     - type: Transform
@@ -84446,11 +84625,6 @@ entities:
       parent: 2
 - proto: TreasureCoinSilver
   entities:
-  - uid: 4842
-    components:
-    - type: Transform
-      pos: -12.274697,28.351711
-      parent: 2
   - uid: 4843
     components:
     - type: Transform
@@ -92701,6 +92875,11 @@ entities:
     components:
     - type: Transform
       pos: -8.5,39.5
+      parent: 2
+  - uid: 4830
+    components:
+    - type: Transform
+      pos: 7.5,-13.5
       parent: 2
   - uid: 4940
     components:

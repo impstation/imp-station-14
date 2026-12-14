@@ -1219,7 +1219,7 @@
   components:
   - type: Sprite
     drawdepth: Mobs
-    sprite: Structures/Specific/Anomalies/santa_anom.rsi
+    sprite: _Impstation/Structures/Specific/Anomalies/santa_anom.rsi # Impstation: Christmas Resprite
     layers:
     - state: anom
       map: ["enum.AnomalyVisualLayers.Base"]
@@ -1229,7 +1229,7 @@
   - type: PointLight
     radius: 8.0
     energy: 8.5
-    color: "#db8127"
+    color: "#5dba5d" # Impstation: Christmas Resprite
   - type: Anomaly
     animationTime: 6
     offset: 0, 0

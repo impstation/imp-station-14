@@ -1,5 +1,5 @@
 ﻿- type: entity
-  parent: [BaseWrappedParcel, BaseStructureDynamic]
+  parent: [BaseWrappedParcel, BaseStructureDynamic, BasePaperLabelableVisualized]
   id: WrappedParcelCrate
   name: wrapped crate
   description: A crate wrapped up in paper.
@@ -10,6 +10,7 @@
     layers:
     - state: crate
     - state: paper
+      visible: false
       sprite: Structures/Storage/Crates/labels.rsi
       map: [ "enum.PaperLabelVisuals.Layer" ]
       offset: 0.0, -0.0625
@@ -28,7 +29,7 @@
     absorption: 10
 
 - type: entity
-  parent: [BaseWrappedParcel, BaseStructureDynamic]
+  parent: [BaseWrappedParcel, BaseStructureDynamic, BasePaperLabelableVisualized]
   id: WrappedParcelLocker
   name: wrapped locker
   description: A locker wrapped up in paper.

@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 270.1.0
+  engineVersion: 270.1.9
   forkId: ""
   forkVersion: ""
-  time: 10/20/2026 00:28:22
-  entityCount: 33501
+  time: 12/04/2026 06:02:35
+  entityCount: 33560
 maps:
 - 1
 grids:
@@ -16048,7 +16048,7 @@ entities:
       pos: 26.5,17.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -95217.164
+      secondsUntilStateChange: -95573.4
       state: Opening
     - type: DeviceLinkSink
       invokeCounter: 1
@@ -71090,6 +71090,36 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -24.5,55.5
       parent: 2
+  - uid: 33504
+    components:
+    - type: Transform
+      pos: 12.5,45.5
+      parent: 2
+  - uid: 33505
+    components:
+    - type: Transform
+      pos: 12.5,44.5
+      parent: 2
+  - uid: 33506
+    components:
+    - type: Transform
+      pos: 13.5,45.5
+      parent: 2
+  - uid: 33507
+    components:
+    - type: Transform
+      pos: 13.5,44.5
+      parent: 2
+  - uid: 33508
+    components:
+    - type: Transform
+      pos: 14.5,45.5
+      parent: 2
+  - uid: 33509
+    components:
+    - type: Transform
+      pos: 14.5,44.5
+      parent: 2
 - proto: CarpetBlue
   entities:
   - uid: 10725
@@ -82391,6 +82421,48 @@ entities:
     - type: Transform
       pos: -15.479212,51.570213
       parent: 2
+- proto: ClothingHeadHatSantahat
+  entities:
+  - uid: 33545
+    components:
+    - type: Transform
+      pos: -45.49592,61.412437
+      parent: 2
+  - uid: 33546
+    components:
+    - type: Transform
+      pos: -45.49592,61.412437
+      parent: 2
+  - uid: 33547
+    components:
+    - type: Transform
+      pos: -45.49592,61.412437
+      parent: 2
+  - uid: 33548
+    components:
+    - type: Transform
+      pos: -45.49592,61.412437
+      parent: 2
+  - uid: 33549
+    components:
+    - type: Transform
+      pos: -45.49592,61.412437
+      parent: 2
+  - uid: 33550
+    components:
+    - type: Transform
+      pos: -45.49592,61.412437
+      parent: 2
+  - uid: 33551
+    components:
+    - type: Transform
+      pos: -45.49592,61.412437
+      parent: 2
+  - uid: 33552
+    components:
+    - type: Transform
+      pos: -45.49592,61.412437
+      parent: 2
 - proto: ClothingHeadHatTophat
   entities:
   - uid: 12826
@@ -82897,6 +82969,13 @@ entities:
     - type: Transform
       pos: -11.945792,60.527626
       parent: 2
+- proto: ClothingOuterHardsuitSanta
+  entities:
+  - uid: 33556
+    components:
+    - type: Transform
+      pos: -49.653996,21.254848
+      parent: 2
 - proto: ClothingOuterHoodieBlack
   entities:
   - uid: 12890
@@ -82940,6 +83019,48 @@ entities:
     - type: Transform
       rot: 6.283185307179586 rad
       pos: -8.450924,-45.54604
+      parent: 2
+- proto: ClothingOuterSanta
+  entities:
+  - uid: 33537
+    components:
+    - type: Transform
+      pos: -44.46467,61.547855
+      parent: 2
+  - uid: 33538
+    components:
+    - type: Transform
+      pos: -44.46467,61.547855
+      parent: 2
+  - uid: 33539
+    components:
+    - type: Transform
+      pos: -44.46467,61.547855
+      parent: 2
+  - uid: 33540
+    components:
+    - type: Transform
+      pos: -44.46467,61.547855
+      parent: 2
+  - uid: 33541
+    components:
+    - type: Transform
+      pos: -44.46467,61.547855
+      parent: 2
+  - uid: 33542
+    components:
+    - type: Transform
+      pos: -44.46467,61.547855
+      parent: 2
+  - uid: 33543
+    components:
+    - type: Transform
+      pos: -44.46467,61.547855
+      parent: 2
+  - uid: 33544
+    components:
+    - type: Transform
+      pos: -44.46467,61.547855
       parent: 2
 - proto: ClothingOuterStraightjacket
   entities:
@@ -105923,6 +106044,13 @@ entities:
     components:
     - type: Transform
       pos: -7.8905973,-55.743637
+      parent: 2
+- proto: FloraTreeChristmas02
+  entities:
+  - uid: 33503
+    components:
+    - type: Transform
+      pos: 13.447525,44.907196
       parent: 2
 - proto: FloraTreeLarge
   entities:
@@ -164933,6 +165061,183 @@ entities:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: -6.5,-22.5
+      parent: 2
+- proto: PresentRandom
+  entities:
+  - uid: 33502
+    components:
+    - type: Transform
+      pos: 26.472237,80.73413
+      parent: 2
+  - uid: 33510
+    components:
+    - type: Transform
+      pos: 12.264043,45.67282
+      parent: 2
+  - uid: 33511
+    components:
+    - type: Transform
+      pos: 14.357793,44.57907
+      parent: 2
+  - uid: 33512
+    components:
+    - type: Transform
+      pos: 14.482793,45.64157
+      parent: 2
+  - uid: 33513
+    components:
+    - type: Transform
+      pos: 12.935918,44.61032
+      parent: 2
+  - uid: 33514
+    components:
+    - type: Transform
+      pos: 12.310918,45.04782
+      parent: 2
+  - uid: 33515
+    components:
+    - type: Transform
+      pos: 22.50241,60.576836
+      parent: 2
+  - uid: 33516
+    components:
+    - type: Transform
+      pos: 10.3508835,80.67163
+      parent: 2
+  - uid: 33517
+    components:
+    - type: Transform
+      pos: 28.6091,67.461395
+      parent: 2
+  - uid: 33518
+    components:
+    - type: Transform
+      pos: 64.48008,72.03757
+      parent: 2
+  - uid: 33519
+    components:
+    - type: Transform
+      pos: 53.442135,37.617184
+      parent: 2
+  - uid: 33520
+    components:
+    - type: Transform
+      pos: 45.579865,11.565092
+      parent: 2
+  - uid: 33521
+    components:
+    - type: Transform
+      pos: 58.391754,-8.492224
+      parent: 2
+  - uid: 33522
+    components:
+    - type: Transform
+      pos: 35.549965,-30.29762
+      parent: 2
+  - uid: 33523
+    components:
+    - type: Transform
+      pos: 41.2324,-38.574528
+      parent: 2
+  - uid: 33524
+    components:
+    - type: Transform
+      pos: 9.551009,-30.233961
+      parent: 2
+  - uid: 33525
+    components:
+    - type: Transform
+      pos: 9.565704,-55.543625
+      parent: 2
+  - uid: 33526
+    components:
+    - type: Transform
+      pos: -0.81324387,-68.362015
+      parent: 2
+  - uid: 33527
+    components:
+    - type: Transform
+      pos: -37.452263,-56.712788
+      parent: 2
+  - uid: 33528
+    components:
+    - type: Transform
+      pos: -48.445984,-54.3809
+      parent: 2
+  - uid: 33529
+    components:
+    - type: Transform
+      pos: -53.726593,-52.54424
+      parent: 2
+  - uid: 33530
+    components:
+    - type: Transform
+      pos: -60.399513,-24.256594
+      parent: 2
+  - uid: 33531
+    components:
+    - type: Transform
+      pos: -56.609375,-14.008009
+      parent: 2
+  - uid: 33532
+    components:
+    - type: Transform
+      pos: -38.74011,-14.44762
+      parent: 2
+  - uid: 33533
+    components:
+    - type: Transform
+      pos: -23.632633,23.556866
+      parent: 2
+  - uid: 33534
+    components:
+    - type: Transform
+      pos: -25.509666,51.513203
+      parent: 2
+  - uid: 33535
+    components:
+    - type: Transform
+      pos: -53.321327,75.19296
+      parent: 2
+  - uid: 33536
+    components:
+    - type: Transform
+      pos: -46.54789,68.67734
+      parent: 2
+  - uid: 33553
+    components:
+    - type: Transform
+      pos: 5.4029922,70.19687
+      parent: 2
+  - uid: 33554
+    components:
+    - type: Transform
+      pos: -2.6126328,61.478123
+      parent: 2
+  - uid: 33555
+    components:
+    - type: Transform
+      pos: -16.429039,63.622654
+      parent: 2
+  - uid: 33557
+    components:
+    - type: Transform
+      pos: 11.480374,21.536098
+      parent: 2
+  - uid: 33558
+    components:
+    - type: Transform
+      pos: 38.360962,10.58972
+      parent: 2
+  - uid: 33559
+    components:
+    - type: Transform
+      pos: 21.54942,28.895039
+      parent: 2
+  - uid: 33560
+    components:
+    - type: Transform
+      pos: 10.372082,57.42669
       parent: 2
 - proto: PrinterDoc
   entities:
