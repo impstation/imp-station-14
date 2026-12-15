@@ -242,6 +242,10 @@
           sprite: _Impstation/Mobs/Species/Visitors/Ants/displacement.rsi #imp edit, waiting on proper macro merge to migrate files
           state: inhand_right
   - type: StrongAsFuckAnt
+  - type: CreamPied
+    sprite:
+      sprite: Effects/creampie.rsi
+      state: creampie_ant
 
 - type: entity
   parent: OrganBase
