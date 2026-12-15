@@ -867,6 +867,15 @@
             Heat: -0.33
             Shock: -0.33
             Cold: -0.33
+      # imp edit start
+      - !type:AdjustReagent
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 1
+        reagent: Chronotoxin
+        amount: -0.5
+      # imp edit end
 
 - type: reagent
   id: Lipozine
@@ -1253,6 +1262,13 @@
           min: 1
         reagent: ForeverWeed
         amount: -1
+      - !type:AdjustReagent
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 1
+        reagent: Chronotoxin
+        amount: -10
       # imp edit end
   reactiveEffects:
     Extinguish:
