@@ -874,7 +874,7 @@
           reagent: Chronotoxin
           min: 1
         reagent: Chronotoxin
-        amount: -0.5 # mildly effective at clearing out chronotoxin, but won't heal the symptoms
+        amount: -2 # mildly effective at clearing out chronotoxin, but won't heal the symptoms
       # imp edit end
 
 - type: reagent
@@ -1569,6 +1569,15 @@
         damage:
           types:
             Poison: 1
+      # imp edit start
+      - !type:AdjustReagent
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 1
+        reagent: Chronotoxin
+        amount: -5 # effective at clearing out chronotoxin, but won't heal the symptoms
+      # imp edit end
 
 - type: reagent
   id: Haloperidol

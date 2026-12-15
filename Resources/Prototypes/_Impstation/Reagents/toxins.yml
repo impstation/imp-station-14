@@ -123,8 +123,8 @@
   desc: reagent-desc-chrono-toxin
   group: Toxins
   flavor: spacetimeattack
-  color: "#c1c7d3"
-  metabolisms:
+  color: "#0b1c3f"
+  metabolisms: # how this chem is supposed to work is that it varies in strength depending on how much of it is in your system, gaining more effects as the reagent thresholds are met
     Poison:
       metabolismRate: 0.1 # test if this is a good number
       effects: # effects are ordered by reagent threshold needed to activate
