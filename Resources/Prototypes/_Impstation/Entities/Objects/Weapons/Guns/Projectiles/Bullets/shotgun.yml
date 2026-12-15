@@ -153,10 +153,10 @@
     damage:
       types:
         Blunt: 1
-  - type: SolutionContainerManager
-    solutions:
-      ammo:
-        maxVol: 15
+  - type: Solution
+    id: ammo
+    solution:
+      maxVol: 15
   - type: SolutionInjectOnProjectileHit
     transferAmount: 15
     solution: ammo

@@ -122999,7 +122999,7 @@ entities:
 
 
         [head=1] I CAN'T D[/head][head=2]O THIS.
-         I CAN'T DO THIS. THEY DIDN'T[/head][head=1] TRAIN ME FOR THIS. THERE'S DIRT IN PLACES[/head][head=2] I DIDN'T KNOW DIRT COULD GO.[/head][head=3] I NEED TO GET OUT OF HERE. CLEAN HANDS SAVE LIVES. DIRTY HANDS ??? CLEAN HANDS. DIRTY. ITS SO DIRTY. I NEED TO GET OUT OF HERE[/head]. I NEED TO GET OUT OF HERE. I CAN'T DO THIS. I C   'T D     I `            TH              - `               R    -    
+         I CAN'T DO THIS. THEY DIDN'T[/head][head=1] TRAIN ME FOR THIS. THERE'S DIRT IN PLACES[/head][head=2] I DIDN'T KNOW DIRT COULD GO.[/head][head=3] I NEED TO GET OUT OF HERE. CLEAN HANDS SAVE LIVES. DIRTY HANDS ??? CLEAN HANDS. DIRTY. ITS SO DIRTY. I NEED TO GET OUT OF HERE[/head]. I NEED TO GET OUT OF HERE. I CAN'T DO THIS. I C   'T D     I `            TH              - `               R    -
         -   .    ;       '    `  ~   -                -                 --               '
                 -                  '                       `                         .
   - uid: 15191
@@ -123166,8 +123166,8 @@ entities:
         ░█░░░█[head=3] From: HD Molly Memento [/head]
 
         [/color]────────────────────────────────────────
-            Hello everyone! In the spirit of Halloween, the service department is hosting a spoooooky party! Tricks, treats, and a game of infection tag with a prize for the winner! 
-            The event is planned for a half-hour into the shift. Be there or be... scare! 
+            Hello everyone! In the spirit of Halloween, the service department is hosting a spoooooky party! Tricks, treats, and a game of infection tag with a prize for the winner!
+            The event is planned for a half-hour into the shift. Be there or be... scare!
 
         [The rest of the page is filled with a collection of low-quality stock images of generic spooky things.]
   - uid: 23888
@@ -123184,8 +123184,8 @@ entities:
         ░█░░░█[head=3] From: HD Molly Memento [/head]
 
         [/color]────────────────────────────────────────
-            Hello everyone! In the spirit of Halloween, the service department is hosting a spoooooky party! Tricks, treats, and a game of infection tag with a prize for the winner! 
-            The event is planned for a half-hour into the shift. Be there or be... scare! 
+            Hello everyone! In the spirit of Halloween, the service department is hosting a spoooooky party! Tricks, treats, and a game of infection tag with a prize for the winner!
+            The event is planned for a half-hour into the shift. Be there or be... scare!
 
         [The rest of the page is filled with a collection of low-quality stock images of generic spooky things.]
 - proto: PaperBin
@@ -144079,17 +144079,17 @@ entities:
       parent: 1
     - type: Tag
       tags: []
-    - type: SolutionContainerManager
-      solutions:
-        injector:
-          temperature: 293.15
-          canReact: True
-          maxVol: 15
-          name: null
-          reagents:
-          - data: null
-            ReagentId: Hyronalin
-            Quantity: 15
+    - type: Solution
+      id: injector
+      solution:
+        temperature: 293.15
+        canReact: True
+        maxVol: 15
+        name: null
+        reagents:
+        - data: null
+          ReagentId: Hyronalin
+          Quantity: 15
   - uid: 17013
     components:
     - type: Transform

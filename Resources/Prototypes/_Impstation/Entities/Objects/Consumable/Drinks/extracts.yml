@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ DrinkVisualsAllFilled, DrinkBaseMaterialGlass, DrinkBase, DrinkBaseOpenable ]
+  parent: [ SolutionVeryTiny, DrinkVisualsAllFilled, DrinkBaseMaterialGlass, DrinkBase, DrinkBaseOpenable ]
   id: ExtractBottleEmpty
   name: empty extract bottle
   description: A small bottle for holding extracts
@@ -13,10 +13,6 @@
       map: [ "enum.SolutionContainerLayers.Fill" ]
   - type: SolutionContainerVisuals
     maxFillLevels: 6
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 15
   - type: Item
     size: Tiny
   - type: Openable
@@ -73,10 +69,8 @@
     - state: fill-6
       map: [ "enum.SolutionContainerLayers.Fill" ]
     - state: vanilla_label
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 15
-        reagents:
-        - ReagentId: VanillaExtract
-          Quantity: 15
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: VanillaExtract
+        Quantity: 15

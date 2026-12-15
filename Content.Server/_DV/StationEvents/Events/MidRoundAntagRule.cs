@@ -1,4 +1,6 @@
 using Content.Server.Antag;
+using Content.Server.GameTicking.Rules;
+using Content.Server.Station.Systems;
 using Content.Server.StationEvents.Components;
 using Robust.Shared.Map;
 
@@ -9,9 +11,10 @@ namespace Content.Server.StationEvents.Events;
 /// <summary>
 /// Makes antags spawn at a random midround antag or vent critter spawner.
 /// </summary>
-public sealed class MidRoundAntagRule : StationEventSystem<MidRoundAntagRuleComponent>
+public sealed class MidRoundAntagRule : GameRuleSystem<MidRoundAntagRuleComponent> // imp stationeventsystem -> gamerulesystem
 {
     [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] private readonly StationSystem _station = default!; // imp
 
     public override void Initialize()
     {
@@ -41,7 +44,7 @@ public sealed class MidRoundAntagRule : StationEventSystem<MidRoundAntagRuleComp
         var query = EntityQueryEnumerator<MidRoundAntagSpawnLocationComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out _, out var xform))
         {
-            if (StationSystem.GetOwningStation(uid, xform) == station && xform.GridUid != null)
+            if (_station.GetOwningStation(uid, xform) == station && xform.GridUid != null)
                 spawns.Add(_xform.GetMapCoordinates(xform));
         }
 
@@ -54,9 +57,18 @@ public sealed class MidRoundAntagRule : StationEventSystem<MidRoundAntagRuleComp
         var fallbackQuery = EntityQueryEnumerator<VentCritterSpawnLocationComponent, TransformComponent>();
         while (fallbackQuery.MoveNext(out var uid, out _, out var xform))
         {
-            if (StationSystem.GetOwningStation(uid, xform) == station && xform.GridUid != null)
+            if (_station.GetOwningStation(uid, xform) == station && xform.GridUid != null)
                 spawns.Add(_xform.GetMapCoordinates(xform));
         }
+
+        // imp: OTHERWISE, just get a random fucking tile
+        // this is done specifically to avoid test fails on the empty map #killme
+        if (spawns.Count > 0)
+            return spawns;
+
+        Log.Info($"Station {ToPrettyString(station):station} has no vents mapped, using a random tile");
+        if (TryFindRandomTile(out _, out _, out _, out var coords))
+            spawns.Add(_xform.ToMapCoordinates(coords));
 
         return spawns;
     }

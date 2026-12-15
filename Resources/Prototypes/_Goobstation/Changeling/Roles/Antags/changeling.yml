@@ -4,7 +4,7 @@
   antagonist: true
   requirements:
   - !type:OverallPlaytimeRequirement # Imp
-    time: 3600 # 1h
+    time: 1h # imp, 3600 -> 1h
   playTimeTracker: AntagChangeling
   setPreference: true
   objective: goob-roles-antag-changeling-description

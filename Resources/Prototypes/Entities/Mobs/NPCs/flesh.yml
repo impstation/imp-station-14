@@ -47,8 +47,6 @@
     spawned:
     - id: FoodMeat
       amount: 1
-  - type: GoobAbsorbable # imp edit
-    biomassRestored: 0.5
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -65,18 +63,20 @@
         Slash: 6
   - type: ReplacementAccent
     accent: genericAggressive
-  - type: Edible # imp
+  # imp edit start
+  - type: GoobAbsorbable
+    biomassRestored: 0.5
+  - type: Edible
     requiresSpecialDigestion: true
     requireDead: true
-  - type: SolutionContainerManager # imp
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
+  - type: Solution
+    solution:
+      reagents:
         - ReagentId: UncookedAnimalProteins
           Quantity: 10
         - ReagentId: Fat
           Quantity: 10
+  # imp edit end
 
 - type: entity
   parent: BaseMobFlesh

@@ -104,13 +104,13 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/_Impstation/Weapons/Guns/Gunshots/akurra.ogg
-  - type: SolutionContainerManager
-    solutions:
-      chamber:
-        reagents:
-        - ReagentId: Echion
-          Quantity: 15
-        maxVol: 15 #12 shots
+  - type: Solution
+    id: chamber
+    solution:
+      reagents:
+      - ReagentId: Echion
+        Quantity: 15
+      maxVol: 15 #12 shots
   - type: SolutionAmmoProvider
     solutionId: chamber
     proto: BulletPlasmaAdder
@@ -176,13 +176,13 @@
       - SemiAuto
     soundGunshot:
       path: /Audio/_Impstation/Weapons/Guns/Gunshots/beecannon2.ogg
-  - type: SolutionContainerManager
-    solutions:
-      chamber:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 24
-        maxVol: 24 #8 shots
+  - type: Solution
+    id: chamber
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 24
+      maxVol: 24 #8 shots
   - type: SolutionAmmoProvider
     solutionId: chamber
     proto: BulletOuroboros

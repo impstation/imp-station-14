@@ -14,6 +14,7 @@
 - type: entity
   categories: [ HideSpawnMenu ]
   id: AnomalocaridSpitGun
+  parent: [ SolutionGun, SolutionSmall ]
   name: anomalocarid water gun
   description: For anomalocarid spit
   components:
@@ -29,16 +30,12 @@
     selectedMode: Burst #imp
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/water_spray.ogg
-  - type: SolutionContainerManager
-    solutions:
-      chamber:
-        maxVol: 50 #10 shots
-  - type: SolutionRegeneration
+  - type: SolutionRegeneration #IMP UPMERGE: THIS DOESNT WORK UNTIL NEXT UPMERGE SMILE
     solution: chamber
     generated:
       reagents:
-      - ReagentId: Water
-        Quantity: 10
+        - ReagentId: Water
+          Quantity: 10
   - type: SolutionAmmoProvider
     solutionId: chamber
     proto: BulletAnomalocaridWaterShot

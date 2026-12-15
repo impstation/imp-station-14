@@ -106,13 +106,13 @@
         - cobwebs
       ignoreReagents:
         - Fiber
-    - type: SolutionContainerManager
-      solutions: # 15 (3 (fiber count of web) * 5 (to craft)) + 6 (magical crafting bonus)
-        food:
-          maxVol: 21
-          reagents:
-          - ReagentId: Fiber
-            Quantity: 21
+    - type: Solution # imp edit - solution fix
+      id: food
+      solution: # 15 (3 (fiber count of web) * 5 (to craft)) + 6 (magical crafting bonus)
+        maxVol: 21
+        reagents:
+        - ReagentId: Fiber
+          Quantity: 21
     - type: Construction
       graph: WebObjects
       node: scarf
@@ -342,13 +342,13 @@
       - cobwebs
     ignoreReagents:
       - Fiber
-  - type: SolutionContainerManager
-    solutions: # 9 (3 (fiber count of web) * 3 (to craft)) + 6 (magical crafting bonus)
-      food:
-        maxVol: 14
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 14
+  - type: Solution # imp edit - solution fix
+    id: food
+    solution: # 9 (3 (fiber count of web) * 3 (to craft)) + 6 (magical crafting bonus)
+      maxVol: 14
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 14
   - type: Construction
     graph: WebObjects
     node: shortscarf

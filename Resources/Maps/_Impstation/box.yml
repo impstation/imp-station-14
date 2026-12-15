@@ -81810,14 +81810,14 @@ entities:
       rot: 1.5707963267948963 rad
       pos: -7.3830223,-14.511381
       parent: 8364
-    - type: SolutionContainerManager
-      solutions:
-        drink:
-          temperature: 293.15
-          canReact: True
-          maxVol: 0
-          name: drink
-          reagents: []
+    - type: Solution
+      id: drink
+      solution:
+        temperature: 293.15
+        canReact: True
+        maxVol: 0
+        name: drink
+        reagents: []
     missingComponents:
     - SolutionContainerVisuals
     - SolutionTransfer
@@ -131897,14 +131897,14 @@ entities:
       canCollide: False
       bodyType: Static
     - type: StationAnchor
-    - type: SolutionContainerManager
-      solutions:
-        food:
-          temperature: 293.15
-          canReact: True
-          maxVol: 0
-          name: food
-          reagents: []
+    - type: Solution
+      id: food
+      solution:
+        temperature: 293.15
+        canReact: True
+        maxVol: 0
+        name: food
+        reagents: []
     missingComponents:
     - Item
     - Clothing

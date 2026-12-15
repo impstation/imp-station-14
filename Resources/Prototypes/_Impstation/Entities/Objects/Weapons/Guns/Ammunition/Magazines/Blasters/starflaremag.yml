@@ -18,10 +18,10 @@
     explosionType: Default
     maxIntensity: 250
     intensitySlope: 1.5
-  - type: SolutionContainerManager
-    solutions:
-      battery:
-        maxVol: 8
+  - type: Solution
+    id: battery
+    solution:
+      maxVol: 8
   - type: InjectableSolution
     solution: battery
   - type: DrawableSolution

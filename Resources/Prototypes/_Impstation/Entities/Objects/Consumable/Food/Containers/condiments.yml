@@ -4,12 +4,11 @@
   name: teriyaki sauce
   description: A sweet and savory marinade.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: TeriyakiSauce
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TeriyakiSauce
+        Quantity: 1
   - type: Icon
     state: packet-soysauce # TODO Make a new sprite?
   - type: Appearance
@@ -23,12 +22,11 @@
   name: paprika
   description: Pairs perfectly with chicken, has a heat no pepper can compare to.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: Paprika
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Paprika
+        Quantity: 1
   - type: Icon
     state: packet-paprika
     sprite: _Impstation/Objects/Consumable/Food/condiments.rsi
@@ -46,12 +44,12 @@
 
     This is all you get from him.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: DanPersonalHotsauce
-          Quantity: 5
+  - type: Solution
+    solution:
+      maxVol: 5 # a special treat from discount daniel
+      reagents:
+      - ReagentId: DanPersonalHotsauce
+        Quantity: 5
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Food/condiments.rsi
     state: packet-dans-personal
@@ -67,12 +65,11 @@
   description:
     Really makes you feel the heat.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: HotterSauce
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: HotterSauce
+        Quantity: 1
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Food/condiments.rsi
     state: packet-dans-personal
@@ -88,12 +85,11 @@
   description:
     For the daredevil in you.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: InfernoSauce
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: InfernoSauce
+        Quantity: 1
   - type: Icon
     sprite: _Impstation/Objects/Consumable/Food/condiments.rsi
     state: packet-dans-personal
@@ -120,12 +116,11 @@
   name: Dan's Hotter Sauce bottle
   description: Really makes you feel the heat.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: HotterSauce
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: HotterSauce
+        Quantity: 50
   - type: Sprite
     layers:
     - state: bottle-empty
@@ -138,7 +133,7 @@
     state: bottle-hotter-sauce
   - type: Tag
     tags:
-      - Hotsauce
+    - Hotsauce
 
 - type: entity
   parent: BaseFoodCondimentBottleIMP
@@ -149,12 +144,11 @@
 
     Discount Dan's is not responsible for any injuries recieved from this product."
   components:
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: InfernoSauce
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: InfernoSauce
+        Quantity: 50
   - type: Sprite
     layers:
     - state: bottle-empty
@@ -167,7 +161,7 @@
     state: bottle-inferno-sauce
   - type: Tag
     tags:
-      - Hotsauce
+    - Hotsauce
 
 - type: entity
   parent: BaseFoodCondimentBottleIMP
@@ -180,12 +174,11 @@
 
     This product is not meant for consumption."
   components:
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: HottestSauce
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: HottestSauce
+        Quantity: 50
   - type: Sprite
     layers:
     - state: bottle-empty
@@ -198,4 +191,4 @@
     state: bottle-hottest-sauce
   - type: Tag
     tags:
-      - Hotsauce
+    - Hotsauce

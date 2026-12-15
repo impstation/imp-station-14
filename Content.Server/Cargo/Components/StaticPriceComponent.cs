@@ -11,4 +11,11 @@ public sealed partial class StaticPriceComponent : Component
     /// </summary>
     [DataField("price", required: true)]
     public double Price;
+
+    // IMP ADD: ignore solution cost
+    /// <summary>
+    ///     If true, will not include the cost of contained solutions in the final price.
+    /// </summary>
+    [DataField]
+    public bool IgnoreSolutions;
 }

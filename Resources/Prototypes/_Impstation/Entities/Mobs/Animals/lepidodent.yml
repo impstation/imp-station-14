@@ -1,6 +1,6 @@
 - type: entity
   name: lepidodent
-  parent: [ BaseMobLepidodentBody, MobMouse ]
+  parent: [ BaseMobLepidodentBody, MobMouse, SolutionLepidodentCottonBool ]
   id: MobLepidodent
   description: An unstoppable eating machine.
   components:
@@ -47,18 +47,14 @@
       reagents:
       - ReagentId: InsectBlood
         Quantity: 50
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 2
-        - ReagentId: CottonBool
-          Quantity: 1
-      CottonBool: #im looking at this
-        reagents:
-        - ReagentId: CottonBool
-          Quantity: 500 # LOOKING
+  - type: Solution
+    id: food
+    solution:
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 2
+      - ReagentId: CottonBool
+        Quantity: 1
   - type: MeleeChemicalInjector
     solution: CottonBool
     transferAmount: 1
@@ -67,3 +63,14 @@
     name: ghost-role-information-lepidodent-name
     description: ghost-role-information-lepidodent-description
     rules: ghost-role-information-freeagent-rules
+
+- type: entity
+  parent: SolutionHuge
+  id: SolutionLepidodentCottonBool
+  components:
+  - type: Solution
+    id: CottonBool
+    solution:
+      reagents:
+      - ReagentId: CottonBool
+        Quantity: 480

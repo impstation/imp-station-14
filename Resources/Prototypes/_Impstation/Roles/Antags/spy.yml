@@ -1,0 +1,22 @@
+- type: antag
+  id: Spy
+  playTimeTracker: AntagSpy
+  name: roles-antag-spy-name
+  antagonist: true
+  objective: roles-antag-syndicate-agent-objective
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 1h
+
+- type: antagSpecifier
+  parent: BaseTraitor
+  id: Spy
+  prefRoles:
+  - Traitor # okay this is REALLY stupid but due to antags not being parented anymore, the Spy antag would need to have a preference. We already want to target those with Traitor set preferred.
+  blacklist:
+    components:
+    - AntagImmune
+  mindRoles:
+  - MindRoleSpy # this still points to Spy as the antagonistProto on the mindrole!
+  briefing:
+    text: spy-vs-spy-role-greeting

@@ -89,7 +89,17 @@
     - id: BarrelChemFilledAnts
 
 - type: entity
-  parent: BaseBarrelChem
+  parent: SolutionLarge
+  id: SolutionImpBarrel
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 500
+
+- type: entity
+  parent: [ BaseBarrelChem, SolutionImpBarrel ]
   id: BarrelChemBlackEmpty
   suffix: Empty
   components:
@@ -97,7 +107,7 @@
     state: black
 
 - type: entity
-  parent: BaseBarrelChem
+  parent: [ BaseBarrelChem, SolutionImpBarrel ]
   id: BarrelChemBlueEmpty
   suffix: Empty
   components:
@@ -105,7 +115,7 @@
     state: blue
 
 - type: entity
-  parent: BaseBarrelChem
+  parent: [ BaseBarrelChem, SolutionImpBarrel ]
   id: BarrelChemBrownEmpty
   suffix: Empty
   components:
@@ -113,7 +123,7 @@
     state: brown
 
 - type: entity
-  parent: BaseBarrelChem
+  parent: [ BaseBarrelChem, SolutionImpBarrel ]
   id: BarrelChemCyanEmpty
   suffix: Empty
   components:
@@ -121,7 +131,7 @@
     state: cyan
 
 - type: entity
-  parent: BaseBarrelChem
+  parent: [ BaseBarrelChem, SolutionImpBarrel ]
   id: BarrelChemGreenEmpty
   suffix: Empty
   components:
@@ -129,7 +139,7 @@
     state: green
 
 - type: entity
-  parent: BaseBarrelChem
+  parent: [ BaseBarrelChem, SolutionImpBarrel ]
   id: BarrelChemOrangeEmpty
   suffix: Empty
   components:
@@ -137,7 +147,7 @@
     state: orange
 
 - type: entity
-  parent: BaseBarrelChem
+  parent: [ BaseBarrelChem, SolutionImpBarrel ]
   id: BarrelChemPinkEmpty
   suffix: Empty
   components:
@@ -145,7 +155,7 @@
     state: pink
 
 - type: entity
-  parent: BaseBarrelChem
+  parent: [ BaseBarrelChem, SolutionImpBarrel ]
   id: BarrelChemPurpleEmpty
   suffix: Empty
   components:
@@ -153,7 +163,7 @@
     state: purple
 
 - type: entity
-  parent: BaseBarrelChem
+  parent: [ BaseBarrelChem, SolutionImpBarrel ]
   id: BarrelChemRedEmpty
   suffix: Empty
   components:
@@ -161,7 +171,7 @@
     state: red
 
 - type: entity
-  parent: BaseBarrelChem
+  parent: [ BaseBarrelChem, SolutionImpBarrel ]
   id: BarrelChemWhiteEmpty
   suffix: Empty
   components:
@@ -169,7 +179,7 @@
     state: white
 
 - type: entity
-  parent: BaseBarrelChem
+  parent: [ BaseBarrelChem, SolutionImpBarrel ]
   id: BarrelChemYellowEmpty
   suffix: Empty
   components:
@@ -182,91 +192,77 @@
   id: BarrelChemFilledBbqSauce
   suffix: BbqSauce
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: BbqSauce
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BbqSauce
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemCyanEmpty
   id: BarrelChemFilledColdsauce
   suffix: Coldsauce
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Coldsauce
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Coldsauce
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemRedEmpty
   id: BarrelChemFilledHotsauce
   suffix: Hotsauce
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Hotsauce
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Hotsauce
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemRedEmpty
   id: BarrelChemFilledKetchup
   suffix: Ketchup
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Ketchup
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ketchup
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemWhiteEmpty
   id: BarrelChemFilledMayo
   suffix: Mayo
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Mayo
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Mayo
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemYellowEmpty
   id: BarrelChemFilledMustard
   suffix: Mustard
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Mustard
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Mustard
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemBrownEmpty
   id: BarrelChemFilledSoysauce
   suffix: Soysauce
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Soysauce
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Soysauce
+        Quantity: 500
 
 # Alcohol
 - type: entity
@@ -274,78 +270,66 @@
   id: BarrelChemFilledAle
   suffix: Ale
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Ale
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ale
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemBrownEmpty
   id: BarrelChemFilledBeer
   suffix: Beer
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Beer
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Beer
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemWhiteEmpty
   id: BarrelChemFilledSake
   suffix: Sake
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Sake
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sake
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemWhiteEmpty
   id: BarrelChemFilledVodka
   suffix: Vodka
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Vodka
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Vodka
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemBrownEmpty
   id: BarrelChemFilledWhiskey
   suffix: Whiskey
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Whiskey
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Whiskey
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemPurpleEmpty
   id: BarrelChemFilledWine
   suffix: Wine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Wine
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Wine
+        Quantity: 500
 
 # Imp Alcohol aka Alchohol
 - type: entity
@@ -353,52 +337,44 @@
   id: BarrelChemFilledCottonBool
   suffix: CottonBool
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: CottonBool
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CottonBool
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemGreenEmpty
   id: BarrelChemFilledThavenBad
   suffix: ThavenBad
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: ThavenBad
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ThavenBad
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemBrownEmpty
   id: BarrelChemFilledUAP
   suffix: UAP
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: UAP
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: UAP
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemPinkEmpty
   id: BarrelChemFilledVoxRocks
   suffix: VoxRocks
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: VoxRocks
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: VoxRocks
+        Quantity: 500
 
 # Drinks
 - type: entity
@@ -406,65 +382,55 @@
   id: BarrelChemFilledCoffee
   suffix: Coffee
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Coffee
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Coffee
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemGreenEmpty
   id: BarrelChemFilledGreenTea
   suffix: GreenTea
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: GreenTea
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GreenTea
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemYellowEmpty
   id: BarrelChemFilledLemonade
   suffix: Lemonade
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Lemonade
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Lemonade
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemWhiteEmpty
   id: BarrelChemFilledMilk
   suffix: Milk
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Milk
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Milk
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemWhiteEmpty
   id: BarrelChemFilledNothing
   suffix: Nothing
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Nothing
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nothing
+        Quantity: 500
 
 - type: entity
   parent: BaseBarrelChem
@@ -473,65 +439,55 @@
   components:
   - type: Sprite
     state: radioactive #not actually radioactive
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: NuclearCola
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: NuclearCola
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemBrownEmpty
   id: BarrelChemFilledTea
   suffix: Tea
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Tea
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Tea
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemBlueEmpty
   id: BarrelChemFilledTonicWater
   suffix: TonicWater
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: TonicWater
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TonicWater
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemBlueEmpty
   id: BarrelChemFilledWater
   suffix: Water
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Water
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Water
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemCyanEmpty
   id: BarrelChemFilledIce
   suffix: Ice
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Ice
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ice
+        Quantity: 500
 
 # Imp Drinks
 - type: entity
@@ -539,13 +495,11 @@
   id: BarrelChemFilledRaktaccino
   suffix: Raktaccino
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Raktaccino
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Raktaccino
+        Quantity: 500
 
 # Soda
 - type: entity
@@ -553,52 +507,44 @@
   id: BarrelChemFilledCola
   suffix: Cola
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Cola
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Cola
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemGreenEmpty
   id: BarrelChemFilledEnergyDrink
   suffix: EnergyDrink
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: EnergyDrink
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrink
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemPurpleEmpty
   id: BarrelChemFilledGrapeSoda
   suffix: GrapeSoda
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: GrapeSoda
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GrapeSoda
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemBrownEmpty
   id: BarrelChemFilledRootBeer
   suffix: RootBeer
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: RootBeer
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: RootBeer
+        Quantity: 500
 
 # Biological
 - type: entity
@@ -606,65 +552,55 @@
   id: BarrelChemFilledBlood
   suffix: Blood
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Blood
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemGreenEmpty
   id: BarrelChemFilledInsectBlood
   suffix: InsectBlood
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: InsectBlood
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: InsectBlood
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemGreenEmpty
   id: BarrelChemFilledSlime
   suffix: Slime
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Slime
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Slime
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemBrownEmpty
   id: BarrelChemFilledSap
   suffix: Sap
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Sap
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sap
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemBlueEmpty
   id: BarrelChemFilledCopperBlood
   suffix: CopperBlood
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: CopperBlood
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CopperBlood
+        Quantity: 500
 
 # Imp Biological
 - type: entity
@@ -672,13 +608,11 @@
   id: BaseBarrelChemRadioactiveFilledGrayBlood
   suffix: GrayBlood
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: GrayBlood
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GrayBlood
+        Quantity: 500
 
 # Botany
 - type: entity
@@ -686,39 +620,33 @@
   id: BarrelChemFilledEZNutrient
   suffix: EZNutrient
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: EZNutrient
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EZNutrient
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemGreenEmpty
   id: BarrelChemFilledRobustHarvest
   suffix: RobustHarvest
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: RobustHarvest
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: RobustHarvest
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemGreenEmpty
   id: BarrelChemFilledAmmonia
   suffix: Ammonia
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Ammonia
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ammonia
+        Quantity: 500
 
 # Cleaning
 - type: entity
@@ -726,52 +654,44 @@
   id: BarrelChemFilledBleach
   suffix: Bleach
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Bleach
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Bleach
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemPurpleEmpty
   id: BarrelChemFilledSpaceCleaner
   suffix: SpaceCleaner
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: SpaceCleaner
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SpaceCleaner
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemPurpleEmpty
   id: BarrelChemFilledSoapReagent
   suffix: SoapReagent
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: SoapReagent
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SoapReagent
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemWhiteEmpty
   id: BarrelChemFilledSpaceGlue
   suffix: SpaceGlue
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: SpaceGlue
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SpaceGlue
+        Quantity: 500
 
 # Elements
 - type: entity
@@ -779,39 +699,33 @@
   id: BarrelChemFilledAluminium
   suffix: Aluminium
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Aluminium
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Aluminium
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemBlackEmpty
   id: BarrelChemFilledCarbon
   suffix: Carbon
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Carbon
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Carbon
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemYellowEmpty #banana
   id: BarrelChemFilledPotassium
   suffix: Potassium
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Potassium
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Potassium
+        Quantity: 500
 
 # Fun
 - type: entity
@@ -819,39 +733,33 @@
   id: BarrelChemFilledJuiceThatMakesYouWeh
   suffix: JuiceThatMakesYouWeh
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: JuiceThatMakesYouWeh
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: JuiceThatMakesYouWeh
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemPurpleEmpty
   id: BarrelChemFilledJuiceThatMakesYouHew
   suffix: JuiceThatMakesYouHew
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: JuiceThatMakesYouHew
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: JuiceThatMakesYouHew
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemPinkEmpty
   id: BarrelChemFilledLaughter
   suffix: Laughter
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Laughter
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Laughter
+        Quantity: 500
 
 # Imp Fun
 - type: entity
@@ -859,39 +767,33 @@
   id: BarrelChemFilledJuiceThatMakesYouUngh
   suffix: JuiceThatMakesYouUngh
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: JuiceThatMakesYouUngh
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: JuiceThatMakesYouUngh
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemPinkEmpty
   id: BarrelChemFilledMouseBites
   suffix: MouseBites
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: MouseBites
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MouseBites
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemBlackEmpty
   id: BarrelChemFilledSadness
   suffix: Sadness
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Sadness
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sadness
+        Quantity: 500
 
 # Narcotics
 - type: entity
@@ -899,13 +801,11 @@
   id: BarrelChemFilledHappiness
   suffix: Happiness
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Happiness
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Happiness
+        Quantity: 500
 
 # Toxins
 - type: entity
@@ -913,36 +813,30 @@
   id: BarrelChemFilledHonk
   suffix: Honk
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Honk
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Honk
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemBlackEmpty
   id: BarrelChemFilledVentCrud
   suffix: VentCrud
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: VentCrud
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: VentCrud
+        Quantity: 500
 
 - type: entity
   parent: BarrelChemBlackEmpty
   id: BarrelChemFilledAnts
   suffix: Ants
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
-        reagents:
-        - ReagentId: Ants
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ants
+        Quantity: 500

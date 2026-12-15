@@ -44,10 +44,10 @@
   - type: Item
     sprite: _Impstation/Objects/Specific/Hydroponics/rose.rsi
     size: Small
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 2
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 2
   - type: MeleeChemicalInjector
     solution: food
   - type: InjectableSolution
@@ -57,8 +57,9 @@
     solution: food
   - type: SolutionTransfer
     maxTransferAmount: 2
-  - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
+  - type: Damageable
   - type: Destructible
     thresholds:
     - trigger:
@@ -125,15 +126,15 @@
   - type: SolutionInjectOnEmbed
     transferAmount: 4
     solution: food
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 4
-        reagents:
-        - ReagentId: SulfuricAcid
-          Quantity: 1
-        - ReagentId: Razorium
-          Quantity: 1
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 4
+      reagents:
+      - ReagentId: SulfuricAcid
+        Quantity: 1
+      - ReagentId: Razorium
+        Quantity: 1
 
 - type: entity
   parent: [Rose, Tier3Contraband]
@@ -150,12 +151,12 @@
         Piercing: 5
         Slash: 3
   - type: EmbedPassiveDamage
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Tazinide
-          Quantity: 2
-        - ReagentId: PolytrinicAcid
-          Quantity: 3
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: Tazinide
+        Quantity: 2
+      - ReagentId: PolytrinicAcid
+        Quantity: 3

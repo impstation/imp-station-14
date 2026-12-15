@@ -7,10 +7,10 @@
   - type: Tag
     tags:
     - Spray
-  - type: SolutionContainerManager
-    solutions:
-      spray:
-        maxVol: 100
-        reagents:
-        - ReagentId: Carpetium
-          Quantity: 100
+  - type: Solution
+    id: spray
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Carpetium
+        Quantity: 100

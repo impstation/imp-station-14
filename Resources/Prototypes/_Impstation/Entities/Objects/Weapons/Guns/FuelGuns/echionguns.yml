@@ -73,13 +73,13 @@
     angleDecay: 18
     soundGunshot:
       path: /Audio/_Impstation/Weapons/Guns/Gunshots/adder.ogg
-  - type: SolutionContainerManager
-    solutions:
-      chamber:
-        reagents:
-        - ReagentId: Echion
-          Quantity: 30
-        maxVol: 30 #30 shots
+  - type: Solution
+    id: chamber
+    solution:
+      reagents:
+      - ReagentId: Echion
+        Quantity: 30
+      maxVol: 30 #30 shots
   - type: SolutionAmmoProvider
     solutionId: chamber
     proto: BulletPlasmaAkurra
@@ -139,13 +139,13 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/energycrossbow_shoot.ogg
-  - type: SolutionContainerManager
-    solutions:
-      chamber:
-        reagents:
-        - ReagentId: Echion
-          Quantity: 7.5
-        maxVol: 7.5 #3 shots
+  - type: Solution
+    id: chamber
+    solution:
+      reagents:
+      - ReagentId: Echion
+        Quantity: 7.5
+      maxVol: 7.5 #3 shots
   - type: SolutionAmmoProvider
     solutionId: chamber
     proto: EnergyCrossbowBolt
@@ -201,13 +201,13 @@
     soundGunshot:
       path: /Audio/_Impstation/Weapons/Guns/Gunshots/ananke.ogg
   - type: GunRequiresWield
-  - type: SolutionContainerManager
-    solutions:
-      chamber:
-        reagents:
-        - ReagentId: Echion
-          Quantity: 30
-        maxVol: 30 #6 shots
+  - type: Solution
+    id: chamber
+    solution:
+      reagents:
+      - ReagentId: Echion
+        Quantity: 30
+      maxVol: 30 #6 shots
   - type: SolutionAmmoProvider
     solutionId: chamber
     proto: BulletPlasmaSpread
@@ -277,13 +277,13 @@
     soundGunshot:
       path: /Audio/_Impstation/Weapons/Guns/Gunshots/glykon.ogg
   - type: GunRequiresWield
-  - type: SolutionContainerManager
-    solutions:
-      chamber:
-        reagents:
-        - ReagentId: Echion
-          Quantity: 7.5
-        maxVol: 7.5 #5 shots
+  - type: Solution
+    id: chamber
+    solution:
+      reagents:
+      - ReagentId: Echion
+        Quantity: 7.5
+      maxVol: 7.5 #5 shots
   - type: SolutionAmmoProvider
     solutionId: chamber
     proto: GlykonBeam

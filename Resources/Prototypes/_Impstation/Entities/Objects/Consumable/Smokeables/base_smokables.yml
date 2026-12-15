@@ -99,10 +99,10 @@
   - type: SolutionContainerVisuals
     maxFillLevels: 3
     fillBaseName: fill
-  - type: SolutionContainerManager
-    solutions:
-      smokable:
-        maxVol: 15
+  - type: Solution
+    id: smokable
+    solution:
+      maxVol: 15
   - type: ExaminableSolution
     solution: smokable
   - type: SolutionItemStatus

@@ -8,13 +8,13 @@
     damage:
       types:
         Piercing: 21 # same as the cobra
-  - type: SolutionContainerManager
-    solutions:
-      bullet:
-        maxVol: 2.5
-        reagents:
-        - ReagentId: MuteToxin
-          Quantity: 2.5
+  - type: Solution
+    id: bullet
+    solution:
+      maxVol: 2.5
+      reagents:
+      - ReagentId: MuteToxin
+        Quantity: 2.5
   - type: SolutionInjectOnProjectileHit
     solution: bullet
     transferAmount: 2.5

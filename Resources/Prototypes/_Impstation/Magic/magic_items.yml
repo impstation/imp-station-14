@@ -60,12 +60,12 @@
         mask:
         - Impassable
         - BulletImpassable
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: Water
-          Quantity: 50
+  - type: Solution
+    id: food
+    solution:
+      reagents:
+      - ReagentId: Water
+        Quantity: 50
   - type: Vapor
     active: false
     transferAmountPercentage: 20
@@ -80,15 +80,15 @@
   id: FoodFrozenSnowconeMagic
   description: It dosen't even have syrup...
   components:
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 45
-        reagents:
-        - ReagentId: Ice
-          Quantity: 10
-        - ReagentId: DoctorsDelight
-          Quantity: 30
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 45
+      reagents:
+      - ReagentId: Ice
+        Quantity: 10
+      - ReagentId: DoctorsDelight
+        Quantity: 30
   - type: FlavorProfile
     flavors:
     - ice
@@ -141,8 +141,9 @@
       path: /Audio/_Impstation/Magic/magicdoorno.ogg
   - type: Airtight
     noAirWhenFullyAirBlocked: false
-  - type: Damageable
+  - type: Injurable
     damageContainer: StructuralInorganic
+  - type: Damageable
     damageModifierSet: StrongMetallic
   - type: Destructible
     thresholds:
