@@ -348,132 +348,135 @@ marking-VitiligoHandR = Vitiligo (Right Hand)
 marking-FloralBeard = Beard (Floral)
 
 # Hair
-
 marking-BurqaSolid = Burqa
-
-marking-HairFloralLong = Floral hair (Long)
-
-marking-HairFloralMid = Floral hair (Medium)
-
+marking-BurqaSolid-burqasolid = Burqa
 marking-HijabFashionable = Hijab (Fashionable)
-
+marking-HijabFashionable-hijabchic = Hijab (Fashionable)
 marking-HijabSimple = Hijab (Simple)
-
-marking-HumanHairFrenchBraid = French Braid
-
-marking-HumanHairGatheredlow = Gathered Low
-
-marking-HumanHairHalfUpShort = Half-Up (Short)
-
-marking-HumanHairHalfUpLong = Half-Up (Long)
-
-marking-HumanHairHalfUpUndercut = Half-Up (Undercut)
-
-marking-HumanHairLowpigtails = Low Pigtails
-
-marking-HumanHairMidPartLong = Middle Part (Long)
-
-marking-HumanHairMidPartLonger = Middle Part (Longer)
-
-marking-HumanHairMullet = Mullet
-
-marking-HumanHairMulletSideshave = Mullet (Sideshave)
-
-marking-HumanHairSpikyPonytailLong = Ponytail (Spiky Long)
-
-marking-HumanHairUndercutCurly = Undercut (Curly)
-
-marking-HumanHairSideshaveCurly = Sideshave (Curly)
-
-marking-MessyPonytail = Messy Ponytail
-
+marking-HijabSimple-hijabsimple = Hijab (Simple)
 marking-Niqab = Niqab
-
+marking-Niqab-niqab = Niqab
 marking-TichelFashionable = Tichel (Fashionable)
-
+marking-TichelFashionable-tichelfashionable = Tichel (Fashionable)
 marking-TichelSimple = Tichel (Simple)
-
-marking-HumanHairShaggy = Shaggy
-
-marking-HumanHairShaggyLonger = Shaggy (Longer)
-
-marking-HumanHairShaggyMessy = Shaggy (Messy)
-
-marking-HumanHairSusie = Mean Girl (Bangs)
-
-marking-HumanHairSusieNoBangs = Mean Girl
-
-marking-HumanHairEyeBangLong = Eye Bang (Long)
-
-marking-HumanHairEyeBangSideTail = Eye Bang (Side Tail)
-
-marking-HumanHairOverEyes = Over Eyes
-
-marking-HumanHairOverEyesTail = Over Eyes (Messy Floor-length)
-
-marking-HumanHairFringeTail = Fringe (Ponytail)
-
-marking-HumanHairFringeRat = Fringe (Low Ponytail)
-
-marking-HumanHairFringeBraid = Fringe (Braid)
-
-marking-HumanHairAsymBun = Asymmetrical Bun
-
-marking-HumanHairIntakeShort = Intake (Short)
-
-marking-HumanHairIntakeLong = Intake (Long)
-
-marking-HumanHairLiberatorTied = Liberator (Tied)
-
-marking-HumanHairLiberatorShort = Liberator (Short)
-
-marking-HumanHairLiberatorLong = Liberator (Long)
-
-marking-HumanHairDrillTail = Drill Ponytail
-
-marking-HumanHairBraidMed = Braided (Medium)
-
-marking-HumanHairLocsTied = Tied Locs
-
-marking-HumanHairCurlyPerm = Curly Perm
-
-marking-HumanHairPosterPerson = Poster Person
-
-marking-HumanHairSmiler = Happy Smiler
-
-marking-HumanHairWavyLong = Wavy (Long)
-
-marking-HumanHairMiddlePartShort = Middle part (Short)
-
-marking-HumanHairFadeHighlight = Fade Highlights
-
-marking-HumanHairChonmage = Chonmage
-
-marking-HumanHairBaldingLong = Balding (Long)
-
-marking-HumanHairBaldingCurls = Balding Curls
-
-marking-HumanHairFriar = Friar
+marking-TichelSimple-tichelsimple = Tichel (Simple)
 
 marking-HumanHairAdoringFan = Adoring Fan
-
+marking-HumanHairAdoringFan-adoringfan = Adoring Fan
+marking-HumanHairAsymBun = Asymmetrical Bun
+marking-HumanHairAsymBun-asymbun = Asymmetrical Bun
 marking-HumanHairBabyHair = Baby Hair
-
+marking-HumanHairBabyHair-babyhair = Baby Hair
+marking-HumanHairBaldingCurls = Balding Curls
+marking-HumanHairBaldingCurls-baldingcurls = Balding Curls
+marking-HumanHairBaldingLong = Balding (Long)
+marking-HumanHairBaldingLong-baldinglong = Balding (Long)
 marking-HumanHairGuyMullet = Blue Collar
-
+marking-HumanHairGuyMullet-guymullet = Blue Collar
 marking-HumanHairGuyTied = Blue Collar (Tied)
-
+marking-HumanHairGuyTied-guytied = Blue Collar (Tied)
+marking-HumanHairBraidMed = Braided (Medium)
+marking-HumanHairBraidMed-braidmed = Braided (Medium)
+marking-HumanHairChonmage = Chonmage
+marking-HumanHairChonmage-chonmage = Chonmage
+marking-HumanHairCurlyPerm = Curly Perm
+marking-HumanHairCurlyPerm-curlyperm = Curly Perm
+marking-HumanHairDrillTail = Drill Ponytail
+marking-HumanHairDrillTail-drilltail = Drill Ponytail
+marking-HumanHairEyeBangLong = Eye Bang (Long)
+marking-HumanHairEyeBangLong-eyebanglong = Eye Bang (Long)
+marking-HumanHairEyeBangShort = Eye Bang (Short)
+marking-HumanHairEyeBangShort-eyebangshort = Eye Bang (Short)
+marking-HumanHairEyeBangSideTail = Eye Bang (Side Tail)
+marking-HumanHairEyeBangSideTail-eyebangsidetail = Eye Bang (Side Tail)
+marking-HumanHairFadeHighlight = Fade Highlights
+marking-HumanHairFadeHighlight-fadehighlight = Fade Highlights
+marking-HairFloralLong = Floral hair (Long)
+marking-HairFloralLong-florallong1 = Floral hair (Long)
+marking-HairFloralLong-florallong2 = Flowers
+marking-HairFloralMid = Floral hair (Medium)
+marking-HairFloralMid-floralmid1 = Floral hair (Medium)
+marking-HairFloralMid-floralmid2 = Flowers
 marking-HumanHairMidPartPonytail = Foppish
-
-marking-HumanHairMidBangs = Shy Guy (Brave)
-
-marking-HumanHairMidBangsCovered = Shy Guy
-
-marking-HumanHairSideshaveBun = Topknot
-
+marking-HumanHairMidPartPonytail-midpartponytail = Foppish
+marking-HumanHairFrenchBraid = French Braid
+marking-HumanHairFrenchBraid-frenchbraid = French Braid
+marking-HumanHairFriar = Friar
+marking-HumanHairFriar-friar = Friar
+marking-HumanHairFringeBraid = Fringe (Braid)
+marking-HumanHairFringeBraid-fringebraid = Fringe (Braid)
+marking-HumanHairFringeRat = Fringe (Low Ponytail)
+marking-HumanHairFringeRat-fringerat = Fringe (Low Ponytail)
+marking-HumanHairFringeTail = Fringe (Ponytail)
+marking-HumanHairFringeTail-fringetail = Fringe (Ponytail)
+marking-HumanHairGatheredlow = Gathered Low
+marking-HumanHairGatheredlow-gatheredlow = Gathered Low
+marking-HumanHairHalfUpShort = Half-Up (Short)
+marking-HumanHairHalfUpShort-halfupshort = Half-Up (Short)
+marking-HumanHairHalfUpLong = Half-Up (Long)
+marking-HumanHairHalfUpLong-halfuplong = Half-Up (Long)
+marking-HumanHairHalfUpUndercut = Half-Up (Undercut)
+marking-HumanHairHalfUpUndercut-halfupundercut = Half-Up (Undercut)
+marking-HumanHairSmiler = Happy Smiler
+marking-HumanHairSmiler-smiler = Happy Smiler
+marking-HumanHairIntakeShort = Intake (Short)
+marking-HumanHairIntakeShort-intakeshort = Intake (Short)
+marking-HumanHairIntakeLong = Intake (Long)
+marking-HumanHairIntakeLong-intakelong = Intake (Long)
+marking-HumanHairLiberatorLong = Liberator (Long)
+marking-HumanHairLiberatorLong-liberatorlong = Liberator (Long)
+marking-HumanHairLiberatorShort = Liberator (Short)
+marking-HumanHairLiberatorShort-liberatorshort = Liberator (Short)
+marking-HumanHairLiberatorTied = Liberator (Tied)
+marking-HumanHairLiberatorTied-liberatortied = Liberator (Tied)
+marking-HumanHairLowpigtails = Low Pigtails
+marking-HumanHairLowpigtails-lowpigtails = Low Pigtails
+marking-HumanHairSusie = Mean Girl (Bangs)
+marking-HumanHairSusie-susie = Mean Girl (Bangs)
+marking-HumanHairSusieNoBangs = Mean Girl
+marking-HumanHairSusieNoBangs-susienobangs = Mean Girl
+marking-HumanHairMessyPonytail = Messy Ponytail
+marking-HumanHairMessyPonytail-messyponytail = Messy Ponytail
+marking-HumanHairMiddlePartShort = Middle Part (Short)
+marking-HumanHairMiddlePartShort-middlepartshort = Middle Part (Short)
+marking-HumanHairMullet = Mullet
+marking-HumanHairMullet-mullet = Mullet
+marking-HumanHairMulletSideshave = Mullet (Sideshave)
+marking-HumanHairMulletSideshave-mulletsideshave = Mullet (Sideshave)
+marking-HumanHairOverEyes = Over Eyes
+marking-HumanHairOverEyes-overeyes = Over Eyes
+marking-HumanHairOverEyesLong = Over Eyes (Long)
+marking-HumanHairOverEyesLong-overeyeslong = Over Eyes (Long)
+marking-HumanHairOverEyesTail = Over Eyes (Messy Floor-length)
+marking-HumanHairOverEyesTail-overeyestail = Over Eyes (Messy Floor-length)
 marking-HumanHairJed = Pleasant
-
+marking-HumanHairJed-jed = Pleasant
 marking-HumanHairJedPonytail = Pleasant (Tied)
+marking-HumanHairJedPonytail-jedponytail = Pleasant (Tied)
+marking-HumanHairPosterPerson = Poster Person
+marking-HumanHairPosterPerson-posterperson = Poster Person
+marking-HumanHairShaggy = Shaggy
+marking-HumanHairShaggy-shaggy = Shaggy
+marking-HumanHairShaggyLonger = Shaggy (Longer)
+marking-HumanHairShaggyLonger-shaggylonger = Shaggy (Longer)
+marking-HumanHairShaggyMessy = Shaggy (Messy)
+marking-HumanHairShaggyMessy-shaggymessy = Shaggy (Messy)
+marking-HumanHairMidBangsCovered = Shy Guy
+marking-HumanHairMidBangsCovered-midbangscovered = Shy Guy
+marking-HumanHairMidBangs = Shy Guy (Brave)
+marking-HumanHairMidBangs-midbangs = Shy Guy (Brave)
+marking-HumanHairSideshaveCurly = Sideshave (Curly)
+marking-HumanHairSideshaveCurly-sideshave_curly = Sideshave (Curly)
+marking-HumanHairSpikyPonytailLong = Spiky Ponytail (Long)
+marking-HumanHairSpikyPonytailLong-spikyponytaillong = Spiky Ponytail (Long)
+marking-HumanHairLocsTied = Tied Locs
+marking-HumanHairLocsTied-locstied = Tied Locs
+marking-HumanHairSideshaveBun = Topknot
+marking-HumanHairSideshaveBun-sideshavebun = Topknot
+marking-HumanHairUndercutCurly = Undercut (Curly)
+marking-HumanHairUndercutCurly-undercut_curly = Undercut (Curly)
+marking-HumanHairWavyLong = Wavy (Long)
+marking-HumanHairWavyLong-wavylong = Wavy (Long)
 
 # HeadSide
 
