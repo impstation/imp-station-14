@@ -645,6 +645,14 @@
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Gray ]
+      # chronotoxin effects, not gray
+      - !type:AdjustReagent
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 1
+        reagent: Chronotoxin
+        amount: -3 # clears out chronotoxin
       # imp edit end
 
 - type: reagent
