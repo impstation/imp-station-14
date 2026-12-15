@@ -2,9 +2,8 @@
   parent: [ BaseMobAnimal, BaseMob, MobDamageable, MobAtmosExposed, MobBloodstream ]
   id: MobFruitDragon
   name: Dragon Fruit
-  description: Looking at it is making you feel parental, it's trying to crawl onto your head.
+  description: Looking at it is making you feel parental.
   components:
-  - type: SelfUnremovableClothing
   - type: Sprite
     sprite: _Impstation/Mobs/Aliens/dragonfruit.rsi
     noRot: true
@@ -120,6 +119,18 @@
     quickEquip: false
     slots:
     - head
+    - neck
+    sprite: _Impstation/Mobs/Aliens/dragonfruit.rsi
+    clothingVisuals:
+      neck:
+      - map: ["enum.DamageStateVisualLayers.Base"]
+        state: equipped-NECK
+      head-allulalo:
+      - state: equipped-NECK-allulalo
+      head:
+      - map: ["enum.DamageStateVisualLayers.Base"]
+        state: equipped-HELMET
+        offset: "0,0.5"
   - type: Spellbook
     spellActions:
       ActionBabyFireball: null
@@ -132,3 +143,6 @@
       right:
       - state: inhand
   - type: MultiHandedItem
+  - type: HTN
+    rootTask:
+      task: DragonFruitCompound
