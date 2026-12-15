@@ -1,16 +1,4 @@
 ﻿Entries:
-- author: DVDPlayerOfDiscordFame
-  changes:
-  - message: Removed all evidence of the Estoc being a thing in the TC Shop.
-    type: Remove
-  - message: The Ammo Bundle's contents have been adjusted and its description reflects
-      this.
-    type: Tweak
-  - message: The Echion Synthesizer's price has been adjusted.
-    type: Tweak
-  id: 2585
-  time: '2026-01-28T22:36:00.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4034
 - author: TheGrimbeeper
   changes:
   - message: Natural artifacts are now top-down on the analysis console graph, so
@@ -4037,3 +4025,11 @@
   id: 3084
   time: '2026-12-14T18:11:23.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4745
+- author: Yental
+  changes:
+  - message: Omega Fix 850 (The shuttle is actually space safe now, service camera
+      server)
+    type: Fix
+  id: 3085
+  time: '2026-12-15T05:34:22.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4839
