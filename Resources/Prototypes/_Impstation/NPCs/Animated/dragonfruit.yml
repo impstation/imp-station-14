@@ -23,7 +23,9 @@
               rangeKey: MeleeRange
           operator: !type:JumpInSlotsOperator
             ignoreFail: true
-            slots: { "neck", "head" }
+            slots:
+            - head
+            - neck
 
         - !type:PrimitiveTask
           preconditions:

@@ -411,7 +411,7 @@
   waterConsumption: 0.60
 
 - type: seed
-  id: dragonfruit
+  id: strangeseed
   name: seeds-dragonfruit-name
   noun: seeds-noun-seeds
   displayName: seeds-dragonfruit-display-name
@@ -419,8 +419,8 @@
   packetPrototype: DragonFruitSeeds
   productPrototypes:
     - MobFruitDragon
-  lifespan: 20.5
-  maturation: 20
+  lifespan: 105
+  maturation: 100
   production: 1
   yield: 1
   idealLight: 6
@@ -439,7 +439,52 @@
   lifespan: 10
   maturation: 8
   production: 1
-  yield: 3
+  yield: 1
   idealLight: 2
   growthStages: 4
   waterConsumption: 0.50
+
+- type: seed
+  id: cactus
+  name: seeds-cactus-name
+  noun: seeds-noun-seeds
+  displayName: seeds-cactus-display-name
+  plantRsi: _Impstation/Objects/Specific/Hydroponics/cactus.rsi
+  packetPrototype: CactusSeeds
+  productPrototypes:
+    - FoodCactus
+  mutationPrototypes:
+    - catctus
+  lifespan: 16
+  maturation: 8
+  production: 2
+  yield: 3
+  idealLight: 8
+  growthStages: 3
+  waterConsumption: 0.10
+  potency: 2
+  chemicals:
+    CactusJuice:
+      Min: 1
+      Max: 3
+
+- type: seed
+  id: catctus
+  name: seeds-catctus-name
+  noun: seeds-noun-seeds
+  displayName: seeds-catctus-display-name
+  plantRsi: _Impstation/Objects/Specific/Hydroponics/cactus_cat.rsi
+  packetPrototype: CatctusSeeds
+  productPrototypes:
+    - MobCatctus
+  lifespan: 8
+  maturation: 8
+  production: 1
+  yield: 1
+  idealLight: 8
+  growthStages: 3
+  waterConsumption: 0.10
+  chemicals:
+    CactusJuice:
+      Min: 1
+      Max: 3

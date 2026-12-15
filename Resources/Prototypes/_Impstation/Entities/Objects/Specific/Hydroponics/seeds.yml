@@ -167,11 +167,12 @@
 
 - type: entity
   parent: SeedBase
-  name: dragonfruit seed
+  name: strange object
+  description: It's a... wait what is this?
   id: DragonFruitSeeds
   components:
     - type: Seed
-      seedId: dragonfruit
+      seedId: strangeseed
     - type: Sprite
       sprite: _Impstation/Objects/Specific/Hydroponics/dragonfruit.rsi
 
@@ -184,3 +185,23 @@
       seedId: talkshroom
     - type: Sprite
       sprite: _Impstation/Objects/Specific/Hydroponics/talkshroom.rsi
+
+- type: entity
+  parent: SeedBase
+  name: cactus seed
+  id: CactusSeeds
+  components:
+    - type: Seed
+      seedId: cactus
+    - type: Sprite
+      sprite: _Impstation/Objects/Specific/Hydroponics/cactus.rsi
+
+- type: entity
+  parent: SeedBase
+  name: catctus seed
+  id: CatctusSeeds
+  components:
+    - type: Seed
+      seedId: catctus
+    - type: Sprite
+      sprite: _Impstation/Objects/Specific/Hydroponics/cactus_cat.rsi

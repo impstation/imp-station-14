@@ -57,3 +57,6 @@ reagent-desc-redpaint = A horror movie director's best friend.
 
 reagent-name-dog-oil = Dog Oil
 reagent-desc-dog-oil = An oil of unknown origin, made by dogs or from dogs?
+
+reagent-name-cactus-juice = Water, probably.
+reagent-desc-cactus-juice = It'll quench ya. Nothing is quenchier. It's the quenchiest!
