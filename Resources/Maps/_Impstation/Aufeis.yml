@@ -4,8 +4,8 @@ meta:
   engineVersion: 270.1.9
   forkId: ""
   forkVersion: ""
-  time: 12/15/2026 21:50:29
-  entityCount: 24970
+  time: 12/15/2026 22:17:44
+  entityCount: 24973
 maps:
 - 1
 grids:
@@ -112643,6 +112643,27 @@ entities:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 42.5,33.5
+      parent: 2
+- proto: RandomNaturalArtifactSpawner
+  entities:
+  - uid: 24546
+    components:
+    - type: Transform
+      pos: 81.5,20.5
+      parent: 2
+- proto: RandomNaturalArtifactSpawner20
+  entities:
+  - uid: 24286
+    components:
+    - type: Transform
+      pos: 83.5,22.5
+      parent: 2
+- proto: RandomReticulatedArtifactSpawner20
+  entities:
+  - uid: 24285
+    components:
+    - type: Transform
+      pos: 81.5,15.5
       parent: 2
 - proto: RandomSoap
   entities:
