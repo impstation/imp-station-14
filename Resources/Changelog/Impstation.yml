@@ -1,40 +1,4 @@
 ﻿Entries:
-- author: Simul-ad-Astra
-  changes:
-  - message: Crew have been reporting passengers adopting a new station pet
-    type: Add
-  id: 2580
-  time: '2026-01-28T19:35:06.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4047
-- author: ATDoop
-  changes:
-  - message: The pirate captain's hardsuit has been resprited!
-    type: Tweak
-  id: 2581
-  time: '2026-01-28T19:59:21.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3973
-- author: FlippenPage
-  changes:
-  - message: medium now actually works as advertised.
-    type: Fix
-  id: 2582
-  time: '2026-01-28T22:05:21.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3746
-- author: ComedyIdiot
-  changes:
-  - message: weh.wmv found dead in the streets.
-    type: Remove
-  id: 2583
-  time: '2026-01-28T22:08:58.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4044
-- author: mousesweater
-  changes:
-  - message: lobby arts have been pruned to fit current design principles. you served
-      well o7
-    type: Remove
-  id: 2584
-  time: '2026-01-28T22:08:28.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4009
 - author: DVDPlayerOfDiscordFame
   changes:
   - message: Removed all evidence of the Estoc being a thing in the TC Shop.
@@ -4031,3 +3995,45 @@
   id: 3079
   time: '2026-12-11T16:18:39.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4810
+- author: coyragon96
+  changes:
+  - message: Almost doubled the number of tourist objectives and slightly changed
+      an existing one!
+    type: Add
+  id: 3080
+  time: '2026-12-12T12:14:46.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4829
+- author: ATDoop
+  changes:
+  - message: Pleebnars can now gib ants.
+    type: Tweak
+  id: 3081
+  time: '2026-12-12T22:17:48.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4831
+- author: starlighthowls
+  changes:
+  - message: Kisser and Killer tomatoes now butcher into more seeds.
+    type: Tweak
+  - message: The giant mouse trap, cindy-cat mask and bee suit are now available to
+      all traitors.
+    type: Tweak
+  id: 3082
+  time: '2026-12-13T00:40:28.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4734
+- author: Starlighthowls, Mqole, Mothrii
+  changes:
+  - message: '[experimental] Evac shuttles will now dock at IMP Central Station, a
+      transport and Central Command hub.'
+    type: Add
+  - message: '[experimental] Round end timer is a tiny bit longer.'
+    type: Tweak
+  id: 3083
+  time: '2026-12-14T00:25:36.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4610
+- author: FlippenPage
+  changes:
+  - message: SOS button now attaches a readout of the nearest Station Beacon
+    type: Tweak
+  id: 3084
+  time: '2026-12-14T18:11:23.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4745
