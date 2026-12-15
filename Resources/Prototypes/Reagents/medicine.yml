@@ -874,7 +874,7 @@
           reagent: Chronotoxin
           min: 1
         reagent: Chronotoxin
-        amount: -0.5
+        amount: -0.5 # mildly effective at clearing out chronotoxin, but won't heal the symptoms
       # imp edit end
 
 - type: reagent
@@ -1268,7 +1268,7 @@
           reagent: Chronotoxin
           min: 1
         reagent: Chronotoxin
-        amount: -10
+        amount: -10 # very effective at clearing out chronotoxin, but won't heal the symptoms
       # imp edit end
   reactiveEffects:
     Extinguish:
