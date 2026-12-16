@@ -7,3 +7,40 @@
   color: "#7e009e"
   boilingPoint: -127.3 # Same as plasma
   meltingPoint: -186.4
+
+- type: reagent
+  id: retrochronoium
+  name: reagent-name-retrochronoium
+  desc: reagent-desc-retrochronoium
+  physicalDesc: reagent-physical-desc-backwards
+  flavor: temporal
+  color: "#faf170ef"
+  evaporationSpeed: 2
+  metabolisms:
+    Medicine:
+      effects:
+      - !type:EvenHealthChange
+        damage:
+          Burn: -3
+          Toxin: -3
+          Airloss: -3
+          Brute: -3
+          Structural: -3
+          Metaphysical: -3
+          Genetic: -3
+      - !type:AdjustReagent
+        conditions:
+        - !type:ReagentCondition
+          reagent: retrochronoium
+          min: 1
+        reagent: retrochronoium
+        amount: -1
+      - !type:PopupMessage # weaker popup message
+        type: Local
+        visualType: Large
+        messages: [ "retrochronoium-effect" ]
+        probability: 0.33 # test if this is a good number
+        conditions:
+        - !type:ReagentCondition
+          reagent: retrochronoium
+          max: 20 # max, not min

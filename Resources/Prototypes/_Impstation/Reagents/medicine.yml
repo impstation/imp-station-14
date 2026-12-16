@@ -190,3 +190,55 @@
         damage:
           types:
             Radiation: 0.2
+      - !type:AdjustReagent
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 1
+        reagent: Chronotoxin
+        amount: -3 # clears out chronotoxin
+
+- type: reagent
+  id: Cyalanxidren
+  name: reagent-name-cyalanxidren
+  group: Medicine
+  desc: reagent-desc-cyalanxidren
+  physicalDesc: reagent-physical-desc-chalky
+  flavor: medicine
+  color: "#18b99f"
+  metabolisms:
+    Medicine:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: -0.6
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 1
+      - !type:AdjustReagent
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 1
+        reagent: Chronotoxin
+        amount: -5
+
+- type: reagent
+  id: Cyanohypochlorexium
+  name: reagent-name-cyanohypochlorexium
+  group: Medicine
+  desc: reagent-desc-cyanohypochlorexium
+  physicalDesc: reagent-physical-desc-crystalline
+  flavor:
+  - medicine
+  - magic
+  color: "#0e8367"
+  metabolisms:
+    Medicine:
+      effects: # reacts with chronotoxin to form retrochronoium
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: -0.1
