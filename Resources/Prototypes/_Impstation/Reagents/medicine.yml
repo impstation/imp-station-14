@@ -212,7 +212,7 @@
       - !type:HealthChange
         damage:
           types:
-            Cellular: -0.6
+            Cellular: -3
         conditions:
         - !type:ReagentCondition
           reagent: Chronotoxin
@@ -223,7 +223,7 @@
           reagent: Chronotoxin
           min: 1
         reagent: Chronotoxin
-        amount: -5
+        amount: -1
 
 - type: reagent
   id: Cyanohypochlorexium
@@ -231,10 +231,8 @@
   group: Medicine
   desc: reagent-desc-cyanohypochlorexium
   physicalDesc: reagent-physical-desc-crystalline
-  flavor:
-  - medicine
-  - magic
-  color: "#0e8367"
+  flavor: magic
+  color: "#0c745b"
   metabolisms:
     Medicine:
       effects: # reacts with chronotoxin to form retrochronoium

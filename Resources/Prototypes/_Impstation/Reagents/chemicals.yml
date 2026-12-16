@@ -22,21 +22,21 @@
       effects:
       - !type:EvenHealthChange
         damage: # ideally this would heal structural damage as well, but it didn't seem to like that so whatevs. someone fix that later maybe
-          Burn: -3
-          Toxin: -3
-          Airloss: -3
-          Brute: -3
-          Genetic: -3
-          Metaphysical: -3
+          Burn: -5
+          Toxin: -5
+          Airloss: -5
+          Brute: -5
+          Genetic: -5
+          Metaphysical: -5
       - !type:AdjustReagent
         conditions:
         - !type:ReagentCondition
           reagent: retrochronoium
           min: 1
-        reagent: retrochronoium
+        reagent: Chronotoxin
         amount: -1
       - !type:PopupMessage
         type: Local
         visualType: Large
         messages: [ "retrochronoium-effect" ]
-        probability: 0.1 # test if this is a good number
+        probability: 0.08 # test if this is a good number
