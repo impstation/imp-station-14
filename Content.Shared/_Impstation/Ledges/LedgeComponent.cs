@@ -31,4 +31,16 @@ public sealed partial class LedgeComponent : Component
     /// </summary>
     [DataField]
     public float BlockBoundUpper = 0.25f;
+
+    /// <summary>
+    /// How far we should throw an entity past the ledge (in tiles)
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public float JumpDistance = 0.1f;
+
+    /// <summary>
+    /// Basic “throwing” speed for TryThrow method.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public float JumpThrowSpeed = 0.1f;
 }
