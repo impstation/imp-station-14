@@ -10,6 +10,8 @@
     sprite: _Impstation/Structures/Ledges/ledgebasic.rsi
   - type: Ledge
   - type: InteractionOutline
+  - type: CollisionFilter
+    requiredComponent: BorgChassis
 
 - type: entity
   parent: BaseLedge
