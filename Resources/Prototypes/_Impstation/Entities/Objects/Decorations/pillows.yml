@@ -8,11 +8,12 @@
   - type: Sprite
     sprite: _Impstation/Objects/Decoration/pillows.rsi
     state: red
-  - type: Item
-    heldPrefix: red
-    size: Large
-    shape:
-    - 0,0,2,2
+  # there's no way to unbuckle on pickup right now but maybe some day things will be different
+  #- type: Item
+  #  heldPrefix: red
+  #  size: Large
+  #  shape:
+  #  - 0,0,2,2
   - type: PhysicalComposition
     materialComposition:
       Cloth: 100
@@ -58,8 +59,8 @@
   - type: Sprite
     sprite: _Impstation/Objects/Decoration/pillows.rsi
     state: orange
-  - type: Item
-    heldPrefix: orange
+  #- type: Item
+  #  heldPrefix: orange
 
 - type: entity
   id: ChairPillowYellow
@@ -70,8 +71,8 @@
   - type: Sprite
     sprite: _Impstation/Objects/Decoration/pillows.rsi
     state: yellow
-  - type: Item
-    heldPrefix: yellow
+  #- type: Item
+  #  heldPrefix: yellow
 
 - type: entity
   id: ChairPillowGreen
@@ -82,8 +83,8 @@
   - type: Sprite
     sprite: _Impstation/Objects/Decoration/pillows.rsi
     state: green
-  - type: Item
-    heldPrefix: green
+  #- type: Item
+  #  heldPrefix: green
 
 - type: entity
   id: ChairPillowBlue
@@ -94,8 +95,8 @@
   - type: Sprite
     sprite: _Impstation/Objects/Decoration/pillows.rsi
     state: blue
-  - type: Item
-    heldPrefix: blue
+  #- type: Item
+  #  heldPrefix: blue
 
 - type: entity
   id: ChairPillowPurple
@@ -106,5 +107,5 @@
   - type: Sprite
     sprite: _Impstation/Objects/Decoration/pillows.rsi
     state: purple
-  - type: Item
-    heldPrefix: purple
+  #- type: Item
+  #  heldPrefix: purple
