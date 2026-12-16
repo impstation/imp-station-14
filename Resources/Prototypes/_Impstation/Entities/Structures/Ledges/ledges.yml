@@ -51,11 +51,21 @@
   name: snowy ledge
   components:
   - type: Sprite
-    sprite: _Impstation/Structures/Ledges/ledgesnow.rsi
-    state: ledgesnow
+    layers:
+    - sprite: _Impstation/Structures/Ledges/ledgesnow.rsi
+      state: 1
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        1: ""
+        2: ""
+        3: ""
+        4: ""
+        5: ""
   - type: Icon
     sprite: _Impstation/Structures/Ledges/ledgesnow.rsi
-    state: ledgesnow
+    state: 5
 
 - type: entity
   parent: LedgeStraightClimbableSnow
