@@ -1,0 +1,23 @@
+- type: entity
+  name: Spider Mite Spawner
+  id: SpawnMobSpiderMite
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSpiderMite
+
+- type: entity
+  name: Big Spider Mite Spawner
+  id: SpawnMobSpiderMiteBig
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSpiderMiteBig

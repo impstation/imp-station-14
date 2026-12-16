@@ -512,9 +512,47 @@
   itemDrop: FloorTileItemDecapoidFancy
   heatCapacity: 10000
 
-# mapping
+# real snow but not subfloor
 
 - type: tile
+  parent: FloorShoveledAstroSnow
+  id: FloorShoveledSnowTile
+  name: shoveled snow
+  baseTurf: FloorPermafrost
+  itemDrop: SnowPile
+
+- type: tile
+  parent: FloorAstroSnow
+  id: FloorSnowTile
+  name: snow
+  baseTurf: FloorPermafrost
+  itemDrop: SnowPile
+
+- type: tile
+  parent: FloorAstroIce
+  id: FloorIceTile
+  name: ice
+  baseTurf: FloorPermafrost
+  itemDrop: PuddleWater
+
+- type: tile
+  id: FloorSnowDugTile
+  name: dug snow
+  baseTurf: FloorPermafrost
+  itemDrop: SnowPile
+  sprite: /Textures/Tiles/Planet/Snow/snow_dug.png
+  edgeSpritePriority: 1
+  edgeSprites:
+    South: /Textures/Tiles/Planet/Snow/snow_dug_double_edge_south.png
+    East: /Textures/Tiles/Planet/Snow/snow_dug_double_edge_east.png
+    North: /Textures/Tiles/Planet/Snow/snow_dug_double_edge_north.png
+    West: /Textures/Tiles/Planet/Snow/snow_dug_double_edge_west.png
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepSnow
+
+- type: tile # to do, remove this once winter monarch is swapped out. (FloorSnowDugTile is the same thing but better)
   id: FloorAstroSnowDug
   name: tiles-snow-dug
   sprite: /Textures/Tiles/Planet/Snow/snow_dug.png
@@ -524,8 +562,91 @@
     East: /Textures/Tiles/Planet/Snow/snow_dug_double_edge_east.png
     North: /Textures/Tiles/Planet/Snow/snow_dug_double_edge_north.png
     West: /Textures/Tiles/Planet/Snow/snow_dug_double_edge_west.png
-  baseTurf: Plating
+  baseTurf: FloorPermafrost
   isSubfloor: false
   deconstructTools: [ Prying ]
   footstepSounds:
     collection: FootstepSnow
+
+- type: tile
+  id: FloorPermafrost
+  name: permafrost
+  sprite: /Textures/_Impstation/Tiles/Planet/Snow/permafrost.png
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepSnow
+  itemDrop: SnowPile
+  heatCapacity: 100000
+  indestructible: true
+
+# other permafrost tiles (im sorry to the tiles menu, YOU CANT GIVE THESE SUFFIXES)
+
+- type: tile
+  id: BaseTurfPermafrost
+  baseTurf: FloorPermafrost
+  abstract: true
+
+- type: tile
+  parent: [BaseTurfPermafrost, FloorConcreteMono ]
+  id: FrostFloorConcreteMono
+  name: cold stone tile
+
+- type: tile
+  parent: [BaseTurfPermafrost, FloorGrayConcreteMono ]
+  id: FrostFloorGrayConcreteMono
+  name: cold stone tile
+
+- type: tile
+  parent: [BaseTurfPermafrost, FloorKitchen ]
+  id: FrostFloorKitchen
+  name: cold kitchen tile
+
+- type: tile
+  parent: [BaseTurfPermafrost, FloorLaundry ]
+  id: FrostFloorLaundry
+  name: cold laundry tile
+
+- type: tile
+  parent: [BaseTurfPermafrost, FloorMetalDiamond ]
+  id: FrostFloorMetalDiamond
+  name: cold metal tile
+
+- type: tile
+  parent: [BaseTurfPermafrost, FloorOldConcrete ]
+  id: FrostFloorOldConcrete
+  name: cold stone tile
+
+- type: tile
+  parent: [BaseTurfPermafrost, FloorOldConcreteMono ]
+  id: FrostFloorOldConcreteMono
+  name: cold stone tile
+
+- type: tile
+  parent: [BaseTurfPermafrost, FloorReinforcedHardened ]
+  id: FrostFloorReinforcedHardened
+  name: cold metal
+
+- type: tile
+  parent: [BaseTurfPermafrost, FloorTechMaint3 ]
+  id: FrostFloorTechMaint3
+  name: cold metal
+
+- type: tile
+  parent: [BaseTurfPermafrost, FloorWhite ]
+  id: FrostFloorWhite
+  name: cold white tile
+
+- type: tile
+  parent: [BaseTurfPermafrost, FloorWhiteMono ]
+  id: FrostFloorWhiteMono
+  name: cold white tile
+
+- type: tile
+  parent: [BaseTurfPermafrost, FloorWoodChessDark ]
+  id: FrostFloorWoodChessDark
+  name: cold dark wood planks
+
+- type: tile
+  parent: [BaseTurfPermafrost, FloorWoodDark ]
+  id: FrostFloorWoodDark
+  name: cold dark wood planks
