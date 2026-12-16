@@ -12,6 +12,7 @@
   id: retrochronoium
   name: reagent-name-retrochronoium
   desc: reagent-desc-retrochronoium
+  contrabandSeverity: Magical
   physicalDesc: reagent-physical-desc-backwards
   flavor: temporal
   color: "#faf170ef"
@@ -35,12 +36,8 @@
           min: 1
         reagent: retrochronoium
         amount: -1
-      - !type:PopupMessage # weaker popup message
+      - !type:PopupMessage
         type: Local
         visualType: Large
         messages: [ "retrochronoium-effect" ]
-        probability: 0.33 # test if this is a good number
-        conditions:
-        - !type:ReagentCondition
-          reagent: retrochronoium
-          max: 20 # max, not min
+        probability: 0.1 # test if this is a good number

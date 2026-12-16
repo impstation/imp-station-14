@@ -62,3 +62,41 @@
       amount: 1
   products:
     Subjuzine: 2
+
+- type: reaction
+  id: Cyalanxidren
+  reactants:
+    Phalanximine:
+      amount: 4
+    Bleach:
+      amount: 2
+    Plasma:
+      amount: 1
+      catalyst: true
+  products:
+    Cyalanxidren: 4
+
+- type: reaction
+  id: Cyanohypochlorexium
+  reactants:
+    Cyalanxidren:
+      amount: 2
+    Artifexium:
+      amount: 2
+    PhilosophersJuice:
+      amount: 1
+    Bleach:
+      amount: 1
+      catalyst: true
+  products:
+    Cyanohypochlorexium: 3
+
+- type: reaction
+  id: retrochronoium
+  reactants:
+    Cyanohypochlorexium:
+      amount: 1
+    Chronotoxin:
+      amount: 1
+  products:
+    retrochronoium: 1
