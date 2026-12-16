@@ -1,15 +1,31 @@
-{
+﻿{
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "taken from base snow tiles",
+    "copyright": "sprites by carousel",
     "size": {
-      "x": 32,
-      "y": 32
+        "x": 32,
+        "y": 32
     },
-  "states": [
-    {
-      "name": "ledgesnow",
-      "directions": 4
-    }
-  ]
+    "states": [
+        {
+            "name": "1",
+            "directions": 4
+        },
+        {
+            "name": "2",
+            "directions": 4
+        },
+        {
+            "name": "3",
+            "directions": 4
+        },
+        {
+            "name": "4",
+            "directions": 4
+        },
+        {
+            "name": "5",
+            "directions": 4
+        }
+    ]
 }
