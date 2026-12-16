@@ -21,14 +21,13 @@
     Medicine:
       effects:
       - !type:EvenHealthChange
-        damage:
+        damage: # ideally this would heal structural damage as well, but it didn't seem to like that so whatevs. someone fix that later maybe
           Burn: -3
           Toxin: -3
           Airloss: -3
           Brute: -3
-          Structural: -3
-          Metaphysical: -3
           Genetic: -3
+          Metaphysical: -3
       - !type:AdjustReagent
         conditions:
         - !type:ReagentCondition
