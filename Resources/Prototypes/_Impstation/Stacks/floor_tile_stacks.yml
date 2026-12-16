@@ -165,51 +165,76 @@
   id: FloorSnowPile
   name: snow-pile
   spawn: SnowPile
+  maxCount: 30
 
 - type: stack
   id: FloorTileItemFrostConcreteMono
+  name: stack-concrete-mono-tile
   spawn: FrostFloorConcreteMono
+  maxCount: 30
 
 - type: stack
   id: FloorTileItemFrostGrayConcreteMono
+  name: stack-gray-concrete-tile
   spawn: FrostFloorGrayConcreteMono
+  maxCount: 30
 
 - type: stack
   id: FloorTileItemFrostKitchen
+  name: stack-kitchen-floor-tile
   spawn: FrostFloorKitchen
+  maxCount: 30
 
 - type: stack
   id: FloorTileItemFrostLaundry
+  name: stack-laundry-floor-tile
   spawn: FrostFloorLaundry
+  maxCount: 30
 
 - type: stack
   id: FloorTileItemFrostMetalDiamond
+  name: stack-steel-tile
   spawn: FrostFloorMetalDiamond
+  maxCount: 30
 
 - type: stack
   id: FloorTileItemFrostOldConcrete
+  name: stack-old-concrete-tile
   spawn: FrostFloorOldConcrete
+  maxCount: 30
 
 - type: stack
   id: FloorTileItemFrostOldConcreteMono
+  name: stack-old-concrete-mono-tile
   spawn: FrostFloorOldConcreteMono
+  maxCount: 30
 
 - type: stack
   id: FloorTileItemFrostTechMaint3
+  name: stack-grating-maint-floor
   spawn: FrostFloorTechMaint3
+  maxCount: 30
 
 - type: stack
   id: FloorTileItemFrostWhite
+  name: stack-white-tile
   spawn: FrostFloorWhite
+  maxCount: 30
 
 - type: stack
   id: FloorTileItemFrostWhiteMono
+  name: stack-white-steel-mono-tile
   spawn: FrostFloorWhiteMono
+  maxCount: 30
 
 - type: stack
   id: FloorTileItemFrostWoodChessDark
+  name: chess-dark-wood-floor
   spawn: FrostFloorWoodChessDark
+  maxCount: 30
 
 - type: stack
   id: FloorTileItemFrostWoodDark
+  name: dark-wood-floor
   spawn: FrostFloorWoodDark
+  maxCount: 30
