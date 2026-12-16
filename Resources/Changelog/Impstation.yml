@@ -1,20 +1,4 @@
 ﻿Entries:
-- author: TheGrimbeeper
-  changes:
-  - message: Natural artifacts are now top-down on the analysis console graph, so
-      'down to deeper nodes' makes sense once more.
-    type: Tweak
-  - message: Artifacts couldn't animate things... now they can once more. Watch out
-      for the junk on the ground scientists!
-    type: Fix
-  - message: Some drink trigger hints or requirements have been tweaked slightly to
-      be easier.
-    type: Tweak
-  - message: Other miscellaneous artifact effect tweaks. see PR for more info.
-    type: Tweak
-  id: 2586
-  time: '2026-01-28T22:36:57.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3934
 - author: DVDPlayerOfDiscordFame
   changes:
   - message: Gun projectile speeds have been standardized!
@@ -4033,3 +4017,10 @@
   id: 3085
   time: '2026-12-15T05:34:22.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4839
+- author: starlighthowls
+  changes:
+  - message: Aufeis is ready for testing!
+    type: Add
+  id: 3086
+  time: '2026-12-16T01:15:45.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4752
