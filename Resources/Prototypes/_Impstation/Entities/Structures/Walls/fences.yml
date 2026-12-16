@@ -158,6 +158,7 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: Construction
+    graph: RailingWood
     node: railing
 
 - type: entity
@@ -216,6 +217,7 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: Construction
+    graph: RailingWood
     node: railingCorner
 
 - type: entity
@@ -225,7 +227,7 @@
   components:
   - type: Sprite
     sprite: _Impstation/Structures/Walls/wood_rail.rsi
-    state: corner_small
+    state: cornersmall
   - type: Icon
     sprite: _Impstation/Structures/Walls/wood_rail.rsi
     state: cornersmall
@@ -265,6 +267,7 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: Construction
+    graph: RailingWood
     node: railingCornerSmall
 
 - type: entity
@@ -314,6 +317,7 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: Construction
+    graph: RailingBoxingRing
     node: railing
 
 - type: entity
@@ -372,4 +376,5 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: Construction
+    graph: RailingBoxingRing
     node: railingCorner
