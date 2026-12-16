@@ -167,61 +167,49 @@
   spawn: SnowPile
 
 - type: stack
-  parent: FloorTileConcreteMono
   id: FloorTileItemFrostConcreteMono
   spawn: FrostFloorConcreteMono
 
 - type: stack
-  parent: FloorTileGrayConcreteMono
   id: FloorTileItemFrostGrayConcreteMono
   spawn: FrostFloorGrayConcreteMono
 
 - type: stack
-  parent: FloorTileKitchen
   id: FloorTileItemFrostKitchen
   spawn: FrostFloorKitchen
 
 - type: stack
-  parent: FloorTileLaundry
   id: FloorTileItemFrostLaundry
   spawn: FrostFloorLaundry
 
 - type: stack
-  parent: FloorTileMetalDiamond
   id: FloorTileItemFrostMetalDiamond
   spawn: FrostFloorMetalDiamond
 
 - type: stack
-  parent: FloorTileOldConcrete
   id: FloorTileItemFrostOldConcrete
   spawn: FrostFloorOldConcrete
 
 - type: stack
-  parent: FloorTileOldConcreteMono
   id: FloorTileItemFrostOldConcreteMono
   spawn: FrostFloorOldConcreteMono
 
 - type: stack
-  parent: FloorTileGratingMaint
   id: FloorTileItemFrostTechMaint3
   spawn: FrostFloorTechMaint3
 
 - type: stack
-  parent: FloorTileWhite
   id: FloorTileItemFrostWhite
   spawn: FrostFloorWhite
 
 - type: stack
-  parent: FloorTileWhiteMono
   id: FloorTileItemFrostWhiteMono
   spawn: FrostFloorWhiteMono
 
 - type: stack
-  parent: FloorTileItemWoodChessDark
   id: FloorTileItemFrostWoodChessDark
   spawn: FrostFloorWoodChessDark
 
 - type: stack
-  parent: FloorTileItemWoodDark
   id: FloorTileItemFrostWoodDark
   spawn: FrostFloorWoodDark

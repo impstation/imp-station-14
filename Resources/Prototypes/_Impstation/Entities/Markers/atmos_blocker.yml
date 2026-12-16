@@ -61,11 +61,11 @@
   components:
     - type: Sprite
       drawdepth: FloorObjects
-      sprite: _Impstation/Mobs/Aliens/slurgle.rsi # dont look at me
+      sprite: /Textures/Structures/Piping/Atmospherics/pipe.rsi
       layers:
-        - sprite: _Impstation/Mobs/Aliens/slurgle.rsi
+        - sprite: /Textures/Structures/Piping/Atmospherics/pipe.rsi
           state: empty
           map: [ "enum.PipeVisualLayers.Pipe" ]
-        - sprite: _Impstation/Mobs/Aliens/slurgle.rsi
+        - sprite: /Textures/Structures/Piping/Atmospherics/pipe.rsi
         - state: empty
           map: [ "enum.SubfloorLayers.FirstLayer" ]

@@ -20,6 +20,10 @@
   suffix: cold
   parent: FloorTileItemConcreteMono
   components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
   - type: Stack
     stackType: FloorTileItemFrostConcreteMono
 
@@ -28,6 +32,10 @@
   suffix: cold
   parent: FloorTileItemGrayConcreteMono
   components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
   - type: Stack
     stackType: FloorTileItemFrostGrayConcreteMono
 
@@ -36,6 +44,10 @@
   suffix: cold
   parent: FloorTileItemKitchen
   components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
   - type: Stack
     stackType: FloorTileItemFrostKitchen
 
@@ -44,6 +56,10 @@
   suffix: cold
   parent: FloorTileItemLaundry
   components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
   - type: Stack
     stackType: FloorTileItemFrostLaundry
 
@@ -52,6 +68,10 @@
   suffix: cold
   parent: FloorTileItemMetalDiamond
   components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
   - type: Stack
     stackType: FloorTileItemFrostMetalDiamond
 
@@ -60,6 +80,10 @@
   suffix: cold
   parent: FloorTileItemOldConcrete
   components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
   - type: Stack
     stackType: FloorTileItemFrostOldConcrete
 
@@ -68,6 +92,10 @@
   suffix: cold
   parent: FloorTileItemOldConcreteMono
   components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
   - type: Stack
     stackType: FloorTileItemFrostOldConcreteMono
 
@@ -76,6 +104,10 @@
   suffix: cold
   parent: FloorTileItemGratingMaint
   components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
   - type: Stack
     stackType: FloorTileItemFrostTechMaint3
 
@@ -84,6 +116,10 @@
   suffix: cold
   parent: FloorTileItemWhite
   components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
   - type: Stack
     stackType: FloorTileItemFrostWhite
 
@@ -92,6 +128,10 @@
   suffix: cold
   parent: FloorTileItemWhiteMono
   components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
   - type: Stack
     stackType: FloorTileItemFrostWhiteMono
 
@@ -100,6 +140,10 @@
   suffix: cold
   parent: FloorTileItemWoodChessDark
   components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
   - type: Stack
     stackType: FloorTileItemFrostWoodChessDark
 
@@ -108,5 +152,9 @@
   suffix: cold
   parent: FloorTileItemWoodDark
   components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
   - type: Stack
     stackType: FloorTileItemFrostWoodDark
