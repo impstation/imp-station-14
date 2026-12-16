@@ -632,7 +632,7 @@
   parent: [BaseTurfPermafrost, FloorReinforcedHardened ]
   id: FrostFloorReinforcedHardened
   name: cold metal
-  itemDrop: FloorTileItemFrostReinforcedHardened
+  itemDrop: PartRodMetal1 # normal tile does this so ??
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorTechMaint3 ]

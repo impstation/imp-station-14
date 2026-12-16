@@ -72,17 +72,9 @@
     stackType: FloorTileItemFrostOldConcreteMono
 
 - type: entity
-  id: FloorTileItemFrostReinforcedHardened
-  suffix: cold
-  parent: FloorTileItemReinforcedHardened
-  components:
-  - type: Stack
-    stackType: FloorTileItemFrostReinforcedHardened
-
-- type: entity
   id: FloorTileItemFrostTechMaint3
   suffix: cold
-  parent: FloorTileItemTechMaint3
+  parent: FloorTileItemGratingMaint
   components:
   - type: Stack
     stackType: FloorTileItemFrostTechMaint3
