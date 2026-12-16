@@ -7,7 +7,6 @@ using Robust.Shared.Physics.Events;
 namespace Content.Shared._Impstation.Ledges;
 
 /// <summary>
-///ledge has one direction you're blocked
 /// this is kind of just turnstile system with all the access reading stuff trimmed out
 /// it now also throws you in the direction you are moving if you approach the correct side of the fixture
 /// </summary>
