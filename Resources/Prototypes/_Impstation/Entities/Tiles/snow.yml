@@ -16,7 +16,7 @@
     stackType: FloorSnowPile
 
 - type: entity
-  id: FloorTileItemFrostConcreteMono
+  id: FrostFloorConcreteMono
   suffix: cold
   parent: FloorTileItemConcreteMono
   components:
@@ -28,7 +28,7 @@
     stackType: FloorTileItemFrostConcreteMono
 
 - type: entity
-  id: FloorTileItemFrostGrayConcreteMono
+  id: FrostFloorGrayConcreteMono
   suffix: cold
   parent: FloorTileItemGrayConcreteMono
   components:
@@ -40,7 +40,7 @@
     stackType: FloorTileItemFrostGrayConcreteMono
 
 - type: entity
-  id: FloorTileItemFrostKitchen
+  id: FrostFloorKitchen
   suffix: cold
   parent: FloorTileItemKitchen
   components:
@@ -52,7 +52,7 @@
     stackType: FloorTileItemFrostKitchen
 
 - type: entity
-  id: FloorTileItemFrostLaundry
+  id: FrostFloorLaundry
   suffix: cold
   parent: FloorTileItemLaundry
   components:
@@ -64,7 +64,7 @@
     stackType: FloorTileItemFrostLaundry
 
 - type: entity
-  id: FloorTileItemFrostMetalDiamond
+  id: FrostFloorMetalDiamond
   suffix: cold
   parent: FloorTileItemMetalDiamond
   components:
@@ -76,7 +76,7 @@
     stackType: FloorTileItemFrostMetalDiamond
 
 - type: entity
-  id: FloorTileItemFrostOldConcrete
+  id: FrostFloorOldConcrete
   suffix: cold
   parent: FloorTileItemOldConcrete
   components:
@@ -88,7 +88,7 @@
     stackType: FloorTileItemFrostOldConcrete
 
 - type: entity
-  id: FloorTileItemFrostOldConcreteMono
+  id: FrostFloorOldConcreteMono
   suffix: cold
   parent: FloorTileItemOldConcreteMono
   components:
@@ -100,7 +100,7 @@
     stackType: FloorTileItemFrostOldConcreteMono
 
 - type: entity
-  id: FloorTileItemFrostTechMaint3
+  id: FrostFloorTechMaint3
   suffix: cold
   parent: FloorTileItemGratingMaint
   components:
@@ -112,7 +112,7 @@
     stackType: FloorTileItemFrostTechMaint3
 
 - type: entity
-  id: FloorTileItemFrostWhite
+  id: FrostFloorWhite
   suffix: cold
   parent: FloorTileItemWhite
   components:
@@ -124,7 +124,7 @@
     stackType: FloorTileItemFrostWhite
 
 - type: entity
-  id: FloorTileItemFrostWhiteMono
+  id: FrostFloorWhiteMono
   suffix: cold
   parent: FloorTileItemWhiteMono
   components:
@@ -136,7 +136,7 @@
     stackType: FloorTileItemFrostWhiteMono
 
 - type: entity
-  id: FloorTileItemFrostWoodChessDark
+  id: FrostFloorWoodChessDark
   suffix: cold
   parent: FloorTileItemWoodChessDark
   components:
@@ -148,7 +148,7 @@
     stackType: FloorTileItemFrostWoodChessDark
 
 - type: entity
-  id: FloorTileItemFrostWoodDark
+  id: FrostFloorWoodDark
   suffix: cold
   parent: FloorTileItemWoodDark
   components:
