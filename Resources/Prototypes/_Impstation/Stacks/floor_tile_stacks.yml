@@ -165,3 +165,68 @@
   id: FloorSnowPile
   name: snow-pile
   spawn: SnowPile
+
+- type: stack
+  parent: FloorTileItemConcreteMono
+  id: FloorTileItemFrostConcreteMono
+  spawn: FrostFloorConcreteMono
+
+- type: stack
+  parent: FloorTileItemGrayConcreteMono
+  id: FloorTileItemFrostGrayConcreteMono
+  spawn: FrostFloorGrayConcreteMono
+
+- type: stack
+  parent: FloorTileItemKitchen
+  id: FloorTileItemFrostKitchen
+  spawn: FrostFloorKitchen
+
+- type: stack
+  parent: FloorTileItemLaundry
+  id: FloorTileItemFrostLaundry
+  spawn: FrostFloorLaundry
+
+- type: stack
+  parent: FloorTileItemMetalDiamond
+  id: FloorTileItemFrostMetalDiamond
+  spawn: FrostFloorMetalDiamond
+
+- type: stack
+  parent: FloorTileItemOldConcrete
+  id: FloorTileItemFrostOldConcrete
+  spawn: FrostFloorOldConcrete
+
+- type: stack
+  parent: FloorTileItemOldConcreteMono
+  id: FloorTileItemFrostOldConcreteMono
+  spawn: FrostFloorOldConcreteMono
+
+- type: stack
+  parent: FloorTileItemReinforcedHardened
+  id: FloorTileItemFrostReinforcedHardened
+  spawn: FloorTileItemFrostReinforcedHardened
+
+- type: stack
+  parent: FloorTileItemTechMaint3
+  id: FloorTileItemFrostTechMaint3
+  spawn: FrostFloorTechMaint3
+
+- type: stack
+  parent: FloorTileItemWhite
+  id: FloorTileItemFrostWhite
+  spawn: FrostFloorWhite
+
+- type: stack
+  parent: FloorTileItemWhiteMono
+  id: FloorTileItemFrostWhiteMono
+  spawn: FrostFloorWhiteMono
+
+- type: stack
+  parent: FloorTileItemWoodChessDark
+  id: FloorTileItemFrostWoodChessDark
+  spawn: FrostFloorWoodChessDark
+
+- type: stack
+  parent: FloorTileItemWoodDark
+  id: FloorTileItemFrostWoodDark
+  spawn: FrostFloorWoodDark

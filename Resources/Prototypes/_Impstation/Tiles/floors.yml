@@ -590,63 +590,76 @@
   parent: [BaseTurfPermafrost, FloorConcreteMono ]
   id: FrostFloorConcreteMono
   name: cold stone tile
+  itemDrop: FloorTileItemFrostConcreteMono
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorGrayConcreteMono ]
   id: FrostFloorGrayConcreteMono
   name: cold stone tile
+  itemDrop: FloorTileItemFrostGrayConcreteMono
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorKitchen ]
   id: FrostFloorKitchen
   name: cold kitchen tile
+  itemDrop: FloorTileItemFrostKitchen
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorLaundry ]
   id: FrostFloorLaundry
   name: cold laundry tile
+  itemDrop: FloorTileItemFrostLaundry
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorMetalDiamond ]
   id: FrostFloorMetalDiamond
   name: cold metal tile
+  itemDrop: FloorTileItemFrostMetalDiamond
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorOldConcrete ]
   id: FrostFloorOldConcrete
   name: cold stone tile
+  itemDrop: FloorTileItemFrostOldConcrete
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorOldConcreteMono ]
   id: FrostFloorOldConcreteMono
   name: cold stone tile
+  itemDrop: FloorTileItemFrostOldConcreteMono
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorReinforcedHardened ]
   id: FrostFloorReinforcedHardened
   name: cold metal
+  itemDrop: FloorTileItemFrostReinforcedHardened
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorTechMaint3 ]
   id: FrostFloorTechMaint3
   name: cold metal
+  itemDrop: FloorTileItemFrostTechMaint3
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorWhite ]
   id: FrostFloorWhite
   name: cold white tile
+  itemDrop: FloorTileItemFrostWhite
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorWhiteMono ]
   id: FrostFloorWhiteMono
   name: cold white tile
+  itemDrop: FloorTileItemFrostWhiteMono
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorWoodChessDark ]
   id: FrostFloorWoodChessDark
   name: cold dark wood planks
+  itemDrop: FloorTileItemFrostWoodChessDark
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorWoodDark ]
   id: FrostFloorWoodDark
   name: cold dark wood planks
+  itemDrop: FloorTileItemFrostWoodDark

@@ -14,3 +14,107 @@
     - FloorSnowTile
   - type: Stack
     stackType: FloorSnowPile
+
+- type: entity
+  id: FloorTileItemFrostConcreteMono
+  suffix: cold
+  parent: FloorTileItemConcreteMono
+  components:
+  - type: Stack
+    stackType: FloorTileItemFrostConcreteMono
+
+- type: entity
+  id: FloorTileItemFrostGrayConcreteMono
+  suffix: cold
+  parent: FloorTileItemGrayConcreteMono
+  components:
+  - type: Stack
+    stackType: FloorTileItemFrostGrayConcreteMono
+
+- type: entity
+  id: FloorTileItemFrostKitchen
+  suffix: cold
+  parent: FloorTileItemKitchen
+  components:
+  - type: Stack
+    stackType: FloorTileItemFrostKitchen
+
+- type: entity
+  id: FloorTileItemFrostLaundry
+  suffix: cold
+  parent: FloorTileItemLaundry
+  components:
+  - type: Stack
+    stackType: FloorTileItemFrostLaundry
+
+- type: entity
+  id: FloorTileItemFrostMetalDiamond
+  suffix: cold
+  parent: FloorTileItemMetalDiamond
+  components:
+  - type: Stack
+    stackType: FloorTileItemFrostMetalDiamond
+
+- type: entity
+  id: FloorTileItemFrostOldConcrete
+  suffix: cold
+  parent: FloorTileItemOldConcrete
+  components:
+  - type: Stack
+    stackType: FloorTileItemFrostOldConcrete
+
+- type: entity
+  id: FloorTileItemFrostOldConcreteMono
+  suffix: cold
+  parent: FloorTileItemOldConcreteMono
+  components:
+  - type: Stack
+    stackType: FloorTileItemFrostOldConcreteMono
+
+- type: entity
+  id: FloorTileItemFrostReinforcedHardened
+  suffix: cold
+  parent: FloorTileItemReinforcedHardened
+  components:
+  - type: Stack
+    stackType: FloorTileItemFrostReinforcedHardened
+
+- type: entity
+  id: FloorTileItemFrostTechMaint3
+  suffix: cold
+  parent: FloorTileItemTechMaint3
+  components:
+  - type: Stack
+    stackType: FloorTileItemFrostTechMaint3
+
+- type: entity
+  id: FloorTileItemFrostWhite
+  suffix: cold
+  parent: FloorTileItemWhite
+  components:
+  - type: Stack
+    stackType: FloorTileItemFrostWhite
+
+- type: entity
+  id: FloorTileItemFrostWhiteMono
+  suffix: cold
+  parent: FloorTileItemWhiteMono
+  components:
+  - type: Stack
+    stackType: FloorTileItemFrostWhiteMono
+
+- type: entity
+  id: FloorTileItemFrostWoodChessDark
+  suffix: cold
+  parent: FloorTileItemWoodChessDark
+  components:
+  - type: Stack
+    stackType: FloorTileItemFrostWoodChessDark
+
+- type: entity
+  id: FloorTileItemFrostWoodDark
+  suffix: cold
+  parent: FloorTileItemWoodDark
+  components:
+  - type: Stack
+    stackType: FloorTileItemFrostWoodDark
