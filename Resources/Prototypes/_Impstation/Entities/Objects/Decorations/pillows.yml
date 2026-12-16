@@ -1,0 +1,84 @@
+﻿- type: entity
+  name: red pillow
+  description: awawa
+  id: ChairPillowRed
+  parent: [ UnanchoredChairBase, BasePlushie ]
+  components:
+  - type: Rotatable
+  - type: Sprite
+    sprite: _Impstation/Objects/Decoration/pillows.rsi
+    state: red
+  - type: Item
+    #heldPrefix: "glass"
+    size: Large
+    shape:
+    - 0,0,2,2
+  - type: Edible
+    requiresSpecialDigestion: true
+    delay: 2
+  - type: EmitSoundOnCollide
+    sound:
+      collection: ToyFall
+  - type: EmitSoundOnLand
+    sound:
+      collection: ToyFall
+  - type: UseDelay
+    delay: 1.0
+  - type: MeleeWeapon
+    wideAnimationRotation: 180
+    soundHit:
+      collection: ToyFall
+    damage:
+      types:
+        Blunt: 0
+    hidden: true
+
+- type: entity
+  id: ChairPillowOrange
+  name: orange pillow
+  description: aaa
+  parent: ChairPillowRed
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Decoration/pillows.rsi
+    state: orange
+
+- type: entity
+  id: ChairPillowYellow
+  name: yellow pillow
+  description: aaa
+  parent: ChairPillowRed
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Decoration/pillows.rsi
+    state: yellow
+
+- type: entity
+  id: ChairPillowGreen
+  name: green pillow
+  description: aaa
+  parent: ChairPillowRed
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Decoration/pillows.rsi
+    state: green
+
+- type: entity
+  id: ChairPillowBlue
+  name: blue pillow
+  description: aaa
+  parent: ChairPillowRed
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Decoration/pillows.rsi
+    state: blue
+
+- type: entity
+  id: ChairPillowPurple
+  name: purple pillow
+  description: aaa
+  parent: ChairPillowRed
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Decoration/pillows.rsi
+    state: purple
