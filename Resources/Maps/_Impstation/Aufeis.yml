@@ -97,7 +97,7 @@ entities:
           WaterVapor: 2.5
     - type: Weather
       weather:
-        SnowfallLight: {}
+        SnowfallLight:
           startTime: 0
   - uid: 2
     components:
