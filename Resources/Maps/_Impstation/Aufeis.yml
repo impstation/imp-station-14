@@ -98,6 +98,7 @@ entities:
     - type: Weather
       weather:
         SnowfallLight: {}
+          startTime: 0
   - uid: 2
     components:
     - type: MetaData
