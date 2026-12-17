@@ -294,6 +294,11 @@
   description: flavor-complex-oldfashioned
 
 - type: flavor
+  id: slabspecial
+  flavorType: Complex
+  description: flavor-complex-slabspecial
+
+- type: flavor
   id: creamsoda
   flavorType: Complex
   description: flavor-complex-cream-soda
@@ -580,6 +585,11 @@
   description: flavor-complex-magic
 
 - type: flavor
+  id: blind
+  flavorType: Complex
+  description: flavor-complex-blind
+
+- type: flavor
   id: treatchunk
   flavorType: Complex
   description: flavor-complex-treatchunk
@@ -598,3 +608,8 @@
   id: hardtack
   flavorType: Complex
   description: flavor-complex-hardtack
+
+- type: flavor
+  id: dog
+  flavorType: Base
+  description: flavor-base-dog

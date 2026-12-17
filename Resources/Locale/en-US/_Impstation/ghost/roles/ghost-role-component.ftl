@@ -198,6 +198,9 @@ ghost-role-information-magic-monkey-desc = A wizards Apprentice.
 ghost-role-information-carp-radio-name = Big mouth carp
 ghost-role-information-carp-radio-desc = A stuffed carp containing a transmitter that picks up distant space radio shows.
 
+ghost-role-information-baby-gondal-name = Gondal Noise Maker
+ghost-role-information-baby-gondal-desc = A syndicate aligned baby gondal.
+
 ghost-role-information-syndicate-instigator-name = Syndicate Instigator
 ghost-role-information-syndicate-instigator-description = You are a barely-equipped trainee nuclear operative sent to test the station's defenses. Try to destroy the station.
 ghost-role-information-syndicate-instigator-rules = You are a [color={role-type-team-antagonist-color}][bold]{role-type-solo-antagonist-name}[/bold][/color]. Covert syndicate agents are not guaranteed to help you.
@@ -219,3 +222,6 @@ ghost-role-information-space-snake-description = You are a snake who just woke u
 ghost-role-information-space-snake-rules = You are a [color={role-type-team-antagonist-color}][bold]{role-type-team-antagonist-name}[/bold][/color] with all other space snakes.
 
                                             You don't remember any of your previous life, and you don't remember anything you learned as a ghost.
+
+ghost-role-information-mite-name = Spider Mite
+ghost-role-information-mite-description = Some kinda weird bug.
