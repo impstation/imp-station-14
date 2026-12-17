@@ -3,7 +3,7 @@ using Content.Shared.Holiday.Interfaces;
 
 namespace Content.Shared.Holiday.ShouldCelebrate
 {
-    public sealed partial class ChineseNewYear : IHolidayShouldCelebrate
+    public sealed partial class ChineseNewYear : IHolidayShouldCelebrate // imp earlymerge #47039
     {
         public bool ShouldCelebrate(DateTime date, HolidayPrototype holiday)
         {

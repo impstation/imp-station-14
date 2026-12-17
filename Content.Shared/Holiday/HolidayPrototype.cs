@@ -6,7 +6,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared.Holiday
 {
     [Prototype]
-    public sealed partial class HolidayPrototype : IPrototype
+    public sealed partial class HolidayPrototype : IPrototype // imp earlymerge #47039
     {
         [DataField("name")] public string Name { get; private set; } = string.Empty;
 

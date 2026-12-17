@@ -8,26 +8,7 @@
     - state: red
     - sprite: Structures/Specific/anomaly.rsi
       state: anom1
-  # imp edit start, early merge holiday stuff from upstream
-  #- type: RandomSpawner
-    #chance: 1
-    #prototypes:
-    #- AnomalyPyroclastic
-    #- AnomalyGravity
-    #- AnomalyElectricity
-    #- AnomalyFlesh
-    #- AnomalyBluespace
-    #- AnomalyIce
-    #- RandomRockAnomalySpawner
-    #- AnomalyLiquid
-    #- AnomalyFlora
-    #- AnomalyShadow
-    #- AnomalyTech
-    #- AnomalySanta
-    #rareChance: 0.3
-    #rarePrototypes:
-    #- RandomAnomalyInjectorSpawner
-  - type: EntityTableSpawner
+  - type: EntityTableSpawner # imp earlymerge #46921
     table: !type:GroupSelector
       children:
       - !type:GroupSelector
@@ -50,7 +31,6 @@
             holiday: FestiveSeason
       - id: RandomAnomalyInjectorSpawner
         weight: 3
-    # imp edit end
     offset: 0.15 # not to put it higher. The anomaly sychnronizer looks for anomalies within this radius, and if the radius is higher, the anomaly can be attracted from a neighboring tile.
 
 - type: entity
@@ -85,7 +65,7 @@
     - state: red
     - sprite: Structures/Specific/Anomalies/tech_anom.rsi
       state: pulse
-  - type: EntityTableSpawner
+  - type: EntityTableSpawner # imp earlymerge #46921
     table: !type:GroupSelector
       children:
       - id: AnomalyTrapPyroclastic

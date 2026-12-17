@@ -7,7 +7,7 @@ namespace Content.Shared.EntityTable.Conditions;
 /// <summary>
 /// Condition that checks whether its a given holiday.
 /// </summary>
-public sealed partial class HolidayCondition : EntityTableCondition
+public sealed partial class HolidayCondition : EntityTableCondition // imp earlymerge #47039
 {
     /// <summary>
     /// The holiday prototype ID to check.

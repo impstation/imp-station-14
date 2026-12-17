@@ -9,11 +9,12 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Holiday
 {
-    public sealed partial class HolidaySystem : SharedHolidaySystem
+    public sealed partial class HolidaySystem : SharedHolidaySystem // imp earlymerge #47039
     {
         [Dependency] private IConfigurationManager _configManager = default!;
         [Dependency] private IChatManager _chatManager = default!;
         [Dependency] private SharedAppearanceSystem _appearance = default!;
+        [Dependency] protected readonly IPrototypeManager ProtoMan = default!; // imp addition
 
         [ViewVariables]
         private readonly List<HolidayPrototype> _currentHolidays = new();

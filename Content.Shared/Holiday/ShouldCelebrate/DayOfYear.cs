@@ -8,7 +8,7 @@ namespace Content.Shared.Holiday.ShouldCelebrate
     /// </summary>
     [UsedImplicitly]
     [DataDefinition]
-    public sealed partial class DayOfYear : IHolidayShouldCelebrate
+    public sealed partial class DayOfYear : IHolidayShouldCelebrate // imp earlymerge #47039
     {
         [DataField("dayOfYear")]
         private uint _dayOfYear = 1;

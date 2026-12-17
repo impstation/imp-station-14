@@ -8,7 +8,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations;
 
 namespace Content.Client.Holiday;
 
-public sealed partial class HolidaySystem : SharedHolidaySystem
+public sealed partial class HolidaySystem : SharedHolidaySystem // imp earlymerge #47039
 {
     [Dependency] private IResourceCache _rescache = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
@@ -30,8 +30,14 @@ public sealed partial class HolidaySystem : SharedHolidaySystem
 
     private void OnAppearanceChange(Entity<HolidayRsiSwapComponent> ent, ref AppearanceChangeEvent args)
     {
+        /* imp edit start, this doesn't work yet so we replace it with something that does
         if (!args.TryGetData<string>(HolidayVisuals.Holiday, out var data))
             return;
+        */
+
+        if (!_appearance.TryGetData<string>(ent, HolidayVisuals.Holiday, out var data, args.Component))
+            return;
+        // imp edit end
 
         var comp = ent.Comp;
         if (!comp.Sprite.TryGetValue(data, out var rsistring) || args.Sprite == null)

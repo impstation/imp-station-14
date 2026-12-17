@@ -7,7 +7,7 @@ namespace Content.Server.Holiday;
 /// This is used for an entity that enables unique visuals on specified holidays.
 /// </summary>
 [RegisterComponent]
-public sealed partial class HolidayVisualsComponent : Component
+public sealed partial class HolidayVisualsComponent : Component // imp earlymerge #47039
 {
     /// <summary>
     /// A dictionary relating a generic key to a list of holidays.

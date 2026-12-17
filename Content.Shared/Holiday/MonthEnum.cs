@@ -1,6 +1,6 @@
 namespace Content.Shared.Holiday
 {
-    public enum Month : byte
+    public enum Month : byte // imp earlymerge #47039
     {
         Invalid   = 0,
         January   = 1,
