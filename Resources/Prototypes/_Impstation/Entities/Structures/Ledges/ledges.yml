@@ -4,20 +4,6 @@
   abstract: true
   name: BaseLedge
   components:
-  - type: Sprite
-    sprite: _Impstation/Structures/Ledges/ledgebasic.rsi
-  - type: Icon
-    sprite: _Impstation/Structures/Ledges/ledgebasic.rsi
-  - type: Ledge
-  - type: InteractionOutline
-  - type: CollisionFilter
-    requiredComponent: BorgChassis
-
-- type: entity
-  parent: BaseLedge
-  id: LedgeStraightClimbable
-  name: ledge
-  components:
   - type: Fixtures
     fixtures:
       fix1:
@@ -38,6 +24,20 @@
         - FullTileMask
         layer:
         - GlassAirlockLayer
+  - type: Sprite
+    sprite: _Impstation/Structures/Ledges/ledgebasic.rsi
+  - type: Icon
+    sprite: _Impstation/Structures/Ledges/ledgebasic.rsi
+  - type: Ledge
+  - type: InteractionOutline
+  - type: CollisionFilter
+    requiredComponent: BorgChassis
+
+- type: entity
+  parent: BaseLedge
+  id: LedgeStraightClimbable
+  name: ledge
+  components:
   - type: Sprite
     state: ledgebasic
   - type: Icon
@@ -106,6 +106,26 @@
     layers:
       - state: green
   - type: Ledge
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,0.2,0.5,-0.3"
+        density: 100
+        mask:
+        - FullTileMask
+        layer:
+        - GlassAirlockLayer
+      fix2:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,0.2,0.5,-0.3"
+        hard: false
+        mask:
+        - FullTileMask
+        layer:
+        - GlassAirlockLayer
 
 - type: entity
   parent: BaseLedgeInvisible
