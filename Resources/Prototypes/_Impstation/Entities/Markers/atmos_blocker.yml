@@ -23,3 +23,49 @@
   components:
   - type: AtmosFixMarker
     mode: 10
+
+- type: entity
+  parent: MarkerBase
+  id: AtmosFixAufeisPeakHigh
+  name: Aufeis peaks Atmos Fix Marker
+  suffix: high
+  components:
+  - type: Sprite
+    layers:
+      - sprite: Markers/atmos.rsi
+        state: base
+        shader: unshaded
+  - type: AtmosFixMarker
+    mode: 11
+
+- type: entity
+  name: Atmos Fix Toxic Pit Marker
+  id: AtmosFixToxicPitHigh
+  parent: MarkerBase
+  components:
+    - type: Sprite
+      layers:
+        - sprite: Markers/atmos.rsi
+          state: base
+          shader: unshaded
+    - type: AtmosFixMarker
+      mode: 12
+
+- type: entity
+  parent: GasPassiveVent
+  id: GasPassiveVentInvisible
+  name: gust of wind
+  suffix: invisible-ish
+  placement:
+    mode: AlignAtmosPipeLayers
+  components:
+    - type: Sprite
+      drawdepth: FloorObjects
+      sprite: _Impstation/Mobs/Aliens/slurgle.rsi # dont look at me
+      layers:
+        - sprite: Structures/Piping/Atmospherics/pipe.rsi
+          state: pipeUnaryConnectors
+          map: [ "enum.PipeVisualLayers.Pipe" ]
+        - sprite: _Impstation/Mobs/Aliens/slurgle.rsi
+        - state: empty
+          map: [ "enum.SubfloorLayers.FirstLayer" ]
