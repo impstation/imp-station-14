@@ -23,3 +23,117 @@
               doAfter: 10
   - node: reinforcedwalldiagonal
     entity: WallReinforcedDiagonal
+
+- type: constructionGraph
+  id: RailingWood
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: railing
+      completed:
+      - !type:SnapToGrid { }
+      steps:
+      - material: WoodPlank
+        amount: 2
+        doAfter: 2
+    - to: railingCorner
+      completed:
+      - !type:SnapToGrid { }
+      steps:
+      - material: WoodPlank
+        amount: 2
+        doAfter: 2
+    - to: railingCornerSmall
+      completed:
+      - !type:SnapToGrid { }
+      steps:
+      - material: WoodPlank
+        amount: 2
+        doAfter: 2
+
+  - node: railing
+    entity: RailingWood
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 2
+      - !type:DeleteEntity
+      steps:
+      - tool: Prying
+        doAfter: 0.5
+
+  - node: railingCorner
+    entity: RailingWoodCorner
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 2
+      - !type:DeleteEntity
+      steps:
+      - tool: Prying
+        doAfter: 0.5
+
+  - node: railingCornerSmall
+    entity: RailingWoodCornerSmall
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 2
+      - !type:DeleteEntity
+      steps:
+      - tool: Prying
+        doAfter: 0.5
+
+- type: constructionGraph
+  id: RailingBoxingRing
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: railing
+      completed:
+      - !type:SnapToGrid { }
+      steps:
+      - material: Plastic
+        amount: 2
+        doAfter: 2
+    - to: railingCorner
+      completed:
+      - !type:SnapToGrid { }
+      steps:
+      - material: Plastic
+        amount: 2
+        doAfter: 2
+
+  - node: railing
+    entity: RailingBoxingRing
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlastic1
+        amount: 2
+      - !type:DeleteEntity
+      steps:
+      - tool: Cutting
+        doAfter: 0.5
+
+  - node: railingCorner
+    entity: RailingBoxingRingCorner
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlastic1
+        amount: 2
+      - !type:DeleteEntity
+      steps:
+      - tool: Cutting
+        doAfter: 0.5

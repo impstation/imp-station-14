@@ -1,0 +1,160 @@
+- type: entity
+  id: SnowPile
+  parent: FloorTileItemBase
+  name: snow pile
+  description: Its a pile of snow.
+  components:
+  - type: Sprite
+    state: snow
+  - type: Item
+    heldPrefix: snow
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
+  - type: Stack
+    stackType: FloorSnowPile
+
+- type: entity
+  id: FrostFloorConcreteMono
+  suffix: cold
+  parent: FloorTileItemConcreteMono
+  components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
+  - type: Stack
+    stackType: FloorTileItemFrostConcreteMono
+
+- type: entity
+  id: FrostFloorGrayConcreteMono
+  suffix: cold
+  parent: FloorTileItemGrayConcreteMono
+  components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
+  - type: Stack
+    stackType: FloorTileItemFrostGrayConcreteMono
+
+- type: entity
+  id: FrostFloorKitchen
+  suffix: cold
+  parent: FloorTileItemKitchen
+  components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
+  - type: Stack
+    stackType: FloorTileItemFrostKitchen
+
+- type: entity
+  id: FrostFloorLaundry
+  suffix: cold
+  parent: FloorTileItemLaundry
+  components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
+  - type: Stack
+    stackType: FloorTileItemFrostLaundry
+
+- type: entity
+  id: FrostFloorMetalDiamond
+  suffix: cold
+  parent: FloorTileItemMetalDiamond
+  components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
+  - type: Stack
+    stackType: FloorTileItemFrostMetalDiamond
+
+- type: entity
+  id: FrostFloorOldConcrete
+  suffix: cold
+  parent: FloorTileItemOldConcrete
+  components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
+  - type: Stack
+    stackType: FloorTileItemFrostOldConcrete
+
+- type: entity
+  id: FrostFloorOldConcreteMono
+  suffix: cold
+  parent: FloorTileItemOldConcreteMono
+  components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
+  - type: Stack
+    stackType: FloorTileItemFrostOldConcreteMono
+
+- type: entity
+  id: FrostFloorTechMaint3
+  suffix: cold
+  parent: FloorTileItemGratingMaint
+  components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
+  - type: Stack
+    stackType: FloorTileItemFrostTechMaint3
+
+- type: entity
+  id: FrostFloorWhite
+  suffix: cold
+  parent: FloorTileItemWhite
+  components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
+  - type: Stack
+    stackType: FloorTileItemFrostWhite
+
+- type: entity
+  id: FrostFloorWhiteMono
+  suffix: cold
+  parent: FloorTileItemWhiteMono
+  components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
+  - type: Stack
+    stackType: FloorTileItemFrostWhiteMono
+
+- type: entity
+  id: FrostFloorWoodChessDark
+  suffix: cold
+  parent: FloorTileItemWoodChessDark
+  components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
+  - type: Stack
+    stackType: FloorTileItemFrostWoodChessDark
+
+- type: entity
+  id: FrostFloorWoodDark
+  suffix: cold
+  parent: FloorTileItemWoodDark
+  components:
+  - type: FloorTile
+    outputs:
+    - PlatingSnow
+    - FloorSnowTile
+  - type: Stack
+    stackType: FloorTileItemFrostWoodDark
