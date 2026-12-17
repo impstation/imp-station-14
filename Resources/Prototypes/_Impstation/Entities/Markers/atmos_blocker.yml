@@ -26,8 +26,8 @@
 
 - type: entity
   parent: MarkerBase
-  id: AtmosFixAufeisPeakHigh
-  name: Aufeis peaks Atmos Fix Marker
+  id: AtmosFixColdDeca
+  name: Cold Deca Box Atmos Fix Marker
   suffix: high
   components:
   - type: Sprite
@@ -39,8 +39,9 @@
     mode: 11
 
 - type: entity
-  name: Atmos Fix Toxic Pit Marker
-  id: AtmosFixToxicPitHigh
+  name: Atmos Fix Cold Plasma Marker
+  suffix: low pressure
+  id: AtmosFixColdPlasma
   parent: MarkerBase
   components:
     - type: Sprite
@@ -52,20 +53,49 @@
       mode: 12
 
 - type: entity
-  parent: GasPassiveVent
+  name: Atmos Fix Frezon Marker
+  suffix: low pressure
+  id: AtmosFixFrezon
+  parent: MarkerBase
+  components:
+    - type: Sprite
+      layers:
+        - sprite: Markers/atmos.rsi
+          state: base
+          shader: unshaded
+    - type: AtmosFixMarker
+      mode: 13
+
+- type: entity
+  name: Atmos Fix Oxygen Marker
+  suffix: low pressure
+  id: AtmosFixOxygenLow
+  parent: MarkerBase
+  components:
+    - type: Sprite
+      layers:
+        - sprite: Markers/atmos.rsi
+          state: base
+          shader: unshaded
+    - type: AtmosFixMarker
+      mode: 14
+
+- type: entity
+  parent: GasUnaryBase
   id: GasPassiveVentInvisible
   name: gust of wind
   suffix: invisible-ish
   placement:
     mode: AlignAtmosPipeLayers
   components:
+    - type: GasPassiveVent
     - type: Sprite
       drawdepth: FloorObjects
-      sprite: /Textures/Structures/Piping/Atmospherics/pipe.rsi
+      sprite: _Impstation/Mobs/Aliens/slurgle.rsi # dont look at me
       layers:
-        - sprite: /Textures/Structures/Piping/Atmospherics/pipe.rsi
-          state: empty
+        - sprite: Structures/Piping/Atmospherics/pipe.rsi
+          state: pipeUnaryConnectors
           map: [ "enum.PipeVisualLayers.Pipe" ]
-        - sprite: /Textures/Structures/Piping/Atmospherics/pipe.rsi
+        - sprite: _Impstation/Mobs/Aliens/slurgle.rsi
         - state: empty
           map: [ "enum.SubfloorLayers.FirstLayer" ]
