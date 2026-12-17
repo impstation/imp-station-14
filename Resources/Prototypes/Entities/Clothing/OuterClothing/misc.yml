@@ -188,9 +188,20 @@
   description: Ho ho ho!
   components:
   - type: Sprite
-    sprite: Clothing/OuterClothing/Misc/santa.rsi
+    sprite: _Impstation/Clothing/OuterClothing/Misc/santa.rsi # Impstation: Christmas Resprite
   - type: Clothing
-    sprite: Clothing/OuterClothing/Misc/santa.rsi
+    sprite: _Impstation/Clothing/OuterClothing/Misc/santa.rsi # Impstation: Christmas Resprite
+    # Impstation: Christmas Resprite
+    clothingVisuals: 
+      outerClothing-ungu:
+      - state: equipped-OUTERCLOTHING-ungu
+      outerClothing-anomalocarid:
+      - state: equipped-OUTERCLOTHING-anomalocarid
+      outerClothing-goblin:
+      - state: equipped-OUTERCLOTHING-goblin
+      outerClothing-vox:
+      - state: equipped-OUTERCLOTHING-vox
+    # End Impstation: Christmas Resprite
 
 - type: entity
   abstract: true
