@@ -9,7 +9,7 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.5,0.2,0.5,-0.3"
+          bounds: "-0.5,-0.2,0.5,-0.5"
         density: 100
         mask:
         - FullTileMask
@@ -18,7 +18,7 @@
       fix2:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.5,0.2,0.5,-0.3"
+          bounds: "-0.5,-0.2,0.5,-0.5"
         hard: false
         mask:
         - FullTileMask
