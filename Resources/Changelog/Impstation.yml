@@ -1,19 +1,4 @@
 ﻿Entries:
-- author: msTheowo
-  changes:
-  - message: Non-cargo crew cannot embezzle cargo's funds anymore.
-    type: Fix
-  id: 2588
-  time: '2026-01-29T01:05:49.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3767
-- author: TheGrimbeeper
-  changes:
-  - message: Fixed infinite TC & traitor objectives bug when mindswapping into a Traitor
-      Reinforcement or Syndicate Infiltraitor (or if they were polymorphed)
-    type: Fix
-  id: 2589
-  time: '2026-01-29T01:10:10.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4046
 - author: TheGrimbeeper
   changes:
   - message: Cockroaches may once again be targeted by sentience events.
@@ -4022,3 +4007,25 @@
   id: 3087
   time: '2026-12-16T01:22:47.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4837
+- author: crocodilecarousel
+  changes:
+  - message: Wooden railing
+    type: Add
+  - message: Boxing ring ropes
+    type: Add
+  - message: Pillows
+    type: Add
+  - message: Window frost
+    type: Add
+  id: 3088
+  time: '2026-12-16T11:15:49.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4841
+- author: starlighthowls
+  changes:
+  - message: Many, many Aufeis changes and fixes.
+    type: Tweak
+  - message: The ice tile now uses the upstream version.
+    type: Tweak
+  id: 3089
+  time: '2026-12-17T01:58:11.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4843

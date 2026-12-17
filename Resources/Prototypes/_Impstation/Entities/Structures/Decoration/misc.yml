@@ -50,3 +50,56 @@
   - type: Construction
     graph: SnowballDispenser
     node: SnowballDispenser
+
+# window frost
+- type: entity
+  id: FrostSingle
+  name: frost
+  description: A layer of ice glimmers dimly across the window.
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wallmount
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Misc/frost.rsi
+    state: single
+  - type: WallMount
+    arc: 360
+  - type: Rotatable
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Glass
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Clickable
+
+- type: entity
+  parent: FrostSingle
+  id: FrostFull
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Misc/frost.rsi
+    state: full
+
+- type: entity
+  parent: FrostSingle
+  id: FrostLeft
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Misc/frost.rsi
+    state: left
+
+- type: entity
+  parent: FrostSingle
+  id: FrostRight
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Misc/frost.rsi
+    state: right
