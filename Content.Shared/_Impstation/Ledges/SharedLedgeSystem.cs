@@ -1,7 +1,10 @@
 using Content.Shared.Climbing.Events;
+using Content.Shared.Gravity;
+using Content.Shared.Item;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Throwing;
 using Content.Shared.Whitelist;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 
 namespace Content.Shared._Impstation.Ledges;
@@ -14,6 +17,7 @@ public abstract partial class SharedLedgeSystem : EntitySystem
 {
     [Dependency] private readonly EntityWhitelistSystem _entityWhitelist = default!;
     [Dependency] private readonly PullingSystem _pulling = default!;
+    [Dependency] private readonly SharedGravitySystem _gravity = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly ThrowingSystem _throwing = default!;
 
@@ -31,7 +35,14 @@ public abstract partial class SharedLedgeSystem : EntitySystem
         if (args.Cancelled || !args.OurFixture.Hard || !args.OtherFixture.Hard)
             return;
 
-        if (ent.Comp.CollideExceptions.Contains(args.OtherEntity) || _entityWhitelist.IsWhitelistFail(ent.Comp.InteractWhitelist, args.OtherEntity))
+        if (!TryComp<PhysicsComponent>(args.OtherEntity, out var physComp) || HasComp<ItemComponent>(args.OtherEntity))
+            return;
+
+        var isAirborne = physComp.BodyStatus == BodyStatus.InAir || _gravity.IsWeightless(args.OtherEntity);
+
+        if (ent.Comp.CollideExceptions.Contains(args.OtherEntity)
+            || _entityWhitelist.IsWhitelistFail(ent.Comp.InteractWhitelist, args.OtherEntity)
+            || isAirborne)
         {
             args.Cancelled = true;
             return;
