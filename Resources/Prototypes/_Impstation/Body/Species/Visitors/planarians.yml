@@ -198,7 +198,7 @@
         spawnAfter: 0.3
       - !type:SpawnEntitiesBehavior
         spawn:
-          MobPlanarianBloodworm: #PLANARIAN TODO: replace with weighted spawns?
+          MobPlanarianBloodworm:
             min: 0
             max: 20 #theres a lot of blood inside of things
           FoodGummyWorm:
