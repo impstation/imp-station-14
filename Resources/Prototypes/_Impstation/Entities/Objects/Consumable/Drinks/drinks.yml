@@ -323,6 +323,22 @@
     sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/wormwood.rsi
     state: icon
 
+- type: entity
+  parent: DrinkGlass
+  id: DrinkNeuralSpike
+  suffix: neuralspike
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: NeuralSpike
+          Quantity: 30
+  - type: Icon
+    sprite: _Impstation/Objects/Consumable/Drinks/Metamorphic/neuralspike.rsi
+    state: icon
+
 # soda
 # king soda ain't got a metamorphic glass sprite
 - type: entity

@@ -18,3 +18,6 @@ reagent-desc-liquidlunch = For when you need your lunch on the go.
 
 reagent-name-cafe-latte-vanilla = vanilla cafe latte
 reagent-desc-cafe-latte-vanilla = A smooth relaxing way to start your shift.
+
+reagent-name-neuralspike = neural spike
+reagent-desc-neuralspike = "###/ERR0R--$DR1NKNAM3:N0T_F0UND--##PL4N3T STATUS: H4CK3D\###"

@@ -847,3 +847,15 @@
       amount: 1
   products:
     CafeLatteVanilla: 6
+
+- type: reaction
+  id: NeuralSpike
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    MalwareBytes:
+      amount: 5
+    JuiceLime:
+      amount: 5
+  products:
+    NeuralSpike: 10

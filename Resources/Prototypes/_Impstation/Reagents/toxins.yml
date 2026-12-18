@@ -87,19 +87,45 @@
   desc: reagent-desc-malwarebytes
   physicalDesc: reagent-physical-desc-digital
   flavor: digital
-  color: "#69b00b" #lol
+  color: "#69B00B" #lol
   metabolisms:
     Digestion:
+      metabolismRate: 0.4
       effects:
-        - !type:GenericStatusEffect #planarian todo: leetspeak accent
-          key: RatvarianLanguage
-          component: RatvarianLanguage
-        - !type:SatiateThirst
-          factor: 2
+        - !type:GenericStatusEffect
+          key: LeetspeakAccent
+          component: LeetspeakAccent
     Bloodstream:
       effects:
-        - !type:GenericStatusEffect #planarian todo: leetspeak accent
-          key: RatvarianLanguage
-          component: RatvarianLanguage
-        - !type:SatiateThirst
-          factor: 2
+        - !type:GenericStatusEffect
+          key: LeetspeakAccent
+          component: LeetspeakAccent
+        - !type:HealthChange
+          damage:
+            types:
+              Shock: 1
+
+- type: reagent
+  id: GigaBytes #much deadlier version of malware created when malware bytes mix with synthblood
+  name: reagent-name-gigabytes
+  desc: reagent-desc-gigabytes
+  physicalDesc: reagent-physical-desc-digital
+  flavor: gigabytes
+  color: "#DE4DED" #deaded
+  metabolisms:
+    Digestion:
+      metabolismRate: 0.4
+      effects:
+        - !type:GenericStatusEffect
+          key: LeetspeakAccent
+          component: LeetspeakAccent
+    Bloodstream:
+      effects:
+        - !type:GenericStatusEffect
+          key: LeetspeakAccent
+          component: LeetspeakAccent
+        - !type:HealthChange
+          damage:
+            types:
+              Shock: 2.5
+              Poison: 2.5

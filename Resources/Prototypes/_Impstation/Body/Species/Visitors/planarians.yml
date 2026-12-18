@@ -582,8 +582,9 @@
 - type: weightedRandomEntity
   id: RandomPlanarianOrganEntityTable
   weights:
-    WeaponPlanarianTapeworm: 0.2 #i dont undertand weights
+    WeaponPlanarianTapeworm: 0.2
     OrganPlanarianEarthworm: 0.1
+    MobPlanarianEmailworm: 0.05
 
 - type: entity
   parent: MobPlanarian
