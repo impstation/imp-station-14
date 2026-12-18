@@ -1,15 +1,4 @@
 ﻿Entries:
-- author: widgetbeck
-  changes:
-  - message: NT lawbound silicons now have their laws synchronized with the station
-      AI.
-    type: Add
-  - message: The Research Director now has a tool that allows them to re-synchronize
-      any errant silicons.
-    type: Add
-  id: 2593
-  time: '2026-02-01T22:06:09.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4019
 - author: starlighthowls
   changes:
   - message: The frigate class ship Monarch has been moved into IMP sector space.
@@ -4028,3 +4017,10 @@
   id: 3092
   time: '2026-12-18T01:31:47.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4849
+- author: snaviian
+  changes:
+  - message: Geode Outpost is now available in regular map rotation.
+    type: Tweak
+  id: 3093
+  time: '2026-12-18T21:14:52.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4826
