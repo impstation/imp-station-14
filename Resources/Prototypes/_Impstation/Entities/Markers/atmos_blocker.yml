@@ -58,13 +58,13 @@
   name: Atmos Fix Frezon Marker
   suffix: low pressure
   components:
-    - type: Sprite
-      layers:
-        - sprite: Markers/atmos.rsi
-          state: base
-          shader: unshaded
-    - type: AtmosFixMarker
-      mode: 13
+  - type: Sprite
+    layers:
+    - sprite: Markers/atmos.rsi
+      state: base
+      shader: unshaded
+  - type: AtmosFixMarker
+    mode: 13
 
 - type: entity
   parent: MarkerBase
@@ -73,10 +73,10 @@
   suffix: low pressure
   components:
   - type: Sprite
-     layers:
-      - sprite: Markers/atmos.rsi
-        state: base
-        shader: unshaded
+    layers:
+    - sprite: Markers/atmos.rsi
+      state: base
+      shader: unshaded
   - type: AtmosFixMarker
      mode: 14
 
@@ -93,9 +93,9 @@
     drawdepth: FloorObjects
     sprite: _Impstation/Mobs/Aliens/slurgle.rsi # dont look at me
     layers:
-      - sprite: Structures/Piping/Atmospherics/pipe.rsi
-        state: pipeUnaryConnectors
-        map: [ "enum.PipeVisualLayers.Pipe" ]
-      - sprite: _Impstation/Mobs/Aliens/slurgle.rsi
-      - state: empty
-        map: [ "enum.SubfloorLayers.FirstLayer" ]
+    - sprite: Structures/Piping/Atmospherics/pipe.rsi
+      state: pipeUnaryConnectors
+      map: [ "enum.PipeVisualLayers.Pipe" ]
+    - sprite: _Impstation/Mobs/Aliens/slurgle.rsi
+    - state: empty
+      map: [ "enum.SubfloorLayers.FirstLayer" ]
