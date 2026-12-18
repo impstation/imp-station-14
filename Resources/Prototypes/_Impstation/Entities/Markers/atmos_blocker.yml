@@ -39,10 +39,10 @@
     mode: 11
 
 - type: entity
+  parent: MarkerBase
+  id: AtmosFixColdPlasma
   name: Atmos Fix Cold Plasma Marker
   suffix: low pressure
-  id: AtmosFixColdPlasma
-  parent: MarkerBase
   components:
     - type: Sprite
       layers:
@@ -53,10 +53,10 @@
       mode: 12
 
 - type: entity
+  parent: MarkerBase
+  id: AtmosFixFrezon
   name: Atmos Fix Frezon Marker
   suffix: low pressure
-  id: AtmosFixFrezon
-  parent: MarkerBase
   components:
     - type: Sprite
       layers:
@@ -67,18 +67,18 @@
       mode: 13
 
 - type: entity
+  parent: MarkerBase
+  id: AtmosFixOxygenLow
   name: Atmos Fix Oxygen Marker
   suffix: low pressure
-  id: AtmosFixOxygenLow
-  parent: MarkerBase
   components:
-    - type: Sprite
-      layers:
-        - sprite: Markers/atmos.rsi
-          state: base
-          shader: unshaded
-    - type: AtmosFixMarker
-      mode: 14
+  - type: Sprite
+     layers:
+      - sprite: Markers/atmos.rsi
+        state: base
+        shader: unshaded
+  - type: AtmosFixMarker
+     mode: 14
 
 - type: entity
   parent: GasUnaryBase
@@ -88,14 +88,14 @@
   placement:
     mode: AlignAtmosPipeLayers
   components:
-    - type: GasPassiveVent
-    - type: Sprite
-      drawdepth: FloorObjects
-      sprite: _Impstation/Mobs/Aliens/slurgle.rsi # dont look at me
-      layers:
-        - sprite: Structures/Piping/Atmospherics/pipe.rsi
-          state: pipeUnaryConnectors
-          map: [ "enum.PipeVisualLayers.Pipe" ]
-        - sprite: _Impstation/Mobs/Aliens/slurgle.rsi
-        - state: empty
-          map: [ "enum.SubfloorLayers.FirstLayer" ]
+  - type: GasPassiveVent
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: _Impstation/Mobs/Aliens/slurgle.rsi # dont look at me
+    layers:
+      - sprite: Structures/Piping/Atmospherics/pipe.rsi
+        state: pipeUnaryConnectors
+        map: [ "enum.PipeVisualLayers.Pipe" ]
+      - sprite: _Impstation/Mobs/Aliens/slurgle.rsi
+      - state: empty
+        map: [ "enum.SubfloorLayers.FirstLayer" ]
