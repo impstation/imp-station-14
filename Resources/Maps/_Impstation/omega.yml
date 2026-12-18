@@ -4,8 +4,8 @@ meta:
   engineVersion: 270.1.9
   forkId: ""
   forkVersion: ""
-  time: 12/09/2026 13:55:44
-  entityCount: 18596
+  time: 12/15/2026 03:39:45
+  entityCount: 18610
 maps:
 - 1
 grids:
@@ -7720,7 +7720,7 @@ entities:
       pos: -7.5,-22.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -92448.61
+      secondsUntilStateChange: -93870.57
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -8076,7 +8076,7 @@ entities:
       pos: 12.5,21.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -89208.22
+      secondsUntilStateChange: -90630.18
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -8657,7 +8657,7 @@ entities:
       pos: -38.5,13.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -82692.445
+      secondsUntilStateChange: -84114.41
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -9834,6 +9834,14 @@ entities:
     components:
     - type: Transform
       pos: -61.5,6.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 14379
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -46.5,22.5
       parent: 2
     - type: Fixtures
       fixtures: {}
@@ -24223,6 +24231,11 @@ entities:
     - type: Transform
       pos: 16.5,2.5
       parent: 2
+  - uid: 5083
+    components:
+    - type: Transform
+      pos: -38.5,19.5
+      parent: 2
   - uid: 5206
     components:
     - type: Transform
@@ -25593,11 +25606,6 @@ entities:
     - type: Transform
       pos: -26.5,17.5
       parent: 2
-  - uid: 11185
-    components:
-    - type: Transform
-      pos: -44.5,24.5
-      parent: 2
   - uid: 11324
     components:
     - type: Transform
@@ -26248,6 +26256,41 @@ entities:
     - type: Transform
       pos: 38.5,15.5
       parent: 2
+  - uid: 14380
+    components:
+    - type: Transform
+      pos: -46.5,22.5
+      parent: 2
+  - uid: 14381
+    components:
+    - type: Transform
+      pos: -39.5,18.5
+      parent: 2
+  - uid: 14382
+    components:
+    - type: Transform
+      pos: -38.5,17.5
+      parent: 2
+  - uid: 14383
+    components:
+    - type: Transform
+      pos: -38.5,16.5
+      parent: 2
+  - uid: 14384
+    components:
+    - type: Transform
+      pos: -38.5,15.5
+      parent: 2
+  - uid: 14385
+    components:
+    - type: Transform
+      pos: -38.5,14.5
+      parent: 2
+  - uid: 14386
+    components:
+    - type: Transform
+      pos: -38.5,13.5
+      parent: 2
   - uid: 14546
     components:
     - type: Transform
@@ -26667,11 +26710,6 @@ entities:
     components:
     - type: Transform
       pos: -35.5,18.5
-      parent: 2
-  - uid: 20520
-    components:
-    - type: Transform
-      pos: -36.5,18.5
       parent: 2
   - uid: 20521
     components:
@@ -34621,6 +34659,11 @@ entities:
     - type: Transform
       pos: -22.5,-29.5
       parent: 2
+  - uid: 5418
+    components:
+    - type: Transform
+      pos: -46.5,22.5
+      parent: 2
   - uid: 5513
     components:
     - type: Transform
@@ -35410,6 +35453,26 @@ entities:
     components:
     - type: Transform
       pos: 5.5,-43.5
+      parent: 2
+  - uid: 14370
+    components:
+    - type: Transform
+      pos: -46.5,23.5
+      parent: 2
+  - uid: 14376
+    components:
+    - type: Transform
+      pos: -39.5,18.5
+      parent: 2
+  - uid: 14377
+    components:
+    - type: Transform
+      pos: -40.5,18.5
+      parent: 2
+  - uid: 14378
+    components:
+    - type: Transform
+      pos: -45.5,23.5
       parent: 2
   - uid: 14540
     components:
@@ -42925,12 +42988,6 @@ entities:
       parent: 2
 - proto: ComputerResearchAndDevelopment
   entities:
-  - uid: 5418
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: 3.5,-17.5
-      parent: 2
   - uid: 5419
     components:
     - type: Transform
@@ -42942,6 +42999,18 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 24.5,-18.5
       parent: 2
+  - uid: 6386
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 3.5,-17.5
+      parent: 2
+    - type: TechnologyDatabase
+      supportedDisciplines:
+      - Industrial
+      - Arsenal
+      - Experimental
+      - CivilianServices
 - proto: ComputerRoboticsControl
   entities:
   - uid: 5422
@@ -43119,6 +43188,20 @@ entities:
       rot: 3.141592653589793 rad
       pos: -44.5,-5.5
       parent: 2
+- proto: ComputerTabletopResearchAndDevelopment
+  entities:
+  - uid: 14389
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: 35.5,-25.5
+      parent: 2
+    - type: TechnologyDatabase
+      supportedDisciplines:
+      - Industrial
+      - Arsenal
+      - Experimental
+      - CivilianServices
 - proto: ComputerTabletopServiceJobBoard
   entities:
   - uid: 16548
@@ -43871,6 +43954,12 @@ entities:
     components:
     - type: Transform
       pos: -13.5,-30.5
+      parent: 2
+  - uid: 14388
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 3.5,-35.5
       parent: 2
 - proto: CurtainsRed
   entities:
@@ -51650,7 +51739,7 @@ entities:
       pos: 1.5,-20.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -44122.848
+      secondsUntilStateChange: -45544.805
       state: Closing
   - uid: 6280
     components:
@@ -52214,7 +52303,7 @@ entities:
       pos: 12.5,25.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -49651.984
+      secondsUntilStateChange: -51073.94
       state: Closing
     - type: Firelock
       emergencyCloseCooldown: 286.3997156
@@ -52491,7 +52580,7 @@ entities:
       pos: -40.5,-22.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -92412.2
+      secondsUntilStateChange: -93834.164
       state: Closing
   - uid: 6397
     components:
@@ -84004,8 +84093,14 @@ entities:
   - uid: 9652
     components:
     - type: Transform
-      pos: 0.5144601,26.613579
+      pos: -5.638319,23.292984
       parent: 2
+    - type: PluralName
+      nameOneOf: refined diamond
+      overrideName: refined diamond
+    - type: Grammar
+      attributes:
+        indefinite: a piece of
 - proto: MaterialDurathread
   entities:
   - uid: 21761
@@ -84294,13 +84389,6 @@ entities:
     components:
     - type: Transform
       pos: -14.5,41.5
-      parent: 2
-- proto: MonkeyCubeWrapped
-  entities:
-  - uid: 9677
-    components:
-    - type: Transform
-      pos: 6.243659,6.255819
       parent: 2
 - proto: MopBucketFull
   entities:
@@ -100750,22 +100838,6 @@ entities:
       parent: 2
 - proto: SurveillanceCameraAssembly
   entities:
-  - uid: 6386
-    components:
-    - type: Transform
-      pos: -6.5,15.5
-      parent: 2
-  - uid: 6398
-    components:
-    - type: Transform
-      pos: 3.5,15.5
-      parent: 2
-  - uid: 6403
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -6.5,0.5
-      parent: 2
   - uid: 6417
     components:
     - type: Transform
@@ -101180,23 +101252,11 @@ entities:
       id: Technical Storage
 - proto: SurveillanceCameraGeneral
   entities:
-  - uid: 5083
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -17.5,-49.5
-      parent: 2
   - uid: 10987
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: -23.5,11.5
-      parent: 2
-  - uid: 11268
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -24.5,-33.5
       parent: 2
   - uid: 11625
     components:
@@ -101426,14 +101486,6 @@ entities:
       parent: 2
     - type: SurveillanceCamera
       id: EVAC Lobby
-  - uid: 21200
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -28.5,-14.5
-      parent: 2
-    - type: SurveillanceCamera
-      id: Library
   - uid: 22452
     components:
     - type: Transform
@@ -101556,6 +101608,13 @@ entities:
     components:
     - type: Transform
       pos: -37.5,16.5
+      parent: 2
+- proto: SurveillanceCameraRouterService
+  entities:
+  - uid: 11862
+    components:
+    - type: Transform
+      pos: 0.5,26.5
       parent: 2
 - proto: SurveillanceCameraRouterSupply
   entities:
@@ -101734,6 +101793,34 @@ entities:
       rot: 3.141592653589793 rad
       pos: -17.5,-42.5
       parent: 2
+  - uid: 6398
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 3.5,9.5
+      parent: 2
+  - uid: 6403
+    components:
+    - type: Transform
+      pos: -6.5,15.5
+      parent: 2
+  - uid: 9677
+    components:
+    - type: Transform
+      pos: 3.5,15.5
+      parent: 2
+  - uid: 11185
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -6.5,0.5
+      parent: 2
+  - uid: 11268
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -17.5,-49.5
+      parent: 2
   - uid: 11692
     components:
     - type: Transform
@@ -101796,20 +101883,31 @@ entities:
   - uid: 13696
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -30.5,-14.5
+      rot: -1.5707963267948966 rad
+      pos: -24.5,-33.5
       parent: 2
-  - uid: 14942
+  - uid: 14371
     components:
     - type: Transform
       rot: 3.141592653589793 rad
+      pos: -32.5,-13.5
+      parent: 2
+  - uid: 14374
+    components:
+    - type: Transform
       pos: -11.5,-9.5
       parent: 2
-    - type: SurveillanceCamera
-      setupAvailableNetworks:
-      - SurveillanceCameraService
-      nameSet: True
-      id: Botany
+  - uid: 14375
+    components:
+    - type: Transform
+      pos: 3.5,-3.5
+      parent: 2
+  - uid: 14387
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 4.5,-32.5
+      parent: 2
   - uid: 16371
     components:
     - type: Transform
@@ -101821,17 +101919,6 @@ entities:
       - SurveillanceCameraService
       nameSet: True
       id: Freezer
-  - uid: 16423
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: 3.5,-3.5
-      parent: 2
-    - type: SurveillanceCamera
-      setupAvailableNetworks:
-      - SurveillanceCameraService
-      nameSet: True
-      id: Kitchen
 - proto: SurveillanceCameraSupply
   entities:
   - uid: 1214
@@ -102854,11 +102941,6 @@ entities:
     components:
     - type: Transform
       pos: -8.5,34.5
-      parent: 2
-  - uid: 11862
-    components:
-    - type: Transform
-      pos: 0.5,26.5
       parent: 2
   - uid: 11863
     components:
@@ -117121,6 +117203,10 @@ entities:
     - type: Transform
       pos: -44.5,29.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 23212
+      - 23213
 - proto: WeaponEnergyTurretSecurityControlPanel
   entities:
   - uid: 14450
@@ -117148,11 +117234,17 @@ entities:
       rot: 3.141592653589793 rad
       pos: -45.5,25.5
       parent: 2
+    - type: DeviceList
+      devices:
+      - 22985
   - uid: 23213
     components:
     - type: Transform
       pos: -45.5,25.5
       parent: 2
+    - type: DeviceList
+      devices:
+      - 22985
 - proto: WeaponSniperMosin
   entities:
   - uid: 16800

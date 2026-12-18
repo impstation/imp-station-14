@@ -1,97 +1,4 @@
 ﻿Entries:
-- author: mousesweater
-  changes:
-  - message: lobby arts have been pruned to fit current design principles. you served
-      well o7
-    type: Remove
-  id: 2584
-  time: '2026-01-28T22:08:28.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4009
-- author: DVDPlayerOfDiscordFame
-  changes:
-  - message: Removed all evidence of the Estoc being a thing in the TC Shop.
-    type: Remove
-  - message: The Ammo Bundle's contents have been adjusted and its description reflects
-      this.
-    type: Tweak
-  - message: The Echion Synthesizer's price has been adjusted.
-    type: Tweak
-  id: 2585
-  time: '2026-01-28T22:36:00.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4034
-- author: TheGrimbeeper
-  changes:
-  - message: Natural artifacts are now top-down on the analysis console graph, so
-      'down to deeper nodes' makes sense once more.
-    type: Tweak
-  - message: Artifacts couldn't animate things... now they can once more. Watch out
-      for the junk on the ground scientists!
-    type: Fix
-  - message: Some drink trigger hints or requirements have been tweaked slightly to
-      be easier.
-    type: Tweak
-  - message: Other miscellaneous artifact effect tweaks. see PR for more info.
-    type: Tweak
-  id: 2586
-  time: '2026-01-28T22:36:57.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3934
-- author: DVDPlayerOfDiscordFame
-  changes:
-  - message: Gun projectile speeds have been standardized!
-    type: Tweak
-  - message: All four projectiles in the M-1's lethal spread are now the same.
-    type: Fix
-  id: 2587
-  time: '2026-01-29T01:00:38.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4033
-- author: msTheowo
-  changes:
-  - message: Non-cargo crew cannot embezzle cargo's funds anymore.
-    type: Fix
-  id: 2588
-  time: '2026-01-29T01:05:49.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3767
-- author: TheGrimbeeper
-  changes:
-  - message: Fixed infinite TC & traitor objectives bug when mindswapping into a Traitor
-      Reinforcement or Syndicate Infiltraitor (or if they were polymorphed)
-    type: Fix
-  id: 2589
-  time: '2026-01-29T01:10:10.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4046
-- author: TheGrimbeeper
-  changes:
-  - message: Cockroaches may once again be targeted by sentience events.
-    type: Tweak
-  id: 2590
-  time: '2026-01-29T06:40:53.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4055
-- author: hivehum
-  changes:
-  - message: Tall species now tend to work like a lightning rod...
-    type: Tweak
-  id: 2591
-  time: '2026-01-29T08:54:20.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4000
-- author: TheGrimbeeper
-  changes:
-  - message: Stationwide destruction artifact effects are once again called "Stationwide
-      destruction", instead of "imminent doom".
-    type: Tweak
-  id: 2592
-  time: '2026-02-01T01:57:36.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4067
-- author: widgetbeck
-  changes:
-  - message: NT lawbound silicons now have their laws synchronized with the station
-      AI.
-    type: Add
-  - message: The Research Director now has a tool that allows them to re-synchronize
-      any errant silicons.
-    type: Add
-  id: 2593
-  time: '2026-02-01T22:06:09.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4019
 - author: starlighthowls
   changes:
   - message: The frigate class ship Monarch has been moved into IMP sector space.
@@ -4038,3 +3945,82 @@
   id: 3083
   time: '2026-12-14T00:25:36.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4610
+- author: FlippenPage
+  changes:
+  - message: SOS button now attaches a readout of the nearest Station Beacon
+    type: Tweak
+  id: 3084
+  time: '2026-12-14T18:11:23.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4745
+- author: Yental
+  changes:
+  - message: Omega Fix 850 (The shuttle is actually space safe now, service camera
+      server)
+    type: Fix
+  id: 3085
+  time: '2026-12-15T05:34:22.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4839
+- author: starlighthowls
+  changes:
+  - message: Aufeis is ready for testing!
+    type: Add
+  id: 3086
+  time: '2026-12-16T01:15:45.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4752
+- author: Simul-ad-Astra
+  changes:
+  - message: being splashed with pepper makes you sneeze now
+    type: Add
+  id: 3087
+  time: '2026-12-16T01:22:47.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4837
+- author: crocodilecarousel
+  changes:
+  - message: Wooden railing
+    type: Add
+  - message: Boxing ring ropes
+    type: Add
+  - message: Pillows
+    type: Add
+  - message: Window frost
+    type: Add
+  id: 3088
+  time: '2026-12-16T11:15:49.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4841
+- author: starlighthowls
+  changes:
+  - message: Many, many Aufeis changes and fixes.
+    type: Tweak
+  - message: The ice tile now uses the upstream version.
+    type: Tweak
+  id: 3089
+  time: '2026-12-17T01:58:11.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4843
+- author: MattFright
+  changes:
+  - message: Dash has once again been improved in many small ways!
+    type: Tweak
+  id: 3090
+  time: '2026-12-17T20:54:04.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4844
+- author: otterpopd
+  changes:
+  - message: Spellbooks can now go in book bags!
+    type: Fix
+  id: 3091
+  time: '2026-12-18T01:30:48.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4848
+- author: otterpopd
+  changes:
+  - message: Even more conspiracies!
+    type: Tweak
+  id: 3092
+  time: '2026-12-18T01:31:47.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4849
+- author: snaviian
+  changes:
+  - message: Geode Outpost is now available in regular map rotation.
+    type: Tweak
+  id: 3093
+  time: '2026-12-18T21:14:52.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4826
