@@ -205,3 +205,14 @@
       seedId: catctus
     - type: Sprite
       sprite: _Impstation/Objects/Specific/Hydroponics/cactus_cat.rsi
+
+- type: entity
+  parent: SeedBase
+  name: crab apple seed
+  description: Wonder which it tastes like more...
+  id: CrabAppleSeeds
+  components:
+    - type: Seed
+      seedId: crabapple
+    - type: Sprite
+      sprite: _Impstation/Objects/Specific/Hydroponics/crab_apple.rsi
