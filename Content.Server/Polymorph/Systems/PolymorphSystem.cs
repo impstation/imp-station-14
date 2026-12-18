@@ -436,5 +436,5 @@ public sealed partial class PolymorphSystem : EntitySystem
     }
 }
 
-    // goob edit
-    public sealed partial class PolymorphRevertEvent : EntityEventArgs { }
+// goob edit
+public sealed partial class PolymorphRevertEvent : EntityEventArgs { }

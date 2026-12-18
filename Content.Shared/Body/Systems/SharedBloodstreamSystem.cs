@@ -23,8 +23,8 @@ using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
-using Content.Shared._Blimpuf.Chemistry.Reagent;
-using Content.Shared.Humanoid;
+using Content.Shared._Blimpuf.Chemistry.Reagent; // blimpuf add
+using Content.Shared.Humanoid; // blimpuf add
 
 namespace Content.Shared.Body.Systems;
 
@@ -601,7 +601,7 @@ public abstract class SharedBloodstreamSystem : EntitySystem
             dnaData.DNA = Loc.GetString("forensics-dna-unknown");
 
         bloodData.Add(dnaData);
-
+        // blimpuf add start
         if (TryGetBloodReagentColor(uid, out var color))
         {
             bloodData.Add(new ReagentColorData
@@ -609,7 +609,6 @@ public abstract class SharedBloodstreamSystem : EntitySystem
                 Color = color,
             });
         }
-
         return bloodData;
     }
 
@@ -677,5 +676,5 @@ public abstract class SharedBloodstreamSystem : EntitySystem
 
         return ent.Comp.BloodReferenceSolution.GetColor(null);
     }
-    //starlight end
+    // Blimpuf add end
 }

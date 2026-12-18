@@ -168,6 +168,7 @@
         Base: blue_adult_slime
       Dead:
         Base: blue_adult_slime_dead
+ # blimpuf add start
   - type: MultiHandedItem
   - type: Item
     sprite: Mobs/Aliens/slimeblue.rsi
@@ -179,6 +180,7 @@
     slots:
     - HEAD
   - type: CanEscapeInventory
+  # blimpuf add end
 
 - type: entity
   name: blue slime
