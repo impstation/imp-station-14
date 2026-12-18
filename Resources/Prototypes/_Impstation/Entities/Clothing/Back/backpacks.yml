@@ -19,7 +19,7 @@
 - type: entity
   parent: [ClothingBackpack]
   id: ClothingBackpackBagworm
-  name: bag worm
+  name: bag worm #this should spawn in the planarian default loadout but i looked at loadouts and my head began to swim and shiver so i guess these are just unused
   description: A strange symbiotic organism that has ingratiated itself to Planarian life, the bag worm collects any objects the Planarian may want to store, in exchange for getting a free ride and any stray food that may fall into its casing. Eventually, bag worms metamorphosize and leave their host, but what exactly they change into has yet to be documented.
   components:
   - type: Storage
