@@ -1,0 +1,27 @@
+- type: entity
+  parent: BaseAction
+  id: ActionMorphGeras
+  name: Morph into Geras
+  description:  Morphs you into a Geras - a miniature version of you which allows you to move fast, at the cost of your inventory.
+  components:
+    - type: Action
+      icon: { sprite: Mobs/Aliens/slimes.rsi, state: blue_adult_slime }
+      itemIconStyle: BigAction
+      useDelay: 10 # prevent spam
+      priority: -20
+    - type: InstantAction
+      event: !type:MorphIntoGeras
+
+- type: entity
+  parent: BaseAction
+  id: ChangeHairStyle
+  name: Change Hair Style
+  description:  Allows you to change your Hair style.
+  components:
+    - type: Action
+      icon: { sprite: _Blimpuf/Geras/abilities.rsi, state: HairAbilityIcon }
+      itemIconStyle: BigAction
+      useDelay: 60 # prevent spam
+      priority: -20
+    - type: InstantAction
+      event: !type:ChangeHairStyle

@@ -40,6 +40,13 @@ public sealed partial record PolymorphConfiguration
     [DataField(required: true, serverOnly: true)]
     public EntProtoId Entity;
 
+    // Blimpuf
+    /// <summary>
+    /// The action granted to manually revert this polymorph.
+    /// </summary>
+    [DataField(serverOnly: true)]
+    public EntProtoId RevertAction = "ActionRevertPolymorph";
+
     /// <summary>
     /// Additional entity to spawn when polymorphing/reverting.
     /// Gets parented to the entity polymorphed into.
@@ -152,6 +159,74 @@ public sealed partial record PolymorphConfiguration
     /// </summary>
     [DataField]
     public SoundSpecifier? ExitPolymorphSound;
+
+    // Blimpuf - Start
+    /// <summary>
+    /// The exact names of components to copy over when this polymorph is applied.
+    /// </summary>
+    [DataField(serverOnly: true)]
+    public HashSet<string> CopiedComponents = new()
+    {
+        "Grammar",
+        "MindShield",
+        "NukeOperative",
+        "HeadRevolutionary",
+        "Revolutionary",
+        "CommandStaff",
+        "BibleUser",
+        "MimePowers",
+        // imp add start
+        "FixtureDensityModifier",
+        "ProperCapitalization",
+        "ProperPunctuation",
+        "SharpInflection",
+        "StiltedSpeech",
+        "Monotonous",
+        "ScrambledAccent",
+        "NoContractionsAccent",
+        "TransatlanticAccent",
+        "BasicPirateAccent",
+        "BasicFrenchAccent",
+        "BasicRussianAccent",
+        "RelentlessPositivity",
+        "PGAccent",
+        "BasicArchaicAccent",
+        "VowelRotation",
+        "ArchaicAccent",
+        "SnalienAccent",
+        "mobster",
+        "RatvarianLanguage",
+        "RussianAccent",
+        "slimes",
+        "MilbratAccent",
+        "SpeechRequiresEquipment",
+        "Illiterate",
+        "ActiveListener",
+        "ParrotSpeech",
+        "UnadaptedToSpace",
+        "HeavyweightDrunk",
+        "HatedByDogs",
+        "HungryTrait",
+        "PermanentBlindness",
+        "Narcolepsy",
+        "BlackAndWhiteOverlay",
+        "Muted",
+        "Paracusia",
+        "ImpairedMobility",
+        "Pacified",
+        "LightweightDrunk",
+        "Snoring",
+        "Accentless",
+        "SouthernAccent",
+        "PirateAccent",
+        "ReplacementAccent",
+        "GermanAccent",
+        "FrenchAccent",
+        "SpanishAccent",
+        "StutteringAccent",
+        "FrontalLisp"
+    };
+    // Blimpuf end
 
     /// <summary>
     ///     If not null, this popup will be displayed when being polymorphed into something.

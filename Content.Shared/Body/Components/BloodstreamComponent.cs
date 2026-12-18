@@ -190,4 +190,13 @@ public sealed partial class BloodstreamComponent : Component
     /// </summary>
     [DataField]
     public ProtoId<AlertPrototype> BleedingAlert = "Bleed";
+
+    /// Blimpf add
+    /// <summary>
+    /// Optional visual color for blood reagents from this entity.
+    /// This is stored on the reagent instance, so transferred blood keeps its color.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public Color? BloodReagentColor;
+
 }

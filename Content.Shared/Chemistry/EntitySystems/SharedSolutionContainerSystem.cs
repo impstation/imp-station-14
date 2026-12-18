@@ -65,15 +65,15 @@ public partial record struct SolutionAccessAttemptEvent(string SolutionName)
 [UsedImplicitly]
 public abstract partial class SharedSolutionContainerSystem : EntitySystem
 {
-    [Dependency] protected readonly IPrototypeManager PrototypeManager = default!;
-    [Dependency] protected readonly ChemicalReactionSystem ChemicalReactionSystem = default!;
-    [Dependency] protected readonly ExamineSystemShared ExamineSystem = default!;
-    [Dependency] protected readonly OpenableSystem Openable = default!;
-    [Dependency] protected readonly SharedAppearanceSystem AppearanceSystem = default!;
-    [Dependency] protected readonly SharedHandsSystem Hands = default!;
-    [Dependency] protected readonly SharedContainerSystem ContainerSystem = default!;
-    [Dependency] protected readonly MetaDataSystem MetaDataSys = default!;
-    [Dependency] protected readonly INetManager NetManager = default!;
+    [Dependency] protected IPrototypeManager PrototypeManager = default!;
+    [Dependency] protected ChemicalReactionSystem ChemicalReactionSystem = default!;
+    [Dependency] protected ExamineSystemShared ExamineSystem = default!;
+    [Dependency] protected OpenableSystem Openable = default!;
+    [Dependency] protected SharedAppearanceSystem AppearanceSystem = default!;
+    [Dependency] protected SharedHandsSystem Hands = default!;
+    [Dependency] protected SharedContainerSystem ContainerSystem = default!;
+    [Dependency] protected MetaDataSystem MetaDataSys = default!;
+    [Dependency] protected INetManager NetManager = default!;
 
     public override void Initialize()
     {
@@ -856,10 +856,11 @@ public abstract partial class SharedSolutionContainerSystem : EntitySystem
             // IMP start, luminosity must be at least 0.4 to provide contrast with the textbox.
             var colorHSL = Color.ToHsl(solution.GetColor(PrototypeManager));
             colorHSL.Z = RescaleLuminosity(colorHSL.Z);
-
-            var colorHex = Color.FromHsl(colorHSL)
-                .ToHexNoAlpha();
-            // imp end
+            // IMP end
+            // Blimpuf start
+            var colorHex = solution.GetColor(PrototypeManager)
+                .ToHexNoAlpha(); //TODO: If the chem has a dark color, the examine text becomes black on a black background, which is unreadable.
+            // Blimpuf
 
             args.PushMarkup(Loc.GetString(entity.Comp.LocPhysicalQuality,
                                         ("color", colorHex),
@@ -883,13 +884,8 @@ public abstract partial class SharedSolutionContainerSystem : EntitySystem
                     continue;
                 }
 
-                // IMP start, luminosity must be at least 0.4 to provide contrast with the textbox.
-                var recognisedColorHSL = Color.ToHsl(keyValuePair.Key.SubstanceColor);
-                recognisedColorHSL.Z = RescaleLuminosity(recognisedColorHSL.Z);
-                // imp end
-
                 recognized.Add(Loc.GetString("examinable-solution-recognized",
-                                            ("color", Color.FromHsl(recognisedColorHSL).ToHexNoAlpha()), // imp
+                                            ("color", solution.GetColorWithOnly(PrototypeManager, proto.ID).ToHexNoAlpha()),
                                             ("chemical", proto.LocalizedName)));
             }
 
@@ -943,10 +939,7 @@ public abstract partial class SharedSolutionContainerSystem : EntitySystem
     private void OnSolutionExaminableVerb(Entity<ExaminableSolutionComponent> entity, ref GetVerbsEvent<ExamineVerb> args)
     {
         if (!args.CanInteract || !args.CanAccess)
-        {
-            if (!HasComp<GhostComponent>(args.User)) //IMP: Ghosts can see solution contents
-                return;
-        }
+            return;
 
         var scanEvent = new SolutionScanEvent();
         RaiseLocalEvent(args.User, scanEvent);
@@ -1025,7 +1018,7 @@ public abstract partial class SharedSolutionContainerSystem : EntitySystem
             msg.PushNewline();
             msg.AddMarkupOrThrow(Loc.GetString("scannable-solution-chemical"
                 , ("type", proto.LocalizedName)
-                , ("color", Color.FromHsl(colorHSL).ToHexNoAlpha()) // imp color
+                , ("color", proto.SubstanceColor.ToHexNoAlpha()) // Blimpuf
                 , ("amount", quantity)));
         }
 

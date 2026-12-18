@@ -1,0 +1,13 @@
+- type: polymorph
+  id: SlimeMorphGeras
+  configuration:
+    entity: MobSlimesGeras
+    revertAction: ActionRevertPolymorphGeras
+    transferName: true
+    transferHumanoidAppearance: false
+    inventory: Drop
+    transferDamage: true
+    revertOnDeath: true
+    revertOnCrit: true
+    polymorphSound: /Audio/Voice/Slime/slime_squish.ogg
+    exitPolymorphSound: /Audio/Voice/Slime/slime_squish.ogg

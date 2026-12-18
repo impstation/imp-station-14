@@ -50,6 +50,10 @@
         ents: []
   - type: UserInterface
     interfaces:
+      # Blimpuf - Start
+      enum.MagicMirrorUiKey.Key:
+        type: MagicMirrorBoundUserInterface
+      # Blimpuf - End
       enum.StorageUiKey.Key:
         type: StorageBoundUserInterface
       enum.HumanoidMarkingModifierKey.Key:
@@ -90,7 +94,8 @@
       Burn:
         sprite: Mobs/Effects/burn_damage.rsi
   - type: Bloodstream
-    bloodReferenceSolution: # TODO Color slime blood based on their slime color or smth
+    bloodReagentColor: "#999999"
+    bloodReferenceSolution:
       reagents:
       - ReagentId: Slime
         Quantity: 300
@@ -136,7 +141,20 @@
   # imp edit start
   - type: BodyEmotes
     soundsId: SlimeBodyEmotes
+  - type: MeleeWeapon
+    altDisarm: true
+    soundHit:
+        path: /Audio/Weapons/punch3.ogg
+    angle: 0
+    animation: WeaponArcPunch
+    damage:
+      types:
+        Blunt: 5
+        Caustic: 4 # small slimes do caustic so
   # imp edit end
+  # Blimpuf - Start
+  - type: Geras
+  # Blimpuf - End
 
 - type: entity
   parent: OrganBase

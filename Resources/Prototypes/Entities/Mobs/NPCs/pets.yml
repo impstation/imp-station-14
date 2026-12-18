@@ -886,6 +886,13 @@
     attributes:
       proper: true
       gender: female
+  - type: Clothing # blimpuf add
+    quickEquip: false
+    sprite: Mobs/Pets/Smile/smile.rsi
+    equippedPrefix: 0
+    slots:
+    - HEAD
+  - type: CanEscapeInventory
 
 - type: entity
   name: Pun Pun

@@ -23,12 +23,15 @@ using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared._Blimpuf.Chemistry.Reagent;
+using Content.Shared.Humanoid;
 
 namespace Content.Shared.Body.Systems;
 
 public abstract class SharedBloodstreamSystem : EntitySystem
 {
     public static readonly EntProtoId Bloodloss = "StatusEffectBloodloss";
+    private static readonly ProtoId<ReagentPrototype> SlimeReagent = "Slime";
 
     [Dependency] protected readonly IPrototypeManager PrototypeManager = default!;
     [Dependency] protected readonly SharedSolutionContainerSystem SolutionContainer = default!;
@@ -598,6 +601,81 @@ public abstract class SharedBloodstreamSystem : EntitySystem
             dnaData.DNA = Loc.GetString("forensics-dna-unknown");
 
         bloodData.Add(dnaData);
+
+        if (TryGetBloodReagentColor(uid, out var color))
+        {
+            bloodData.Add(new ReagentColorData
+            {
+                Color = color,
+            });
+        }
+
         return bloodData;
     }
+
+    public bool RefreshBloodData(Entity<BloodstreamComponent> ent)
+    {
+        var data = NewEntityBloodData(ent.Owner);
+        ent.Comp.BloodReferenceSolution.SetReagentData(data);
+        DirtyField(ent, ent.Comp, nameof(BloodstreamComponent.BloodReferenceSolution));
+
+        if (!SolutionContainer.ResolveSolution(ent.Owner, ent.Comp.BloodSolutionName, ref ent.Comp.BloodSolution, out var bloodSolution))
+            return false;
+
+        foreach (var reagent in bloodSolution.Contents)
+        {
+            if (!ent.Comp.BloodReferenceSolution.ContainsPrototype(reagent.Reagent.Prototype))
+                continue;
+
+            var reagentData = reagent.Reagent.EnsureReagentData();
+            reagentData.RemoveAll(x => x is DnaData or ReagentColorData);
+            reagentData.AddRange(data);
+        }
+
+        SolutionContainer.UpdateChemicals(ent.Comp.BloodSolution.Value);
+        return true;
+    }
+
+    public void SetBloodReagentColor(Entity<BloodstreamComponent> ent, Color? color)
+    {
+        ent.Comp.BloodReagentColor = color;
+        DirtyField(ent, ent.Comp, nameof(BloodstreamComponent.BloodReagentColor));
+        RefreshBloodData(ent);
+    }
+
+    private bool TryGetBloodReagentColor(EntityUid uid, out Color color)
+    {
+        color = Color.White;
+
+        BloodstreamComponent? bloodstream = null;
+        if (!Resolve(uid, ref bloodstream, logMissing: false))
+            return false;
+
+        if (bloodstream.BloodReagentColor != null)
+        {
+            color = bloodstream.BloodReagentColor.Value;
+            return true;
+        }
+
+        if (!bloodstream.BloodReferenceSolution.ContainsPrototype(SlimeReagent)
+            || !TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
+        {
+            return false;
+        }
+
+        color = humanoid.SkinColor;
+        return true;
+    }
+
+    public Color GetBloodColor(Entity<BloodstreamComponent?> ent)
+    {
+        if (!Resolve(ent, ref ent.Comp, logMissing: false)
+            || !SolutionContainer.ResolveSolution(ent.Owner, ent.Comp.BloodSolutionName, ref ent.Comp.BloodSolution, out var bloodSolution))
+        {
+            return Color.Red; // default blood color
+        }
+
+        return ent.Comp.BloodReferenceSolution.GetColor(null);
+    }
+    //starlight end
 }
