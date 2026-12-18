@@ -67,3 +67,10 @@ petting-failure-babyanom = You try to pet {THE($target)}, but it nips at your fi
 
 petting-success-mite = You pet {THE($target)} and- Oh! A little one fell out from it's fur.
 petting-failure-mite = You try to pet {THE($target)}, but something buried in it's fur nips at your fingers!
+
+## hugs
+
+hugging-failure-flashstep = You attempt to hug {THE($target)} but miss!
+hugging-failure-flashstep-others = { CAPITALIZE(THE($user)) } tries to hug {THE($target)} but misses!
+hugging-failure-flashstep-target = { CAPITALIZE(THE($user)) } attempts to hug you but you're too fast!
+hugging-success-flashstep-target = { CAPITALIZE(THE($user)) } is able to sneak past your defences and hug you!
