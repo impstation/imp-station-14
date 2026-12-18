@@ -8,7 +8,7 @@
     - type: Sprite
       layers:
         - state: red
-        - sprite: Objects/Materials/Sheets/metal.rsi
+        - sprite: _Impstation/Objects/Materials/Sheets/metal.rsi # Impstation: Materials Resprite
           state: steel_3
     - type: EntityTableSpawner
       table: !type:NestedSelector
@@ -24,7 +24,7 @@
     - type: Sprite
       layers:
         - state: red
-        - sprite: Objects/Materials/materials.rsi
+        - sprite: _Impstation/Objects/Materials/materials.rsi # Impstation: Materials Resprite
           state: wood_2
     - type: EntityTableSpawner
       table: !type:NestedSelector
@@ -42,7 +42,7 @@
     - type: Sprite
       layers:
         - state: red
-        - sprite: Objects/Materials/Sheets/metal.rsi
+        - sprite: _Impstation/Objects/Materials/Sheets/metal.rsi # Impstation: Materials Resprite
           state: plasteel_2
     - type: EntityTableSpawner
       table: !type:NestedSelector
@@ -75,7 +75,7 @@
     - type: Sprite
       layers:
         - state: red
-        - sprite: Objects/Materials/Sheets/metal.rsi
+        - sprite: _Impstation/Objects/Materials/Sheets/metal.rsi # Impstation: Materials Resprite
           state: steel_3
     - type: EntityTableSpawner
       table: !type:NestedSelector

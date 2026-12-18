@@ -5,9 +5,9 @@
   description: A raw material.
   components:
   - type: Sprite
-    sprite: Objects/Materials/materials.rsi
+    sprite: _Impstation/Objects/Materials/materials.rsi # Impstation: Materials Resprite
   - type: Item
-    sprite: Objects/Materials/materials.rsi
+    sprite: _Impstation/Objects/Materials/materials.rsi # Impstation: Materials Resprite
     size: Normal
   - type: Tag
     tags:

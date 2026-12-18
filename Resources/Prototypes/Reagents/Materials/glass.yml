@@ -2,7 +2,7 @@
   id: Glass
   stackEntity: SheetGlass1
   name: materials-glass
-  icon: { sprite: Objects/Materials/Sheets/glass.rsi, state: glass }
+  icon: { sprite: _Impstation/Objects/Materials/Sheets/glass.rsi, state: glass } # Impstation: Materials Resprite
   color: "#a8ccd7"
   price: 0.15 # $15 for one unit
 
@@ -10,7 +10,7 @@
   id: ReinforcedGlass
   stackEntity: SheetRGlass1
   name: materials-reinforced-glass
-  icon: { sprite: Objects/Materials/Sheets/glass.rsi, state: rglass }
+  icon: { sprite: _Impstation/Objects/Materials/Sheets/glass.rsi, state: rglass } # Impstation: Materials Resprite
   color: "#549bb0"
   price: 0.225 # 1-0.5 mix of glass and metal.
 
@@ -18,7 +18,7 @@
   id: PlasmaGlass
   stackEntity: SheetPGlass1
   name: materials-plasma-glass
-  icon: { sprite: Objects/Materials/Sheets/glass.rsi, state: pglass }
+  icon: { sprite: _Impstation/Objects/Materials/Sheets/glass.rsi, state: pglass } # Impstation: Materials Resprite
   color: "#b35989"
   price: 0.50 # 1-1 mix of plasma and glass.
 
@@ -26,7 +26,7 @@
   id: ReinforcedPlasmaGlass
   stackEntity: SheetRPGlass1
   name: materials-reinforced-plasma-glass
-  icon: { sprite: Objects/Materials/Sheets/glass.rsi, state: rpglass }
+  icon: { sprite: _Impstation/Objects/Materials/Sheets/glass.rsi, state: rpglass } # Impstation: Materials Resprite
   color: "#8c4069"
   price: 0.575 # 1-1-0.5 mix of plasma, glass, and metal.
 
@@ -34,7 +34,7 @@
   id: BrassGlass
   stackEntity: SheetClockworkGlass1
   name: materials-clockwork-glass
-  icon: { sprite: Objects/Materials/Sheets/glass.rsi, state: cglass }
+  icon: { sprite: _Impstation/Objects/Materials/Sheets/glass.rsi, state: cglass } # Impstation: Materials Resprite
   color: "#9b6f07"
   price: 0.225 # average of glass and brass.
 
@@ -42,7 +42,7 @@
   id: UraniumGlass
   stackEntity: SheetUGlass1
   name: materials-uranium-glass
-  icon: { sprite: Objects/Materials/Sheets/glass.rsi, state: uglass }
+  icon: { sprite: _Impstation/Objects/Materials/Sheets/glass.rsi, state: uglass } # Impstation: Materials Resprite
   color: "#3cab38"
   price: 1.0 # 1-1 mix of uranium and glass.
 
@@ -50,6 +50,6 @@
   id: ReinforcedUraniumGlass
   stackEntity: SheetRUGlass1
   name: materials-reinforced-uranium-glass
-  icon: { sprite: Objects/Materials/Sheets/glass.rsi, state: ruglass }
+  icon: { sprite: _Impstation/Objects/Materials/Sheets/glass.rsi, state: ruglass } # Impstation: Materials Resprite
   color: "#2d872a"
   price: 1.075 # 2-2-1 mix of uranium, glass, and metal.
