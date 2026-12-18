@@ -43,13 +43,13 @@ public sealed partial class RepeatedInjectionStatusEffectComponent : Component
     public Boolean WorksWhileDead = true;
 
     /// <summary>
-    /// The time between injections of the reagent.
+    ///     The time between injections of the reagent.
     /// </summary>
     [DataField(required: true), AutoNetworkedField]
     public TimeSpan TimeBetweenInjections;
 
     /// <summary>
-    /// When the next injection happens.
+    ///     When the next injection happens.
     /// </summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
     [AutoNetworkedField, AutoPausedField]

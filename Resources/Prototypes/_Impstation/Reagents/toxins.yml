@@ -147,7 +147,7 @@
         conditions:
         - !type:ReagentCondition
           reagent: Chronotoxin
-          max: 20 # max, not min
+          max: 30 # max, not min
       - !type:HealthChange # increase damage over time when this threshold is hit
         damage:
           types:
@@ -171,7 +171,7 @@
         conditions:
         - !type:ReagentCondition
           reagent: Chronotoxin
-          min: 25 # test if these are good numbers
+          min: 20 # test if these are good numbers
           max: 40
       - !type:PopupMessage # stronger popup message
         type: Local

@@ -394,38 +394,38 @@
 
 - type: entity
   name: pill
-  suffix: Placeholder, 10u #maybe change this later
+  suffix: Cyalanxidren, 10u
   parent: Pill
-  id: PillChronicIllnessStarting #change this
+  id: PillCyalanxidren
   components:
   - type: Pill
-    pillType: 21 #look at the types of pills availible
+    pillType: 6
   - type: Sprite
-    state: pill22 #same as above
+    state: pill6
   - type: Label
-    currentLabel: placeholder 10u #change this
+    currentLabel: cyalanxidren 10u #change this
   - type: SolutionContainerManager
     solutions:
       food:
         maxVol: 20
         reagents:
-        - ReagentId: Happiness #change these
+        - ReagentId: Cyalanxidren #change these
           Quantity: 10
 
 - type: entity
-  name: pill canister #maybe change this
+  name: pill canister
   parent: PillCanister
-  id: PillCanisterTraitChronicIllness #change this
-  suffix: Chronic Illness Starting Gear
-  description: Placeholder. #change this or get rid of it
+  id: PillCanisterCyalanxidren
+  suffix: Cyalanxidren 10u, Chronically Ill Starting Gear
+  description: Placeholder.
   components:
   - type: Label
-    currentLabel: placeholder 10u #change this
+    currentLabel: cyalanxidren 10u
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: PillChronicIllnessStarting #make this match above
+        - id: PillCyalanxidren
           amount: 10 #figure out a good number for this
 
 # Topicals
