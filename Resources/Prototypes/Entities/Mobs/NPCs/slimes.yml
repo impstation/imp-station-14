@@ -179,16 +179,16 @@
         Base: dead # Impstation: Slime Resprite
     # Impstation: Slime Resprite
   - type: Sprite
-    color: "#50d3ff"
+    color: "#00bfff"
   - type: SpriteMovement
     movementLayers:
       movement:
         state: move
-        color: "#50d3ff"
+        color: "#00bfff"
     noMovementLayers:
       movement:
         state: slime
-        color: "#50d3ff"
+        color: "#00bfff"
     # End Impstation: Slime Resprite
 
 - type: entity
@@ -214,7 +214,7 @@
   id: MobAdultSlimesGreen
   components:
     - type: Sprite
-      color: "#50ff76" # Impstation: Slime Resprite
+      color: "#00ff37" # Impstation: Slime Resprite
       #layers:
       #- map: [ "enum.DamageStateVisualLayers.Base" ]
       #  state: green_adult_slime
@@ -236,11 +236,11 @@
       movementLayers:
         movement:
           state: move
-          color: "#50ff76"
+          color: "#00ff37"
       noMovementLayers:
         movement:
           state: slime
-          color: "#50ff76"
+          color: "#00ff37"
       # End Impstation: Slime Resprite
 
 - type: entity
@@ -266,7 +266,7 @@
   id: MobAdultSlimesYellow
   components:
     - type: Sprite
-      color: "#f3ff50" # Impstation: Slime Resprite
+      color: "#eeff00" # Impstation: Slime Resprite
       #layers:
       #- map: [ "enum.DamageStateVisualLayers.Base" ]
       #  state: yellow_adult_slime
@@ -287,11 +287,11 @@
       movementLayers:
         movement:
           state: move
-          color: "#f3ff50"
+          color: "#eeff00"
       noMovementLayers:
         movement:
           state: slime
-          color: "#f3ff50"
+          color: "#eeff00"
       # End Impstation: Slime Resprite
 
 - type: entity
