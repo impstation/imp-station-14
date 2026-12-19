@@ -141,3 +141,6 @@ trait-lumbago-desc = You have lower back pain that makes pulling slower. Occasio
 
 trait-no-vomit-name = No Vomiting
 trait-no-vomit-desc = For some reason, you are incapable of vomiting.
+
+trait-combustion-name = Spontaneous combustion
+trait-combustion-desc = You're apt to burst into flames randomly.

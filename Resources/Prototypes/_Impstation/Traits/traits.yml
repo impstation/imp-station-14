@@ -203,3 +203,12 @@
   - !type:ApplyStatusEffectSpecial
     statusEffects:
     - NoVomitingStatusEffect
+
+- type: trait
+  id: SpontaneousCombustion
+  name: trait-combustion-name
+  description: trait-combustion-desc
+  category: Traits
+  components:
+  - type: SpontaneousCombustion
+  cost: -1
