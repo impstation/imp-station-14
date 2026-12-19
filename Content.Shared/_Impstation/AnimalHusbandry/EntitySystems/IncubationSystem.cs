@@ -143,6 +143,7 @@ public sealed class IncubationSystem : EntitySystem
 
         // Is this entity inside an active incubator?
         if (_container.TryGetOuterContainer(uid, xform, out var container)
+            && TryComp<EggIncubatorComponent>(container.Owner, out var eggIncubator)
             && IncubatorCanIncubate(container.Owner))
             return true;
 
