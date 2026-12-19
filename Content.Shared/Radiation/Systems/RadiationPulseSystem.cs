@@ -1,12 +1,14 @@
 using Content.Shared.Radiation.Components;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
+using Robust.Shared.GameStates; // imp
 
 namespace Content.Shared.Radiation.Systems;
 
-public abstract class SharedRadiationPulseSystem : EntitySystem // imp, changed from sealed to abstract and added Shared
+public sealed class RadiationPulseSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming Timing = default!; // imp, changed from private to protected and from _timing to Timing
+    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly SharedPvsOverrideSystem _pvs = default!; // imp
 
     public override void Initialize()
     {
@@ -16,7 +18,9 @@ public abstract class SharedRadiationPulseSystem : EntitySystem // imp, changed 
 
     private void OnStartup(EntityUid uid, RadiationPulseComponent component, ComponentStartup args)
     {
-        component.StartTime = Timing.RealTime; // imp, changed from _timing to Timing
+        _pvs.AddGlobalOverride(uid); // imp, needed since pulses with large range and the entity out of pvs will not send data to create visuals even if the edge of the pulse should be seen
+
+        component.StartTime = _timing.RealTime;
 
         // try to get despawn time or keep default duration time
         if (TryComp<TimedDespawnComponent>(uid, out var despawn))
