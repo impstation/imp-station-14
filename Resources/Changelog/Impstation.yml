@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: starlighthowls
-  changes:
-  - message: The frigate class ship Monarch has been moved into IMP sector space.
-    type: Add
-  id: 2594
-  time: '2026-02-01T22:10:19.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4032
 - author: widgetbeck
   changes:
   - message: Added customizable lawboards, so antags can write their own laws to upload
@@ -4024,3 +4017,29 @@
   id: 3093
   time: '2026-12-18T21:14:52.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4826
+- author: fancyplanks, mousesweater, portfiend
+  changes:
+  - message: A brand new animal breeding system!
+    type: Add
+  - message: Animals can now crossbreed (Currently only possible with Wild Boars &
+      Pigs)
+    type: Add
+  - message: Male variants of the four farm animals (Goat, Cow, Pig, Chicken)
+    type: Add
+  - message: Incubators specifically for eggs. Sorry though chefs, they only work
+      with laid eggs. Your box of 10 is useless for it.
+    type: Add
+  - message: New cargo crate orders for animals. It's cheaper to buy the pairing crates
+      so keep that in mind when making a farm!
+    type: Add
+  - message: Mobs will seek out specific partners when ready to breed
+    type: Tweak
+  - message: New sprites for pigs
+    type: Tweak
+  - message: Farm Animals are now fully Vegan, capable of eating both fruits and vegetables!
+    type: Tweak
+  - message: Mobs will now keep eating & drinking until full
+    type: Fix
+  id: 3094
+  time: '2026-12-19T05:07:53.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/3946
