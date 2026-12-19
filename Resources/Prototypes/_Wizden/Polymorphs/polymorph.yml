@@ -1,0 +1,13 @@
+- type: polymorph
+  id: SlimeMorphGeras
+  configuration:
+    entity: MobSlimesGeras
+    transferName: true
+    transferHumanoidAppearance: false
+    inventory: Drop
+    transferDamage: true
+    revertOnDeath: true
+    revertOnCrit: true
+    polymorphPopup: geras-popup-morph-message-others
+    polymorphCloningSettings: GerasPolymorphCloningSettings
+

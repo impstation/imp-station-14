@@ -26,6 +26,7 @@ using Content.Shared.Zombies;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared.Polymorph; // imp
 
 namespace Content.Server.Zombies
 {
@@ -71,6 +72,9 @@ namespace Content.Server.Zombies
             SubscribeLocalEvent<ZombieComponent, GetCharacterUnrevivableIcEvent>(OnGetCharacterUnrevivableIC);
             SubscribeLocalEvent<ZombieComponent, MindAddedMessage>(OnMindAdded);
             SubscribeLocalEvent<ZombieComponent, MindRemovedMessage>(OnMindRemoved);
+
+            // imp
+            SubscribeLocalEvent<ZombieComponent, PolymorphedEvent>(OnPolymorph);
 
             SubscribeLocalEvent<PendingZombieComponent, MapInitEvent>(OnPendingMapInit);
             SubscribeLocalEvent<PendingZombieComponent, BeforeRemoveAnomalyOnDeathEvent>(OnBeforeRemoveAnomalyOnDeath);
@@ -326,6 +330,15 @@ namespace Content.Server.Zombies
         private void OnMindRemoved(Entity<ZombieComponent> ent, ref MindRemovedMessage args)
         {
             _role.MindRemoveRole<ZombieRoleComponent>((args.Mind.Owner,  args.Mind.Comp));
+        }
+
+        // imp
+        private void OnPolymorph(Entity<ZombieComponent> ent, ref PolymorphedEvent args)
+        {
+            if (HasComp<ZombieComponent>(args.OldEntity))
+            {
+                ZombifyEntity(args.NewEntity);
+            }
         }
     }
 }

@@ -5,3 +5,30 @@
   copyEquipment: null
   copyInternalStorage: false
   copyImplants: false
+
+# geras polymorph comp transfer. doesnt include accents
+- type: cloningSettings
+  id: GerasPolymorphCloningSettings
+  parent: [Antag, Special]
+  copyEquipment: null
+  components:
+  - SSDIndicator
+  - Grammar
+  - DetailExaminable
+  - Dna
+  - Fingerprint
+  - NpcFactionMember
+  - BlackAndWhiteOverlay
+  - Clumsy
+  # - ImpairedMobility # probably not fun if you cant hold a cane
+  - LightweightDrunk
+  - Muted
+  - Narcolepsy
+  - Pacified
+  - Paracusia
+  # - PermanentBlindness # ditto
+  - Snoring
+  - Unrevivable
+  - RandomUnrevivable
+  - Illiterate
+  - UnadaptedToSpace
