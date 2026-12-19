@@ -4,6 +4,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Network;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Random;
+using Content.Shared.Gibbing.Events; //QB add
 
 namespace Content.Shared.Gibbing;
 
@@ -33,6 +34,15 @@ public sealed class GibbingSystem : EntitySystem
         // This guard can be removed once it is gone and replaced by a prediction-safe system.
         if (!_net.IsServer)
             return new();
+
+        // QB add start
+        // Global cancellation hook: keeps all gib entry points (including direct destructible gibs)
+        // consistent with systems that need to redirect death behavior.
+        var attemptEv = new AttemptEntityGibCancelEvent(ent);
+        RaiseLocalEvent(ent, ref attemptEv);
+        if (attemptEv.Cancelled)
+            return new();
+        // QB add end
 
         if (!_destructible.DestroyEntity(ent))
             return new();

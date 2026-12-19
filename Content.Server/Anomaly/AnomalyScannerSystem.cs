@@ -7,7 +7,7 @@ using Content.Shared.DoAfter;
 namespace Content.Server.Anomaly;
 
 /// <inheritdoc cref="SharedAnomalyScannerSystem"/>
-public sealed class AnomalyScannerSystem : SharedAnomalyScannerSystem
+public sealed partial class AnomalyScannerSystem : SharedAnomalyScannerSystem // QB edit
 {
     [Dependency] private readonly SecretDataAnomalySystem _secretData = default!;
     [Dependency] private readonly AnomalySystem _anomaly = default!;
@@ -28,15 +28,25 @@ public sealed class AnomalyScannerSystem : SharedAnomalyScannerSystem
     }
 
     /// <summary> Updates device with passed anomaly data. </summary>
-    public void UpdateScannerWithNewAnomaly(EntityUid scanner, EntityUid anomaly, AnomalyScannerComponent? scannerComp = null, AnomalyComponent? anomalyComp = null)
+    public void UpdateScannerWithNewAnomaly(EntityUid scanner, EntityUid target, AnomalyScannerComponent? scannerComp = null, AnomalyComponent? anomalyComp = null) //QB edit signature
     {
-        if (!Resolve(scanner, ref scannerComp) || !Resolve(anomaly, ref anomalyComp))
+        if (!Resolve(scanner, ref scannerComp)) //QB edit
             return;
 
-        scannerComp.ScannedAnomaly = anomaly;
+        scannerComp.ScannedAnomaly = target; //QB edit
         UpdateScannerUi(scanner, scannerComp);
 
         TryComp<AppearanceComponent>(scanner, out var appearanceComp);
+
+        // QB add start
+        if (!Resolve(target, ref anomalyComp, false))
+        {
+            ResetScannerAppearance(scanner, appearanceComp);
+            return;
+        }
+
+        var anomaly = target;
+        // QB add end
         TryComp<SecretDataAnomalyComponent>(anomaly, out var secretDataComp);
 
         Appearance.SetData(scanner, AnomalyScannerVisuals.HasAnomaly, true, appearanceComp);
@@ -62,7 +72,17 @@ public sealed class AnomalyScannerSystem : SharedAnomalyScannerSystem
         if (TryComp<AnomalyComponent>(component.ScannedAnomaly, out var anomalyComponent))
             nextPulse = anomalyComponent.NextPulseTime;
 
-        var state = new AnomalyScannerUserInterfaceState(_anomaly.GetScannerMessage(component), nextPulse);
+        // QB edit start
+        var msg = _anomaly.GetScannerMessage(component);
+        if (nextPulse == null && component.ScannedAnomaly.HasValue)
+        {
+            var msgEv = new ScannerBuildMessageEvent();
+            RaiseLocalEvent(component.ScannedAnomaly.Value, ref msgEv);
+            nextPulse = msgEv.NextPulseTime;
+        }
+
+        var state = new AnomalyScannerUserInterfaceState(msg, nextPulse);
+        // QB edit end
         UI.SetUiState(uid, AnomalyScannerUiKey.Key, state);
     }
 
@@ -87,7 +107,16 @@ public sealed class AnomalyScannerSystem : SharedAnomalyScannerSystem
 
         base.OnDoAfter(uid, component, args);
 
-        UpdateScannerWithNewAnomaly(uid, args.Args.Target.Value, component);
+        // QB edit start
+        var scanTarget = args.Args.Target.Value;
+        var scanEv = new TryScanEntityEvent();
+        RaiseLocalEvent(scanTarget, ref scanEv);
+
+        if (!TryComp<AnomalyComponent>(scanTarget, out _) && !scanEv.Accepted)
+            return;
+
+        UpdateScannerWithNewAnomaly(uid, scanTarget, component);
+        // QB edit end
     }
 
     private void OnScannerAnomalyHealthChanged(ref AnomalyHealthChangedEvent args)

@@ -1,0 +1,193 @@
+# SlasherEffigySystem starts these rules after a successful fragment insertion, outside the event scheduler.
+
+- type: entity
+  parent: BaseGameRule
+  id: GlobalAnnouncementPulse
+  components:
+  - type: GameRule
+    minPlayers: 0
+  - type: StationEvent
+    duration: 1
+  - type: GlobalAnnouncementRule
+    announcementLocaleKeys:
+    - slasher-pulse-announcement-1
+    - slasher-pulse-announcement-2
+    - slasher-pulse-announcement-3
+    announcementSounds:
+    - /Audio/Misc/redalert.ogg
+    - /Audio/Misc/bluealert.ogg
+    - /Audio/Misc/notice2.ogg
+
+- type: entity
+  parent: BaseGameRule
+  id: SlasherDoorMalicePulse
+  components:
+  - type: GameRule
+    minPlayers: 0
+  - type: StationEvent
+    duration: 7
+    maxDuration: 12
+  - type: SlasherGameRuleDoorMalice
+    doorRadius: 6
+    targetPlayerCount: 3
+    doorsPerPlayer: 2
+    pulseIntervalSeconds: 1
+
+- type: entity
+  parent: BaseGameRule
+  id: AnomalySpawnPulse
+  components:
+  - type: GameRule
+    minPlayers: 0
+  - type: StationEvent
+    duration: 1
+  - type: AnomalySpawnRule
+    anomalySpawnerPrototype: SlasherRandomAnomalySpawner
+    amountToSpawn: 3
+
+- type: entity
+  parent: BaseGameRule
+  id: SlasherVentCorpsePulse
+  components:
+  - type: GameRule
+    minPlayers: 0
+  - type: StationEvent
+    duration: 1
+  - type: SlasherGameRuleVentCorpse
+  - type: SpawnCrewCorpse
+    minSpawnCount: 6
+    maxSpawnCount: 10
+    corpsePrototype: SalvageHumanCorpse
+    cloneAppearance: true
+    distinctCrewPerBatch: true
+    corpseName: slasher-vent-corpse-name
+
+- type: cloningSettings
+  id: SlasherCorpseCloningSettings
+  copyEquipment: null
+  copyInternalStorage: false
+  copyImplants: false
+  copyStatusEffects: false
+
+- type: entity
+  parent: BaseGameRule
+  id: LightBulbColorPulse
+  components:
+  - type: GameRule
+    minPlayers: 0
+  - type: StationEvent
+    duration: 1
+  - type: LightBulbColorRule
+    lights:
+      min: 15
+      max: 30
+    bulbColor: "#ff0000"
+
+- type: entity
+  parent: BaseGameRule
+  id: SlasherMassCasualityPulse
+  components:
+  - type: GameRule
+    minPlayers: 0
+  - type: StationEvent
+    duration: 60
+  - type: SlasherGameRuleMassCasuality
+    entries:
+      min: 5
+      max: 10
+    durationSeconds: 60
+    deadWeight: 3
+    critWeight: 4
+    badWeight: 5
+
+- type: entity
+  parent: BaseGameRule
+  id: FaxSendPulse
+  components:
+  - type: GameRule
+    minPlayers: 0
+  - type: StationEvent
+    duration: 1
+  - type: FaxSendRule
+    minRandomFaxes: 2
+    maxRandomFaxes: 4
+    printoutTitle: priority transmission
+    messageLocaleKeys:
+    - slasher-pulse-fax-message-1
+    - slasher-pulse-fax-message-2
+    - slasher-pulse-fax-message-3
+
+- type: entity
+  parent: BaseGameRule
+  id: GhostOrbVentPulse
+  components:
+  - type: GameRule
+    minPlayers: 0
+  - type: StationEvent
+    duration: 1
+  - type: VentCrittersRule
+    announce: false
+    specialEntries:
+    - id: SlasherGhostOrb
+      min: 2
+      max: 4
+      prob: 0.02
+
+- type: entity
+  parent: BaseGameRule
+  id: SlasherFakeRodPulse
+  components:
+  - type: GameRule
+    minPlayers: 0
+  - type: StationEvent
+    duration: 1
+  - type: FalseAlarmRule
+    announcementRule: ImmovableRodSpawn
+
+- type: entity
+  parent: BaseGameRule
+  id: SlasherUristGibPulse
+  components:
+  - type: GameRule
+    minPlayers: 0
+  - type: StationEvent
+  - type: SlasherGameRuleUristGib
+    uristPrototypes:
+    - MobHuman
+    - MobMoth
+    - MobReptilian
+    - MobSlimePerson
+    - MobVulpkanin
+    - MobDwarf
+    - MobDiona
+    - MobArachnid
+    - MobGray
+    - MobKodepiia
+    spawnRange: 3
+
+- type: entity
+  parent: BaseGameRule
+  id: SlasherRevenantSpookPulse
+  components:
+  - type: GameRule
+    minPlayers: 0
+  - type: StationEvent
+    duration: 1
+  - type: SlasherGameRuleRevenantSpook
+
+- type: entity
+  parent: BaseGameRule
+  id: GhostBooPulse
+  components:
+  - type: GameRule
+    minPlayers: 0
+  - type: StationEvent
+    duration: 1
+  - type: GhostBooRule
+    includeLights: true
+    includeSpeakers: true
+    minTargets: 20
+    maxTargets: 45
+
+
+

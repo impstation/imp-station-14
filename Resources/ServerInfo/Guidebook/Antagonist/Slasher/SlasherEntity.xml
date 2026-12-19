@@ -1,0 +1,54 @@
+<Document>
+
+# The Entity
+
+What is it? Where is it?
+
+It lives in the Maze. It hungers.
+
+## Navigation
+<Table Columns="1">
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">
+      [textlink="Home" link="Slasher"]
+      </Box>
+    </ColorBox>
+  </Table>
+  <Table Columns="3">
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">
+        [bold]Core[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">
+        [bold]Tools[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">
+        [bold]Abilities[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="5">
+        <Box HorizontalAlignment="Left">- [textlink="Death is Not The End" link="SlasherGoal"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Effigy" link="SlasherEffigy"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Hooks" link="SlasherHooks"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Entity" link="SlasherEntity"]</Box>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="5">
+        <Box HorizontalAlignment="Left">- [textlink="Weapons" link="SlasherWeapons"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Outfits" link="SlasherOutfits"]</Box>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="5">
+        <Box HorizontalAlignment="Left">- [textlink="Actions" link="SlasherActions"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Inherent Abilities" link="SlasherInherent"]</Box>
+      </Box>
+    </ColorBox>
+  </Table>
+</Document>
