@@ -32,6 +32,8 @@ public sealed class HackerAccentSystem : EntitySystem
                     {
                         'A' => '4',
                         'a' => '4',
+                        'B' => '8', // hacker accent has more replacements
+                        'b' => '8',
                         'E' => '3',
                         'e' => '3',
                         'I' => '1',
@@ -40,6 +42,8 @@ public sealed class HackerAccentSystem : EntitySystem
                         'o' => '0',
                         'S' => '5',
                         's' => '5',
+                        'T' => '7',
+                        't' => '7',
                         _ => msgBuilder[i]
                     };
                 }
