@@ -99,11 +99,11 @@
   conflicts:
     - DinnerFloor
 
-# It is extremely impolite not to hug people frequently.
+# It is extremely impolite not to pat people frequently.
 - type: strangeMood
   id: HugGood
-  moodName: thaven-mood-hug-good-name
-  moodDesc: thaven-mood-hug-good-desc
+  moodName: thaven-mood-pat-good-name
+  moodDesc: thaven-mood-pat-good-desc
   conflicts:
     - HugBad
 

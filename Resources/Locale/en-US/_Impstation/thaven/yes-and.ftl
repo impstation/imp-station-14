@@ -22,8 +22,8 @@ thaven-mood-dinner-etiquette-desc = Food should always be consumed in the manner
 thaven-mood-clarity-name = Clarity Is Vital
 thaven-mood-clarity-desc = Misunderstandings are the primary cause of conflict. You should be excessively clear and honest in your speech, explaining every minute detail, to avoid miscommunication.
 
-thaven-mood-hug-good-name = Free Hugs
-thaven-mood-hug-good-desc = It is extremely impolite not to hug people frequently.
+thaven-mood-pat-good-name = Good Job
+thaven-mood-pat-good-desc = It is extremely impolite not to pat people on the back frequently.
 
 thaven-mood-never-alone-name = Loneliness Is Terrible
 thaven-mood-never-alone-desc = You should strive to be around others whenever possible.
