@@ -32,6 +32,7 @@ using Robust.Shared.Random;
 using Content.Server.Audio; // imp
 using Content.Shared.Audio; // imp
 using Robust.Shared.Physics; // imp
+using Content.Shared.Polymorph; // imp
 
 namespace Content.Server.Atmos.EntitySystems
 {
