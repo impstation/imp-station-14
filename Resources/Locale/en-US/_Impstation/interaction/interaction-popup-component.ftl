@@ -62,3 +62,8 @@ petting-failure-vrex = You think about brushing {THE($target)}'s bristly ridge, 
 
 petting-success-babyanom = You pet {THE($target)} on its smooth wet head.
 petting-failure-babyanom = You try to pet {THE($target)}, but it nips at your fingers!
+
+## Spider Mites
+
+petting-success-mite = You pet {THE($target)} and- Oh! A little one fell out from it's fur.
+petting-failure-mite = You try to pet {THE($target)}, but something buried in it's fur nips at your fingers!

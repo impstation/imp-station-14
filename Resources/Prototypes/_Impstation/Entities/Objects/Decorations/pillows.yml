@@ -1,0 +1,111 @@
+﻿- type: entity
+  name: red pillow
+  description: A comfortable red pillow made of soft material with a decorative gold trim.
+  id: ChairPillowRed
+  parent: [ UnanchoredChairBase, BaseStash ]
+  components:
+  - type: Rotatable
+  - type: Sprite
+    sprite: _Impstation/Objects/Decoration/pillows.rsi
+    state: red
+  # there's no way to unbuckle on pickup right now but maybe some day things will be different
+  #- type: Item
+  #  heldPrefix: red
+  #  size: Large
+  #  shape:
+  #  - 0,0,2,2
+  - type: PhysicalComposition
+    materialComposition:
+      Cloth: 100
+  - type: Edible
+    requiresSpecialDigestion: true
+    delay: 2
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Fiber
+          Quantity: 10
+  - type: EmitSoundOnCollide
+    sound:
+      collection: ToyFall
+  - type: EmitSoundOnLand
+    sound:
+      collection: ToyFall
+  - type: UseDelay
+    delay: 1.0
+  - type: MeleeWeapon
+    wideAnimationRotation: 180
+    soundHit:
+      collection: ToyFall
+    damage:
+      types:
+        Blunt: 0
+    hidden: true
+  - type: Tag
+    tags:
+    - Payload
+    - ClothMade
+  - type: StaticPrice
+    price: 5
+
+- type: entity
+  id: ChairPillowOrange
+  name: orange pillow
+  description: A large orange cushion made of sturdy material with a strip of reflective trim around the seams.
+  parent: ChairPillowRed
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Decoration/pillows.rsi
+    state: orange
+  #- type: Item
+  #  heldPrefix: orange
+
+- type: entity
+  id: ChairPillowYellow
+  name: yellow pillow
+  description: A plush yellow pillow shaped like a star, the material is especially shiny.
+  parent: ChairPillowRed
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Decoration/pillows.rsi
+    state: yellow
+  #- type: Item
+  #  heldPrefix: yellow
+
+- type: entity
+  id: ChairPillowGreen
+  name: green pillow
+  description: A green pillow made of soft corduroy material.
+  parent: ChairPillowRed
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Decoration/pillows.rsi
+    state: green
+  #- type: Item
+  #  heldPrefix: green
+
+- type: entity
+  id: ChairPillowBlue
+  name: blue pillow
+  description: A pile of blue pillows of various shapes and sizes.
+  parent: ChairPillowRed
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Decoration/pillows.rsi
+    state: blue
+  #- type: Item
+  #  heldPrefix: blue
+
+- type: entity
+  id: ChairPillowPurple
+  name: purple pillow
+  description: A large purple pillow filled with soft pellets.
+  parent: ChairPillowRed
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Decoration/pillows.rsi
+    state: purple
+  #- type: Item
+  #  heldPrefix: purple

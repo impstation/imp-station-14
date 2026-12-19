@@ -37,6 +37,7 @@ public sealed class StationPowerTests
         //"Exo",
 
         // IMP PROTOTYPES:
+        "Aufeis",
         "AmberImp",
         "BagelImp",
         "Banana",
@@ -72,6 +73,8 @@ public sealed class StationPowerTests
         "Whalefall",
         "LoopImp",
         "OmegaImp",
+        "Geode",
+        "Dash",
 
         // DEROTATED:
         //"RelicImp",
