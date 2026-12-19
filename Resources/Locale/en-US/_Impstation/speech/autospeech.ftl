@@ -1,0 +1,15 @@
+fruit-1 = Bweeehh
+fruit-2 = Ba Ba
+fruit-3 = Bweehh Ba
+fruit-4 = Bwehh...
+fruit-5 = Bweh?
+fruit-6 = Bwaboo
+fruit-7 = Love
+fruit-8 = Hate
+fruit-9 = Pisk!
+fruit-10 = Hug?
+fruit-11 = Beh...
+fruit-12 = Goobaba
+fruit-13 = Bweeehh!
+fruit-14 = Over here!
+fruit-15 = Mimir

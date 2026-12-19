@@ -504,3 +504,28 @@
           Toxin: -2
           Airloss: -2
           Brute: -2
+
+- type: reagent
+  id: CactusJuice
+  name: reagent-name-cactus-juice
+  parent: BaseDrink
+  desc: reagent-desc-cactus-juice
+  evaporationSpeed: 1
+  absorbent: true
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: water
+  color: "#75b1f0"
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 20 # It IS the quenchiest!
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
+        type: Add
+        time: 5
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectWoozy
+        time: 5
+      - !type:Drunk
+        boozePower: 18

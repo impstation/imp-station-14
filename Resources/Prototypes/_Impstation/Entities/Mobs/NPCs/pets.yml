@@ -511,3 +511,86 @@
   - type: IgnitionSource
     temperature: 400
 # Jonny time is over.
+
+- type: entity
+  name: catctus
+  parent: MobCat
+  id: MobCatctus
+  description: Not very soft.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _Impstation/Mobs/Pets/cats.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: cactus_cat
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: cactus_cat
+      Critical:
+        Base: cactus_cat_dead
+      Dead:
+        Base: cactus_cat_dead
+  - type: Butcherable
+    spawned:
+    - id: FoodCactus
+      amount: 3
+  - type: InteractionPopup
+    successChance: 0.4
+    interactSuccessString: petting-success-catctus
+    interactFailureString: petting-failure-catctus
+    interactSuccessSpawn: EffectHearts
+    interactSuccessSound:
+      path: /Audio/Animals/cat_meow.ogg
+  - type: DamageOnInteract
+    damage:
+      types:
+        Pierce: 5
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Pierce: 8
+    soundHit:
+      path: /Audio/Animals/cat_hiss.ogg
+  - type: HTN
+    rootTask:
+      task: KillerTomatoCompound
+  - type: NPCImprintingOnSpawnBehaviour
+    whitelist:
+      components:
+      - HumanoidAppearance
+  - type: EmbeddableProjectile
+    minimumSpeed: 0.5
+    removalTime: 0.25
+    embedOnThrow: true
+  - type: SolutionInjectWhileEmbedded
+    transferAmount: 1
+    solution: food
+    updateInterval: 2
+  - type: SolutionInjectOnEmbed
+    transferAmount: 1
+    solution: food
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: CactusJuice
+          Quantity: 10
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId:  CactusJuice
+        Quantity: 50
+  - type: Item
+    size: Large
+    sprite: _Impstation/Mobs/Pets/cats.rsi
+    inhandVisuals:
+      left:
+      - state: cactus-cat-inhand-left
+      right:
+      - state: cactus-cat-inhand-right

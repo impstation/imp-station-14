@@ -1,0 +1,148 @@
+- type: entity
+  parent: [ BaseMobAnimal, BaseMob, MobDamageable, MobAtmosExposed, MobBloodstream ]
+  id: MobFruitDragon
+  name: Dragon Fruit
+  description: Looking at it is making you feel parental.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Mobs/Aliens/dragonfruit.rsi
+    noRot: true
+    drawdepth: Mobs
+    scale: 1, 1
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: dragon
+  - type: NpcFactionMember
+    factions:
+    - EveryoneHateMe
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 75
+        restitution: 0.0
+        mask:
+        - CrateMask
+        layer:
+        - MobLayer
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: JuiceBerry
+        Quantity: 75
+  - type: StatusEffects
+    allowed:
+    - Stutter
+    - Electrocution
+    - TemporaryBlindness
+    - StaminaModifier
+    - Flashed
+    - RadiationProtection
+  - type: Speech
+    speechVerb: Reptilian
+    speechSounds: FruitDragon
+  - type: Vocal
+    sounds:
+      Male: FruitDragon
+      Female: FruitDragon
+      Unsexed: FruitDragon
+  - type: MobState
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      20: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 20
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          FoodMeatDragonCutlet:
+            min: 1
+            max: 1
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/_Impstation/Animals/fruit_dragon_die.ogg
+          params:
+            volume: 2
+  - type: StandingState
+  - type: MovementAlwaysTouching
+  - type: MovementIgnoreGravity
+    weightless: true
+  - type: Physics
+    bodyStatus: InAir
+  - type: CanMoveInAir
+  - type: FloatingVisuals
+    animationKey: anomalyfloat
+  - type: AnimationPlayer
+  - type: NoSlip
+  - type: Edible
+  - type: FlavorProfile
+    flavors:
+    - fruity
+  - type: Thirst
+    startingThirst: 10
+    thresholds:
+      OverHydrated: 35
+      Okay: 25
+      Thirsty: 15
+      Parched: 10
+      Dead: 0
+  - type: Hunger
+    thresholds:
+      Overfed: 35
+      Okay: 25
+      Peckish: 15
+      Starving: 10
+      Dead: 0
+  - type: PleebnarGibbable
+  - type: ActiveListener
+    range: 10
+  - type: ParrotSpeech
+    minimumWait: 200
+    maximumWait: 400
+    learnChance: 0.5
+    requiresMind: true
+    blacklist:
+      components:
+      - ParrotSpeech
+  - type: Vocalizer
+  - type: DatasetVocalizer
+    dataset: FruitDragon
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - head
+    - neck
+    sprite: _Impstation/Mobs/Aliens/dragonfruit.rsi
+    clothingVisuals:
+      neck:
+      - map: ["enum.DamageStateVisualLayers.Base"]
+        state: equipped-NECK
+      head-allulalo:
+      - state: equipped-NECK-allulalo
+      head:
+      - map: ["enum.DamageStateVisualLayers.Base"]
+        state: equipped-HELMET
+        offset: "0,0.5"
+  - type: Spellbook
+    spellActions:
+      ActionBabyFireball: null
+  - type: Item
+    size: Large
+    sprite: _Impstation/Mobs/Aliens/dragonfruit.rsi
+    inhandVisuals:
+      left:
+      - state: inhand
+      right:
+      - state: inhand
+  - type: MultiHandedItem
+  - type: HTN
+    rootTask:
+      task: DragonFruitCompound

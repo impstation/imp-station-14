@@ -173,25 +173,19 @@ public partial class InventorySystem : EntitySystem
     }
 
     // imp: animated grenades can jump into your pockets.
-    public bool TryJumpIntoSlots(EntityUid uid, EntityUid target)
+    public bool TryJumpIntoSlots(EntityUid uid, EntityUid target, List<string> slots)
     {
         if (_containerSystem.ContainsEntity(target, uid))
             return true;
 
-        if (TryGetSlotContainer(target, "pocket1", out var pocket1, out _)
-            && _containerSystem.Insert(uid, pocket1)
-        )
+        foreach (var slot in slots)
         {
-            _popup.PopupEntity(Loc.GetString("item-jump-into-pocket", ("target", uid)), target, target);
-            return true;
-        }
-
-        if (TryGetSlotContainer(target, "pocket2", out var pocket2, out _)
-            && _containerSystem.Insert(uid, pocket2)
-        )
-        {
-            _popup.PopupEntity(Loc.GetString("item-jump-into-pocket", ("target", uid)), target, target);
-            return true;
+            if (TryGetSlotContainer(target, slot, out var containerSlot, out _)
+                && _containerSystem.Insert(uid, containerSlot))
+            {
+                _popup.PopupEntity(Loc.GetString("item-jump-into-pocket", ("target", uid)), target, target);
+                return true;
+            }
         }
 
         if (_handsSystem.TryPickupAnyHand(target, uid))

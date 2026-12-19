@@ -1,0 +1,68 @@
+- type: entity
+  name: crab apple
+  parent: [ SimpleMobBase, FoodProduceBase ]
+  id: MobCrabApple
+  description: Is it worth it?
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: crab
+      sprite: _Impstation/Mobs/Animals/crab_apple.rsi
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 5
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Speech
+    speechVerb: Arachnid
+    speechSounds: Arachnid
+    allowedEmotes: ['Click', 'Chitter']
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: crab
+      Critical:
+        Base: dead
+      Dead:
+        Base: dead
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatCrab
+      amount: 1
+  - type: ReplacementAccent
+    accent: crab
+  - type: Bloodstream
+    bloodReferenceSolution: JuiceApple
+      reagents:
+      - ReagentId:
+        Quantity: 10
+  - type: Vocal
+    sounds:
+      Male: UnisexDecapoid
+      Female: UnisexDecapoid
+      Unsexed: UnisexDecapoid
+  - type: FlavorProfile
+    flavors:
+      - apple
+      - crabby
+  - type: Item
+  - type: Produce
+    seedId: crabapple
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: UncookedAnimalProteins
+          Quantity: 5
+        - ReagentId: JuiceApple
+          Quantity: 5

@@ -410,3 +410,107 @@
   growthStages: 3
   waterConsumption: 0.60
 
+- type: seed
+  id: strangeseed
+  name: seeds-dragonfruit-name
+  noun: seeds-noun-seeds
+  displayName: seeds-dragonfruit-display-name
+  plantRsi: _Impstation/Objects/Specific/Hydroponics/dragonfruit.rsi
+  packetPrototype: DragonFruitSeeds
+  productPrototypes:
+    - MobFruitDragon
+  lifespan: 105
+  maturation: 100
+  production: 1
+  yield: 1
+  idealLight: 6
+  growthStages: 3
+  waterConsumption: 0.90
+
+- type: seed
+  id: talkshroom
+  name: seeds-talkshroom-name
+  noun: seeds-noun-seeds
+  displayName: seeds-talkshroom-display-name
+  plantRsi: _Impstation/Objects/Specific/Hydroponics/talkshroom.rsi
+  packetPrototype: TalkshroomSeeds
+  productPrototypes:
+    - FoodTalkshroom
+  lifespan: 10
+  maturation: 8
+  production: 1
+  yield: 1
+  idealLight: 2
+  growthStages: 4
+  waterConsumption: 0.50
+
+- type: seed
+  id: cactus
+  name: seeds-cactus-name
+  noun: seeds-noun-seeds
+  displayName: seeds-cactus-display-name
+  plantRsi: _Impstation/Objects/Specific/Hydroponics/cactus.rsi
+  packetPrototype: CactusSeeds
+  productPrototypes:
+    - FoodCactus
+  mutationPrototypes:
+    - catctus
+  lifespan: 16
+  maturation: 8
+  production: 2
+  yield: 3
+  idealLight: 8
+  growthStages: 3
+  waterConsumption: 0.10
+  potency: 2
+  chemicals:
+    CactusJuice:
+      Min: 1
+      Max: 3
+
+- type: seed
+  id: catctus
+  name: seeds-catctus-name
+  noun: seeds-noun-seeds
+  displayName: seeds-catctus-display-name
+  plantRsi: _Impstation/Objects/Specific/Hydroponics/cactus_cat.rsi
+  packetPrototype: CatctusSeeds
+  productPrototypes:
+    - MobCatctus
+  lifespan: 8
+  maturation: 8
+  production: 1
+  yield: 1
+  idealLight: 8
+  growthStages: 3
+  waterConsumption: 0.10
+  chemicals:
+    CactusJuice:
+      Min: 1
+      Max: 3
+
+- type: seed
+  id: crabapple
+  name: seeds-crab-apple-name
+  noun: seeds-noun-seeds
+  displayName: seeds-crab-apple-display-name
+  plantRsi: _Impstation/Objects/Specific/Hydroponics/crab_apple.rsi
+  packetPrototype: CrabAppleSeeds
+  productPrototypes:
+    - MobCrabApple
+  harvestRepeat: Repeat
+  lifespan: 55
+  maturation: 6
+  production: 6
+  yield: 3
+  potency: 10
+  idealLight: 6
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25

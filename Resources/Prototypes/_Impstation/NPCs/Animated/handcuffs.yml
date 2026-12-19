@@ -5,7 +5,7 @@
         - !type:HTNPrimitiveTask
           operator: !type:UtilityOperator
             proto: NearbyCuffableTargets
-        
+
         - !type:HTNPrimitiveTask
           operator: !type:MoveToOperator
             pathfindInPlanning: true
@@ -13,7 +13,7 @@
             targetKey: TargetCoordinates
             pathfindKey: TargetPathfind
             rangeKey: MovementRangeClose
-          
+
         - !type:HTNPrimitiveTask
           preconditions:
             - !type:KeyExistsPrecondition
@@ -23,13 +23,13 @@
               rangeKey: MeleeRange
           operator: !type:JumpInSlotsOperator
             ignoreFail: true
-        
+
         - !type:PrimitiveTask
           preconditions:
             - !type:KeyExistsPrecondition
               key: Target
           operator: !type:InteractionActivateTargetOperator
-        
+
         - !type:HTNPrimitiveTask
           preconditions:
             - !type:KeyExistsPrecondition
