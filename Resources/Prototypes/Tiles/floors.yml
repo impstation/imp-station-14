@@ -13,6 +13,7 @@
   deconstructTools: [ Prying ]
   footstepSounds:
     collection: FootstepFloor
+  #itemDrop: FloorTileItemSteel # imp remove (?)
   heatCapacity: 10000
 
 - type: tile
@@ -228,7 +229,7 @@
   deconstructTools: [ Prying ]
   footstepSounds:
     collection: FootstepFloor
-  itemDrop: FloorTileItemPlastic # Imp Edit, no plastic floor item upstream
+  itemDrop: FloorTileItemPlastic # Imp Edit, no plastic floor item upstream. was FloorTileItemSteel
   heatCapacity: 10000
 
 - type: tile
@@ -2028,7 +2029,13 @@
 - type: tile
   id: FloorAstroIce
   name: tiles-astro-ice
-  sprite: /Textures/Tiles/Planet/Snow/ice.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  sprite: /Textures/Tiles/Planet/Ice/ice.png
   baseTurf: Plating
   isSubfloor: false
   deconstructTools: [ Prying ]

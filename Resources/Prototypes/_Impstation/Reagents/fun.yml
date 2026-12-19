@@ -433,3 +433,74 @@
       - !type:ModifyStatusEffect
         effectProto: StatusEffectFloating
         type: Update
+
+- type: reagent
+  id: Redpaint
+  name: reagent-name-redpaint
+  desc: reagent-desc-redpaint
+  flavor: bitter
+  color: "#800000"
+  metamorphicSprite:
+    sprite: Objects/Consumable/Drinks/bloodglass.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 5
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  recognizable: false #doing this so it wouldn't say red paint upon first inspection, but it wouldn't say blood either
+  standsout: true #necessary to make it appear opaque and identical to blood
+  physicalDesc: reagent-physical-desc-ferrous
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: -1.0
+  footstepSound:
+    collection: FootstepBlood
+    params:
+      volume: 6
+
+- type: reagent
+  id: DogOil
+  name: reagent-name-dog-oil
+  desc: reagent-desc-dog-oil
+  physicalDesc: reagent-physical-desc-oily
+  flavor: dog
+  color: "#FFBE8F"
+  slipData:
+    requiredSlipSpeed: 3.5
+  friction: 0.4
+  metabolisms:
+    Poison:
+      effects:
+      - !type:HealthChange
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Dog ]
+          inverted: true
+        damage:
+          types:
+            Poison: 1
+      - !type:Emote
+        emote: Bark
+        showInChat: true
+        force: true
+        probability: 0.01
+      - !type:ModifyStatusEffect
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Dog ]
+          inverted: true
+        effectProto: StatusEffectHatedByDogs
+        type: Update
+        time: 50
+    Medicine:
+      effects:
+      - !type:EvenHealthChange
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Dog ]
+        damage:
+          Burn: -2
+          Toxin: -2
+          Airloss: -2
+          Brute: -2
