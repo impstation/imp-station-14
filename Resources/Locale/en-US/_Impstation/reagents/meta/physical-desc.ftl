@@ -25,3 +25,4 @@ reagent-physical-desc-ants = anty
 reagent-physical-desc-digital = digital
 reagent-physical-desc-hacker = binary
 reagent-physical-desc-gigabytes = dangerously digital
+reagent-physical-desc-noodley = noodley
