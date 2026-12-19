@@ -23,7 +23,6 @@
     predictable: false
     soundDeactivate:
       path: /Audio/Items/Lighters/zippo_close.ogg
-  - type: CheapLighter
-    soundActivate:
+  - type: ItemToggleActiveSound
+    activeSound:
       path: /Audio/_Impstation/Items/Lighters/toccata_fugue_open.ogg
-    failChance: 0

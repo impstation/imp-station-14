@@ -68,7 +68,7 @@ public sealed partial class AtmosphereSystem
     /// <remarks>Please be responsible with this method. Used only by tests and fixgridatmos.</remarks>
     public void RebuildGridAtmosphere(Entity<GridAtmosphereComponent, MapGridComponent> ent)
     {
-        var mixtures = new GasMixture[11]; // imp 9 -> 11 (lol 9/11)
+        var mixtures = new GasMixture[13]; // imp 9 -> 13
         for (var i = 0; i < mixtures.Length; i++)
         {
             mixtures[i] = new GasMixture(Atmospherics.CellVolume) { Temperature = Atmospherics.T20C };
@@ -115,6 +115,13 @@ public sealed partial class AtmosphereSystem
        // 10: Water Vapor (101kpa) for decapoid rooms
        mixtures[10].AdjustMoles(Gas.WaterVapor, Atmospherics.MolesCellStandard);
 
+        // Aufeis peaks
+        mixtures[11].AdjustMoles(Gas.WaterVapor, Atmospherics.MolesCellFreezer);
+        mixtures[11].Temperature = Atmospherics.FreezerTemp;
+
+        // Cold Plasma
+        mixtures[12].AdjustMoles(Gas.Plasma, Atmospherics.OxygenMolesStandard);
+        mixtures[12].Temperature = Atmospherics.FreezerTemp;
 
         // Force Invalidate & update air on all tiles
         Entity<GridAtmosphereComponent, GasTileOverlayComponent, MapGridComponent, TransformComponent> grid =

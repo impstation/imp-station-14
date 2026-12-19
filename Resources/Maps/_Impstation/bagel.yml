@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 270.1.0
+  engineVersion: 270.1.9
   forkId: ""
   forkVersion: ""
-  time: 10/16/2026 05:42:09
-  entityCount: 25985
+  time: 12/04/2026 05:50:50
+  entityCount: 26014
 maps:
 - 1
 grids:
@@ -59769,12 +59769,6 @@ entities:
     - type: Transform
       pos: 17.567825,-37.564503
       parent: 2
-  - uid: 9095
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: 18.5,-30.5
-      parent: 2
   - uid: 9096
     components:
     - type: Transform
@@ -59845,12 +59839,6 @@ entities:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: -7.5,25.5
-      parent: 2
-  - uid: 9109
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: 18.5,-31.5
       parent: 2
   - uid: 9110
     components:
@@ -59956,30 +59944,6 @@ entities:
     components:
     - type: Transform
       pos: -18.5,21.5
-      parent: 2
-  - uid: 9128
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: 18.5,-29.5
-      parent: 2
-  - uid: 9129
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: 20.5,-30.5
-      parent: 2
-  - uid: 9130
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: 20.5,-31.5
-      parent: 2
-  - uid: 9131
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: 20.5,-29.5
       parent: 2
   - uid: 9132
     components:
@@ -61598,6 +61562,38 @@ entities:
     - type: Transform
       pos: 56.47445,-8.380712
       parent: 2
+- proto: ClothingHeadHatSantahat
+  entities:
+  - uid: 24455
+    components:
+    - type: Transform
+      pos: -18.781868,-2.7962484
+      parent: 2
+  - uid: 24456
+    components:
+    - type: Transform
+      pos: -18.688118,-2.8118734
+      parent: 2
+  - uid: 24480
+    components:
+    - type: Transform
+      pos: -18.656868,-2.9212484
+      parent: 2
+  - uid: 24481
+    components:
+    - type: Transform
+      pos: -18.578743,-2.9368734
+      parent: 2
+  - uid: 24482
+    components:
+    - type: Transform
+      pos: -18.531868,-2.9681234
+      parent: 2
+  - uid: 24483
+    components:
+    - type: Transform
+      pos: -18.453743,-3.0618734
+      parent: 2
 - proto: ClothingHeadHatSkub
   entities:
   - uid: 9317
@@ -62148,6 +62144,40 @@ entities:
     - type: Transform
       pos: -47.44876,21.462833
       parent: 2
+- proto: ClothingOuterHardsuitSanta
+  entities:
+  - uid: 24449
+    components:
+    - type: Transform
+      pos: -3.5957646,-6.292694
+      parent: 2
+    - type: GroupExamine
+      group:
+      - hoverMessage: ""
+        contextText: verb-examine-group-other
+        icon: /Textures/Interface/examine-star.png
+        components:
+        - Armor
+        - ClothingSpeedModifier
+        entries:
+        - message: This decreases your speed by [color=yellow]10%[/color].
+          priority: 0
+          component: ClothingSpeedModifier
+        - message: >-
+            It provides the following protection:
+
+            - [color=yellow]Blunt[/color] damage reduced by [color=lightblue]15%[/color].
+
+            - [color=yellow]Slash[/color] damage reduced by [color=lightblue]10%[/color].
+
+            - [color=yellow]Piercing[/color] damage reduced by [color=lightblue]15%[/color].
+
+            - [color=yellow]Caustic[/color] damage reduced by [color=lightblue]20%[/color].
+
+            - [color=orange]Explosion[/color] damage reduced by [color=lightblue]15%[/color].
+          priority: 0
+          component: Armor
+        title: null
 - proto: ClothingOuterHoodieBlack
   entities:
   - uid: 9420
@@ -62173,6 +62203,38 @@ entities:
     components:
     - type: Transform
       pos: 22.509872,-51.419544
+      parent: 2
+- proto: ClothingOuterSanta
+  entities:
+  - uid: 24434
+    components:
+    - type: Transform
+      pos: -18.59639,-2.2904143
+      parent: 2
+  - uid: 24435
+    components:
+    - type: Transform
+      pos: -18.72139,-2.2122893
+      parent: 2
+  - uid: 24436
+    components:
+    - type: Transform
+      pos: -18.487015,-2.3997893
+      parent: 2
+  - uid: 24437
+    components:
+    - type: Transform
+      pos: -18.31514,-2.5560393
+      parent: 2
+  - uid: 24442
+    components:
+    - type: Transform
+      pos: -18.672493,-2.2806234
+      parent: 2
+  - uid: 24454
+    components:
+    - type: Transform
+      pos: -18.453743,-2.4056234
       parent: 2
 - proto: ClothingOuterSkub
   entities:
@@ -75910,6 +75972,13 @@ entities:
     components:
     - type: Transform
       pos: -65.522354,23.506481
+      parent: 2
+- proto: FloraTreeChristmas02
+  entities:
+  - uid: 9131
+    components:
+    - type: Transform
+      pos: 19.462309,-30.749397
       parent: 2
 - proto: FoodApple
   entities:
@@ -124543,6 +124612,128 @@ entities:
       rot: 3.141592653589793 rad
       pos: -8.5,-38.5
       parent: 2
+- proto: PresentRandom
+  entities:
+  - uid: 9095
+    components:
+    - type: Transform
+      pos: -8.441657,-50.17774
+      parent: 2
+  - uid: 9109
+    components:
+    - type: Transform
+      pos: 20.477934,-29.421272
+      parent: 2
+  - uid: 9128
+    components:
+    - type: Transform
+      pos: -14.394782,-42.537113
+      parent: 2
+  - uid: 9129
+    components:
+    - type: Transform
+      pos: 18.493559,-30.952522
+      parent: 2
+  - uid: 9130
+    components:
+    - type: Transform
+      pos: 20.212309,-31.358772
+      parent: 2
+  - uid: 21086
+    components:
+    - type: Transform
+      pos: 6.4465976,-45.513676
+      parent: 2
+  - uid: 21091
+    components:
+    - type: Transform
+      pos: -6.5377774,-44.880863
+      parent: 2
+  - uid: 21095
+    components:
+    - type: Transform
+      pos: 20.62352,-41.384388
+      parent: 2
+  - uid: 24378
+    components:
+    - type: Transform
+      pos: -14.933845,-54.854507
+      parent: 2
+  - uid: 24379
+    components:
+    - type: Transform
+      pos: -7.5232368,-16.4452
+      parent: 2
+  - uid: 24382
+    components:
+    - type: Transform
+      pos: -50.506077,22.585678
+      parent: 2
+  - uid: 24384
+    components:
+    - type: Transform
+      pos: -62.842815,45.897163
+      parent: 2
+  - uid: 24385
+    components:
+    - type: Transform
+      pos: 17.32463,49.323032
+      parent: 2
+  - uid: 24386
+    components:
+    - type: Transform
+      pos: 16.523542,30.441917
+      parent: 2
+  - uid: 24387
+    components:
+    - type: Transform
+      pos: 32.463062,15.387934
+      parent: 2
+  - uid: 24388
+    components:
+    - type: Transform
+      pos: 30.701643,0.89355636
+      parent: 2
+  - uid: 24389
+    components:
+    - type: Transform
+      pos: 26.42641,-11.357316
+      parent: 2
+  - uid: 24390
+    components:
+    - type: Transform
+      pos: 22.231098,-11.3807535
+      parent: 2
+  - uid: 24391
+    components:
+    - type: Transform
+      pos: 23.004536,-13.513566
+      parent: 2
+  - uid: 24423
+    components:
+    - type: Transform
+      pos: 39.527298,-5.5818863
+      parent: 2
+  - uid: 24430
+    components:
+    - type: Transform
+      pos: 56.31305,-6.6298046
+      parent: 2
+  - uid: 24431
+    components:
+    - type: Transform
+      pos: 55.44586,-15.481154
+      parent: 2
+  - uid: 24432
+    components:
+    - type: Transform
+      pos: 61.422424,-27.546476
+      parent: 2
+  - uid: 24433
+    components:
+    - type: Transform
+      pos: 50.53935,-44.2936
+      parent: 2
 - proto: PrinterDoc
   entities:
   - uid: 1314
@@ -143964,11 +144155,6 @@ entities:
     - type: Transform
       pos: 23.5,-40.5
       parent: 2
-  - uid: 21086
-    components:
-    - type: Transform
-      pos: 19.5,-29.5
-      parent: 2
   - uid: 21087
     components:
     - type: Transform
@@ -143989,11 +144175,6 @@ entities:
     - type: Transform
       pos: -9.5,17.5
       parent: 2
-  - uid: 21091
-    components:
-    - type: Transform
-      pos: 19.5,-30.5
-      parent: 2
   - uid: 21092
     components:
     - type: Transform
@@ -144008,11 +144189,6 @@ entities:
     components:
     - type: Transform
       pos: -47.5,20.5
-      parent: 2
-  - uid: 21095
-    components:
-    - type: Transform
-      pos: 19.5,-31.5
       parent: 2
   - uid: 21096
     components:

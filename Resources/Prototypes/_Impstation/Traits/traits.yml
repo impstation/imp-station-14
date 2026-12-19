@@ -183,6 +183,28 @@
   cost: -1
 
 - type: trait
+  id: Lumbago
+  name: trait-lumbago-name
+  description: trait-lumbago-desc
+  category: Traits
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - StatusEffectLumbago
+  cost: -4
+    
+
+- type: trait
+  id: NoVomit
+  name: trait-no-vomit-name
+  description: trait-no-vomit-desc
+  category: Traits
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - NoVomitingStatusEffect
+
+- type: trait
   id: ChronicIllness
   name: trait-chronic-illness-name
   description: trait-chronic-illness-desc
@@ -194,3 +216,4 @@
     - StatusEffectChronicIllness
   # components: #idk if it'll apply any components at all. delete this line if not.
   cost: -5
+  
