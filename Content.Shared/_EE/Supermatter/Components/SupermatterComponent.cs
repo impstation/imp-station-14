@@ -68,21 +68,11 @@ public sealed partial class SupermatterComponent : Component
 
     #region Prototypes
 
-    [ViewVariables(VVAccess.ReadOnly)]
     public EntProtoId[] LightningPrototypes =
     {
         "SupermatterLightning",
         "SupermatterLightningCharged",
         "SupermatterLightningSupercharged"
-    };
-
-    [ViewVariables(VVAccess.ReadOnly)]
-    public EntProtoId[] RadiationPulsePrototypes =
-    {
-        "SupermatterRadiationPulseSmall",
-        "SupermatterRadiationPulseMedium",
-        "SupermatterRadiationPulseLarge",
-        "SupermatterRadiationPulseExtraLarge"
     };
 
     [DataField]
