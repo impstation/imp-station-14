@@ -378,7 +378,7 @@
     reoccurrenceDelay: 30
     duration: 450 # 7.5 minutes
     minimumPlayers: 20
-  - type: LocalizedContinuousSpawnRule
+  - type: ContinuousSpawnRule
     table:
       id: SmallRadiationPulse
     radius:

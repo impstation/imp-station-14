@@ -7,13 +7,14 @@ using Content.Shared.EntityTable;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Random.Helpers;
 using Robust.Server.GameObjects;
+using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
 
 namespace Content.Server._Impstation.StationEvents.Events;
 
-public sealed class LocalizedContinuousSpawnRule : StationEventSystem<LocalizedContinuousSpawnRuleComponent>
+public sealed class ContinuousSpawnRule : StationEventSystem<ContinuousSpawnRuleComponent>
 {
     [Dependency] private readonly AnnouncerSystem _announcer = default!;
     [Dependency] private readonly EntityTableSystem _entityTable = default!;
@@ -21,25 +22,29 @@ public sealed class LocalizedContinuousSpawnRule : StationEventSystem<LocalizedC
     [Dependency] private readonly NavMapSystem _navMap = default!;
     [Dependency] private readonly TransformSystem _xform = default!;
 
-    protected override void Added(EntityUid uid, LocalizedContinuousSpawnRuleComponent component, GameRuleComponent gameRule, GameRuleAddedEvent args)
+    protected override void Added(EntityUid uid, ContinuousSpawnRuleComponent component, GameRuleComponent gameRule, GameRuleAddedEvent args)
     {
-        if (!TryFindRandomTile(out var tile, out var station, out var grid, out var coords)
-            || !TryComp<MapGridComponent>(grid, out var gridComp))
+        if (component.Radius is { } rad)
         {
-            ForceEndSelf(uid, gameRule);
-            return;
+            if (!TryFindRandomTile(out _, out _, out var grid, out var coords)
+                || !TryComp<MapGridComponent>(grid, out var gridComp))
+            {
+                ForceEndSelf(uid, gameRule);
+                return;
+            }
+
+            component.AvailableTiles = _map.GetLocalTilesIntersecting(
+                grid,
+                gridComp,
+                new Circle(coords.Position, rad.Next(RobustRandom))
+                ).ToList();
+
+            component.NearestNavBeacon = _navMap.GetNearestBeaconString(_xform.ToMapCoordinates(coords), true);
         }
 
         base.Added(uid, component, gameRule, args);
 
-        component.AvailableTiles = _map.GetLocalTilesIntersecting(
-            grid,
-            gridComp,
-            new Circle(coords.Position, component.Radius.Next(RobustRandom))
-            ).ToList();
-
-        component.NearestNavBeacon = _navMap.GetNearestBeaconString(_xform.ToMapCoordinates(coords), true);
-        if (component.NearestNavBeaconAnnouncement == null)
+        if (component.NearestNavBeaconAnnouncement == null || component.NearestNavBeacon == null)
             return;
 
         _announcer.SendAnnouncement(
@@ -51,7 +56,7 @@ public sealed class LocalizedContinuousSpawnRule : StationEventSystem<LocalizedC
             );
     }
 
-    protected override void ActiveTick(EntityUid uid, LocalizedContinuousSpawnRuleComponent component, GameRuleComponent gameRule, float frameTime)
+    protected override void ActiveTick(EntityUid uid, ContinuousSpawnRuleComponent component, GameRuleComponent gameRule, float frameTime)
     {
         base.ActiveTick(uid, component, gameRule, frameTime);
 
@@ -61,19 +66,23 @@ public sealed class LocalizedContinuousSpawnRule : StationEventSystem<LocalizedC
         var total = component.Amount.Next(RobustRandom);
         for (var i = 0; i < total; i++)
         {
-            var randomTile = RobustRandom.Pick(component.AvailableTiles);
-            var coords = _map.ToCenterCoordinates(randomTile);
+            EntityCoordinates coords;
+            if (component.AvailableTiles.Count > 0)
+                coords = _map.ToCenterCoordinates(RobustRandom.Pick(component.AvailableTiles));
+            else
+                TryFindRandomTile(out _, out _, out _, out coords);
+
+            if (coords == EntityCoordinates.Invalid)
+                continue;
+
             foreach (var proto in _entityTable.GetSpawns(component.Table))
-            {
-                Sawmill.Info($"Spawning {proto} at {coords}");
                 Spawn(proto, coords);
-            }
         }
 
         component.TimeUntilNextSpawn = Timing.CurTime + TimeSpan.FromSeconds(component.TimeBetweenSpawn.Next(RobustRandom));
     }
 
-    protected override void Ended(EntityUid uid, LocalizedContinuousSpawnRuleComponent component, GameRuleComponent gameRule, GameRuleEndedEvent args)
+    protected override void Ended(EntityUid uid, ContinuousSpawnRuleComponent component, GameRuleComponent gameRule, GameRuleEndedEvent args)
     {
         base.Ended(uid, component, gameRule, args);
 

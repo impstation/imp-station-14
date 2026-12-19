@@ -14,7 +14,7 @@
     endAnnouncement: true
     duration: 300 # 5 minutes
     minimumPlayers: 20
-  - type: RandomContinuousSpawnRule
+  - type: ContinuousSpawnRule
     table: !type:GroupSelector
       children:
       - id: SmallRadiationPulse

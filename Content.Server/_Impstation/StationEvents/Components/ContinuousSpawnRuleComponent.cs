@@ -2,11 +2,12 @@ using Content.Server._Impstation.StationEvents.Events;
 using Content.Shared.Destructible.Thresholds;
 using Content.Shared.EntityTable.EntitySelectors;
 using Robust.Shared.Map;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Server._Impstation.StationEvents.Components;
 
-[RegisterComponent, Access(typeof(LocalizedContinuousSpawnRule))]
-public sealed partial class LocalizedContinuousSpawnRuleComponent : Component
+[RegisterComponent, AutoGenerateComponentPause, Access(typeof(ContinuousSpawnRule))]
+public sealed partial class ContinuousSpawnRuleComponent : Component
 {
     [DataField(required: true)]
     public EntityTableSelector Table = default!;
@@ -14,24 +15,24 @@ public sealed partial class LocalizedContinuousSpawnRuleComponent : Component
     [DataField]
     public MinMax Amount = new(1, 1);
 
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public MinMax Radius = new(1, 1);
+    [DataField, ViewVariables]
+    public MinMax? Radius;
 
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
+    [DataField, ViewVariables]
     public LocId? NearestNavBeaconAnnouncement;
 
     [DataField]
     public MinMax TimeBetweenSpawn = new(1, 1);
 
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
+    [DataField, ViewVariables]
     public LocId? NearestNavBeaconEndAnnouncement;
 
-    [ViewVariables(VVAccess.ReadOnly)]
+    [ViewVariables]
     public string? NearestNavBeacon;
 
-    [ViewVariables(VVAccess.ReadOnly)]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan TimeUntilNextSpawn;
 
-    [ViewVariables(VVAccess.ReadOnly)]
+    [ViewVariables]
     public List<TileRef> AvailableTiles = new();
 }
