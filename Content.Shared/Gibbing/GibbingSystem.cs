@@ -58,12 +58,9 @@ public sealed class GibbingSystem : EntitySystem
         return gibbed;
     }
 
-    private const float GibletLaunchImpulse = 8;
-    private const float GibletLaunchImpulseVariance = 3;
-
-    private void FlingDroppedEntity(EntityUid target)
+    public void FlingDroppedEntity(EntityUid target, float gibletLaunchImpulse = 8, float gibletLaunchImpulseVariance = 3) //imp edit - make this public and parameterized for use in HellWorldSystem
     {
-        var impulse = GibletLaunchImpulse + _random.NextFloat(GibletLaunchImpulseVariance);
+        var impulse = gibletLaunchImpulse + _random.NextFloat(gibletLaunchImpulseVariance);
         var scatterVec = _random.NextAngle().ToVec() * impulse;
         _physics.ApplyLinearImpulse(target, scatterVec);
     }

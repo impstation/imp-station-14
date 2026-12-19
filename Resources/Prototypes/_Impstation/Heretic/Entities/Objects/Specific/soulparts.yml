@@ -1,0 +1,196 @@
+- type: entity
+  parent: [ BaseItem, TierXContraband ]
+  id: BaseSoulPart
+  abstract: true
+  components:
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: BaseSoulPart
+  id: SoulFragmentSight
+  name: soul fragment - sight
+  description: The Archivist's gifts.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Heretic/soul_fragments.rsi
+    state: sight
+    noRot: true
+  - type: Icon
+    sprite: _Impstation/Heretic/soul_fragments.rsi
+    state: sight
+  - type: PointLight
+    radius: 1.5
+    energy: 3
+    color: "#f7ff1c"
+  - type: Tag 
+    tags:
+      - Organ
+      - Eyes
+  - type: SpecificExamineText
+    whitelist:
+      components:
+      - Heretic
+    message: heretic-soul-fragment-sight
+
+- type: entity
+  parent: BaseSoulPart
+  id: SoulFragmentHunger
+  name: soul fragment - hunger
+  description: The Doe's gifts.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Heretic/soul_fragments.rsi
+    state: hunger
+    noRot: true #doe in shambles
+  - type: Icon
+    sprite: _Impstation/Heretic/soul_fragments.rsi
+    state: hunger
+  - type: PointLight
+    radius: 1.5
+    energy: 3
+    color: "#ff4423"
+  - type: Tag 
+    tags:
+      - Organ
+      - Stomach
+  - type: SpecificExamineText
+    whitelist:
+      components:
+      - Heretic
+    message: heretic-soul-fragment-hunger
+
+- type: entity
+  parent: BaseSoulPart
+  id: SoulFragmentDreams
+  name: soul fragment - dreams
+  description: A gift to ourselves.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Heretic/soul_fragments.rsi
+    state: dreams
+    noRot: true
+  - type: Icon
+    sprite: _Impstation/Heretic/soul_fragments.rsi
+    state: dreams
+  - type: PointLight
+    radius: 1.5
+    energy: 3
+    color: "#68d8d6"
+  - type: Tag 
+    tags:
+      - Organ
+      - Brain
+  - type: SpecificExamineText
+    whitelist:
+      components:
+      - Heretic
+    message: heretic-soul-fragment-dreams
+
+- type: entity
+  parent: BaseSoulPart
+  id: SoulFragmentHeart
+  name: soul fragment - heart
+  description: The Note's gifts.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Heretic/soul_fragments.rsi
+    state: heart
+    noRot: true
+  - type: Icon
+    sprite: _Impstation/Heretic/soul_fragments.rsi
+    state: heart
+  - type: PointLight
+    radius: 1.5
+    energy: 3
+    color: "#ff7c6d"
+  - type: Tag 
+    tags:
+      - Organ
+      - Heart
+  - type: SpecificExamineText
+    whitelist:
+      components:
+      - Heretic
+    message: heretic-soul-fragment-heart
+
+- type: entity
+  parent: BaseSoulPart
+  id: SoulFragmentBreath
+  name: soul fragment - breath
+  description: The Alchemist's gifts.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Heretic/soul_fragments.rsi
+    state: breath
+    noRot: true
+  - type: Icon
+    sprite: _Impstation/Heretic/soul_fragments.rsi
+    state: breath
+  - type: PointLight
+    radius: 1.5
+    energy: 3
+    color: "#de50e5"
+  - type: Tag 
+    tags:
+      - Organ
+      - Lungs
+  - type: SpecificExamineText
+    whitelist:
+      components:
+      - Heretic
+    message: heretic-soul-fragment-breath
+
+- type: entity
+  parent: BaseSoulPart
+  id: SoulFragmentStone
+  name: soul fragment - stone
+  description: The Warden's gifts.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Heretic/soul_fragments.rsi
+    state: stone
+    noRot: true
+  - type: Icon
+    sprite: _Impstation/Heretic/soul_fragments.rsi
+    state: stone
+  - type: PointLight
+    radius: 1.5
+    energy: 3
+    color: "#d6dd49"
+  - type: Tag 
+    tags:
+      - Organ
+      - Kidneys
+  - type: SpecificExamineText
+    whitelist:
+      components:
+      - Heretic
+    message: heretic-soul-fragment-stone
+
+- type: entity
+  parent: BaseSoulPart
+  id: SoulFragmentLife
+  name: soul fragment - life
+  description: The Fugitive's gifts.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Heretic/soul_fragments.rsi
+    state: life
+    noRot: true
+  - type: Icon
+    sprite: _Impstation/Heretic/soul_fragments.rsi
+    state: life
+  - type: PointLight
+    radius: 1.5
+    energy: 3
+    color: "#ef6007"
+  - type: Tag 
+    tags:
+      - Organ
+      - Liver
+  - type: SpecificExamineText
+    whitelist:
+      components:
+      - Heretic
+    message: heretic-soul-fragment-life
