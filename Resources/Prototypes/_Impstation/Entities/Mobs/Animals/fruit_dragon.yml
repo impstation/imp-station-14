@@ -123,13 +123,12 @@
     sprite: _Impstation/Mobs/Aliens/dragonfruit.rsi
     clothingVisuals:
       neck:
-      - map: ["enum.DamageStateVisualLayers.Base"]
-        state: equipped-NECK
-      head-allulalo:
+      - state: equipped-NECK
+      neck-allulalo:
       - state: equipped-NECK-allulalo
+    clothingVisuals:
       head:
-      - map: ["enum.DamageStateVisualLayers.Base"]
-        state: equipped-HELMET
+      - state: lepidodent_hat
         offset: "0,0.5"
   - type: Spellbook
     spellActions:
