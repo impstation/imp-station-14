@@ -592,6 +592,13 @@
     tags:
     - CannotSuicide
     - VimPilot
+  # imp start
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: pig
+      sprite: Mobs/Animals/pig.rsi
+  # imp end
 
 - type: entity
   name: Renault
