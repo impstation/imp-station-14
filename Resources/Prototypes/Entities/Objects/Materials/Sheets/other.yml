@@ -106,7 +106,7 @@
       map: ["base"]
   - type: Item
     heldPrefix: plasma
-     # Impstation: Materials Resprite
+    # Impstation: Materials Resprite
     inhandVisuals:
       left:
       - state: plasma-inhand-left
@@ -114,7 +114,7 @@
       right:
       - state: plasma-inhand-right
         shader: Plasma
-     # End Impstation: Materials Resprite
+    # End Impstation: Materials Resprite
   - type: Appearance
   - type: Extractable
     grindableSolutionName: plasma
@@ -125,8 +125,6 @@
         - ReagentId: Plasma
           Quantity: 10
         canReact: false
-  # Impstation: Materials Resprite
-  # End Impstation: Materials Resprite
 
 - type: entity
   parent: SheetPlasma
@@ -245,7 +243,7 @@
   - type: Appearance
   - type: Item
     heldPrefix: uranium
-     # Impstation: Materials Resprite
+    # Impstation: Materials Resprite
     inhandVisuals:
       left:
       - state: uranium-inhand-left
@@ -253,7 +251,7 @@
       right:
       - state: uranium-inhand-right
         shader: Uranium
-     # End Impstation: Materials Resprite
+    # End Impstation: Materials Resprite
   - type: Extractable
     grindableSolutionName: food
   - type: SolutionContainerManager
