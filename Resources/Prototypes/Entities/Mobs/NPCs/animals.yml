@@ -224,15 +224,15 @@
     drawdepth: Mobs
     layers:
     - map: ["enum.DamageStateVisualLayers.Base", "movement"] # IMP, added ", "movement"" which should have been there??? but wasn't??????????
-      state: chicken-0
-      sprite: Mobs/Animals/chicken.rsi 
+      state: chicken # Impstation: Chicken Resprite
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/hen-white.rsi # Impstation: Chicken Resprite
   - type: SpriteMovement
     movementLayers:
       movement:
-        state: chicken-moving-0 
+        state: chicken-moving  # Impstation: Chicken Resprite
     noMovementLayers:
       movement:
-        state: chicken-0
+        state: chicken # Impstation: Chicken Resprite
   - type: Fixtures
     fixtures:
       fix1:
@@ -267,11 +267,11 @@
   - type: DamageStateVisuals
     states:
       Alive:
-        Base: chicken-0
+        Base: chicken # Impstation: Chicken Resprite
       Critical:
-        Base: dead-0
+        Base: dead # Impstation: Chicken Resprite
       Dead:
-        Base: dead-0
+        Base: dead # Impstation: Chicken Resprite
   - type: Butcherable
     spawned:
     - id: FoodMeatChicken
@@ -322,23 +322,30 @@
   - type: Sprite
     layers:
     - map: ["enum.DamageStateVisualLayers.Base", "movement"]
-      state: chicken-1
-      sprite: Mobs/Animals/chicken.rsi
+      state: chicken # Impstation: Chicken Resprite
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/hen-brown.rsi # Impstation: Chicken Resprite
   - type: SpriteMovement
     movementLayers:
       movement:
-        state: chicken-moving-1
+        state: chicken-moving # Impstation: Chicken Resprite
     noMovementLayers:
       movement:
-        state: chicken-1
+        state: chicken # Impstation: Chicken Resprite
   - type: DamageStateVisuals
     states:
       Alive:
-        Base: chicken-1
+        Base: chicken # Impstation: Chicken Resprite
       Critical:
-        Base: dead-1
+        Base: dead # Impstation: Chicken Resprite
       Dead:
-        Base: dead-1
+        Base: dead # Impstation: Chicken Resprite
+  # Impstation: Chicken Resprite
+  - type: ImpReproductive
+    hungerPerBirth: 25
+    pregnancyLength: 150
+    sex: Female
+    breedPrototype: HenBrownSettings
+  # End Impstation: Chicken Resprite
 
 - type: entity
   parent: MobChicken
@@ -347,23 +354,30 @@
   - type: Sprite
     layers:
     - map: ["enum.DamageStateVisualLayers.Base", "movement"]
-      state: chicken-2
-      sprite: Mobs/Animals/chicken.rsi
+      state: chicken # Impstation: Chicken Resprite
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/hen-brahma.rsi # Impstation: Chicken Resprite
   - type: SpriteMovement
     movementLayers:
       movement:
-        state: chicken-moving-2
+        state: chicken-moving # Impstation: Chicken Resprite
     noMovementLayers:
       movement:
-        state: chicken-2
+        state: chicken # Impstation: Chicken Resprite
   - type: DamageStateVisuals
     states:
       Alive:
-        Base: chicken-2
+        Base: chicken # Impstation: Chicken Resprite
       Critical:
-        Base: dead-2
+        Base: dead # Impstation: Chicken Resprite
       Dead:
-        Base: dead-2
+        Base: dead # Impstation: Chicken Resprite
+  # Impstation: Chicken Resprite
+  - type: ImpReproductive
+    hungerPerBirth: 25
+    pregnancyLength: 150
+    sex: Female
+    breedPrototype: HenBrahmaSettings
+  # End Impstation: Chicken Resprite
 
 - type: entity
   id: FoodEggChickenFertilized

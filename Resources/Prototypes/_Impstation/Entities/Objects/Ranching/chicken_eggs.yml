@@ -1,0 +1,17 @@
+- type: entity
+  id: FoodEggChickenBrownFertilized
+  parent: FoodEggChickenFertilized
+  suffix: Fertilized, Brown Hen 
+  components: 
+  - type: Gestating
+    deleteSelfOnSpawn: true
+    entityToSpawn: MobHenChickBrown
+
+- type: entity
+  id: FoodEggChickenBrahmaFertilized
+  parent: FoodEggChickenFertilized
+  suffix: Fertilized, Brahma Hen 
+  components: 
+  - type: Gestating
+    deleteSelfOnSpawn: true
+    entityToSpawn: MobHenChickBrahma
