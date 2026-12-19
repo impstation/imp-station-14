@@ -11,6 +11,7 @@ using Content.Server.Mind;
 using Content.Server.NPC;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
+using Content.Server.Polymorph.Components; // imp
 using Content.Server.StationEvents.Components;
 using Content.Server.Speech.Components;
 using Content.Shared.Body.Components;
@@ -254,8 +255,11 @@ public sealed partial class ZombieSystem
         _faction.AddFaction(target, ZombieFaction);
         _faction.AddFaction(target, InitialInfectedFaction); //#IMP: zombies see intial infected as fellow zombies and don't attack
 
-        //gives it the funny "Zombie ___" name.
-        _nameMod.RefreshNameModifiers(target);
+        if (!HasComp<PolymorphedEntityComponent>(target)) //imp. we have to do this because it will add the zombified name twice otherwise.
+        {
+            //gives it the funny "Zombie ___" name.
+            _nameMod.RefreshNameModifiers(target);
+        }
 
         _identity.QueueIdentityUpdate(target);
 
