@@ -37,7 +37,7 @@
 - type: entity
   parent: StatusEffectSlowdown
   id: NoVomitingSlowdownStatusEffect
-  
+
   # base for status effects that inject reagents directly into the bloodstream
 - type: entity
   parent: BloodstreamStatusEffectBase
@@ -45,10 +45,10 @@
   components:
   - type: RepeatedInjectionStatusEffect
 
-# used for the chronic illness trait
+# used for the chronically ill trait
 - type: entity
   parent: StatusEffectReagentInjectBase
-  id: StatusEffectChronicIllness
+  id: StatusEffectChronicallyIll
   components:
   - type: RepeatedInjectionStatusEffect
     reagentId: Chronotoxin
