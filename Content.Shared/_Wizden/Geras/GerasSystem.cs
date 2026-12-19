@@ -13,10 +13,10 @@ public sealed class GerasSystem : EntitySystem
     /// <inheritdoc/>
     public override void Initialize()
     {
-        SubscribeLocalEvent<GerasComponent, PolymorphActionEvent>(OnPolymorphAction);
+        SubscribeLocalEvent<GerasComponent, PolymorphedEvent>(OnPolymorph);
     }
 
-    private void OnPolymorphAction(EntityUid uid, GerasComponent component, PolymorphActionEvent args)
+    private void OnPolymorph(EntityUid uid, GerasComponent component, PolymorphedEvent args)
     {
         var skinColor = Color.Green;
 
@@ -25,12 +25,10 @@ public sealed class GerasSystem : EntitySystem
             skinColor = humanComp.SkinColor;
         }
 
-        if (TryComp<AppearanceComponent>(uid, out var appearanceComp))
+        if (TryComp<AppearanceComponent>(args.NewEntity, out var appearanceComp))
         {
-            _appearance.SetData(uid, GeraColor.Color, skinColor, appearanceComp);
+            _appearance.SetData(args.NewEntity, GeraColor.Color, skinColor, appearanceComp);
         }
-
-        args.Handled = true;
     }
 }
 

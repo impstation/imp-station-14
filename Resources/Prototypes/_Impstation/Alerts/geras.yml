@@ -1,0 +1,8 @@
+- type: alert
+  id: Geras
+  icons:
+  - sprite: Mobs/Aliens/slimes.rsi
+    state: blue_adult_slime
+  clickEvent: !type:ResistFireAlertEvent
+  name: Morph into Geras
+  description: Morphs you into a Geras - a miniature version of you which allows you to move fast, at the cost of your inventory.

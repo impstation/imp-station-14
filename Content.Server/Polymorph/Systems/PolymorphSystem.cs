@@ -240,26 +240,6 @@ public sealed partial class PolymorphSystem : EntitySystem
             _damageable.SetDamage((child, damageParent), damage);
         }
 
-        // imp edit start
-        if (configuration.TransferBloodstream && TryComp<BloodstreamComponent>(child, out var bloodstream) && TryComp<BloodstreamComponent>(uid, out var parentBloodstream))
-        {
-            // First set the blood level percentage to be the same
-            float bloodLevel = _bloodstream.GetBloodLevel(uid);
-            if (_solutionContainerSystem.TryGetSolution(child, bloodstream.BloodSolutionName, out _, out var blood))
-            {
-                blood.RemoveAllSolution();
-                _bloodstream.TryModifyBloodLevel(child, bloodLevel * bloodstream.BloodReferenceSolution.MaxVolume);
-                _bloodstream.TryModifyBleedAmount(child, -1000); //Arbitiary value since it can't be set
-                _bloodstream.TryModifyBleedAmount(child, parentBloodstream.BleedAmount);
-            }
-            // Then transfer chemicals over
-            if (_solutionContainerSystem.TryGetSolution(uid, parentBloodstream.BloodSolutionName, out _, out var parentSolution))
-            {
-                _bloodstream.TryAddToBloodstream(child, parentSolution);
-            }
-        }
-        // imp edit end
-
         // DeltaV - Drop MindContainer entities on polymorph
         var beforePolymorphedEv = new BeforePolymorphedEvent();
         RaiseLocalEvent(uid, ref beforePolymorphedEv);
@@ -372,28 +352,6 @@ public sealed partial class PolymorphSystem : EntitySystem
         {
             _damageable.SetDamage((parent, damageParent), damage);
         }
-
-        // imp edit start
-        if (component.Configuration.TransferBloodstream && TryComp<BloodstreamComponent>(parent, out var bloodstream) && TryComp<BloodstreamComponent>(uid, out var childBloodstream))
-        {
-            // First set the blood level percentage to be the same
-            float bloodLevel = _bloodstream.GetBloodLevel(uid);
-            if (_solutionContainerSystem.TryGetSolution(parent, bloodstream.BloodSolutionName, out _, out var blood))
-            {
-                blood.RemoveAllSolution();
-                _bloodstream.TryModifyBloodLevel(parent, bloodLevel * bloodstream.BloodReferenceSolution.MaxVolume);
-                _bloodstream.TryModifyBleedAmount(parent, -1000); //Arbitiary value since it can't be set
-                _bloodstream.TryModifyBleedAmount(parent, childBloodstream.BleedAmount);
-            }
-            // Then flush transfer chemicals over
-            if (_solutionContainerSystem.TryGetSolution(parent, bloodstream.BloodSolutionName, out _, out var chemicals)
-                && _solutionContainerSystem.TryGetSolution(uid, childBloodstream.BloodSolutionName, out _, out var childSolution))
-            {
-                chemicals.RemoveAllSolution();
-                _bloodstream.TryAddToBloodstream(parent, childSolution);
-            }
-        }
-        // imp edit end
 
         if (component.Configuration.Inventory == PolymorphInventoryChange.Transfer)
         {
