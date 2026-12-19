@@ -6,7 +6,7 @@ namespace Content.Shared._Wizden.Geras;
 /// This component handles misc. things related to the Geras polymorph.
 /// </summary>
 [RegisterComponent]
-public abstract partial class GerasComponent : Component
+public sealed partial class GerasComponent : Component
 {
 }
 

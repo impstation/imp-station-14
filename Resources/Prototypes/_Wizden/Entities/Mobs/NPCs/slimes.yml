@@ -22,11 +22,11 @@
     size: Huge
   - type: Sprite
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
-        sprite: _Impstation/Mobs/Aliens/slimes.rsi
+      - sprite: _Impstation/Mobs/Aliens/slimes.rsi
+        map: [ "enum.DamageStateVisualLayers.Base" ]
         state: white_adult_slime
-      - map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
-        sprite: Mobs/Aliens/slimes.rsi
+      - sprite: Mobs/Aliens/slimes.rsi
+        map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
         state: aslime-_3
         shader: unshaded
     color: "#FFFFFF55"
@@ -57,6 +57,7 @@
     maxItemSize: Large
     storageInsertSound:
       path: /Audio/Voice/Slime/slime_squish.ogg
+    openOnActivate: true # imp - surely it isnt this easy
   - type: ContainerContainer
     containers:
       storagebase: !type:Container

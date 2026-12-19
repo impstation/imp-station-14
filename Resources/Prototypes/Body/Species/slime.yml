@@ -73,7 +73,6 @@
       Unsexed: UnisexSlime #imp edit, uses both male and female sounds
   - type: Damageable
     damageModifierSet: Slime
-  - type: Geras # imp edit - we can handle her
   - type: PassiveDamage # Around 8 damage a minute healed
     allowedStates:
     - Alive
@@ -100,7 +99,6 @@
       types:
         Blunt: 0.50 #per second, scales with pressure and other constants.
         Heat: 0.2 # 0.1 more than humans, i feel like low pressure would make slime boil more than blunt stretch them so i decided on this instead.
-  - type: SlimeStorage 
   - type: Reactive
     groups:
       Flammable: [ Touch ]
@@ -138,6 +136,11 @@
   # imp edit start
   - type: BodyEmotes
     soundsId: SlimeBodyEmotes
+  - type: ActionGrant
+    actions: 
+    - ActionMorphGeras
+  - type: Geras # we can handle her
+  - type: SlimeStorage 
   # imp edit end
 
 - type: entity
