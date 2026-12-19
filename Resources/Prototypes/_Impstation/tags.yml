@@ -25,6 +25,12 @@
   id: BlasterCell
 
 - type: Tag
+  id: Boar
+
+- type: Tag
+  id: BoarWild
+
+- type: Tag
   id: BoarFriend #lets boar choose the tagged entity as a target for NPCImprintingOnSpawnBehavior
 
 - type: Tag
@@ -44,6 +50,12 @@
 
 - type: Tag
   id: BROS
+
+- type: Tag
+  id: Buck
+
+- type: Tag
+  id: Bull
 
 - type: Tag
   id: Butterfly
@@ -70,7 +82,13 @@
   id: CartridgePistolStun
 
 - type: Tag
+  id: ChefBeltItem
+
+- type: Tag
   id: ChemGoggles
+
+- type: Tag
+  id: Hen
 
 - type: Tag
   id: Chopsticks
@@ -121,6 +139,12 @@
   id: ConversionKitPB
 
 - type: Tag
+  id: CrayonMime
+
+- type: Tag
+  id: CrayonRainbow
+
+- type: Tag
   id: Crusher
 
 - type: Tag
@@ -146,6 +170,9 @@
 
 - type: Tag
   id: Dinnerware
+
+- type: Tag
+  id: DionaNymph # for distinguishing diona organs that are the nymphs themselves rather than the inert organs they turn into
 
 - type: Tag
   id: DrinkCup
@@ -217,7 +244,13 @@
   id: Insuls # anything with the APPEARANCE of insuls, not anything that insulates.
 
 - type: Tag
+  id: Incubated
+
+- type: Tag
   id: Ingredient
+
+- type: Tag
+  id: JanitorialRCD
 
 - type: Tag
   id: JanitorialWelder
@@ -293,6 +326,9 @@
 
 - type: Tag
   id: LightYellow
+
+- type: Tag
+  id: Log # ConstructionGraph: chairBigLog
 
 - type: Tag
   id: MagazineBR
@@ -373,6 +409,9 @@
   id: RipleyLimb
 
 - type: Tag
+  id: Rooster
+
+- type: Tag
   id: RubberStamp
 
 - type: Tag
@@ -395,6 +434,12 @@
 
 - type: Tag
   id: ShellSlug
+
+- type: Tag
+  id: Snowball
+
+- type: Tag
+  id: SpacemanFrosting
 
 - type: Tag
   id: SpeedLoaderAM
@@ -437,6 +482,9 @@
 
 - type: Tag
   id: UnguFood
+
+- type: Tag
+  id: VanillaFrosting
 
 - type: Tag
   id: VapeCart

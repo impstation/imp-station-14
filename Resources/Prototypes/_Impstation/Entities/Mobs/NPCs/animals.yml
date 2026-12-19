@@ -41,6 +41,7 @@
         - DoorBumpOpener
         - FootstepSound
         - BoarFriend
+        - BoarWild
     - type: Fixtures
       fixtures:
         fix1:
@@ -121,6 +122,13 @@
     - type: SentienceTarget
       flavorKind: station-event-random-sentience-flavor-organic
       weight: 0.05
+    - type: ImpReproductive
+      sex: Male
+    - type: Grammar
+      attributes:
+        gender: male
+    - type: TemperatureDamage
+      coldDamageThreshold: 233
 
 - type: entity
   name: space boar
@@ -156,6 +164,9 @@
     - type: Insulated
     - type: Respirator
       minSaturation: 5.0
+    - type: NpcFactionMember
+      factions:
+      - SimpleHostile
 
 - type: entity
   name: BROS
@@ -361,7 +372,7 @@
 # commented out kodepiia stuff is for when i can be fucked to figure out how to make randomsprite work on inhands -mq
 - type: entity
   name: young kodepiia
-  parent: [ MobCombat, SimpleMobBase ]
+  parent: [ BaseMobKodeDescendant, MobCombat, SimpleMobBase ]
   id: MobYoungKodepiia
   description: Not quite a not-quite-person.
   components:
@@ -485,9 +496,6 @@
     baseResistTime: 2
   - type: TypingIndicator
     proto: kodepiia
-  - type: Body
-    prototype: Kodepiia
-    requiredLegs: 2 #if you change this number i will put you in a fucking saw trap -mq
   - type: GhostTakeoverAvailable
   - type: GhostRole
     makeSentient: true
@@ -772,3 +780,30 @@
   - type: NpcFactionMember
     factions:
       - Dog
+
+- type: entity
+  parent: MobWeirdShrimp
+  suffix: Antag
+  id: MobWeirdShrimpKillEveryon
+  components:
+    - type: GhostRole
+      makeSentient: true
+      name: ghost-role-information-weirdshrimp-name
+      description: ghost-role-information-weirdshrimp-description
+      rules: ghost-role-information-familiar-weirdshrimp-rules
+      raffle:
+        settings: short
+      mindRoles:
+      - MindRoleKillEveryon
+    - type: GhostTakeoverEntityObjectives
+      objectives:
+        - KillEveryonObjective
+    - type: Hands
+      hands:
+        hand_right:
+          location: Right
+      sortedHands:
+      - hand_right
+    - type: ComplexInteraction
+    - type: CombatMode
+      canDisarm: true

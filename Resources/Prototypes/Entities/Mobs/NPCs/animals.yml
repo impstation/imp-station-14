@@ -204,7 +204,7 @@
       task: SimpleHostileCompound
   - type: NpcFactionMember
     factions:
-    - SimpleHostile
+    - Bee # imp change from SimpleHostile
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -215,24 +215,24 @@
 
 
 - type: entity
-  name: chicken
-  parent: SimpleMobBase
+  name: hen # Imp
+  parent: [ SimpleMobBase, BaseMobVegetarian ] # Impstation - Animal Husbandry Rewrite
   id: MobChicken
   description: Comes before an egg, and IS a dinosaur!
   components:
   - type: Sprite
     drawdepth: Mobs
     layers:
-    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
-      state: chicken-0
-      sprite: Mobs/Animals/chicken.rsi
+    - map: ["enum.DamageStateVisualLayers.Base", "movement"] # IMP, added ", "movement"" which should have been there??? but wasn't??????????
+      state: chicken # Impstation: Chicken Resprite
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/hen-white.rsi # Impstation: Chicken Resprite
   - type: SpriteMovement
     movementLayers:
       movement:
-        state: chicken-moving-0
+        state: chicken-moving  # Impstation: Chicken Resprite
     noMovementLayers:
       movement:
-        state: chicken-0
+        state: chicken # Impstation: Chicken Resprite
   - type: Fixtures
     fixtures:
       fix1:
@@ -252,26 +252,26 @@
     - DoorBumpOpener
     - Chicken
     - VimPilot
-  - type: Reproductive
-    breedChance: 0.05
-    birthPopup: reproductive-laid-egg-popup
-    makeOffspringInfant: false
-    partnerWhitelist:
-      tags:
-      - Chicken
-    offspring:
-    - id: FoodEggChickenFertilized
-      maxAmount: 3
+  # - type: Reproductive    Imp 
+  #   breedChance: 0.05     Replaced by ImpReproductive
+  #   birthPopup: reproductive-laid-egg-popup
+  #   makeOffspringInfant: false
+  #   partnerWhitelist:
+  #     tags:
+  #     - Chicken
+  #   offspring:
+  #   - id: FoodEggChickenFertilized
+  #     maxAmount: 3
   - type: ReproductivePartner
   - type: Appearance
   - type: DamageStateVisuals
     states:
       Alive:
-        Base: chicken-0
+        Base: chicken # Impstation: Chicken Resprite
       Critical:
-        Base: dead-0
+        Base: dead # Impstation: Chicken Resprite
       Dead:
-        Base: dead-0
+        Base: dead # Impstation: Chicken Resprite
   - type: Butcherable
     spawned:
     - id: FoodMeatChicken
@@ -288,9 +288,7 @@
       reagents:
       - ReagentId: Blood
         Quantity: 100
-  - type: EggLayer
-    eggSpawn:
-    - id: FoodEgg
+  # imp edit start
   - type: ExaminableHunger
   - type: ReplacementAccent
     accent: chicken
@@ -299,12 +297,22 @@
   - type: NpcFactionMember
     factions:
     - Passive
-  # imp edit start
-  - type: GoobAbsorbable # imp edit - a good meal
+  - type: GoobAbsorbable
     biomassRestored: 0.2
   - type: Carriable #DeltaV
     freeHandsRequired: 1
   - type: AlwaysRevolutionaryConvertible
+  - type: HTN
+    rootTask:
+      task: PassiveLivestockCompound
+  - type: ImpReproductive
+    hungerPerBirth: 25
+    pregnancyLength: 150
+    sex: Female
+    breedPrototype: HenSettings
+  - type: Grammar
+    attributes:
+      gender: female    
   # imp edit end
 
 - type: entity
@@ -314,23 +322,30 @@
   - type: Sprite
     layers:
     - map: ["enum.DamageStateVisualLayers.Base", "movement"]
-      state: chicken-1
-      sprite: Mobs/Animals/chicken.rsi
+      state: chicken # Impstation: Chicken Resprite
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/hen-brown.rsi # Impstation: Chicken Resprite
   - type: SpriteMovement
     movementLayers:
       movement:
-        state: chicken-moving-1
+        state: chicken-moving # Impstation: Chicken Resprite
     noMovementLayers:
       movement:
-        state: chicken-1
+        state: chicken # Impstation: Chicken Resprite
   - type: DamageStateVisuals
     states:
       Alive:
-        Base: chicken-1
+        Base: chicken # Impstation: Chicken Resprite
       Critical:
-        Base: dead-1
+        Base: dead # Impstation: Chicken Resprite
       Dead:
-        Base: dead-1
+        Base: dead # Impstation: Chicken Resprite
+  # Impstation: Chicken Resprite
+  - type: ImpReproductive
+    hungerPerBirth: 25
+    pregnancyLength: 150
+    sex: Female
+    breedPrototype: HenBrownSettings
+  # End Impstation: Chicken Resprite
 
 - type: entity
   parent: MobChicken
@@ -339,40 +354,70 @@
   - type: Sprite
     layers:
     - map: ["enum.DamageStateVisualLayers.Base", "movement"]
-      state: chicken-2
-      sprite: Mobs/Animals/chicken.rsi
+      state: chicken # Impstation: Chicken Resprite
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/hen-brahma.rsi # Impstation: Chicken Resprite
   - type: SpriteMovement
     movementLayers:
       movement:
-        state: chicken-moving-2
+        state: chicken-moving # Impstation: Chicken Resprite
     noMovementLayers:
       movement:
-        state: chicken-2
+        state: chicken # Impstation: Chicken Resprite
   - type: DamageStateVisuals
     states:
       Alive:
-        Base: chicken-2
+        Base: chicken # Impstation: Chicken Resprite
       Critical:
-        Base: dead-2
+        Base: dead # Impstation: Chicken Resprite
       Dead:
-        Base: dead-2
+        Base: dead # Impstation: Chicken Resprite
+  # Impstation: Chicken Resprite
+  - type: ImpReproductive
+    hungerPerBirth: 25
+    pregnancyLength: 150
+    sex: Female
+    breedPrototype: HenBrahmaSettings
+  # End Impstation: Chicken Resprite
 
 - type: entity
   id: FoodEggChickenFertilized
   parent: FoodEgg
-  suffix: Fertilized, Chicken
+  suffix: Fertilized, Hen # Imp Edit, replace Chicken with Hen
   components:
-  - type: Timer
-  - type: TimedSpawner
-    prototypes:
-    - MobChicken
-    - MobChicken1
-    - MobChicken2
-    intervalSeconds: 20
-    minimumEntitiesSpawned: 1
-    maximumEntitiesSpawned: 1
-  - type: TimedDespawn #delete the egg after the chicken spawns
-    lifetime: 21
+  # Imp Edit Start
+  - type: Sprite
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/eggs.rsi
+    layers:
+      - state: henEgg
+        map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: Icon
+    state: henEgg
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/eggs.rsi
+  - type: Gestating
+    deleteSelfOnSpawn: true
+    entityToSpawn: MobHenChick
+  - type: Tag
+    tags:
+    - Egg
+    - Meat
+    - Incubated
+  - type: Incubatable
+  - type: RandomSprite
+    available:
+      - enum.DamageStateVisualLayers.Base:
+          henEgg: ""
+  #- type: Timer
+  #- type: TimedSpawner
+  #  prototypes:
+  #  - MobChicken
+  #  - MobChicken1
+  #  - MobChicken2
+  #  intervalSeconds: 20
+  #  minimumEntitiesSpawned: 1
+  #  maximumEntitiesSpawned: 1
+  #- type: TimedDespawn #delete the egg after the chicken spawns
+  #  lifetime: 21
+  # Imp Edit End
 
 - type: entity
   name: cockroach
@@ -527,7 +572,7 @@
 
 - type: entity
   name: mothroach
-  parent: MobCockroach
+  parent: [ BaseMobMothroach, MobCockroach ]
   id: MobMothroach
   description: This is the adorable by-product of multiple attempts at genetically mixing mothpeople with cockroaches.
   components:
@@ -644,8 +689,6 @@
   - type: NpcFactionMember
     factions:
     - Mouse
-  - type: Body
-    prototype: Mothroach
   - type: TypingIndicator
     proto: moth
   - type: Destructible
@@ -934,7 +977,7 @@
 
 - type: entity
   name: cow
-  parent: SimpleMobBase
+  parent: [ SimpleMobBase, BaseMobRuminant ]
   id: MobCow
   description: Moo.
   components:
@@ -948,12 +991,12 @@
     tags:
     - DoorBumpOpener
     - Cow
-  - type: Reproductive
-    partnerWhitelist:
-      tags:
-      - Cow
-    offspring:
-    - id: MobCow
+  # - type: Reproductive Imp remove
+  #   partnerWhitelist:
+  #     tags:
+  #     - Cow
+  #   offspring:
+  #   - id: MobCow
   - type: ReproductivePartner
   - type: Physics
   - type: Fixtures
@@ -1007,16 +1050,18 @@
   - type: NpcFactionMember
     factions:
     - Passive
-  - type: Body
-    prototype: AnimalRuminant
-  - type: HTN
-    rootTask:
-      task: RuminantCompound
   - type: GuideHelp
     guides:
     - Chef
     - FoodRecipes
   # imp edit start
+  - type: ImpReproductive
+    hungerPerBirth: 50
+    sex: Female
+    breedPrototype: CowSettings
+  - type: HTN
+    rootTask:
+      task: PassiveLivestockCompound
   - type: GoobAbsorbable
     biomassRestored: 0.7
   - type: CowToolProficiency #this was made for ungus, but i'm putting this here in case an admin wants to be cute and give a cow hands
@@ -1025,7 +1070,7 @@
 
 - type: entity
   name: crab
-  parent: SimpleMobBase
+  parent: [ SimpleMobBase, BaseMobHemocyanin ]
   id: MobCrab
   description: A folk legend goes around that his claw snaps spacemen out of existence over distasteful remarks. Be polite and tolerant for your own safety.
   components:
@@ -1090,8 +1135,6 @@
   - type: HTN
     rootTask:
       task: RuminantCompound
-  - type: Body
-    prototype: AnimalHemocyanin
   # imp edit start
   - type: GoobAbsorbable
     biomassRestored: 0.3
@@ -1114,7 +1157,7 @@
 
 - type: entity
   name: goat
-  parent: SimpleMobBase
+  parent: [ SimpleMobBase, BaseMobRuminant ]
   id: MobGoat
   description: Her spine consists of long sharp segments, no wonder she is so grumpy.
   components:
@@ -1123,7 +1166,7 @@
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: goat
-      sprite: Mobs/Animals/goat.rsi
+      sprite: _Impstation/Mobs/Animals/Livestock/goat.rsi # imp
   - type: Fixtures
     fixtures:
       fix1:
@@ -1141,13 +1184,13 @@
     - ClothMade
     - DoorBumpOpener
     - Goat
-  - type: Reproductive
-    partnerWhitelist:
-      tags:
-      - Goat
-    offspring:
-    - id: MobGoat
-  - type: ReproductivePartner
+#  - type: Reproductive Imp, replaced by ImpReproductive
+#    partnerWhitelist:
+#      tags:
+#      - Goat
+#    offspring:
+#    - id: MobGoat
+#  - type: ReproductivePartner 
   - type: Appearance
   - type: DamageStateVisuals
     states:
@@ -1206,18 +1249,21 @@
   - type: NpcFactionMember
     factions:
     - Passive
-  - type: Body
-    prototype: AnimalRuminant
   - type: NPCRetaliation
     attackMemoryLength: 5
   - type: FactionException
   - type: HTN
     rootTask:
-      task: RuminantHostileCompound
+      task: PassiveLivestockCompound # Imp #RuminantHostileCompound
   # imp edit start
   - type: GoobAbsorbable
     biomassRestored: 0.5
   - type: AlwaysRevolutionaryConvertible
+  - type: ImpReproductive
+    hungerPerBirth: 30
+    pregnancyLength: 240
+    sex: Female
+    breedPrototype: GoatSettings
   # imp edit end
 
 # Note that we gotta make this bitch vomit someday when you feed it anthrax or sumthin. Needs to be a small item thief too and aggressive if attacked.
@@ -1380,10 +1426,6 @@
       Male: Gorilla
       Female: Gorilla
       Unsexed: Gorilla
-  - type: Grammar
-    attributes:
-      proper: true
-      gender: male
   # imp edit end
 
 - type: entity
@@ -1488,7 +1530,7 @@
 - type: entity
   name: genetic ancestor
   id: MobBaseAncestor
-  parent: [SimpleMobBase, StripableInventoryBase]
+  parent: [BaseMobAnimal, SimpleMobBase, StripableInventoryBase]
   description: The genetic bipedal ancestor of... Uh... Something. Yeah, there's definitely something on the station that descended from whatever this is.
   abstract: true
   components:
@@ -1550,6 +1592,10 @@
       state: "creampie_human"
       visible: false
   - type: Hands
+    activeHandId: Hand
+    hands:
+      Hand:
+        location: Left
   - type: ComplexInteraction
   - type: GenericVisualizer
     visuals:
@@ -1557,9 +1603,6 @@
         clownedon:
           True: {visible: true}
           False: {visible: false}
-  - type: Body
-    prototype: Primate
-    requiredLegs: 1 # TODO: More than 1 leg
   - type: CreamPied
   - type: FireVisuals
     sprite: Mobs/Effects/onfire.rsi
@@ -1918,12 +1961,12 @@
 
 - type: entity
   name: mouse
-  parent: SimpleMobBase
+  parent:
+  - SimpleMobBase
+  - BaseMobAnimal
   id: MobMouse
   description: Squeak!
   components:
-  - type: Body
-    prototype: Mouse
   - type: GhostRole
     makeSentient: true
     allowSpeech: true
@@ -2111,6 +2154,12 @@
       - !type:GibBehavior
         recursive: false
   # imp edit start
+  - type: ImpReproductive
+    hungerPerBirth: 20
+    sex: none  
+    breedPrototype: MouseSettings
+    pregnancyLength: 30
+    maxBreedDamage: 5
   - type: GoobAbsorbable
     biomassRestored: 0.1
   - type: Damageable
@@ -2128,17 +2177,6 @@
     color: "#50595C"
     activateSound: null
     deactivateSound: null
-  - type: Reproductive
-    partnerWhitelist:
-      tags:
-      - Mouse
-    offspring:
-    - id: MobMouse
-      maxAmount: 3
-    hungerPerBirth: 35
-    gestationDuration: 45
-    breedChance: 0.25
-  - type: ReproductivePartner
   # imp edit end
 
 - type: entity
@@ -2850,7 +2888,7 @@
 # Code unique spider prototypes or combine them all into one spider and get a
 # random sprite state when you spawn it.
 - type: entity
-  parent: [ SimpleMobBase, MobCombat ]
+  parent: [ SimpleMobBase, BaseMobHemocyaninSpider, MobCombat ] #imp edit, use HemocyaninSpider instead of Hemocyanin
   id: MobSpiderBase
   abstract: true
   components:
@@ -2873,8 +2911,6 @@
     - id: FoodMeatSpiderLeg # imp
       amount: 2
   - type: CombatMode
-  - type: Body
-    prototype: AnimalHemocyaninSpider #Imp for edible spider silk
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -3346,7 +3382,7 @@
 
 - type: entity
   abstract: true
-  parent: [SimpleMobBase, StripableInventoryBase]
+  parent: [ DogBody, SimpleMobBase, StripableInventoryBase] # imp - dog oil metabolism
   id: MobCorgiBase
   name: corgi
   description: Finally, a space corgi!
@@ -3938,7 +3974,7 @@
 
 - type: entity
   name: hamster
-  parent: [ SimpleMobBase, MobCombat, StripableInventoryBase]
+  parent: [ SimpleMobBase, MobCombat, StripableInventoryBase, MobHamsterSecretStash] #imp edit, added MobHamsterSecretStash
   id: MobHamster
   description: A cute, fluffy, robust hamster.
   components:
@@ -4099,25 +4135,11 @@
   - type: VentCrawler
     enterDelay: 1
   - type: AlwaysRevolutionaryConvertible
-  - type: SecretStash
-    secretStashName: secret-stash-hamster
-    blacklist:
-      tags:
-      - QuantumSpinInverter # grinder problems
-    tryInsertItemSound: /Audio/Effects/Fluids/blood2.ogg
-    tryRemoveItemSound: /Audio/Effects/Fluids/blood1.ogg
-  - type: ToolOpenable
-    openToolQualityNeeded: Slicing
-    closeToolQualityNeeded: Welding
-    name: secret-stash-hamster
-  - type: ContainerContainer
-    containers:
-      stash: !type:ContainerSlot {}
   # imp edit end
 
 - type: entity
   name: pig
-  parent: [SimpleMobBase, StripableInventoryBase]
+  parent: [SimpleMobBase, StripableInventoryBase, BaseMobOmnivore ] # Impstation - Animal Husbandry Rewrite
   id: MobPig
   description: Oink.
   components:
@@ -4126,7 +4148,7 @@
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: pig
-      sprite: Mobs/Animals/pig.rsi
+      sprite: _Impstation/Mobs/Animals/Livestock/pig.rsi # Imp, you use our swine now
   - type: Fixtures
     fixtures:
       fix1:
@@ -4146,12 +4168,12 @@
     - DoorBumpOpener
     - Pig
     - VimPilot
-  - type: Reproductive
-    partnerWhitelist:
-      tags:
-      - Pig
-    offspring:
-    - id: MobPig
+#  - type: Reproductive IMP, replaced by ImpReproductive
+#    partnerWhitelist:
+#      tags:
+#      - Pig
+#    offspring:
+#    - id: MobPig
   - type: ReproductivePartner
   - type: DamageStateVisuals
     states:
@@ -4167,7 +4189,7 @@
       amount: 6
   - type: Grammar
     attributes:
-      gender: epicene
+      gender: female
   - type: InteractionPopup
     successChance: 0.7
     interactSuccessString: petting-success-pig
@@ -4184,18 +4206,24 @@
     - Passive
   - type: HTN
     rootTask:
-      task: RuminantCompound
+      task: PassiveLivestockCompound # Imp
   # imp edit start
+  - type: ExaminableHunger
   - type: GoobAbsorbable
     biomassRestored: 0.7
   - type: Carriable #DeltaV
   - type: PleebnarGibbable
   - type: AlwaysRevolutionaryConvertible
+  - type: ImpReproductive
+    hungerPerBirth: 50
+    pregnancyLength: 200
+    sex: Female
+    breedPrototype: PigSettings
   # imp edit end
 
 - type: entity
   name: diona nymph
-  parent: [SimpleMobBase, StripableInventoryBase]
+  parent: [BaseMobAnimal, SimpleMobBase, StripableInventoryBase]
   id: MobDionaNymph
   description: It's like a cat, only.... branch-ier.
   components:
@@ -4257,7 +4285,7 @@
   - type: Speech
     speechVerb: Plant
     speechSounds: Alto
-    allowedEmotes: ['Chirp']
+    allowedEmotes: ['Chirp', 'Multichirp', 'Rustle'] # imp - let them multichirp # QB let them rustle
   - type: Vocal
     sounds:
       Male: UnisexDiona
@@ -4268,6 +4296,7 @@
     - DoorBumpOpener
     - VimPilot
     - DionaHivemind #imp
+    - DionaNymph #imp
   - type: Emoting
   - type: BodyEmotes
     soundsId: Nymph
@@ -4453,14 +4482,18 @@
             sprite: Mobs/Pets/displacements.rsi
             state: corgi_head_displacement
   - type: Hands # HANDS!
+    activeHandId: Right
+    hands:
+      Right:
+        location: Right
+      Left:
+        location: Left
   - type: Puller
   - type: Cuffable # bad dog!
   - type: BlockWriting # dogs can't write, paws unwieldy; mouth-writing is a myth
   - type: Stripping
   - type: ComplexInteraction
   # Implement custom borgi body type
-  - type: Body
-    prototype: SmartCorgi
   - type: RotationVisuals
     defaultRotation: 90
     horizontalRotation: 180

@@ -12,3 +12,28 @@
 - type: entity
   parent: MobStatusEffectBase
   id: StatusEffectRecyclerImmune
+
+# used to emulate back pain
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectLumbago
+  name: lumbago
+  components:
+  - type: LumbagoStatusEffect
+    mildPainReminders: ["lumbago-reminder-mild-1", "lumbago-reminder-mild-2", "lumbago-reminder-mild-3", "lumbago-reminder-mild-4", "lumbago-reminder-mild-5"]
+    badPainReminders: ["lumbago-reminder-bad-1", "lumbago-reminder-bad-2", "lumbago-reminder-bad-3", "lumbago-reminder-bad-4", "lumbago-reminder-bad-5"]
+
+# status effect that prevents an entity from vomiting
+- type: entity
+  parent: MobStatusEffectBase
+  id: NoVomitingStatusEffect
+  components:
+  - type: StatusEffect
+    whitelist:
+      components:
+        - Vomiter
+
+# status effect for slowing down entities upon attempting to vomit while being unable to.
+- type: entity
+  parent: StatusEffectSlowdown
+  id: NoVomitingSlowdownStatusEffect

@@ -1,3 +1,4 @@
+# Courier
 - type: entity
   id: LockerCourierFilled
   parent: LockerCourier
@@ -15,3 +16,14 @@
         - id: HandLabeler
         - id: ClothingHeadsetCargo
         - id: HoloBellProjector
+
+# Salvage w/ cargo access
+- type: entity
+  parent: [ LockerSalvageSpecialistCargo, LockerSalvageSpecialistFilledHardsuit ]
+  id: LockerSalvageSpecialistCargoFilledHardsuit
+  suffix: Filled, Cargo, Hardsuit
+
+- type: entity
+  parent: [ LockerSalvageSpecialistCargo, LockerSalvageSpecialistFilled ]
+  id: LockerSalvageSpecialistCargoFilled
+  suffix: Filled, Cargo

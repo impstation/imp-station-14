@@ -24,6 +24,20 @@
     solution: drink
 
 - type: entity
+  parent: [DrinkCommandFlaskFull]
+  id: DrinkCommandFlaskBerryFull
+  name: command flask
+  description: A brass flask with a white leather wrap, because you get paid enough to deserve it.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: JuiceBerry
+          Quantity: 30
+
+- type: entity
   parent: [DrinkVisualsAllFilled, DrinkBottlePlasticBaseFull]
   id: DrinkAsteradeBottleFull
   abstract: true
@@ -335,7 +349,7 @@
   components:
   - type: Item
     size: Small
-    shape: 
+    shape:
     - 0,0,1,1
   - type: SolutionContainerManager
     solutions:
@@ -357,10 +371,10 @@
   suffix: Decapoid, Extended
   name: extended-capacity water bottle
   description: A tall bottle of clean water designed with claw-based ergonomics in mind. Fresh from the mineral-aquifers of Nest Krr'kik.
-  components: 
+  components:
   - type: Item
     size: Small
-    shape: 
+    shape:
     - 0,0,0,2
   - type: SolutionContainerManager
     solutions:
@@ -393,3 +407,40 @@
     solution: drink
   - type: Label
     currentLabel: funny water
+
+- type: entity
+  parent: [ DrinkBaseMaterialCardboard, DrinkBase, DrinkVisualsOpenable ]
+  id: DrinkBerryBottleFull
+  name: berry juice carton
+  description: Berry juice of dubious freshness.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: JuiceBerry
+          Quantity: 30
+  - type: Item
+    size: Small
+  - type: Openable
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+    closeable: false
+  - type: GenericVisualizer
+    visuals:
+      enum.OpenableVisuals.Opened:
+        enum.OpenableVisuals.Layer:
+          True: {state: "juice_box"}
+          False: {state: "juice_box_closed"}
+  - type: Sprite
+    sprite: _Impstation/Objects/Storage/boxes.rsi
+    layers:
+    - state: juice_box
+      map: ["enum.OpenableVisuals.Layer"]
+  - type: Label
+    currentLabel: reagent-name-juice-berry
+  - type: Tag
+    tags:
+    - DrinkBottle
+    - BoxCardboard
