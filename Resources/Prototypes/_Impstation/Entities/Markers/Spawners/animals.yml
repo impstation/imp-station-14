@@ -20,8 +20,8 @@
   - type: Sprite
     layers:
     - state: green
-    - state: chicken-0
-      sprite: Mobs/Animals/chicken.rsi
+    - state: chicken
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/hen-white.rsi
   - type: ConditionalSpawner
     prototypes:
     - MobChicken

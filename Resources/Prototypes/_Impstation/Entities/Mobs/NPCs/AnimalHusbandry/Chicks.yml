@@ -1,0 +1,25 @@
+- type: entity
+  name: chick
+  parent: MobHenChick
+  id: MobHenChickBrown
+  description: Watch where you walk!
+  components:
+  - type: Grammar
+    attributes:
+      gender: female
+  - type: ImpInfant
+    growthTime: 240
+    nextStage: MobChicken1
+
+- type: entity
+  name: chick
+  parent: MobHenChick
+  id: MobHenChickBrahma
+  description: Watch where you walk!
+  components:
+  - type: Grammar
+    attributes:
+      gender: female
+  - type: ImpInfant
+    growthTime: 240
+    nextStage: MobChicken2
