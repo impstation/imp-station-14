@@ -1,6 +1,5 @@
 using Content.Shared._Impstation.StrangeMoods;
 using Content.Shared.Atmos;
-using Content.Shared.Destructible.Thresholds;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DoAfter;
 using Content.Shared.Radio;
@@ -68,6 +67,7 @@ public sealed partial class SupermatterComponent : Component
 
     #region Prototypes
 
+    [DataField]
     public EntProtoId[] LightningPrototypes =
     {
         "SupermatterLightning",
@@ -323,12 +323,6 @@ public sealed partial class SupermatterComponent : Component
 
     [DataField]
     public TimeSpan ZapLast;
-
-    [ViewVariables(VVAccess.ReadOnly)]
-    public TimeSpan NextRadiationPulse;
-
-    [DataField]
-    public MinMax RadiationPulseCooldown = new(10, 15);
 
     #endregion
 
