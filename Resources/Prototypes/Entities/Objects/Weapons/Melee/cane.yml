@@ -26,7 +26,26 @@
         Blunt: 3
   - type: UseDelay
     delay: 1
+  # start imp
   - type: DamageOtherOnHit # imp
+  # wriststrap toggle needs to function independent of wieldable so you get this mess. enjoy
+  - type: TriggerOnVerb
+    text: verb-cane-attach-toggle
+  - type: ItemToggleOnTrigger
+  - type: ItemToggle
+    onWield: false
+    deactivateOnWield: true
+    onActivate: false
+    onUse: false
+    popupActivate: popup-cane-attach-on
+    popupDeactivate: popup-cane-attach-off
+    soundActivate: /Audio/Items/jumpsuit_equip.ogg
+    soundDeactivate: /Audio/Items/Handcuffs/rope_breakout.ogg
+    examineText: itemtoggle-cane
+  - type: ComponentToggler
+    components:
+    - type: Unremoveable
+  # end imp
 
 - type: entity
   name: cane blade
