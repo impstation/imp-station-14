@@ -2,19 +2,19 @@
   parent: BaseSheetStack
   id: Steel
   name: stack-steel
-  icon: { sprite: /Textures/Objects/Materials/Sheets/metal.rsi, state: steel }
+  icon: { sprite: /Textures/_Impstation/Objects/Materials/Sheets/metal.rsi, state: steel } # Impstation: Materials Resprite
   spawn: SheetSteel1
 
 - type: stack
   parent: BaseSheetStack
   id: Plasteel
   name: stack-plasteel
-  icon: { sprite: /Textures/Objects/Materials/Sheets/metal.rsi, state: plasteel }
+  icon: { sprite: /Textures/_Impstation/Objects/Materials/Sheets/metal.rsi, state: plasteel } # Impstation: Materials Resprite
   spawn: SheetPlasteel1
 
 - type: stack
   parent: BaseSheetStack
   id: Brass
   name: stack-brass
-  icon: { sprite: /Textures/Objects/Materials/Sheets/metal.rsi, state: brass }
+  icon: { sprite: /Textures/_Impstation/Objects/Materials/Sheets/metal.rsi, state: brass } # Impstation: Materials Resprite
   spawn: SheetBrass1
