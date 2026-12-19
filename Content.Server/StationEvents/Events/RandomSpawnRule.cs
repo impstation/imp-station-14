@@ -15,7 +15,6 @@ public sealed class RandomSpawnRule : StationEventSystem<RandomSpawnRuleComponen
     [Dependency] private readonly RadioSystem _radio = default!;
     // Moffstation - End
 
-    // Imp start
     /// <summary>
     /// Imp edited summary.
     /// Finds a random tile on the station and spawns a entity and its effect if specified.
