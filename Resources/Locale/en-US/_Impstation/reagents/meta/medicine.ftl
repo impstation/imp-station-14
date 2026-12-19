@@ -20,7 +20,7 @@ reagent-name-clarified-phalanximine = clarified phalanximine
 reagent-desc-clarified-phalanximine = Phalanximine, refined through a dubiously legal and morally questionable technique. Reverses cellular damage at the same effectiveness as Phalanximine, with substantially lowered downsides.
 
 reagent-name-cyalanxidren = cyalanxidren
-reagent-desc-cyalanxidren = A medicine developed to counteract the effects of Chronic Bluespace Exposure Syndrome.
+reagent-desc-cyalanxidren = A medicine developed to counteract the effects of Chronic Bluespace Exposure Syndrome. Known to be somewhat unreliable.
 
 reagent-name-cyanohypochlorexium = cyanohypochlorexium
 reagent-desc-cyanohypochlorexium = A miracle cure against the symptoms of Chronic Bluespace Exposure Syndrome. Won't cure it outright, but massively reduces the effects. Reacts with Chronotoxin to form Retrochronoium, an incredibly potent healing chemical.

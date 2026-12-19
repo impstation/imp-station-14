@@ -394,7 +394,7 @@
 
 - type: entity
   name: pill
-  suffix: Cyalanxidren, 10u
+  suffix: Cyalanxidren, 20u
   parent: Pill
   id: PillCyalanxidren
   components:
@@ -403,7 +403,7 @@
   - type: Sprite
     state: pill6
   - type: Label
-    currentLabel: cyalanxidren 10u #change this
+    currentLabel: cyalanxidren 20u #change this
   - type: SolutionContainerManager
     solutions:
       food:
@@ -413,20 +413,34 @@
           Quantity: 10
 
 - type: entity
-  name: pill canister
   parent: PillCanister
   id: PillCanisterCyalanxidren
-  suffix: Cyalanxidren 10u, Chronically Ill Starting Gear
-  description: Placeholder.
+  suffix: Cyalanxidren 20u
   components:
   - type: Label
-    currentLabel: cyalanxidren 10u
+    currentLabel: cyalanxidren 20u
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:AllSelector
         children:
         - id: PillCyalanxidren
-          amount: 10 #figure out a good number for this
+          amount: 10
+
+- type: entity
+  name: old pill canister
+  parent: PillCanisterCyalanxidren
+  id: PillCanisterCyalanxidrenStartingGear
+  suffix: Cyalanxidren 20u, Chronically Ill Starting Gear
+  description: You really should get this prescription refilled soon.
+  components:
+  - type: Label
+    currentLabel: cyalanxidren 20u
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PillCyalanxidren
+          amount: 8
 
 # Topicals
 

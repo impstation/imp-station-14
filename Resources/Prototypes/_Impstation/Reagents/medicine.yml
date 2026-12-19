@@ -212,7 +212,7 @@
       - !type:HealthChange
         damage:
           types:
-            Cellular: -3
+            Cellular: -3.5
         conditions:
         - !type:ReagentCondition
           reagent: Chronotoxin
