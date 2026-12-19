@@ -1,65 +1,4 @@
 ﻿Entries:
-- author: widgetbeck
-  changes:
-  - message: Added customizable lawboards, so antags can write their own laws to upload
-      into the AI. (currently unobtainable)
-    type: Add
-  id: 2595
-  time: '2026-02-01T22:09:53.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4028
-- author: DVDPlayerOfDiscordFame
-  changes:
-  - message: The Svalinn will shoots its dinky red lasers once more
-    type: Fix
-  id: 2596
-  time: '2026-02-01T22:25:35.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4058
-- author: honeyed-lemons
-  changes:
-  - message: Mr. Chang has slightly more edible looking noodles!
-    type: Tweak
-  id: 2597
-  time: '2026-02-01T22:28:09.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4064
-- author: DVDPlayerOfDiscordFame
-  changes:
-  - message: Blaster and Starflare Cells fit in security belts now
-    type: Fix
-  id: 2598
-  time: '2026-02-01T22:30:53.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4069
-- author: DinnerCalzone
-  changes:
-  - message: '"Retro" radiators can now be crafted through the construction menu.
-      An old, chunky friend has returned.'
-    type: Add
-  id: 2599
-  time: '2026-02-02T18:49:01.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3975
-- author: DVDPlayerOfDiscordFame
-  changes:
-  - message: The Energy Crossbow is now the Taipan, where now the "E" stands for "Echion",
-      with new behavior!
-    type: Tweak
-  id: 2600
-  time: '2026-02-02T20:19:27.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4061
-- author: FlapWrap
-  changes:
-  - message: Mimes, you're still Blue, but of a much darker variety...
-    type: Tweak
-  - message: Extra TLC and tweaks to Mime clothing
-    type: Tweak
-  - message: Blushing Mime/Clown mask moved from the E-Mag inventory to Contraband
-      inventory for TheaterVend
-    type: Tweak
-  - message: The Security Mime mask has been added to the Security loadout
-    type: Add
-  - message: A new set of clothing for mimes!
-    type: Add
-  id: 2601
-  time: '2026-02-02T20:20:23.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4039
 - author: mqole
   changes:
   - message: Pointing while holding a gun is now more threatening.
@@ -4043,3 +3982,60 @@
   id: 3094
   time: '2026-12-19T05:07:53.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/3946
+- author: FancyPlanks
+  changes:
+  - message: Ported the Artifact Container from Aurora's Song!
+    type: Tweak
+  id: 3095
+  time: '2026-12-19T11:21:20.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4854
+- author: FancyPlanks
+  changes:
+  - message: Ported the Chemmaster Sprite from Aurora's Song!
+    type: Tweak
+  id: 3096
+  time: '2026-12-19T12:11:21.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4855
+- author: FancyPlanks
+  changes:
+  - message: Resprited vent Slimes
+    type: Tweak
+  id: 3097
+  time: '2026-12-19T14:02:34.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4856
+- author: starlighthowls
+  changes:
+  - message: Slimes now take damage from drinking water.
+    type: Add
+  - message: Slime's survival boxes have juice in them rather than water.
+    type: Tweak
+  - message: Command Ungu now get their special flask.
+    type: Fix
+  - message: Nitrogen breathing clowns now have funny nitrogen tanks.
+    type: Tweak
+  id: 3098
+  time: '2026-12-19T18:14:50.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4834
+- author: FancyPlanks
+  changes:
+  - message: Sometimes Hen eggs might hatch into a different chicken than you expect...
+    type: Add
+  - message: Chickens are looking different...
+    type: Tweak
+  id: 3099
+  time: '2026-12-19T18:40:10.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4859
+- author: FancyPlanks
+  changes:
+  - message: Added a new section to the Animal Husbandry guidebook page.
+    type: Add
+  id: 3100
+  time: '2026-12-19T18:46:49.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4858
+- author: coyragon96
+  changes:
+  - message: Zookeepers can now attach their muldoon to their dart belt!
+    type: Tweak
+  id: 3101
+  time: '2026-12-19T18:48:59.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4830
