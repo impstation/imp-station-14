@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: DVDPlayerOfDiscordFame
-  changes:
-  - message: Blaster and Starflare Cells fit in security belts now
-    type: Fix
-  id: 2598
-  time: '2026-02-01T22:30:53.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4069
 - author: DinnerCalzone
   changes:
   - message: '"Retro" radiators can now be crafted through the construction menu.
@@ -4042,3 +4035,16 @@
   id: 3097
   time: '2026-12-19T14:02:34.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4856
+- author: starlighthowls
+  changes:
+  - message: Slimes now take damage from drinking water.
+    type: Add
+  - message: Slime's survival boxes have juice in them rather than water.
+    type: Tweak
+  - message: Command Ungu now get their special flask.
+    type: Fix
+  - message: Nitrogen breathing clowns now have funny nitrogen tanks.
+    type: Tweak
+  id: 3098
+  time: '2026-12-19T18:14:50.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4834
