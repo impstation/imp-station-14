@@ -1,47 +1,61 @@
+using System.Text;
 using System.Text.RegularExpressions;
 using Content.Server._Impstation.Speech.Components;
-using Content.Server.Speech.EntitySystems;
 using Content.Shared.Speech;
+using Content.Server.Speech.EntitySystems;
+using Robust.Shared.Random;
 
 namespace Content.Server._Impstation.Speech.EntitySystems;
 
 public sealed class HackerAccentSystem : EntitySystem
 {
+    [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly ReplacementAccentSystem _replacement = default!;
 
-    private static readonly Dictionary<Regex, string> Regexes = new()
+    public string Replace(string message)
     {
-        {new ("a"),"4"},
-        {new ("e"),"3"},
-        {new ("i"),"1"},
-        {new ("o"),"0"},
-        {new ("s"),"5"},
-        {new ("A"),"4"},
-        {new ("E"),"3"},
-        {new ("I"),"1"},
-        {new ("O"),"0"},
-        {new ("S"),"5"},
-        {new ("4nd"),"&"}, //letters are replaced before words so i have to do this for "and"
-        {new ("4nn3d"),"&"}, //concerning
-    };
+        var msg = message;
 
+
+        var msgBuilder = new StringBuilder(msg);
+
+        // hacker word replacements
+        msg = _replacement.ApplyReplacements(msg, "hacker_accent");
+
+        // random letter number replacements
+        for (var i = 0; i < msgBuilder.Length; i++)
+        {
+            {
+                if (_random.Prob(0.7f)) // 70% to replace letters with numbers, more than leetspeak accent
+                {
+                    msgBuilder[i] = msgBuilder[i] switch
+                    {
+                        'A' => '4',
+                        'a' => '4',
+                        'E' => '3',
+                        'e' => '3',
+                        'I' => '1',
+                        'i' => '1',
+                        'O' => '0',
+                        'o' => '0',
+                        'S' => '5',
+                        's' => '5',
+                        _ => msgBuilder[i]
+                    };
+                }
+            }
+        }
+
+        return msgBuilder.ToString();
+    }
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<HackerAccentComponent, AccentGetEvent>(OnAccent);
     }
 
-    private void OnAccent(Entity<HackerAccentComponent> entity, ref AccentGetEvent args)
+    private void OnAccent(EntityUid uid, HackerAccentComponent component, ref AccentGetEvent args)
     {
-        var message = args.Message;
-
-        message = _replacement.ApplyReplacements(message, "hacker_accent");
-
-        foreach (var keypair in Regexes)
-        {
-            message = keypair.Key.Replace(message, keypair.Value);
-        }
-
-        args.Message = message;
+        args.Message = Replace(args.Message);
     }
 }

@@ -1,28 +1,48 @@
 using System.Text.RegularExpressions;
 using Content.Server._Impstation.Speech.Components;
-using Content.Shared.StatusEffect;
 using Content.Shared.Speech;
-using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+using System.Text;
 
 namespace Content.Server._Impstation.Speech.EntitySystems;
 
 public sealed class LeetspeakAccentSystem : EntitySystem
 {
+    [Dependency] private readonly IRobustRandom _random = default!;
 
-    private static readonly Dictionary<Regex, string> Regexes = new() //planarian todo: randomize the frequency of the replacements somehow
+    public string Replace(string message)
     {
-        {new ("a"),"4"},
-        {new ("e"),"3"},
-        {new ("i"),"1"},
-        {new ("o"),"0"},
-        {new ("s"),"5"},
-        {new ("A"),"4"},
-        {new ("E"),"3"},
-        {new ("I"),"1"},
-        {new ("O"),"0"},
-        {new ("S"),"5"},
-    };
+        var msg = message;
 
+
+        var msgBuilder = new StringBuilder(msg);
+
+        // random letter number replacements
+        for (var i = 0; i < msgBuilder.Length; i++)
+        {
+            {
+                if (_random.Prob(0.5f)) // 50% to replace letters with numbers
+                {
+                    msgBuilder[i] = msgBuilder[i] switch
+                    {
+                        'A' => '4',
+                        'a' => '4',
+                        'E' => '3',
+                        'e' => '3',
+                        'I' => '1',
+                        'i' => '1',
+                        'O' => '0',
+                        'o' => '0',
+                        'S' => '5',
+                        's' => '5',
+                        _ => msgBuilder[i]
+                    };
+                }
+            }
+        }
+
+        return msgBuilder.ToString();
+    }
     public override void Initialize()
     {
         base.Initialize();
@@ -31,13 +51,6 @@ public sealed class LeetspeakAccentSystem : EntitySystem
 
     private void OnAccent(EntityUid uid, LeetspeakAccentComponent component, ref AccentGetEvent args)
     {
-        var message = args.Message;
-
-        foreach (var keypair in Regexes)
-        {
-            message = keypair.Key.Replace(message, keypair.Value);
-        }
-
-        args.Message = message;
+        args.Message = Replace(args.Message);
     }
 }
