@@ -240,10 +240,20 @@
     state: uranium_3
     layers:
     - state: uranium_3
+      shader: Uranium # Impstation: Materials Resprite
       map: ["base"]
   - type: Appearance
   - type: Item
     heldPrefix: uranium
+     # Impstation: Materials Resprite
+    inhandVisuals:
+      left:
+      - state: uranium-inhand-left
+        shader: Uranium
+      right:
+      - state: uranium-inhand-right
+        shader: Uranium
+     # End Impstation: Materials Resprite
   - type: Extractable
     grindableSolutionName: food
   - type: SolutionContainerManager

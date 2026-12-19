@@ -1,0 +1,80 @@
+uniform highp float cutoff;
+uniform highp float sparkCutoff;
+uniform highp float noiseSpeed;
+
+// Credit: https://godotshaders.com/snippet/voronoi/
+highp vec2 random(highp vec2 uv) {
+	return vec2(fract(sin(dot(uv.xy,
+		vec2(12.9898,78.233))) * 43758.5453123));
+}
+
+// Credit: https://godotshaders.com/snippet/voronoi/
+highp float worley(highp vec2 uv, highp float columns, highp float rows, highp float speed, highp float deltaTime) {
+	
+	highp vec2 index_uv = floor(vec2(uv.x * columns, uv.y * rows));
+	highp vec2 fract_uv = fract(vec2(uv.x * columns, uv.y * rows));
+	
+	highp float minimum_dist = 1.0;  
+	highp vec2 minimum_point;
+
+	for (int y= -1; y <= 1; y++) {
+		for (int x= -1; x <= 1; x++) {
+			highp vec2 neighbor = vec2(float(x),float(y));
+			highp vec2 point = random(index_uv + neighbor);
+            point = vec2( cos(deltaTime * point.x * speed), sin(deltaTime * point.y * speed) ) * 0.5 + 0.5;
+    
+			highp vec2 diff = neighbor + point - fract_uv;
+			highp float dist = length(diff);
+			
+            if(dist < minimum_dist) {
+				minimum_dist = dist;
+				minimum_point = point;
+			}
+		}
+	}
+	
+	return minimum_dist;
+}
+
+// Returns true if AY surrounding pixels are transparent
+// ignoreNeighbours sets it to only check the pixel it's on
+bool checkForTransparency(bool ignoreNeighbours)
+{
+    vec2 uv = UV;
+    highp vec4 color = zTexture(uv);
+
+    if(ignoreNeighbours) return color.a <= 0;
+    
+    highp vec2 pixel_size = 1.0 / vec2(textureSize(TEXTURE, 0));
+
+    for(int y = -1; y <= 1; y++)
+    for(int x = -1; x <= 1; x++)
+    {
+        highp vec2 offset = vec2(float(x), float(y));
+        highp vec4 tex = texture(TEXTURE, UV + offset * pixel_size);
+        if(tex.a <= 0.5)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+void fragment()
+{
+    bool colorChanged = false;
+    
+    highp vec2 pixelRes = floor(UV * (1.0 / TEXTURE_PIXEL_SIZE));
+    highp float deltaTime = round(TIME * 10.0) / 10.0;
+
+    COLOR = texture(TEXTURE, UV);
+    highp vec3 rgbColor = texture(TEXTURE, UV).rgb;
+
+    if(!checkForTransparency(true))
+    {
+        highp float result = worley((pixelRes), 0.5, 0.5, noiseSpeed, deltaTime);
+
+        if(result > cutoff && !checkForTransparency(true)) COLOR = COLOR / result;
+    }
+}

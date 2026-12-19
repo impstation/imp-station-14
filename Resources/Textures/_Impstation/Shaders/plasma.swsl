@@ -3,12 +3,12 @@ uniform highp float sparkCutoff;
 uniform highp float noiseSpeed;
 
 const highp vec4[6] colors = vec4[6](
-    vec4(245, 188, 217, 255) / 255,
-    vec4(247, 110, 201, 255) / 255,
-    vec4(255, 26, 217, 255) / 255,
-    vec4(204, 0, 204, 255) / 255,
-    vec4(106, 0, 128, 255) /255,
-    vec4(34, 0, 51, 255) / 255
+    vec4(245, 188, 217, 255),
+    vec4(247, 110, 201, 255),
+    vec4(255, 26, 217, 255),
+    vec4(204, 0, 204, 255),
+    vec4(106, 0, 128, 255),
+    vec4(34, 0, 51, 255)
 );
 
 // Credit: https://godotshaders.com/snippet/voronoi/
@@ -60,19 +60,17 @@ highp vec3 rgb2hsv(highp vec3 c)
 }
 
 // Finds the closest color to the input in the array and returns it
-highp vec4 closestColor(highp vec4 icolor)
+highp vec4 closestColor(highp vec3 icolor)
 {
-    highp float lastClosest = 1;
-    highp vec3 input = rgb2hsv(icolor.rgb);
+    highp float lastClosest = 99999999.0;
     highp int colorToReturn = 0;
     for(int i = 0; i < colors.length(); i++)
     {
-        highp vec3 curColor = rgb2hsv(colors[i].rgb);
+        highp float dist = distance(rgb2hsv(icolor), rgb2hsv(colors[i].rgb));
 
-        highp float brightDiff = abs(input.z - curColor.z);
-        if(brightDiff < lastClosest) 
+        if(dist < lastClosest) 
         {
-            lastClosest = brightDiff;
+            lastClosest = dist;
             colorToReturn = i;
         }
     }
@@ -81,28 +79,26 @@ highp vec4 closestColor(highp vec4 icolor)
 }
 
 // Finds the closest color to the input in the array and returns its index
-highp int getColorIndex(highp vec4 icolor)
+highp int getColorIndex(highp vec3 icolor)
 {
-    highp float lastClosest = 1;
-    highp vec3 input = rgb2hsv(icolor.rgb);
+    highp float lastClosest = 99999999.0;
     highp int colorToReturn = 0;
     for(int i = 0; i < colors.length(); i++)
     {
-        highp vec3 curColor = rgb2hsv(colors[i].rgb);
+        highp float dist = distance(rgb2hsv(icolor), rgb2hsv(colors[i].rgb));
 
-        highp float brightDiff = abs(input.z - curColor.z);
-        if(brightDiff < lastClosest) 
+        if(dist < lastClosest) 
         {
-            lastClosest = brightDiff;
+            lastClosest = dist;
             colorToReturn = i;
         }
     }
-    if(icolor.a < 0.1) colorToReturn = 0;
+    if(texture(TEXTURE, UV).a < 0.1) colorToReturn = 0;
     return colorToReturn;
 }
 
 // Gets the adjacent color to the input index and returns it
-highp vec4 getNearestAdjacentColor(highp vec4 icolor, highp int change)
+highp vec4 getNearestAdjacentColor(highp vec3 icolor, highp int change)
 {
     highp int index = getColorIndex(icolor);
 
@@ -163,7 +159,8 @@ void fragment()
     
     highp vec2 pixelRes = floor(UV * (1.0 / TEXTURE_PIXEL_SIZE));
 
-    COLOR = texture(TEXTURE, UV);
+    COLOR = texture2D(TEXTURE, UV);
+    highp vec3 rgbColor = texture2D(TEXTURE, UV).rgb * 255.0;
 
     if(!checkForFullTransparency(false))
     {
@@ -171,14 +168,14 @@ void fragment()
 
         if(result > cutoff && !checkForTransparency(true)) colorChanged = true;
 
-        if (colorChanged) COLOR = getNearestAdjacentColor(COLOR, 1);
+        if (colorChanged) COLOR = getNearestAdjacentColor(rgbColor, 1) / 255;
         colorChanged = false;
 
         highp float result2 = worley((pixelRes) / 5, 0.5, 0.5, noiseSpeed * 6);
 
         if(result2 > sparkCutoff) colorChanged = true;
 
-        if(colorChanged) COLOR = colors[1];
+        if(colorChanged) COLOR = colors[1] / 255;
         colorChanged = false;
     }
 }

@@ -7,3 +7,11 @@
     sparkCutoff: 0.95
     noiseSpeed: 1
 
+- type: shader
+  id: Uranium
+  kind: source
+  path: "/Textures/_Impstation/Shaders/uranium.swsl"
+  params:
+    cutoff: 0.55
+    sparkCutoff: 0.95
+    noiseSpeed: 5
