@@ -465,7 +465,7 @@
           type: [ Slime ]
         damage:
           types:
-            Caustic: 0.5 # owww my tummy
+            Caustic: 0.25 # owww my tummy
       - !type:PopupMessage
         conditions:
         - !type:MetabolizerTypeCondition
