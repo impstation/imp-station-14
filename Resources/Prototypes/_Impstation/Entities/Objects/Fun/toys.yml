@@ -1583,9 +1583,6 @@
         solution: food
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-  - type: FoodSequenceElement
-    entries:
-      CottonBurger: PlushieAnt
 
 - type: entity
   parent: BasePlushie
@@ -1622,6 +1619,3 @@
     clothingVisuals:
       neck:
       - state: plushie_ouroboros-equipped-NECK
-  - type: FoodSequenceElement
-    entries:
-      CottonBurger: PlushieOuroboros
