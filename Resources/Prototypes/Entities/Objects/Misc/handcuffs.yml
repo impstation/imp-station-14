@@ -30,6 +30,8 @@
     - Antagonists
   - type: UseDelay
     delay: 3
+  - type: StealTarget #imp
+    stealGroup: Handcuffs
 
 - type: entity
   name: makeshift handcuffs
