@@ -133,7 +133,13 @@
 - type: tile
   id: FloorIce
   name: tiles-ice
-  sprite: /Textures/Tiles/Planet/Snow/ice.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  sprite: /Textures/Tiles/Planet/Ice/ice.png
   isSubfloor: true
   friction: 0.05
   heatCapacity: 10000

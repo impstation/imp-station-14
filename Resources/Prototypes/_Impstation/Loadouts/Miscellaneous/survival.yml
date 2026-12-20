@@ -12,13 +12,20 @@
   - !type:SpeciesLoadoutEffect
     species:
     - Kodepiia
-    
+
 - type: loadoutEffectGroup
   id: Cow
   effects:
   - !type:SpeciesLoadoutEffect
     species:
-    - Ungu    
+    - Ungu
+
+- type: loadoutEffectGroup
+  id: Slime
+  effects:
+  - !type:SpeciesLoadoutEffect
+    species:
+    - SlimePerson
 
 - type: loadoutEffectGroup
   id: EffectSpeciesSnail
@@ -136,7 +143,7 @@
   storage:
     back:
     - BoxSurvivalKodepiia
-    
+
 - type: loadout
   id: EmergencyWheat
   effects:
@@ -144,7 +151,16 @@
     proto: Cow
   storage:
     back:
-    - BoxSurvivalUngu   
+    - BoxSurvivalUngu
+
+- type: loadout
+  id: EmergencySlime
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Slime
+  storage:
+    back:
+    - BoxSurvivalSlime
 
 - type: loadout
   id: EmergencyOxygenSnail
@@ -182,7 +198,7 @@
   storage:
     back:
     - BoxHugKodepiia
-    
+
 - type: loadout
   id: EmergencyWheatClown
   effects:
@@ -190,7 +206,16 @@
     proto: Cow
   storage:
     back:
-    - BoxHugUngu  
+    - BoxHugUngu
+
+- type: loadout
+  id: EmergencySlimeClown
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Slime
+  storage:
+    back:
+    - BoxHugSlime
 
 - type: loadout
   id: EmergencyAquaticClown
@@ -219,7 +244,7 @@
   storage:
     back:
     - BoxMimeKodepiia
-    
+
 - type: loadout
   id: EmergencyWheatMime
   effects:
@@ -227,7 +252,16 @@
     proto: Cow
   storage:
     back:
-    - BoxMimeUngu    
+    - BoxMimeUngu
+
+- type: loadout
+  id: EmergencySlimeMime
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Slime
+  storage:
+    back:
+    - BoxMimeSlime
 
 - type: loadout
   id: EmergencyAquaticMime
@@ -256,7 +290,7 @@
   storage:
     back:
     - BoxSurvivalEngineeringKodepiia
-    
+
 - type: loadout
   id: EmergencyWheatExtended
   effects:
@@ -264,7 +298,16 @@
     proto: Cow
   storage:
     back:
-    - BoxSurvivalEngineeringUngu   
+    - BoxSurvivalEngineeringUngu
+
+- type: loadout
+  id: EmergencySlimeExtended
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Slime
+  storage:
+    back:
+    - BoxSurvivalEngineeringSlime
 
 - type: loadout
   id: EmergencyAquaticExtended
@@ -311,7 +354,7 @@
   storage:
     back:
     - BoxSurvivalCommandKodepiia
-    
+
 - type: loadout
   id: EmergencyWheatCommand
   effects:
@@ -319,7 +362,16 @@
     proto: Cow
   storage:
     back:
-    - BoxSurvivalCommandUngu 
+    - BoxSurvivalCommandUngu
+
+- type: loadout
+  id: EmergencySlimeCommand
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Slime
+  storage:
+    back:
+    - BoxSurvivalCommandSlime
 
 - type: loadout
   id: EmergencyAquaticCommand
@@ -348,7 +400,7 @@
   storage:
     back:
     - BoxSurvivalMedicalKodepiia
-    
+
 - type: loadout
   id: EmergencyWheatMedical
   effects:
@@ -356,7 +408,16 @@
     proto: Cow
   storage:
     back:
-    - BoxSurvivalMedicalUngu  
+    - BoxSurvivalMedicalUngu
+
+- type: loadout
+  id: EmergencySlimeMedical
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Slime
+  storage:
+    back:
+    - BoxSurvivalMedicalSlime
 
 - type: loadout
   id: EmergencyAquaticMedical
@@ -394,7 +455,7 @@
   storage:
     back:
     - BoxSurvivalSecurityKodepiia
-    
+
 - type: loadout
   id: EmergencyWheatSecurity
   effects:
@@ -403,6 +464,15 @@
   storage:
     back:
     - BoxSurvivalSecurityUngu
+
+- type: loadout
+  id: EmergencySlimeSecurity
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Slime
+  storage:
+    back:
+    - BoxSurvivalSecuritySlime
 
 - type: loadout
   id: EmergencyAquaticSecurity
@@ -449,7 +519,7 @@
   storage:
     back:
     - BoxSurvivalBrigmedicKodepiia
-    
+
 - type: loadout
   id: EmergencyWheatBrigmedic
   effects:
@@ -457,7 +527,16 @@
     proto: Cow
   storage:
     back:
-    - BoxSurvivalBrigmedicUngu  
+    - BoxSurvivalBrigmedicUngu
+
+- type: loadout
+  id: EmergencySlimeBrigmedic
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Slime
+  storage:
+    back:
+    - BoxSurvivalBrigmedicSlime
 
 - type: loadout
   id: EmergencyAquaticBrigmedic
@@ -487,7 +566,7 @@
   storage:
     back:
     - BoxSurvivalSyndicateKodepiia
-    
+
 - type: loadout
   id: EmergencyWheatSyndicate
   effects:
@@ -495,7 +574,16 @@
     proto: Cow
   storage:
     back:
-    - BoxSurvivalSyndicateUngu 
+    - BoxSurvivalSyndicateUngu
+
+- type: loadout
+  id: EmergencySlimeSyndicate
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Slime
+  storage:
+    back:
+    - BoxSurvivalSyndicateSlime
 
 - type: loadout
   id: EmergencyAquaticSyndicate
@@ -542,7 +630,7 @@
   storage:
     back:
     - BoxSurvivalEngineeringCommandKodepiia
-    
+
 - type: loadout
   id: EmergencyWheatExtendedCommand
   effects:
@@ -550,7 +638,16 @@
     proto: Cow
   storage:
     back:
-    - BoxSurvivalEngineeringCommandUngu 
+    - BoxSurvivalEngineeringCommandUngu
+
+- type: loadout
+  id: EmergencySlimeExtendedCommand
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Slime
+  storage:
+    back:
+    - BoxSurvivalEngineeringCommandSlime
 
 - type: loadout
   id: EmergencyAquaticExtendedCommand
@@ -597,7 +694,7 @@
   storage:
     back:
     - BoxSurvivalSecurityCommandKodepiia
-    
+
 - type: loadout
   id: EmergencyWheatSecurityCommand
   effects:
@@ -605,7 +702,16 @@
     proto: Cow
   storage:
     back:
-    - BoxSurvivalSecurityCommandUngu 
+    - BoxSurvivalSecurityCommandUngu
+
+- type: loadout
+  id: EmergencySlimeSecurityCommand
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Slime
+  storage:
+    back:
+    - BoxSurvivalSecurityCommandSlime
 
 - type: loadout
   id: EmergencyAquaticSecurityCommand
@@ -634,7 +740,7 @@
     proto: Carnivorous
   equipment:
     suitstorage: OxygenTankFilled
-    
+
 - type: loadout
   id: LoadoutSpeciesEVAUngu
   effects:
@@ -649,7 +755,7 @@
   - !type:GroupLoadoutEffect
     proto: Discount
   equipment:
-    suitstorage: OxygenTankFilled    
+    suitstorage: OxygenTankFilled
 
 - type: loadout
   id: LoadoutSpeciesPocketDoubleOxygenKodepiia
@@ -658,14 +764,14 @@
     proto: Carnivorous
   equipment:
     pocket1: DoubleEmergencyOxygenTankFilled
-    
+
 - type: loadout
   id: LoadoutSpeciesPocketDoubleOxygenUngu
   effects:
   - !type:GroupLoadoutEffect
     proto: Cow
   equipment:
-    pocket1: DoubleEmergencyOxygenTankFilled    
+    pocket1: DoubleEmergencyOxygenTankFilled
 
 - type: loadout
   id: LoadoutSpeciesPocketDoubleOxygenDiscount
@@ -673,4 +779,4 @@
   - !type:GroupLoadoutEffect
     proto: Discount
   equipment:
-    pocket1: DoubleEmergencyOxygenTankFilled   
+    pocket1: DoubleEmergencyOxygenTankFilled

@@ -190,6 +190,8 @@
       - Security
       - Antagonists
     - type: DamageOtherOnHit # imp
+    - type: StealTarget #imp
+      stealGroup: Flash
 
 - type: entity
   name: flash
