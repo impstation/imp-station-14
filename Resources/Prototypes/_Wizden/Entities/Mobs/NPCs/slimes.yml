@@ -21,15 +21,29 @@
   - type: Item
     size: Huge
   - type: Sprite
+    color: "#FFFFFF55"
     layers:
       - sprite: _Impstation/Mobs/Aliens/slimes.rsi
         map: [ "enum.DamageStateVisualLayers.Base" ]
         state: white_adult_slime
       - sprite: Mobs/Aliens/slimes.rsi
-        map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
+        state: aslime-_3
+      - sprite: _Impstation/Mobs/Aliens/slimes.rsi
+        map: [ "colorMap" ]
+        state: white_adult_slime
+      - sprite: Mobs/Aliens/slimes.rsi
+        map: [ "faceMap" ]
         state: aslime-_3
         shader: unshaded
-    color: "#FFFFFF55"
+      - map: [ "eyesMap" ]
+        state: aslime-_3
+        shader: unshaded
+  - type: RandomSprite
+    selected:
+      colorMap:
+        slime_geras: "#0000FF"
+      eyesMap:
+        slime_geras_eyes: "#0000FF"
   - type: MeleeWeapon
     attackRate: 2
     damage:

@@ -11,7 +11,7 @@
       sprite: Mobs/Aliens/slimes.rsi
       state: blue_adult_slime
   - type: ConfirmableAction
-    popup: geras-popup-morph-message
+    popup: gera-transformation-popup
   - type: InstantAction
     event: !type:PolymorphActionEvent
       protoId: SlimeMorphGeras

@@ -1,3 +1,5 @@
+using Content.Shared.Polymorph;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._Wizden.Geras;
@@ -8,6 +10,8 @@ namespace Content.Shared._Wizden.Geras;
 [RegisterComponent]
 public sealed partial class GerasComponent : Component
 {
+    [DataField]
+    public ProtoId<PolymorphPrototype> GerasPolymorphId = "SlimeMorphGeras";
 }
 
 [Serializable, NetSerializable]

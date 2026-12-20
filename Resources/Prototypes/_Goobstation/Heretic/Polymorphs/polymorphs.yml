@@ -1,9 +1,10 @@
 - type: polymorph
+  parent: Jaunt
   id: AshJaunt
   configuration:
     entity: PolymorphAshJaunt
-    forced: true
     duration: 5
+    effectProto: PolymorphAshJauntEndAnimation
 
 - type: polymorph
   id: EldritchHorror

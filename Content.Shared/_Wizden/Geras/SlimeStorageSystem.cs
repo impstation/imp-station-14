@@ -14,8 +14,6 @@ namespace Content.Shared._Wizden.Geras;
 /// </summary>
 public sealed class SlimeStorageSystem : EntitySystem
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-
     public override void Initialize()
     {
         base.Initialize();
