@@ -1586,3 +1586,42 @@
   - type: FoodSequenceElement
     entries:
       CottonBurger: PlushieAnt
+
+- type: entity
+  parent: BasePlushie
+  id: PlushieOuroboros
+  name: weird snake plushie
+  description: Something about looking at this plushie stresses you out.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    state: plushie_ouroboros
+  - type: Item
+    heldPrefix: plushie_ouroboros
+  - type: EmitSoundOnUse
+    sound: &PlushieSnakeSound
+      path: /Audio/Items/Toys/rattle.ogg
+  - type: EmitSoundOnLand
+    sound: *PlushieSnakeSound
+  - type: EmitSoundOnActivate
+    sound: *PlushieSnakeSound
+  - type: EmitSoundOnTrigger
+    sound: *PlushieSnakeSound
+  - type: EmitSoundOnCollide
+    sound: *PlushieSnakeSound
+  - type: Edible
+    useSound: *PlushieSnakeSound
+  - type: MeleeWeapon
+    wideAnimationRotation: 90
+    soundHit: *PlushieSnakeSound
+  - type: Clothing
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    quickEquip: false
+    slots:
+    - NECK
+    clothingVisuals:
+      neck:
+      - state: plushie_ouroboros-equipped-NECK
+  - type: FoodSequenceElement
+    entries:
+      CottonBurger: PlushieOuroboros
