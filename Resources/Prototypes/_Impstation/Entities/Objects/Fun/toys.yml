@@ -1164,7 +1164,12 @@
     sprite: _Impstation/Mobs/Animals/Bros/bros.rsi
     state: icon
   - type: Item
-    sprite: _Impstation/Mobs/Animals/Bros/bros.rsi
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    inhandVisuals:
+      left:
+      - state: plushie_bros-inhand-left
+      right:
+      - state: plushie_bros-inhand-right
   - type: SolutionContainerManager
     solutions:
       food:
@@ -1210,7 +1215,12 @@
     sprite: _Impstation/Mobs/Animals/Bros/sorb.rsi
     state: icon
   - type: Item
-    sprite: _Impstation/Mobs/Animals/Bros/sorb.rsi
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    inhandVisuals:
+      left:
+      - state: plushie_sorb-inhand-left
+      right:
+      - state: plushie_sorb-inhand-right
   - type: SolutionContainerManager
     solutions:
       food:
@@ -1517,3 +1527,62 @@
     maxTransferAmount: 1
     minTransferAmount: 1
     canChangeTransferAmount: false
+
+- type: entity
+  parent: BasePlushie
+  id: PlushieAnt
+  name: ant plushie
+  description: Careful with this.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    state: plushie_ant
+  - type: Item
+    inhandVisuals:
+      left:
+        - state: plushie_ant-inhand-left
+      right:
+        - state: plushie_ant-inhand-right
+  - type: Clothing
+    quickEquip: false
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    equippedPrefix: plushie_ant
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: plushie_ant-HELMET
+        offset: "0, 0.0625"
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Ants
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - ants
+  - type: Damageable
+    damageContainer: Biological
+  - type: DamageOnHighSpeedImpact
+    minimumSpeed: 0.1
+    damage:
+      types:
+        Blunt: 1
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: desecration
+      - !type:SpillBehavior
+        solution: food
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: FoodSequenceElement
+    entries:
+      CottonBurger: PlushieAnt
