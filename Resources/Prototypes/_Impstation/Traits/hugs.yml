@@ -3,13 +3,14 @@
   name: trait-dodge-name
   description: trait-dodge
   category: Hugs
+  replaceComponents: true
   components:
   - type: InteractionPopup
     successChance: 0
-    interactFailureSpawn: WeaponArcPunch
+    interactFailureSpawn: WeaponArcDisarm
     interactFailureString: hugging-failure-flashstep
     interactSuccessString: hugging-success-generic
-    interactFailureSound: _Impstation/Audio/Effects/flashstep.ogg
+    interactFailureSound: _Impstation/Audio/Effects/woosh.ogg
     messagePerceivedByOthers: hugging-failure-flashstep-others
   cost: -1
 
@@ -18,12 +19,13 @@
   name: trait-dodge-1-name
   description: trait-soft-hands-desc
   category: Hugs
+  replaceComponents: true
   components:
   - type: InteractionPopup
     successChance: 0.01
-    interactFailureSpawn: WeaponArcPunch
+    interactFailureSpawn: WeaponArcDisarm
     interactFailureString: hugging-failure-flashstep
     interactSuccessString: hugging-success-generic
-    interactFailureSound: _Impstation/Audio/Effects/flashstep.ogg
+    interactFailureSound: _Impstation/Audio/Effects/woosh.ogg
     messagePerceivedByOthers: hugging-failure-flashstep-others
   cost: -1
