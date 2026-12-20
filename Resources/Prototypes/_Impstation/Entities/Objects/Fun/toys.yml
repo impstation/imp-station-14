@@ -940,6 +940,13 @@
     layers:
     - state: plushie_kodepiia1
       map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: Item
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    inhandVisuals:
+      left:
+        - state: plushie_kodepiia-inhand-left #cant make random inhands match? simply make the inhand completely different
+      right:
+        - state: plushie_kodepiia-inhand-right
   - type: RandomSprite
     available:
     - enum.DamageStateVisualLayers.Base:
