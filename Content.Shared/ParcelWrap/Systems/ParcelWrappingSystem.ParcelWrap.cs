@@ -116,7 +116,12 @@ public sealed partial class ParcelWrappingSystem
         // Check if the target has a pre-defined parcel type to be used.
         if (TryComp<ParcelWrapOverrideComponent>(target, out var overrideComp))
         {
-            spawned = Spawn(overrideComp.ParcelPrototype, targetTransform.Coordinates);
+            // imp addition start
+            if (overrideComp.WrapTypes.TryGetValue(wrapper.Comp.ParcelPrototype, out var wrapType))
+                spawned = Spawn(wrapType, targetTransform.Coordinates);
+            else
+            // imp addition end
+                spawned = Spawn(overrideComp.ParcelPrototype, targetTransform.Coordinates); // imp indent
         }
         else // Create a parcel with the same size and generic sprites instead.
         {

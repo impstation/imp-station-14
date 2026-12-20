@@ -53,11 +53,11 @@ reagent-name-whiskey = whiskey
 reagent-desc-whiskey = A type of distilled alcoholic beverage made from fermented grain mash.
 
 reagent-name-wine = wine
-reagent-desc-wine = A premium alcoholic beverage made from distilled grape juice.
-
+reagent-desc-wine = A premium alcoholic beverage made from fermented grape juice.
+# imp edit (reagent desc) #changed distilled -> fermented
 reagent-name-champagne = champagne
-reagent-desc-champagne = A premium sparkling wine
-
+reagent-desc-champagne = A premium sparkling wine.
+# imp edit (reagent desc) #there was no period at the end.
 reagent-name-acid-spit = acidspit
 reagent-desc-acid-spit = A drink for the daring, can be deadly if incorrectly prepared!
 
