@@ -15,9 +15,11 @@ using Content.Server.Store.Systems;
 using Content.Server.Stunnable;
 using Content.Shared.Actions;
 using Content.Shared.Alert;
+using Content.Shared.Body.Components; // imp
 using Content.Shared.Camera;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Cloning.Events; // imp
 using Content.Shared.Cuffs;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.Damage;
@@ -44,6 +46,7 @@ using Content.Shared.Popups;
 using Content.Shared.Revolutionary.Components;
 using Content.Shared.StatusEffect;
 using Content.Shared.Stealth.Components;
+using Content.Shared.Store;
 using Content.Shared.Store.Components;
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
@@ -114,6 +117,8 @@ public sealed partial class GoobChangelingSystem : EntitySystem
     public EntProtoId SpacesuitHelmetPrototype = "ChangelingClothingHeadHelmetHardsuit";
     public EntProtoId SpacesuitPrototype = "ChangelingClothingOuterHardsuit";
     public EntProtoId TentaclePrototype = "FishingRodLing"; // imp
+    public readonly ProtoId<CurrencyPrototype> Currency = "EvolutionPoint"; // imp
+
 
     public override void Initialize()
     {
@@ -122,8 +127,11 @@ public sealed partial class GoobChangelingSystem : EntitySystem
         SubscribeLocalEvent<GoobChangelingComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<GoobChangelingComponent, MobStateChangedEvent>(OnMobStateChange);
         SubscribeLocalEvent<GoobChangelingComponent, DamageChangedEvent>(OnDamageChange);
-        SubscribeLocalEvent<GoobChangelingComponent, ComponentRemove>(OnComponentRemove);
         SubscribeLocalEvent<GoobChangelingComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshSpeed);
+
+        // imp
+        SubscribeLocalEvent<GoobChangelingComponent, CloningEvent>(OnCloning);
+        SubscribeLocalEvent<GoobChangelingComponent, ComponentShutdown>(OnShutdown);
 
         SubscribeLocalEvent<StoreComponent, StoreRefundedEvent>(OnStoreRefunded);
 
@@ -676,8 +684,16 @@ public sealed partial class GoobChangelingSystem : EntitySystem
         EnsureComp<ZombieImmuneComponent>(uid);
 
         // add actions
+        // imp start. put all actions into a list so they can be removed later
         foreach (var actionId in comp.BaseChangelingActions)
-            _actions.AddAction(uid, actionId);
+        {
+            EntityUid? newAction = null;
+            _actions.AddAction(uid, ref newAction, actionId);
+
+            if (newAction != null)
+                comp.ChangelingActions.Add(newAction.Value);
+        }
+        // imp end
 
         // making sure things are right in this world
         comp.Chemicals = comp.MaxChemicals;
@@ -686,8 +702,38 @@ public sealed partial class GoobChangelingSystem : EntitySystem
         // show alerts
         UpdateChemicals(uid, comp, 0);
         UpdateBiomass(uid, comp, 0);
+
+        // imp. track blood so we can revert it later on shutdown
+        if (TryComp<BloodstreamComponent>(uid, out var stream) && stream.BloodReferenceSolution is { } reagents)
+            comp.BeforeChangelingBloodReagents = reagents.Clone();
+
         // make their blood unreal
         _blood.ChangeBloodReagent(uid, "BloodChangeling");
+    }
+
+    // imp. add shutdown for cloning and polymorph purposes
+    private void OnShutdown(EntityUid uid, GoobChangelingComponent comp, ref ComponentShutdown args)
+    {
+        // this is needs a way to kill purchased actions, but stores are fuck. i tried.
+        if (TerminatingOrDeleted(uid))
+            return;
+
+        EnsureComp<HungerComponent>(uid);
+        EnsureComp<ThirstComponent>(uid);
+        RemComp<ZombieImmuneComponent>(uid);
+
+        foreach (var actionUid in comp.ChangelingActions)
+            _actions.RemoveAction(uid, actionUid);
+
+        _alerts.ClearAlert(uid, "ChangelingChemicals");
+        _alerts.ClearAlert(uid, "ChangelingBiomass");
+
+        RemoveAllChangelingEquipment(uid, comp);
+
+        var store = EnsureComp<StoreComponent>(uid);
+        store.Balance.Remove(Currency);
+
+        _blood.ChangeBloodReagents(uid, comp.BeforeChangelingBloodReagents);
     }
 
     private void OnMobStateChange(EntityUid uid, GoobChangelingComponent comp, ref MobStateChangedEvent args)
@@ -722,11 +768,6 @@ public sealed partial class GoobChangelingSystem : EntitySystem
         target.Damage.ClampMax(200); // we never die. UNLESS??
     }
 
-    private void OnComponentRemove(Entity<GoobChangelingComponent> ent, ref ComponentRemove args)
-    {
-        RemoveAllChangelingEquipment(ent, ent.Comp);
-    }
-
     private void OnStoreRefunded(Entity<StoreComponent> ent, ref StoreRefundedEvent args)
     {
         var comp = EnsureComp<GoobChangelingComponent>(ent);
@@ -745,6 +786,21 @@ public sealed partial class GoobChangelingSystem : EntitySystem
 
         _speed.RefreshMovementSpeedModifiers(ent);
         _store.DisableRefund(ent.Owner, ent, ent.Comp);
+    }
+
+    // imp. 
+    private void OnCloning(Entity<GoobChangelingComponent> ent, ref CloningEvent args)
+    {
+        var cloneComp = EnsureComp<GoobChangelingComponent>(args.CloneUid);
+
+        cloneComp.Biomass = ent.Comp.Biomass;
+        cloneComp.Chemicals = ent.Comp.Chemicals;
+        cloneComp.TotalAbsorbedEntities = ent.Comp.TotalAbsorbedEntities;
+        cloneComp.TotalStolenDNA = ent.Comp.TotalStolenDNA;
+        cloneComp.AbsorbedDNA = ent.Comp.AbsorbedDNA;
+        cloneComp.AbsorbedDNAIndex = ent.Comp.AbsorbedDNAIndex;
+        cloneComp.MinorAbsorbs = ent.Comp.MinorAbsorbs;
+        Dirty(args.CloneUid, cloneComp);
     }
 
     #endregion

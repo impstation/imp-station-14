@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.Components; // imp
 using Content.Shared.Humanoid;
 using Content.Shared.StatusIcon;
 using Robust.Shared.Audio;
@@ -36,6 +37,8 @@ public sealed partial class GoobChangelingComponent : Component
         "ActionEnterStasis",
         "ActionExitStasis"
     };
+
+    public List<EntityUid> ChangelingActions = new(); // imp.
 
     /// <summary>
     ///     The status icon corresponding to the Changlings.
@@ -142,6 +145,12 @@ public sealed partial class GoobChangelingComponent : Component
 
     [ViewVariables(VVAccess.ReadOnly)]
     public TransformData? SelectedForm;
+
+    /// <summary>
+    /// Imp. The blood reagents of the humanoid to restore on component shutdown.
+    /// </summary>
+    [DataField]
+    public Solution BeforeChangelingBloodReagents = new();
 }
 
 [DataDefinition]

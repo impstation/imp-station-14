@@ -387,6 +387,20 @@ public sealed partial class PolymorphSystem : EntitySystem
         // if an item polymorph was picked up, put it back down after reverting
         _transform.AttachToGridOrMap(parent, parentXform);
 
+        /// Imp. Gets an optional cloning setting prototype and checks against the old body to transfer them. 
+        /// Useful in cases of Changeling or Pacifist where a component needs to be copied over.
+        if (_proto.Resolve(component.Configuration.PolymorphCloningSettings, out var settings)
+            && settings != null)
+        {
+            _cloning.CloneComponents(uid, parent, settings);
+
+            // for geras :)
+            if (settings.CopyInternalStorage == true)
+            {
+                _cloning.CopyStorage(uid, parent);
+            }
+        }
+
         // Raise an event to inform anything that wants to know about the entity swap
         var ev = new PolymorphedEvent(uid, parent, true);
         RaiseLocalEvent(uid, ref ev);
