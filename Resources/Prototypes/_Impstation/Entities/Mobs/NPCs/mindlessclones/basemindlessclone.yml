@@ -10,6 +10,7 @@
   - MobRespirator
   - MobAtmosStandard
   - MobFlammable
+  - MobHuman
   id: BaseMobMindlessClone
   abstract: true
   components:
@@ -142,9 +143,6 @@
     - Masculinized # DeltaV - Hormone system
     - GrayLanguage # imp
     - RelentlessPositivity # imp
-  - type: Body
-    prototype: Human
-    requiredLegs: 2
   - type: Identity
   - type: IdExaminable
   - type: Hands
@@ -174,8 +172,6 @@
     doNotSleep: true
   - type: StandingState
   - type: Dna
-  - type: MindContainer
-    showExamineInfo: true
   - type: CanEnterCryostorage
   - type: InteractionPopup
     successChance: 1
@@ -196,9 +192,6 @@
         type: StrippableBoundUserInterface
       enum.StoreUiKey.Key:
         type: StoreBoundUserInterface
-      enum.ThavenMoodsUiKey.Key: # impstation edit
-        type: ThavenMoodsBoundUserInterface
-        requireInputValidation: false
   - type: Puller
   - type: Speech
     speechSounds: Alto
@@ -235,17 +228,18 @@
   - type: Fingerprint
   - type: Blindable
   # Other
-  - type: Temperature
+  - type: TemperatureDamage
     heatDamageThreshold: 325
     coldDamageThreshold: 260
-    currentTemperature: 310.15
-    specificHeat: 42
     coldDamage:
       types:
         Cold: 0.1 #per second, scales with temperature & other constants
     heatDamage:
       types:
         Heat: 1.5 #per second, scales with temperature & other constants
+  - type: Temperature
+    currentTemperature: 310.15
+    specificHeat: 42
   - type: TemperatureSpeed
     thresholds:
       293: 0.8

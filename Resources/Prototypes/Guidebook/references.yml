@@ -24,6 +24,8 @@
   filterEnabled: True
   children:
   - CookingTechniques # imp
+  - CookingMixtures # imp
+  - BakingTechniques # imp
   - PizzaRecipes
   - SavoryRecipes
   - BreadRecipes

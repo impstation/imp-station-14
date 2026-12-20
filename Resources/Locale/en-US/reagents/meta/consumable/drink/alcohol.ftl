@@ -8,8 +8,8 @@ reagent-name-beer = beer
 reagent-desc-beer = An alcoholic beverage made from malted grains, hops, yeast, and water.
 
 reagent-name-blue-curacao = blue Curaçao
-reagent-desc-blue-curacao = Exotically blue, fruity drink, distilled from oranges.
-
+reagent-desc-blue-curacao = Bright blue, fruity drink, distilled from oranges.
+# imp edit (reagent desc) #changed exotically -> bright
 reagent-name-cognac = cognac
 reagent-desc-cognac = A sweet and strongly alcoholic drink, twice distilled and left to mature for several years. Classy as fornication.
 
@@ -53,11 +53,11 @@ reagent-name-whiskey = whiskey
 reagent-desc-whiskey = A type of distilled alcoholic beverage made from fermented grain mash.
 
 reagent-name-wine = wine
-reagent-desc-wine = A premium alcoholic beverage made from distilled grape juice.
-
+reagent-desc-wine = A premium alcoholic beverage made from fermented grape juice.
+# imp edit (reagent desc) #changed distilled -> fermented
 reagent-name-champagne = champagne
-reagent-desc-champagne = A premium sparkling wine
-
+reagent-desc-champagne = A premium sparkling wine.
+# imp edit (reagent desc) #there was no period at the end.
 reagent-name-acid-spit = acidspit
 reagent-desc-acid-spit = A drink for the daring, can be deadly if incorrectly prepared!
 
@@ -193,9 +193,6 @@ reagent-desc-jungle-bird = Despite the name, it’s not exceptionally popular am
 
 reagent-name-kalimotxo = kalimotxo
 reagent-desc-kalimotxo = A high-class Cuba Libre, for the discerning alcoholic.
-
-reagent-name-kira-special = Kira special
-reagent-desc-kira-special = Long live the guy who everyone had mistaken for a girl. Baka!
 
 reagent-name-tortuga = Tortuga
 reagent-desc-tortuga = Perfect for pirates who’ve been selected as the designated driver. Yarr!
@@ -364,3 +361,6 @@ reagent-desc-zombiecocktail = It gets in your head. Your he-eyeh-ead.
 
 reagent-name-bacchus-blessing = bacchus's blessing
 reagent-desc-bacchus-blessing = You didn't think it was possible for a liquid to be so utterly revolting. Are you sure about this...?
+
+reagent-name-slab-special = Slab Special
+reagent-desc-slab-special = Europan submariners' drink of choice.

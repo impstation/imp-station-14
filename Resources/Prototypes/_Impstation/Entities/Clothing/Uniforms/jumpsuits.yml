@@ -167,24 +167,24 @@
 - type: entity
   parent: [ClothingUniformBase]
   id: ClothingUniformDetectiveSuit
-  name: detective suit
+  name: detective's brown suit
   description: Now excuse me, if I may just have a moment of your time...
   components:
   - type: Sprite
-    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/detectivesuit.rsi
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/det_suitbrown.rsi
   - type: Clothing
-    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/detectivesuit.rsi
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/det_suitbrown.rsi
 
 - type: entity
   parent: [ClothingUniformBase]
   id: ClothingUniformMiamiVice
-  name: miami vice suit
+  name: detective's white suit
   description: When you need to arrest the clown at twelve o'clock and boogie board at one.
   components:
   - type: Sprite
-    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/miamivice.rsi
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/det_suitmiami.rsi
   - type: Clothing
-    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/miamivice.rsi
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/det_suitmiami.rsi
 
 - type: entity
   parent: [ClothingUniformBase]
@@ -296,6 +296,17 @@
     sprite: _Impstation/Clothing/Uniforms/Jumpsuit/mimecropped.rsi
   - type: Clothing
     sprite: _Impstation/Clothing/Uniforms/Jumpsuit/mimecropped.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitMimeNouveau
+  name: nouveau mime suit
+  description: ...!?
+  components:
+  - type: Sprite
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/mimenouveau.rsi
+  - type: Clothing
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/mimenouveau.rsi
 
 - type: entity
   parent: [ClothingUniformBase, ClothingUniformFoldableBase]
@@ -487,7 +498,7 @@
     sprite: _Impstation/Clothing/Uniforms/Jumpsuit/cmo_scrubs.rsi
 
 - type: entity
-  parent: [ClothingUniformBase, BaseCommandContraband]
+  parent: ClothingUniformBase
   id: ClothingUniformJumpsuitMusicianMarchingBand
   name: musician's marching uniform
   description: For when you need to join the parade.
@@ -570,3 +581,80 @@
   - type: Construction
     graph: WebObjects
     node: loungewear
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitTailcoatSuit
+  name: tailcoat suit
+  description: A rather fetching outfit with long tails, fit for any gentleperson looking to stand out.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/tailcoatsuit.rsi
+  - type: Clothing
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/tailcoatsuit.rsi
+  
+- type: entity
+  parent: [ClothingUniformBase, ClothingUniformFoldableBase]
+  id: ClothingUniformAtmosFlightSuit
+  name: atmospheric technician flightsuit
+  description: A harnessed, secure flightsuit for all the flying atmos techs do.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/atmos_flightsuit.rsi
+  - type: Clothing
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/atmos_flightsuit.rsi
+
+- type: entity
+  parent: [ClothingUniformBase, BaseCommandContraband]
+  id: ClothingUniformJumpsuitHoSColonel
+  name: head of security's dress uniform
+  description: A vintage uniform adorned with a truly gratuitous amount of medals. Worn with jodhpurs.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/hos_colonelsuitpants.rsi
+  - type: Clothing
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/hos_colonelsuitpants.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformSecurityShorts
+  name: security jumpshorts
+  description: A looser fitting (and shorter!) jumpsuit for the officer that favors freedom of movement. Beware scraped knees.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/security_shorts.rsi
+  - type: Clothing
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/security_shorts.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformPorterShorts
+  name: porter jumpshorts
+  description: A rugged uniform for dodging ankle biters like dogs & clowns. The letter on the back stands for mail!
+  components:
+  - type: Sprite
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/porter_shorts.rsi
+  - type: Clothing
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/porter_shorts.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformGnomeCostume
+  name: gnome costume
+  description: A blue tunic and red leggings, fit for a gnome. Belt included, beard not included.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/gnomecostume.rsi
+  - type: Clothing
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/gnomecostume.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformPostmasterSuit
+  name: postmaster's jumpsuit
+  description: A stylish, yet practical jumpsuit marking a veteran courier. The buttons can be used to stamp wax seals in an emergency.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/postmaster_suit.rsi
+  - type: Clothing
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/postmaster_suit.rsi

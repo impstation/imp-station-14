@@ -68,3 +68,52 @@
   category: cargoproduct-category-name-fun
   group: market
 
+- type: cargoProduct
+  id: FunPrincessSet
+  icon:
+    sprite: Structures/Storage/Crates/piratechest.rsi
+    state: crate_icon
+  product: CrateFunPrincessSet
+  cost: 4000
+  category: cargoproduct-category-name-fun
+  group: market
+
+- type: cargoProduct
+  id: MiniMechaKits
+  icon:
+    sprite: _Impstation/Objects/Fun/mechkit.rsi
+    state: box
+  product: MysteryMechBox
+  cost: 5000
+  category: cargoproduct-category-name-fun
+  group: market
+
+- type: cargoProduct
+  id: FunMagicianSet
+  icon:
+    sprite: Structures/Storage/Crates/piratechest.rsi
+    state: crate_icon
+  product: CrateFunMagicianSet
+  cost: 1500
+  category: cargoproduct-category-name-fun
+  group: market
+
+- type: cargoProduct
+  id: FunGiftWrap
+  icon:
+    sprite: _Impstation/Objects/Misc/ParcelWrap/gift_wrap.rsi
+    state: icon
+  product: CrateFunGiftWrap
+  cost: 750
+  category: cargoproduct-category-name-fun
+  group: market
+
+- type: cargoProduct
+  id: FunPillowSet
+  icon:
+    sprite: _Impstation/Objects/Decoration/pillows.rsi
+    state: red
+  product: CrateFunPillowSet
+  cost: 1500
+  category: cargoproduct-category-name-fun
+  group: market

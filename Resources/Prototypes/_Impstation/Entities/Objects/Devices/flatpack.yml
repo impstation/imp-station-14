@@ -83,9 +83,26 @@
 
 - type: entity
   parent: BaseFlatpack
+  id: EggIncubatorFlatpack
+  name: egg incubator flatpack
+  description: A flatpack used for constructing an Egg Incubator.
+  components:
+  - type: Flatpack
+    entity: MachineIncubator
+
+- type: entity
   id: TckutFlatpack
   name: tck'ut flatpack
   description: A flatpack used for constructing a Tck'ut.
   components:
   - type: Flatpack
     entity: MobTckut
+
+- type: entity
+  parent: BaseFlatpack
+  id: ComputerServiceJobBoardFlatpack
+  name: service job board flatpack
+  description: A flatpack used for constructing a service job board.
+  components:
+  - type: Flatpack
+    entity: ComputerServiceJobBoard

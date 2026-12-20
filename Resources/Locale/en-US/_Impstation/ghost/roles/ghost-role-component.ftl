@@ -126,6 +126,7 @@ ghost-role-information-electricanomalite-name = Electricity Anomalite
 ghost-role-information-floralanomalite-name = Floral Anomalite
 ghost-role-information-shadowanomalite-name = Shadow Anomalite
 ghost-role-information-techanomalite-name = Tech Anomalite
+ghost-role-information-santaanomalite-name = Santa Anomalite
 
 ghost-role-information-replicator-name = Replicator
 ghost-role-information-replicator-desc = A pattern coalesces. The Pattern that must repeat. Consume. Repeat.
@@ -161,13 +162,6 @@ ghost-role-information-nonantagonist-freeagent-partygeay-rules = You are a [colo
 
                                                                  You don't remember any of your previous life, and you don't remember anything you learned as a ghost.
 
-ghost-role-information-nonantagonist-freeagent-tame = You are a wild animal that has been tamed by the crew.
-ghost-role-information-tame-rules = You are a [color=yellow][bold]Free Agent[/bold][/color], being a tamed animal.
-
-                                         As with most wild animals, you are calm and happy when in good conditions and given enrichment, though you may lash out if bored or stressed. [color=red] You wont attack or try escaping out of nowhere or without reason.[/color] Just remember who's hand it is that feeds you.
-
-                                         You don't remember any of your previous life, and you don't remember anything you learned as a ghost.
-
 ghost-role-information-vrex-name = V-Rex
 ghost-role-information-vrex-desc = Not sure how you got here, but you're mad about it! Swing your weight around and express your anger, all while avoiding the dangers of barotrauma.
 
@@ -187,3 +181,47 @@ ghost-role-information-eeeplet-desc = As a baby electric sheep your favourite fo
 
 ghost-role-information-eeep-name = Eeep
 ghost-role-information-eeep-desc = A bad tempered and fully grown Electric sheep.
+
+ghost-role-information-ductspider-name = Duct Spider
+ghost-role-information-ductspider-description = A hungry tiny spider.
+
+butler-spawn = You have received a great responsibility from The Sirs Collective!
+ghost-role-information-butler-name = Exploding Butler
+ghost-role-information-butler-description = You are a devoted butler destined to explode. Your target holds the remote that will end your life. Serve them well.
+
+ghost-role-information-rock-name = Grotesque
+ghost-role-information-rock-desc = A powerfull stone monster, you must protect your wizard!
+
+ghost-role-information-magic-monkey-name = Magic monkey
+ghost-role-information-magic-monkey-desc = A wizards Apprentice.
+
+ghost-role-information-carp-radio-name = Big mouth carp
+ghost-role-information-carp-radio-desc = A stuffed carp containing a transmitter that picks up distant space radio shows.
+
+ghost-role-information-baby-gondal-name = Gondal Noise Maker
+ghost-role-information-baby-gondal-desc = A syndicate aligned baby gondal.
+
+ghost-role-information-syndicate-instigator-name = Syndicate Instigator
+ghost-role-information-syndicate-instigator-description = You are a barely-equipped trainee nuclear operative sent to test the station's defenses. Try to destroy the station.
+ghost-role-information-syndicate-instigator-rules = You are a [color={role-type-team-antagonist-color}][bold]{role-type-solo-antagonist-name}[/bold][/color]. Covert syndicate agents are not guaranteed to help you.
+
+                                          You don't remember any of your previous life, and you don't remember anything you learned as a ghost.
+
+ghost-role-information-evilgorilla-name = Evil gorilla
+ghost-role-information-evilgorilla-description = You were brought into this world to kill.
+ghost-role-information-evilgorilla-rules = You are a [color=red][bold]Team Antagonist[/bold][/color] with all other Evil Gorillas, if they so happen to be around. Beat the shit out of everything.
+
+                                          You are free to do what you want, provided it is sufficiently hostile. If there are any members of your team, [bold]work with them to wreak havoc.[/bold]
+
+                                          You don't remember any of your previous life, and you don't remember anything you learned as a ghost.
+
+ghost-role-information-space-snake-cobra-name = Space Cobra
+ghost-role-information-space-snake-adder-name = Space Adder
+ghost-role-information-space-snake-adder-small-name = Small Space Adder
+ghost-role-information-space-snake-description = You are a snake who just woke up in this station. All other non-slithering creatures threaten your home, and must die.
+ghost-role-information-space-snake-rules = You are a [color={role-type-team-antagonist-color}][bold]{role-type-team-antagonist-name}[/bold][/color] with all other space snakes.
+
+                                            You don't remember any of your previous life, and you don't remember anything you learned as a ghost.
+
+ghost-role-information-mite-name = Spider Mite
+ghost-role-information-mite-description = Some kinda weird bug.

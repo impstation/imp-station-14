@@ -1,7 +1,7 @@
 - type: entity
   name: apid
   id: MobApidBaseGhostrole
-  parent: BaseMobApid
+  parent: MobApid
   description: Enthusiastic workers, these cute little balls of fuzz are distant relatives to moth people.
   components:
   - type: RandomMetadata
@@ -101,10 +101,6 @@
     - ApidCourier
     - ApidNames
     nameFormat: name-format-standard
-  - type: NpcFactionMember
-    factions:
-    - Courier
-    - NanoTrasen
 
 - type: entity
   name: apid scientist

@@ -4,9 +4,11 @@
   name: luggage crate
   description: A crate containing a chest made of sapient pearwood. It looks hungry...
   components:
-  - type: StorageFill
-    contents:
-      - id: MobDiscworldLuggage
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: MobDiscworldLuggage
 
 - type: entity
   id: CrateNPCCargorilla
@@ -14,9 +16,11 @@
   name: cargorilla crate
   description: A crate containing a Very strong cargo technician.
   components:
-  - type: StorageFill
-    contents:
-      - id: MobCargorilla
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: MobCargorilla
 
 - type: entity
   id: CrateNPCFinfin
@@ -24,10 +28,11 @@
   name: fin fin crate
   description: A crate containing your new best friend, imported straight from Teo. Adorable, but otherwise useless. Are you SURE you want to buy this one?
   components:
-  - type: StorageFill
-    contents:
-      - id: MobFinfin
-        amount: 1
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: MobFinfin
 
 - type: entity
   id: CrateNPCBananaDeer
@@ -38,3 +43,160 @@
   - type: StorageFill
     contents:
       - id: MobBananaDeer
+
+- type: entity
+  id: CrateNPCBull
+  parent: CrateLivestock
+  name: bull crate
+  description: A crate containing a single bull.
+  components:
+  - type: StorageFill
+    contents:
+      - id: MobBull
+
+- type: entity
+  id: CrateNPCBovine
+  parent: CrateLivestock
+  name: bovine crate
+  description: A crate containing a single bull and a single cow.
+  components:
+  - type: StorageFill
+    contents:
+      - id: MobBull
+      - id: MobCow
+
+- type: entity
+  id: CrateNPCRooster
+  parent: CrateLivestock
+  name: rooster crate
+  description: A crate containing a single rooster.
+  components:
+  - type: StorageFill
+    contents:
+      - id: MobRoosterAdult
+
+- type: entity
+  id: CrateNPCChicken
+  parent: CrateLivestock
+  name: chicken crate
+  description: A crate containing a single rooster and chicken.
+  components:
+  - type: StorageFill
+    contents:
+      - id: MobRoosterAdult
+      - id: MobChicken
+
+- type: entity
+  id: CrateNPCDomesticBoar
+  parent: CrateLivestock
+  name: domesticated boar crate
+  description: A crate containing a single domesticated boar.
+  components:
+  - type: StorageFill
+    contents:
+      - id: MobBoarAdult
+
+- type: entity
+  id: CrateNPCSwine
+  parent: CrateLivestock
+  name: swine crate
+  description: A crate containing a single domesticated boar and pig.
+  components:
+  - type: StorageFill
+    contents:
+      - id: MobBoarAdult
+      - id: MobPig
+
+- type: entity
+  id: CrateNPCBuck
+  parent: CrateLivestock
+  name: buck crate
+  description: A crate containing a single buck.
+  components:
+  - type: StorageFill
+    contents:
+      - id: MobBuckAdult
+
+- type: entity
+  id: CrateNPCGoats
+  parent: CrateLivestock
+  name: goat family crate
+  description: A crate containing a single buck and a single goat.
+  components:
+  - type: StorageFill
+    contents:
+      - id: MobGoat
+      - id: MobBuckAdult
+
+- type: entity
+  id: CrateNPCPompom
+  parent: CrateLivestock
+  name: crate of pom poms
+  description: A crate containing three Pom Poms, tiny creatures from Planet Teo said to only appear during a new moon.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: MobPompom
+          amount: 3
+
+- type: entity
+  id: CrateNPCDuctSpider
+  parent: CrateLivestock
+  name: duct spider crate
+  description: Awww! Straight from the Australicus sector to your station's ventilation system!
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: MobDuctSpider
+          amount: 4
+
+- type: entity
+  id: CrateNPCTurtle
+  parent: CrateLivestock
+  name: crate of turtles
+  description: A crate containing three turtles. They were ethically sourced.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: MobTurtle
+          amount: 3
+
+- type: entity
+  parent: CrateLivestock
+  id: CrateUrist
+  name: urist crate
+  suffix: DEBUG
+  description: A crate containing an assortment of Urists.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: MobHuman #WIZ
+        - id: MobArachnid
+        - id: MobDiona
+        - id: MobDwarf
+        - id: MobGingerbread
+        - id: MobMoth
+        - id: MobReptilian
+        - id: MobSkeletonPerson
+        - id: MobSlimePerson
+        - id: MobVoxInternals
+        - id: MobVulpkanin
+        - id: MobAllulalo #IMP
+        - id: MobAnt
+        - id: MobAnomalocarid
+        - id: MobApidBaseGhostrole
+        - id: MobDecapoidInternals
+        - id: MobGastropoid
+        - id: MobGray
+        - id: MobKodepiia
+        - id: MobThaven
+        - id: MobUngu
+        - id: MobGoblin #NF

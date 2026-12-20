@@ -57,6 +57,9 @@
       effects:
       - !type:SatiateThirst
         factor: 1
+      - !type:AdjustReagent # imp - added so banana cream pie retains some nutritional value. + cream is very calorically dense irl
+        reagent: Nutriment
+        amount: 0.5
 
 - type: reagent
   id: CoconutWater
@@ -355,6 +358,12 @@
         damage:
           types:
             Poison: 1
+        # imp edit start
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Gray ] # gray radiation immunity, also it's kinda weird this drink does normal poison when it's made of uranium
+          inverted: true
+        # imp edit start
   fizziness: 0.5
 
 - type: reagent
@@ -450,10 +459,24 @@
       effects:
       - !type:SatiateThirst
         factor: 4
+      - !type:HealthChange # imp edit start
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Slime ]
+        damage:
+          types:
+            Caustic: 0.25 # owww my tummy
+      - !type:PopupMessage
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Slime ]
+        type: Local
+        visualType: Large
+        messages: [ "slime-hurt-by-water-popup" ]
+        probability: 0.25 # imp edit end
     Gas:
       effects:
       - !type:HealthChange
-        scaling: true
         ignoreResistances: true
         conditions:
         - !type:MetabolizerTypeCondition
@@ -466,7 +489,7 @@
         scaling: true
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Decapoid, Thaven ] # thaven can breathe all gases safely
+          type: [ Decapoid, Thaven, Anomalocarid ] # thaven can breathe all gases safely
       - !type:ModifyLungGas
         conditions:
         - !type:MetabolizerTypeCondition
@@ -627,15 +650,15 @@
             Poison: 4
 
 - type: reagent
-  id: KiraSpecial
-  name: reagent-name-kira-special
+  id: OrangeLimeSoda
+  name: reagent-name-orange-lime-soda
   parent: BaseDrink
-  desc: reagent-desc-kira-special
+  desc: reagent-desc-orange-lime-soda
   physicalDesc: reagent-physical-desc-strong-smelling
   flavor: sweet
   color: "#CCCC99"
   metamorphicSprite:
-    sprite: Objects/Consumable/Drinks/kiraspecial.rsi
+    sprite: Objects/Consumable/Drinks/orangelime_soda.rsi
     state: icon_empty
   metamorphicMaxFillLevels: 3
   metamorphicFillBaseName: fill-

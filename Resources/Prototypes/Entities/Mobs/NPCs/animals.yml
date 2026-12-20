@@ -50,7 +50,10 @@
   - type: SentienceTarget
     flavorKind: station-event-random-sentience-flavor-organic
   - type: Bloodstream
-    bloodMaxVolume: 50
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 50
   - type: ReplacementAccent
     accent: mouse
   - type: MeleeWeapon
@@ -123,7 +126,7 @@
       0: Alive
       10: Dead
   - type: Stamina
-    critThreshold: 10
+    baseCritThreshold: 10
     animationThreshold: 1
   - type: DamageStateVisuals
     states:
@@ -151,9 +154,12 @@
     - Bee
     - Trash
     - MultitoolDefibrillatorTarget #imp
+    - RecyclerGibbable # imp
   - type: Bloodstream
-    bloodReagent: InsectBlood
-    bloodMaxVolume: 0.1
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: InsectBlood
+        Quantity: 0.1
   - type: MobPrice
     price: 50
   - type: NPCRetaliation
@@ -198,32 +204,35 @@
       task: SimpleHostileCompound
   - type: NpcFactionMember
     factions:
-    - SimpleHostile
+    - Bee # imp change from SimpleHostile
   - type: Bloodstream
-    bloodMaxVolume: 0.1
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 0.1
   - type: ZombieImmune
   - type: AlwaysRevolutionaryConvertible #imp
 
 
 - type: entity
-  name: chicken
-  parent: SimpleMobBase
+  name: hen # Imp
+  parent: [ SimpleMobBase, BaseMobVegetarian ] # Impstation - Animal Husbandry Rewrite
   id: MobChicken
   description: Comes before an egg, and IS a dinosaur!
   components:
   - type: Sprite
     drawdepth: Mobs
     layers:
-    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
-      state: chicken-0
-      sprite: Mobs/Animals/chicken.rsi
+    - map: ["enum.DamageStateVisualLayers.Base", "movement"] # IMP, added ", "movement"" which should have been there??? but wasn't??????????
+      state: chicken # Impstation: Chicken Resprite
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/hen-white.rsi # Impstation: Chicken Resprite
   - type: SpriteMovement
     movementLayers:
       movement:
-        state: chicken-moving-0
+        state: chicken-moving  # Impstation: Chicken Resprite
     noMovementLayers:
       movement:
-        state: chicken-0
+        state: chicken # Impstation: Chicken Resprite
   - type: Fixtures
     fixtures:
       fix1:
@@ -243,26 +252,26 @@
     - DoorBumpOpener
     - Chicken
     - VimPilot
-  - type: Reproductive
-    breedChance: 0.05
-    birthPopup: reproductive-laid-egg-popup
-    makeOffspringInfant: false
-    partnerWhitelist:
-      tags:
-      - Chicken
-    offspring:
-    - id: FoodEggChickenFertilized
-      maxAmount: 3
+  # - type: Reproductive    Imp 
+  #   breedChance: 0.05     Replaced by ImpReproductive
+  #   birthPopup: reproductive-laid-egg-popup
+  #   makeOffspringInfant: false
+  #   partnerWhitelist:
+  #     tags:
+  #     - Chicken
+  #   offspring:
+  #   - id: FoodEggChickenFertilized
+  #     maxAmount: 3
   - type: ReproductivePartner
   - type: Appearance
   - type: DamageStateVisuals
     states:
       Alive:
-        Base: chicken-0
+        Base: chicken # Impstation: Chicken Resprite
       Critical:
-        Base: dead-0
+        Base: dead # Impstation: Chicken Resprite
       Dead:
-        Base: dead-0
+        Base: dead # Impstation: Chicken Resprite
   - type: Butcherable
     spawned:
     - id: FoodMeatChicken
@@ -275,10 +284,11 @@
     interactSuccessSound:
       path: /Audio/Animals/chicken_cluck_happy.ogg
   - type: Bloodstream
-    bloodMaxVolume: 100
-  - type: EggLayer
-    eggSpawn:
-    - id: FoodEgg
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+  # imp edit start
   - type: ExaminableHunger
   - type: ReplacementAccent
     accent: chicken
@@ -287,12 +297,22 @@
   - type: NpcFactionMember
     factions:
     - Passive
-  # imp edit start
-  - type: GoobAbsorbable # imp edit - a good meal
+  - type: GoobAbsorbable
     biomassRestored: 0.2
   - type: Carriable #DeltaV
     freeHandsRequired: 1
   - type: AlwaysRevolutionaryConvertible
+  - type: HTN
+    rootTask:
+      task: PassiveLivestockCompound
+  - type: ImpReproductive
+    hungerPerBirth: 25
+    pregnancyLength: 150
+    sex: Female
+    breedPrototype: HenSettings
+  - type: Grammar
+    attributes:
+      gender: female    
   # imp edit end
 
 - type: entity
@@ -302,23 +322,30 @@
   - type: Sprite
     layers:
     - map: ["enum.DamageStateVisualLayers.Base", "movement"]
-      state: chicken-1
-      sprite: Mobs/Animals/chicken.rsi
+      state: chicken # Impstation: Chicken Resprite
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/hen-brown.rsi # Impstation: Chicken Resprite
   - type: SpriteMovement
     movementLayers:
       movement:
-        state: chicken-moving-1
+        state: chicken-moving # Impstation: Chicken Resprite
     noMovementLayers:
       movement:
-        state: chicken-1
+        state: chicken # Impstation: Chicken Resprite
   - type: DamageStateVisuals
     states:
       Alive:
-        Base: chicken-1
+        Base: chicken # Impstation: Chicken Resprite
       Critical:
-        Base: dead-1
+        Base: dead # Impstation: Chicken Resprite
       Dead:
-        Base: dead-1
+        Base: dead # Impstation: Chicken Resprite
+  # Impstation: Chicken Resprite
+  - type: ImpReproductive
+    hungerPerBirth: 25
+    pregnancyLength: 150
+    sex: Female
+    breedPrototype: HenBrownSettings
+  # End Impstation: Chicken Resprite
 
 - type: entity
   parent: MobChicken
@@ -327,40 +354,70 @@
   - type: Sprite
     layers:
     - map: ["enum.DamageStateVisualLayers.Base", "movement"]
-      state: chicken-2
-      sprite: Mobs/Animals/chicken.rsi
+      state: chicken # Impstation: Chicken Resprite
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/hen-brahma.rsi # Impstation: Chicken Resprite
   - type: SpriteMovement
     movementLayers:
       movement:
-        state: chicken-moving-2
+        state: chicken-moving # Impstation: Chicken Resprite
     noMovementLayers:
       movement:
-        state: chicken-2
+        state: chicken # Impstation: Chicken Resprite
   - type: DamageStateVisuals
     states:
       Alive:
-        Base: chicken-2
+        Base: chicken # Impstation: Chicken Resprite
       Critical:
-        Base: dead-2
+        Base: dead # Impstation: Chicken Resprite
       Dead:
-        Base: dead-2
+        Base: dead # Impstation: Chicken Resprite
+  # Impstation: Chicken Resprite
+  - type: ImpReproductive
+    hungerPerBirth: 25
+    pregnancyLength: 150
+    sex: Female
+    breedPrototype: HenBrahmaSettings
+  # End Impstation: Chicken Resprite
 
 - type: entity
   id: FoodEggChickenFertilized
   parent: FoodEgg
-  suffix: Fertilized, Chicken
+  suffix: Fertilized, Hen # Imp Edit, replace Chicken with Hen
   components:
-  - type: Timer
-  - type: TimedSpawner
-    prototypes:
-    - MobChicken
-    - MobChicken1
-    - MobChicken2
-    intervalSeconds: 20
-    minimumEntitiesSpawned: 1
-    maximumEntitiesSpawned: 1
-  - type: TimedDespawn #delete the egg after the chicken spawns
-    lifetime: 21
+  # Imp Edit Start
+  - type: Sprite
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/eggs.rsi
+    layers:
+      - state: henEgg
+        map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: Icon
+    state: henEgg
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/eggs.rsi
+  - type: Gestating
+    deleteSelfOnSpawn: true
+    entityToSpawn: MobHenChick
+  - type: Tag
+    tags:
+    - Egg
+    - Meat
+    - Incubated
+  - type: Incubatable
+  - type: RandomSprite
+    available:
+      - enum.DamageStateVisualLayers.Base:
+          henEgg: ""
+  #- type: Timer
+  #- type: TimedSpawner
+  #  prototypes:
+  #  - MobChicken
+  #  - MobChicken1
+  #  - MobChicken2
+  #  intervalSeconds: 20
+  #  minimumEntitiesSpawned: 1
+  #  maximumEntitiesSpawned: 1
+  #- type: TimedDespawn #delete the egg after the chicken spawns
+  #  lifetime: 21
+  # Imp Edit End
 
 - type: entity
   name: cockroach
@@ -409,8 +466,10 @@
       Dead:
         Base: cockroach_dead
   - type: Bloodstream
-    bloodReagent: InsectBlood
-    bloodMaxVolume: 20
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: InsectBlood
+        Quantity: 20
   - type: Edible
   - type: FlavorProfile
     flavors:
@@ -439,6 +498,7 @@
     - VimPilot
     - MultitoolDefibrillatorTarget # imp
     - KodeEdible # imp
+    - RecyclerGibbable # imp
   - type: Destructible
     thresholds:
     - trigger:
@@ -473,6 +533,9 @@
     color: "#50595C"
     activateSound: null
     deactivateSound: null
+  - type: SentienceTarget #imp restore the talking roach
+    flavorKind: station-event-random-sentience-flavor-organic
+    weight: 0.5
   # imp edit end
 
 - type: entity
@@ -509,7 +572,7 @@
 
 - type: entity
   name: mothroach
-  parent: MobCockroach
+  parent: [ BaseMobMothroach, MobCockroach ]
   id: MobMothroach
   description: This is the adorable by-product of multiple attempts at genetically mixing mothpeople with cockroaches.
   components:
@@ -585,7 +648,10 @@
     damageContainer: Biological
     damageModifierSet: Moth
   - type: Bloodstream
-    bloodReagent: InsectBlood
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: InsectBlood
+        Quantity: 20
   - type: Respirator
     damage:
       types:
@@ -618,12 +684,11 @@
     - CannotSuicide
     - VimPilot
     - MultitoolDefibrillatorTarget #imp
+    - RecyclerGibbable # imp
   - type: CanEscapeInventory
   - type: NpcFactionMember
     factions:
     - Mouse
-  - type: Body
-    prototype: Mothroach
   - type: TypingIndicator
     proto: moth
   - type: Destructible
@@ -748,7 +813,10 @@
     interactSuccessSound:
       path: /Audio/Animals/duck_quack_happy.ogg
   - type: Bloodstream
-    bloodMaxVolume: 100
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
   - type: EggLayer
     eggSpawn:
     - id: FoodEgg
@@ -884,9 +952,12 @@
     - Trash
     - MultitoolDefibrillatorTarget #imp
     - Butterfly #imp, for butterfly orchid
+    - RecyclerGibbable # imp
   - type: Bloodstream
-    bloodReagent: InsectBlood
-    bloodMaxVolume: 0.1
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: InsectBlood
+        Quantity: 0.1
   - type: MobPrice
     price: 50
   - type: Destructible
@@ -906,7 +977,7 @@
 
 - type: entity
   name: cow
-  parent: SimpleMobBase
+  parent: [ SimpleMobBase, BaseMobRuminant ]
   id: MobCow
   description: Moo.
   components:
@@ -920,12 +991,12 @@
     tags:
     - DoorBumpOpener
     - Cow
-  - type: Reproductive
-    partnerWhitelist:
-      tags:
-      - Cow
-    offspring:
-    - id: MobCow
+  # - type: Reproductive Imp remove
+  #   partnerWhitelist:
+  #     tags:
+  #     - Cow
+  #   offspring:
+  #   - id: MobCow
   - type: ReproductivePartner
   - type: Physics
   - type: Fixtures
@@ -979,16 +1050,18 @@
   - type: NpcFactionMember
     factions:
     - Passive
-  - type: Body
-    prototype: AnimalRuminant
-  - type: HTN
-    rootTask:
-      task: RuminantCompound
   - type: GuideHelp
     guides:
     - Chef
     - FoodRecipes
   # imp edit start
+  - type: ImpReproductive
+    hungerPerBirth: 50
+    sex: Female
+    breedPrototype: CowSettings
+  - type: HTN
+    rootTask:
+      task: PassiveLivestockCompound
   - type: GoobAbsorbable
     biomassRestored: 0.7
   - type: CowToolProficiency #this was made for ungus, but i'm putting this here in case an admin wants to be cute and give a cow hands
@@ -997,7 +1070,7 @@
 
 - type: entity
   name: crab
-  parent: SimpleMobBase
+  parent: [ SimpleMobBase, BaseMobHemocyanin ]
   id: MobCrab
   description: A folk legend goes around that his claw snaps spacemen out of existence over distasteful remarks. Be polite and tolerant for your own safety.
   components:
@@ -1052,16 +1125,16 @@
   - type: ReplacementAccent
     accent: crab
   - type: Bloodstream
-    bloodMaxVolume: 50
-    bloodReagent: CopperBlood
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: CopperBlood
+        Quantity: 50
   - type: Tag
     tags:
     - VimPilot
   - type: HTN
     rootTask:
       task: RuminantCompound
-  - type: Body
-    prototype: AnimalHemocyanin
   # imp edit start
   - type: GoobAbsorbable
     biomassRestored: 0.3
@@ -1084,7 +1157,7 @@
 
 - type: entity
   name: goat
-  parent: SimpleMobBase
+  parent: [ SimpleMobBase, BaseMobRuminant ]
   id: MobGoat
   description: Her spine consists of long sharp segments, no wonder she is so grumpy.
   components:
@@ -1093,7 +1166,7 @@
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: goat
-      sprite: Mobs/Animals/goat.rsi
+      sprite: _Impstation/Mobs/Animals/Livestock/goat.rsi # imp
   - type: Fixtures
     fixtures:
       fix1:
@@ -1111,13 +1184,13 @@
     - ClothMade
     - DoorBumpOpener
     - Goat
-  - type: Reproductive
-    partnerWhitelist:
-      tags:
-      - Goat
-    offspring:
-    - id: MobGoat
-  - type: ReproductivePartner
+#  - type: Reproductive Imp, replaced by ImpReproductive
+#    partnerWhitelist:
+#      tags:
+#      - Goat
+#    offspring:
+#    - id: MobGoat
+#  - type: ReproductivePartner 
   - type: Appearance
   - type: DamageStateVisuals
     states:
@@ -1176,18 +1249,21 @@
   - type: NpcFactionMember
     factions:
     - Passive
-  - type: Body
-    prototype: AnimalRuminant
   - type: NPCRetaliation
     attackMemoryLength: 5
   - type: FactionException
   - type: HTN
     rootTask:
-      task: RuminantHostileCompound
+      task: PassiveLivestockCompound # Imp #RuminantHostileCompound
   # imp edit start
   - type: GoobAbsorbable
     biomassRestored: 0.5
   - type: AlwaysRevolutionaryConvertible
+  - type: ImpReproductive
+    hungerPerBirth: 30
+    pregnancyLength: 240
+    sex: Female
+    breedPrototype: GoatSettings
   # imp edit end
 
 # Note that we gotta make this bitch vomit someday when you feed it anthrax or sumthin. Needs to be a small item thief too and aggressive if attacked.
@@ -1234,7 +1310,10 @@
     interactSuccessSound:
       path: /Audio/Animals/goose_honk.ogg
   - type: Bloodstream
-    bloodMaxVolume: 100
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
   - type: NpcFactionMember
     factions:
     - Passive
@@ -1282,7 +1361,10 @@
     - id: FoodMeat
       amount: 4
   - type: Bloodstream
-    bloodMaxVolume: 300
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 300
     # if you fuck with the gorilla he will harambe you
   - type: MeleeWeapon
     soundHit:
@@ -1324,6 +1406,26 @@
   # imp edit start
   - type: GoobAbsorbable
     biomassRestored: 0.8
+  - type: MeleeThrowOnHit
+    unanchorOnHit: Unanchorable
+    speed: 6.5
+    distance: 5.5
+  - type: TargetEmoteOnMelee
+    emote: Flip
+  - type: Speech
+    speechSounds: Gorilla
+    speechVerb: Monkey
+    allowedEmotes: ['Scream', 'Laugh', "BeatingChest"]
+  - type: BodyEmotes
+    soundsId: GorillaBody
+  - type: AdvancedFullReplacementAccent
+    accent: monkey
+  - type: Emoting
+  - type: Vocal
+    sounds:
+      Male: Gorilla
+      Female: Gorilla
+      Unsexed: Gorilla
   # imp edit end
 
 - type: entity
@@ -1428,7 +1530,7 @@
 - type: entity
   name: genetic ancestor
   id: MobBaseAncestor
-  parent: [SimpleMobBase, StripableInventoryBase]
+  parent: [BaseMobAnimal, SimpleMobBase, StripableInventoryBase]
   description: The genetic bipedal ancestor of... Uh... Something. Yeah, there's definitely something on the station that descended from whatever this is.
   abstract: true
   components:
@@ -1490,6 +1592,10 @@
       state: "creampie_human"
       visible: false
   - type: Hands
+    activeHandId: Hand
+    hands:
+      Hand:
+        location: Left
   - type: ComplexInteraction
   - type: GenericVisualizer
     visuals:
@@ -1497,9 +1603,6 @@
         clownedon:
           True: {visible: true}
           False: {visible: false}
-  - type: Body
-    prototype: Primate
-    requiredLegs: 1 # TODO: More than 1 leg
   - type: CreamPied
   - type: FireVisuals
     sprite: Mobs/Effects/onfire.rsi
@@ -1556,6 +1659,7 @@
       effects:
       - !type:WashCreamPie
   - type: Crawler
+  - type: StatusIcon
   # imp edit start
   - type: Blindable
   - type: Carriable #DeltaV
@@ -1563,6 +1667,7 @@
     biomassRestored: 0.4
   - type: VentCrawler
     enterDelay: 3
+  - type: CanWieldOneHanded
   # imp edit end
 
 - type: entity
@@ -1577,7 +1682,8 @@
     speechSounds: Monkey
     speechVerb: Monkey
     allowedEmotes: ['Scream', 'Laugh'] #imp
-  - type: MonkeyAccent
+  - type: AdvancedFullReplacementAccent # imp
+    accent: monkey
   - type: SentienceTarget
     flavorKind: station-event-random-sentience-flavor-primate
   - type: AlwaysRevolutionaryConvertible
@@ -1593,8 +1699,7 @@
       types:
         Blunt: 5
         Piercing: 4
-      groups:
-        Burn: 3
+        Heat: 3
     catchingFailDamage:
       types:
         Blunt: 1
@@ -1627,7 +1732,8 @@
     speechSounds: Monkey
     speechVerb: Monkey
     allowedEmotes: ['Scream', 'Laugh'] #imp
-  - type: MonkeyAccent
+  - type: AdvancedFullReplacementAccent # imp
+    accent: monkey
   - type: NpcFactionMember
     factions:
     - Syndicate
@@ -1674,6 +1780,11 @@
   suffix: NukeOps
   components:
   - type: NukeOperative
+  - type: RandomMetadata # imp
+    nameSegments:
+    - NamesSyndicatePrefix
+    - NamesSyndicateMonkey
+    nameFormat: name-format-nukie-generic
 
 - type: entity
   name: kobold
@@ -1727,10 +1838,11 @@
         Slash: 5
         Piercing: 4
   - type: Temperature
-    heatDamageThreshold: 360
-    coldDamageThreshold: 285
     currentTemperature: 310.15
     specificHeat: 42
+  - type: TemperatureDamage
+    heatDamageThreshold: 360
+    coldDamageThreshold: 285
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -1799,8 +1911,7 @@
       types:
         Blunt: 2
         Piercing: 7
-      groups:
-        Burn: 3
+        Heat: 3
     catchingFailDamage:
       types:
         Blunt: 1
@@ -1850,12 +1961,12 @@
 
 - type: entity
   name: mouse
-  parent: SimpleMobBase
+  parent:
+  - SimpleMobBase
+  - BaseMobAnimal
   id: MobMouse
   description: Squeak!
   components:
-  - type: Body
-    prototype: Mouse
   - type: GhostRole
     makeSentient: true
     allowSpeech: true
@@ -1986,6 +2097,7 @@
     - Mouse
     - Meat
     - MultitoolDefibrillatorTarget #imp
+    - RecyclerGibbable # imp
   - type: Respirator
     damage:
       types:
@@ -2014,7 +2126,10 @@
       types:
         Piercing: 0
   - type: Bloodstream
-    bloodMaxVolume: 50
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 50
   - type: CanEscapeInventory
   - type: MobPrice
     price: 50
@@ -2028,6 +2143,7 @@
       Taco: RatTaco
       Burger: RatBurger
       Skewer: RatSkewer
+      Hotdog: RatTaco #imp
   - type: Destructible
     thresholds:
     - trigger:
@@ -2038,6 +2154,12 @@
       - !type:GibBehavior
         recursive: false
   # imp edit start
+  - type: ImpReproductive
+    hungerPerBirth: 20
+    sex: none  
+    breedPrototype: MouseSettings
+    pregnancyLength: 30
+    maxBreedDamage: 5
   - type: GoobAbsorbable
     biomassRestored: 0.1
   - type: Damageable
@@ -2055,17 +2177,6 @@
     color: "#50595C"
     activateSound: null
     deactivateSound: null
-  - type: Reproductive
-    partnerWhitelist:
-      tags:
-      - Mouse
-    offspring:
-    - id: MobMouse
-      maxAmount: 3
-    hungerPerBirth: 35
-    gestationDuration: 45
-    breedChance: 0.25
-  - type: ReproductivePartner
   # imp edit end
 
 - type: entity
@@ -2202,9 +2313,13 @@
     energy: 5
     netsync: false
   - type: RadiationSource
-    intensity: 0.3
+    intensity: 0.5
+    slope: 0.3
   - type: Bloodstream
-    bloodReagent: UnstableMutagen
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: UnstableMutagen
+        Quantity: 50
   - type: SolutionContainerManager
     solutions:
       food:
@@ -2270,7 +2385,10 @@
     interactSuccessSound:
       path: /Audio/Animals/lizard_happy.ogg
   - type: Bloodstream
-    bloodMaxVolume: 150
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 150
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: Scale
@@ -2278,6 +2396,7 @@
     tags:
     - VimPilot
     - MultitoolDefibrillatorTarget #imp edit
+    - RecyclerGibbable # imp
   # imp edit start
   - type: GoobAbsorbable
     biomassRestored: 0.2
@@ -2348,11 +2467,15 @@
     interactFailureString: petting-failure-generic
     interactSuccessSpawn: EffectHearts
   - type: Bloodstream
-    bloodMaxVolume: 50
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 50
   # imp edit start
   - type: Tag
     tags:
     - MultitoolDefibrillatorTarget
+    - RecyclerGibbable
   - type: GoobAbsorbable
     biomassRestored: 0.1
   - type: Carriable
@@ -2423,11 +2546,15 @@
     interactSuccessSound:
       path: /Audio/Animals/frog_ribbit.ogg
   - type: Bloodstream
-    bloodMaxVolume: 50
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 50
   - type: Tag
     tags:
     - VimPilot
     - MultitoolDefibrillatorTarget # imp
+    - RecyclerGibbable # imp
   - type: Destructible
     thresholds:
     - trigger:
@@ -2530,7 +2657,10 @@
     interactSuccessSound:
       path: /Audio/Animals/parrot_raught.ogg
   - type: Bloodstream
-    bloodMaxVolume: 50
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 50
   # imp edit start
   - type: GoobAbsorbable
     biomassRestored: 0.2
@@ -2594,10 +2724,11 @@
     factions:
     - Passive
   - type: Temperature
-    heatDamageThreshold: 335
-    coldDamageThreshold: 230
     currentTemperature: 310.15
     specificHeat: 46
+  - type: TemperatureDamage
+    heatDamageThreshold: 335
+    coldDamageThreshold: 230
     coldDamage:
       types:
         Cold : 0.05 #per second, scales with temperature & other constants
@@ -2730,7 +2861,10 @@
     interactFailureString: petting-failure-generic
     interactSuccessSpawn: EffectHearts
   - type: Bloodstream
-    bloodMaxVolume: 50
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 50
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: Scale
@@ -2754,7 +2888,7 @@
 # Code unique spider prototypes or combine them all into one spider and get a
 # random sprite state when you spawn it.
 - type: entity
-  parent: [ SimpleMobBase, MobCombat ]
+  parent: [ SimpleMobBase, BaseMobHemocyaninSpider, MobCombat ] #imp edit, use HemocyaninSpider instead of Hemocyanin
   id: MobSpiderBase
   abstract: true
   components:
@@ -2777,8 +2911,6 @@
     - id: FoodMeatSpiderLeg # imp
       amount: 2
   - type: CombatMode
-  - type: Body
-    prototype: AnimalHemocyaninSpider #Imp for edible spider silk
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -2811,8 +2943,10 @@
   - type: Spider
   - type: IgnoreSpiderWeb
   - type: Bloodstream
-    bloodMaxVolume: 150
-    bloodReagent: CopperBlood
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: CopperBlood
+        Quantity: 150
   - type: Speech
     speechVerb: Arachnid
     speechSounds: Arachnid
@@ -2828,6 +2962,7 @@
     tags:
     - DoorBumpOpener
     - FootstepSound
+    - SpiderCraft # imp edit, if a vent spider somehow gets the ability to craft it should be able to make silk stuff
   - type: Prying # Open door from xeno.yml.
     pryPowered: true
     force: true
@@ -2871,6 +3006,13 @@
   - type: HTN
     rootTask:
       task: SimpleHostileCompound
+    blackboard: # imp edit start
+      NavClimb: !type:Bool
+        true
+      NavPry: !type:Bool
+        true
+      NavSmash: !type:Bool
+        true # imp edit end
   - type: GhostRole
     makeSentient: true
     name: ghost-role-information-giant-spider-name
@@ -2970,9 +3112,10 @@
     - type: Speech
       speechVerb: Cluwne
     - type: Bloodstream
-      bloodMaxVolume: 150
-      bloodReagent: Laughter
-
+      bloodReferenceSolution:
+        reagents:
+        - ReagentId: Laughter
+          Quantity: 150
 - type: entity
   name: wizard spider
   parent: MobGiantSpider
@@ -3200,7 +3343,10 @@
     attributes:
       gender: epicene
   - type: Bloodstream
-    bloodMaxVolume: 100
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
   - type: MeleeWeapon
     angle: 0
     animation: WeaponArcBite
@@ -3236,7 +3382,7 @@
 
 - type: entity
   abstract: true
-  parent: [SimpleMobBase, StripableInventoryBase]
+  parent: [ DogBody, SimpleMobBase, StripableInventoryBase] # imp - dog oil metabolism
   id: MobCorgiBase
   name: corgi
   description: Finally, a space corgi!
@@ -3286,7 +3432,7 @@
   # imp edit end
 
 - type: entity
-  parent: MobCorgiBase
+  parent: [DogBarkBase, MobCorgiBase] # imp edit
   id: MobCorgi
   components:
   - type: DamageStateVisuals
@@ -3306,29 +3452,13 @@
   - type: Tag
     tags:
     - VimPilot
-# imp start
-  - type: NpcFactionMember
+  - type: NpcFactionMember # imp edit
     factions:
       - Dog
-  - type: MeleeWeapon
-    altDisarm: false
-    angle: 0
-    animation: WeaponArcBite
-    damage:
-      types:
-        Blunt: 0
-    soundHit:
-      path: /Audio/Animals/dog_bark1.ogg
-  - type: StaminaDamageOnHit
-    damage: 20
-  - type: HTN
-    rootTask:
-      task: SimpleHostileCompound
-# imp end
 
 - type: entity
   name: corrupted corgi
-  parent: [ MobCorgi, MobCombat ]
+  parent: [ MobCorgiBase, MobCombat ] # imp edit
   id: MobCorgiNarsi
   description: Ian! No!
   components:
@@ -3371,23 +3501,36 @@
     attributes:
       gender: epicene
   - type: Bloodstream
-    bloodReagent: DemonsBlood
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: DemonsBlood
+        Quantity: 150
   - type: Damageable
     damageContainer: BiologicalMetaphysical
     damageModifierSet: Infernal
   - type: Temperature
+    currentTemperature: 310.15
+    specificHeat: 42
+  - type: TemperatureDamage
     heatDamageThreshold: 4000 #They come from hell, so..
     coldDamageThreshold: 260
-    currentTemperature: 310.15
     coldDamage:
       types:
         Cold : 1 #per second, scales with temperature & other constants
-    specificHeat: 42
     heatDamage:
       types:
         Heat : 1 #per second, scales with temperature & other constants
-  - type: StaminaDamageOnHit #imp #mailman hate prevention
-    damage: 0
+# start imp, Unparented from MobCorgi
+  - type: Butcherable
+    spawned:
+    - id: FoodMeat
+      amount: 2
+  - type: ReplacementAccent
+    accent: dog
+  - type: Tag
+    tags:
+    - VimPilot
+# end imp
 
 - type: entity
   name: corgi puppy
@@ -3422,6 +3565,7 @@
     tags:
     - VimPilot
     - MultitoolDefibrillatorTarget
+    - RecyclerGibbable # imp
   # imp edit start
 
 - type: entity
@@ -3589,6 +3733,11 @@
   - type: ActiveRadio
     channels:
     - Syndicate
+  - type: RandomMetadata
+    nameSegments:
+    - NamesSyndicatePrefix
+    - NamesSyndicateCat
+    nameFormat: name-format-nukie-generic
   # imp edit end
 
 - type: entity
@@ -3610,6 +3759,7 @@
       Dead:
         Base: spacecat_dead
   - type: Temperature
+  - type: TemperatureDamage
     heatDamageThreshold: 423
     coldDamageThreshold: 0
   - type: Tag
@@ -3688,6 +3838,7 @@
     tags:
     - VimPilot
     - MultitoolDefibrillatorTarget
+    - RecyclerGibbable
   # imp edit end
 
 - type: entity
@@ -3823,7 +3974,7 @@
 
 - type: entity
   name: hamster
-  parent: [ SimpleMobBase, MobCombat, StripableInventoryBase]
+  parent: [ SimpleMobBase, MobCombat, StripableInventoryBase, MobHamsterSecretStash] #imp edit, added MobHamsterSecretStash
   id: MobHamster
   description: A cute, fluffy, robust hamster.
   components:
@@ -3927,6 +4078,7 @@
     - Hamster
     - Meat
     - MultitoolDefibrillatorTarget #imp
+    - RecyclerGibbable # imp
   - type: Respirator
     damage:
       types:
@@ -3955,7 +4107,10 @@
     interactSuccessSound:
       path: /Audio/Animals/fox_squeak.ogg
   - type: Bloodstream
-    bloodMaxVolume: 60
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 60
   - type: CanEscapeInventory
     baseResistTime: 3
   - type: MobPrice
@@ -3984,7 +4139,7 @@
 
 - type: entity
   name: pig
-  parent: [SimpleMobBase, StripableInventoryBase]
+  parent: [SimpleMobBase, StripableInventoryBase, BaseMobOmnivore ] # Impstation - Animal Husbandry Rewrite
   id: MobPig
   description: Oink.
   components:
@@ -3993,7 +4148,7 @@
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: pig
-      sprite: Mobs/Animals/pig.rsi
+      sprite: _Impstation/Mobs/Animals/Livestock/pig.rsi # Imp, you use our swine now
   - type: Fixtures
     fixtures:
       fix1:
@@ -4013,12 +4168,12 @@
     - DoorBumpOpener
     - Pig
     - VimPilot
-  - type: Reproductive
-    partnerWhitelist:
-      tags:
-      - Pig
-    offspring:
-    - id: MobPig
+#  - type: Reproductive IMP, replaced by ImpReproductive
+#    partnerWhitelist:
+#      tags:
+#      - Pig
+#    offspring:
+#    - id: MobPig
   - type: ReproductivePartner
   - type: DamageStateVisuals
     states:
@@ -4034,7 +4189,7 @@
       amount: 6
   - type: Grammar
     attributes:
-      gender: epicene
+      gender: female
   - type: InteractionPopup
     successChance: 0.7
     interactSuccessString: petting-success-pig
@@ -4051,18 +4206,24 @@
     - Passive
   - type: HTN
     rootTask:
-      task: RuminantCompound
+      task: PassiveLivestockCompound # Imp
   # imp edit start
+  - type: ExaminableHunger
   - type: GoobAbsorbable
     biomassRestored: 0.7
   - type: Carriable #DeltaV
   - type: PleebnarGibbable
   - type: AlwaysRevolutionaryConvertible
+  - type: ImpReproductive
+    hungerPerBirth: 50
+    pregnancyLength: 200
+    sex: Female
+    breedPrototype: PigSettings
   # imp edit end
 
 - type: entity
   name: diona nymph
-  parent: [SimpleMobBase, StripableInventoryBase]
+  parent: [BaseMobAnimal, SimpleMobBase, StripableInventoryBase]
   id: MobDionaNymph
   description: It's like a cat, only.... branch-ier.
   components:
@@ -4088,8 +4249,10 @@
     speciesId: cat
     templateId: pet
   - type: Bloodstream
-    bloodReagent: Sap
-    bloodMaxVolume: 60
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Sap
+        Quantity: 60
   - type: DamageStateVisuals
     states:
       Alive:
@@ -4122,7 +4285,7 @@
   - type: Speech
     speechVerb: Plant
     speechSounds: Alto
-    allowedEmotes: ['Chirp']
+    allowedEmotes: ['Chirp', 'Multichirp', 'Rustle'] # imp - let them multichirp # QB let them rustle
   - type: Vocal
     sounds:
       Male: UnisexDiona
@@ -4133,6 +4296,7 @@
     - DoorBumpOpener
     - VimPilot
     - DionaHivemind #imp
+    - DionaNymph #imp
   - type: Emoting
   - type: BodyEmotes
     soundsId: Nymph
@@ -4211,7 +4375,10 @@
     - id: FoodMeat
       amount: 4
   - type: Bloodstream
-    bloodMaxVolume: 300
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 300
     # Horns though
   - type: MeleeWeapon
     damage:
@@ -4315,14 +4482,18 @@
             sprite: Mobs/Pets/displacements.rsi
             state: corgi_head_displacement
   - type: Hands # HANDS!
+    activeHandId: Right
+    hands:
+      Right:
+        location: Right
+      Left:
+        location: Left
   - type: Puller
   - type: Cuffable # bad dog!
   - type: BlockWriting # dogs can't write, paws unwieldy; mouth-writing is a myth
   - type: Stripping
   - type: ComplexInteraction
   # Implement custom borgi body type
-  - type: Body
-    prototype: SmartCorgi
   - type: RotationVisuals
     defaultRotation: 90
     horizontalRotation: 180

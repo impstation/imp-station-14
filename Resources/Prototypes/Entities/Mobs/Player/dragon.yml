@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ SimpleSpaceMobBase, FlyingMobBase ]
+  parent: [ BaseMobCarpBody, SimpleSpaceMobBase, FlyingMobBase ]
   id: BaseMobDragon
   suffix: ""
   name: space dragon
@@ -7,8 +7,10 @@
   abstract: true
   components:
   - type: Bloodstream
-    bloodMaxVolume: 650
-    bloodReagent: ShimmeringBlood #imp
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: ShimmeringBlood #imp
+        Quantity: 650
   - type: GhostRole
     allowMovement: true
     allowSpeech: true
@@ -107,6 +109,7 @@
     - RadiationProtection
     - Adrenaline
   - type: Temperature
+  - type: TemperatureDamage
     heatDamageThreshold: 2400
   - type: Metabolizer
     solutionOnBody: false
@@ -169,8 +172,6 @@
     speedModifier: 2.5 # fast because dragon strong
     useSound:
       path: /Audio/Items/crowbar.ogg
-  - type: Body #imp
-    prototype: AnimalCarp
   - type: NightVision # EE
     isActive: true
     toggleAction: null
@@ -209,6 +210,11 @@
   - type: Emoting #imp. Let them emote
   - type: BodyEmotes #imp
     soundsId: GeneralBodyEmotes #imp
+  - type: Stamp #imp
+    stampedName: stamp-component-stamped-name-dragon
+    stampedColor: "#1c1c1c"
+    stampState: "paper_stamp-dragon"
+    stampLargeIcon: "large_stamp-dragon" # imp
 
 - type: entity
   categories: [ HideSpawnMenu ]

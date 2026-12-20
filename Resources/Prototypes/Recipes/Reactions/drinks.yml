@@ -489,6 +489,8 @@
 
 - type: reaction
   id: GinFizz
+  requiredMixerCategories: # Imp Edit - avoids conflict with Ramos
+  - Shake # Imp Edit - avoids conflict with Ramos
   reactants:
     Gin:
       amount: 1
@@ -713,7 +715,7 @@
     Kalimotxo: 2
 
 - type: reaction
-  id: KiraSpecial
+  id: OrangeLimeSoda
   requiredMixerCategories:
   - Stir
   reactants:
@@ -724,7 +726,7 @@
     SodaWater:
       amount: 1
   products:
-    KiraSpecial: 3
+    OrangeLimeSoda: 3
 
 - type: reaction
   id: Lemonade
@@ -869,13 +871,21 @@
 
 - type: reaction
   id: Moonshine
+  #IMP CHANGES BEGIN:
   reactants:
-    Tequila:
-      amount: 1
+  #  Tequila:
+  #    amount: 1
+  #  Vodka:
+  #    amount: 1
+  #  Whiskey:
+  #    amount: 1
     Vodka:
       amount: 1
-    Whiskey:
+    Water:
       amount: 1
+    Methanol:
+      amount: 1
+  #IMP CHANGES END. making it more fucked up
   products:
     Moonshine: 3
 
@@ -980,6 +990,8 @@
 
 - type: reaction
   id: RedMead
+  requiredMixerCategories:
+  - Stir
   reactants:
     Mead:
       amount: 1

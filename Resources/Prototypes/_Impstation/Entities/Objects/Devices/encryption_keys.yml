@@ -1,20 +1,14 @@
 - type: entity
-  parent: [ EncryptionKey, Tier2Contraband ]
-  id: EncryptionKeyRevolution
-  name: picket pink encryption key
-  description: An encryption key used by unionists. Don't get caught holding one!
+  parent: [ EncryptionKey, BaseSiliconScienceContraband ]
+  id: EncryptionKeyAi
+  name: station ai encryption key
+  description: An encryption key that is used by the Station AI to spy on you.
   components:
   - type: EncryptionKey
     channels:
-    - Revolution
-    defaultChannel: Revolution
-  - type: Item
-    sprite: _Impstation/Objects/Devices/encryption_keys.rsi
+    - AI
+    defaultChannel: AI
   - type: Sprite
-    sprite: _Impstation/Objects/Devices/encryption_keys.rsi
     layers:
-    - state: crypt_red
-    - state: revs_label
-  - type: Tag
-    tags:
-      - EncryptionKeyRevolution
+    - state: crypt_gray
+    - state: ai_label

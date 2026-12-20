@@ -1,5 +1,6 @@
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
+using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Content.Shared.GameWindow;
 using Content.Shared.Players;
@@ -91,6 +92,7 @@ namespace Content.Server.GameTicking
                         else
                             SpawnWaitDb();
 
+                        _adminLogger.Add(LogType.Connection, LogImpact.Low, $"User {args.Session:Player} attached to {(args.Session.AttachedEntity != null ? ToPrettyString(args.Session.AttachedEntity) : "nothing"):entity} connected to the game.");
                         break;
                     }
 
@@ -117,11 +119,22 @@ namespace Content.Server.GameTicking
                         }
                     }
 
+                    _adminLogger.Add(LogType.Connection, LogImpact.Low, $"User {args.Session:Player} attached to {(args.Session.AttachedEntity != null ? ToPrettyString(args.Session.AttachedEntity) : "nothing"):entity} connected to the game.");
+
                     break;
                 }
 
                 case SessionStatus.Disconnected:
                 {
+                    // Impstation start - ready manifest
+                    if (_playerGameStatuses.TryGetValue(session.UserId, out var playerGameStatus) &&
+                        playerGameStatus == PlayerGameStatus.ReadyToPlay)
+                        _playerGameStatuses[session.UserId] = PlayerGameStatus.NotReadyToPlay;
+
+                    var playerDisconnected = new PlayerDisconnectedEvent();
+                    RaiseLocalEvent(ref playerDisconnected);
+                    // Impstation end - ready manifest
+
                     _chatManager.SendAdminAnnouncement(Loc.GetString("player-leave-message", ("name", args.Session.Name)));
                     if (mindId != null)
                     {
@@ -129,6 +142,8 @@ namespace Content.Server.GameTicking
                     }
 
                     _userDb.ClientDisconnected(session);
+
+                    _adminLogger.Add(LogType.Connection, LogImpact.Low, $"User {args.Session:Player} attached to {(args.Session.AttachedEntity != null ? ToPrettyString(args.Session.AttachedEntity) : "nothing"):entity} disconnected from the game.");
                     break;
                 }
             }
@@ -228,4 +243,9 @@ namespace Content.Server.GameTicking
             PlayerSession = playerSession;
         }
     }
+
+    // Impstation start - ready manifest
+    [ByRefEvent]
+    public struct PlayerDisconnectedEvent;
+    // Impstation end - ready manifest
 }

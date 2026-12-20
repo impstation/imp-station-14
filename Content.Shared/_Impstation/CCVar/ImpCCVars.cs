@@ -16,22 +16,30 @@ public sealed class ImpCCVars : CVars
         CVarDef.Create("accessibility.disable_singulo_warping", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    /// Toggles the effects of weather on the client.
+    /// This is a toggle because it is a photosensitivity concern.
+    /// Please keep that in mind if you are touching this in the future.
+    /// </summary>
+    public static readonly CVarDef<bool> DisableWeather =
+        CVarDef.Create("accessibility.disable_weather", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// </summary>
+    /// Replaces the AI static camera effect with a plain black gradient.
+    /// </summary>
+    public static readonly CVarDef<bool> DisableAiStatic =
+        CVarDef.Create("accessibility.disable_ai_static", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// </summary>
+    /// Makes the Biomagnetic Polarization status effect polarity show as a large symbol ontop of the entity.
+    /// </summary>
+    public static readonly CVarDef<bool> EnableBiomagneticPolarizationSymbols =
+        CVarDef.Create("accessibility.enable_biomagnetic_polarization_symbols", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
     /// The number of shared moods to give thaven by default.
     /// </summary>
     public static readonly CVarDef<uint> ThavenSharedMoodCount =
         CVarDef.Create<uint>("thaven.shared_mood_count", 1, CVar.SERVERONLY);
-
-    /// <summary>
-    /// If the player has the accessibility notifier turned on
-    /// </summary>
-    public static readonly CVarDef<bool> NotifierOn =
-        CVarDef.Create("accessibility.notifier_on", false, CVar.ARCHIVE | CVar.REPLICATED | CVar.CLIENT, "if the notifier system is active");
-
-    /// <summary>
-    /// the contents of a players accessibility notifier
-    /// </summary>
-    public static readonly CVarDef<string> NotifierExamine =
-        CVarDef.Create("accessibility.notifier_examine", "", CVar.ARCHIVE | CVar.REPLICATED | CVar.CLIENT, "content of accessibility issue notifier.");
 
     /// <summary>
     /// URL of the Discord webhook which will relay last messages before death.
@@ -77,4 +85,42 @@ public sealed class ImpCCVars : CVars
     /// </summary>
     public static readonly CVarDef<bool> AntagPlaytimeBiasing =
         CVarDef.Create("antag.play_time_biasing", false, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     The interval in seconds in which animal husbandry-related systems will update, for performance reasons.
+    /// </summary>
+    public static readonly CVarDef<float> AnimalHusbandryUpdateInterval =
+        CVarDef.Create("husbandry.update_rate", 1.0f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     The maximum amount of breedable animals that can exist in <see cref="BreedableLimitRange"/>.
+    ///     If there are too many breedable animals in this range, then breeding in that area will pause.
+    /// </summary>
+    /// <remarks>
+    ///     If this is set to `-1`, then there is no breedable animal limit.
+    /// </remarks>
+    public static readonly CVarDef<int> MaxBreedableAnimalsCount =
+        CVarDef.Create("husbandry.max_breedable_animals", 15, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     The range that <see cref="MaxBreedableAnimalsCount"/> will use to check against the limit.
+    /// </summary>
+    /// <remarks>
+    ///     If this is set to `-1`, then there is no range limit.
+    /// </remarks>
+    public static readonly CVarDef<float> BreedableLimitRange =
+        CVarDef.Create("husbandry.breed_limit_range", 10.0f, CVar.SERVERONLY);
+
+    /// </summary>
+    ///     If true, random characters made with "ic.random_characters" can be non-roundstart species.
+    /// </summary>
+    public static readonly CVarDef<bool> ICRandomSpeciesRandomViable =
+        CVarDef.Create("ic.random_species_random_viable", true, CVar.SERVERONLY);
+
+    /// <summary>
+    /// How many characters the notifier text can be.
+    /// </summary>
+    public static readonly CVarDef<int> NotifierFreetextMaxLength =
+        CVarDef.Create("notifier.freetext_max_length", 1000, CVar.REPLICATED | CVar.SERVER);
+        
 }

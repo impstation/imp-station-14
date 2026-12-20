@@ -1,11 +1,9 @@
 - type: entity
   name: lepidodent
-  parent: MobMouse
+  parent: [ BaseMobLepidodentBody, MobMouse ]
   id: MobLepidodent
   description: An unstoppable eating machine.
   components:
-  - type: Body
-    prototype: Lepidodent
   - type: Speech
     allowedEmotes: ['Chitter', 'Squeak']
   - type: Sprite
@@ -45,7 +43,10 @@
     - id: FoodMacaronCotton
       amount: 1
   - type: Bloodstream
-    bloodReagent: InsectBlood
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: InsectBlood
+        Quantity: 50
   - type: SolutionContainerManager
     solutions:
       food:

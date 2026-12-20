@@ -16,9 +16,9 @@
   description: An artist's favorite headwear.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hats/beret.rsi
+    sprite: _Impstation/Clothing/Head/Hats/beret.rsi #imp
   - type: Clothing
-    sprite: Clothing/Head/Hats/beret.rsi
+    sprite: _Impstation/Clothing/Head/Hats/beret.rsi #imp
   - type: Tag
     tags:
     - PetWearable
@@ -35,9 +35,9 @@
   description: A French beret. "Vive la France!"
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hats/beret_french.rsi
+    sprite: _Impstation/Clothing/Head/Hats/beret_french.rsi #imp
   - type: Clothing
-    sprite: Clothing/Head/Hats/beret_french.rsi
+    sprite: _Impstation/Clothing/Head/Hats/beret_french.rsi #imp
 #  - type: AddAccentClothing # Imp
 #    accent: FrenchAccent
   - type: Tag
@@ -355,9 +355,9 @@
   description: A brown fedora.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hats/brownfedora.rsi
+    sprite: _Impstation/Clothing/Head/Hats/fedorabrown.rsi #imp edit: resprite
   - type: Clothing
-    sprite: Clothing/Head/Hats/brownfedora.rsi
+    sprite: _Impstation/Clothing/Head/Hats/fedorabrown.rsi #imp edit: resprite
   - type: Tag
     tags:
     - PetWearable
@@ -374,9 +374,9 @@
   description: A grey fedora.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hats/greyfedora.rsi
+    sprite: _Impstation/Clothing/Head/Hats/fedoragrey.rsi #imp edit: resprite
   - type: Clothing
-    sprite: Clothing/Head/Hats/greyfedora.rsi
+    sprite: _Impstation/Clothing/Head/Hats/fedoragrey.rsi #imp edit: resprite
   - type: Tag
     tags:
     - PetWearable
@@ -548,7 +548,20 @@
   description: A festive hat worn by Santa Claus. Now with a foldable beard.
   components:
   - type: Clothing
-    sprite: Clothing/Head/Hats/santahat.rsi
+   # Impstation: Christmas Resprite
+    sprite: _Impstation/Clothing/Head/Hats/santahat.rsi
+    clothingVisuals:
+      outerClothing-ungu:
+      - state: equipped-HELMET-ungu
+      outerClothing-anomalocarid:
+      - state: equipped-HELMET-anomalocarid
+      outerClothing-goblin:
+      - state: equipped-HELMET-goblin
+      outerClothing-allulalo:
+      - state: equipped-HELMET-allulalo
+      outerClothing-vox:
+      - state: equipped-HELMET-vox
+   # End Impstation: Christmas Resprite
   - type: Appearance
   - type: HideLayerClothing
     layers:
@@ -562,13 +575,15 @@
     foldedEquippedPrefix: nobeard
     foldedHeldPrefix: nobeard
   - type: Sprite
-    sprite: Clothing/Head/Hats/santahat.rsi
+    sprite: _Impstation/Clothing/Head/Hats/santahat.rsi # Impstation: Christmas Resprite
     layers:
     - state: icon
       map: ["unfoldedLayer"]
     - state: icon-nobeard
       map: [ "foldedLayer" ]
       visible: true
+  - type: Item
+    storedRotation: 0
   - type: Tag
     tags:
     - PetWearable
@@ -594,7 +609,7 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatSurgcapBlue
-  name: surgical cap
+  name: blue surgical cap
   description: A blue cap surgeons wear during operations. Keeps their hair from tickling your internal organs.
   components:
   - type: Sprite
@@ -616,7 +631,7 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatSurgcapGreen
-  name: surgical cap
+  name: green surgical cap
   description: A green cap surgeons wear during operations. Keeps their hair from tickling your internal organs.
   components:
   - type: Sprite
@@ -632,7 +647,7 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatSurgcapPurple
-  name: surgical cap
+  name: purple surgical cap
   description: A purple cap surgeons wear during operations. Keeps their hair from tickling your internal organs.
   components:
   - type: Sprite
@@ -652,9 +667,9 @@
   description: A stylish black tophat.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hats/tophat.rsi
+    sprite: _Impstation/Clothing/Head/Hats/tophat.rsi #imp edit
   - type: Clothing
-    sprite: Clothing/Head/Hats/tophat.rsi
+    sprite: _Impstation/Clothing/Head/Hats/tophat.rsi #imp edit
   - type: Tag
     tags:
     - PetWearable
@@ -1143,20 +1158,31 @@
   description: A magician's top hat.
   components:
   - type: Icon
-    sprite: Clothing/Head/Hats/magician.rsi
+    sprite: _Impstation/Clothing/Head/Hats/magician.rsi #imp edit
     state: "icon"
   - type: Sprite
     state: "icon"
-    sprite: Clothing/Head/Hats/magician.rsi
+    sprite: _Impstation/Clothing/Head/Hats/magician.rsi #imp edit
   - type: Clothing
     clothingVisuals:
       head:
       - state: equipped-HELMET
         offset: "0, 0.12"
-    sprite: Clothing/Head/Hats/magician.rsi
+      # imp edit start
+      head-gray:
+      - state: equipped-HELMET-gray
+        offset: "0, 0.1875"
+      head-reptilian:
+      - state: equipped-HELMET-reptilian
+        offset: "0, 0.12"
+      head-ungu:
+      - state: equipped-HELMET-ungu
+        offset: "0, 0.1875"
+      # imp edit end
+    sprite: _Impstation/Clothing/Head/Hats/magician.rsi #imp edit
   - type: Item
     size: Small
-    sprite: Clothing/Head/Hats/magician.rsi
+    sprite: _Impstation/Clothing/Head/Hats/magician.rsi #imp edit
     storedRotation: 0
   - type: Storage
     grid:
@@ -1245,6 +1271,8 @@
     sprite: Clothing/Head/Hats/party_red.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/party_red.rsi
+  - type: Item
+    storedRotation: 0
   - type: Tag
     tags:
     - PetWearable
@@ -1262,12 +1290,6 @@
     sprite: Clothing/Head/Hats/party_yellow.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/party_yellow.rsi
-  - type: Tag
-    tags:
-    - PetWearable
-    - CorgiWearable
-    - WhitelistChameleon
-    - HamsterWearable
 
 - type: entity
   parent: ClothingHeadHatPartyRed
@@ -1278,12 +1300,6 @@
     sprite: Clothing/Head/Hats/party_green.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/party_green.rsi
-  - type: Tag
-    tags:
-    - PetWearable
-    - CorgiWearable
-    - WhitelistChameleon
-    - HamsterWearable
 
 - type: entity
   parent: ClothingHeadHatPartyRed
@@ -1294,12 +1310,6 @@
     sprite: Clothing/Head/Hats/party_blue.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/party_blue.rsi
-  - type: Tag
-    tags:
-    - PetWearable
-    - CorgiWearable
-    - WhitelistChameleon
-    - HamsterWearable
 
 - type: entity
   parent: ClothingHeadHatPartyRed

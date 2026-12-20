@@ -103,8 +103,8 @@
 
 - type: latheRecipe
   parent: PrizeCounterJunk
-  id: GlowstickBase
-  result: GlowstickBase
+  id: GlowstickGreen
+  result: GlowstickGreen
 
 - type: latheRecipe
   parent: PrizeCounterJunk
@@ -235,6 +235,11 @@
   result: PlushieThaven
 
 - type: latheRecipe
+  parent: PrizeCounterPlushieExpensive
+  id: PlushieAnomalocarid
+  result: PlushieAnomalocarid
+
+- type: latheRecipe
   parent: PrizeCounterPlushie
   id: PlushieUrsaMinor
   result: PlushieUrsaMinor
@@ -250,11 +255,6 @@
   result: Whistle
 
 # emagged
-
-- type: latheRecipe
-  parent: PrizeCounterPlushieExpensive
-  id: PlushieBug
-  result: PlushieBug
 
 - type: latheRecipe
   parent: PrizeCounterPlushieExpensive

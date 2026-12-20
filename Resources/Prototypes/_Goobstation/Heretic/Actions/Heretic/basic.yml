@@ -27,16 +27,18 @@
     icon:
       sprite: _Impstation/Heretic/abilities_heretic.rsi
       state: mansus_grasp
-  - type: InstantAction
-    event: !type:EventHereticMansusGrasp {}
-  - type: HereticAction
-    requireMagicItem: false
+    raiseOnAction: true # imp
+  - type: InstantAction # imp. convert to retractableItemAction
+    event: !type:OnRetractableItemActionEvent
+  - type: RetractableItemAction # imp. convert to retractableItemAction
+    spawnedPrototype: TouchSpellMansus
+    retractOnCrit: true
 
 - type: entity
   parent: BaseAction
   id: ActionHereticMansusLink
-  name: Manse Link
-  description: Pierce through reality and connect minds to one another. Default radio key is :z
+  name: Mansus Link
+  description: Pierce through reality and connect minds to one another. Default radio key is +L
   components:
   - type: Action
     useDelay: 10
