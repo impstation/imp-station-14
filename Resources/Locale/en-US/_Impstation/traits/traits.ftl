@@ -180,10 +180,10 @@ trait-dark-name = Darkvision
 trait-dark-desc = You are able to see quite well in the darkness.
 
 trait-nimble-name = Nimble
-trait-nimble-desc = Your small for allowes you to move between the gaps in Kudzu.
+trait-nimble-desc = Your small form allows you to move between the gaps in Kudzu.
 
 trait-mimic-name = Natural Camouflage
-trait-mimic-desc = If you stay still for a while your body will shift colors to better blend in with your enviroment.
+trait-mimic-desc = If you stay still for a while your body will shift colors to better blend in with your environment.
 
 trait-pets-name = Good Petter
 trait-pets-desc = If humans are good at anything, it's giving animals pats.
