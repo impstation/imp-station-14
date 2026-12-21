@@ -5,7 +5,7 @@
     ChargedElectrovae: 0.01
     Oxygen: 0.01
   effects:
-  - !type:ChargedElectrovaeDischargeReaction {}
+  - !type:ChargedElectrovaeDischargeReaction
 
 - type: gasReaction
   id: ElectrovaeCharge
@@ -14,7 +14,7 @@
   minimumRequirements:
     Electrovae: 0.01
   effects:
-  - !type:ElectrovaeChargeReaction {}
+  - !type:ElectrovaeChargeReaction
 
 - type: gasReaction
   id: ElectrovaeProduction
@@ -25,4 +25,4 @@
     WaterVapor: 0.01
     NitrousOxide: 0.01
   effects:
-  - !type:ElectrovaeProductionReaction {}
+  - !type:ElectrovaeProductionReaction

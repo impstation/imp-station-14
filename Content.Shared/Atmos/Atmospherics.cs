@@ -296,13 +296,6 @@ namespace Content.Shared.Atmos
         public const float ChargedElectrovaeChargeRatePerIntensity = 400f; // Watts
 
         /// <summary>
-        /// Intensity thresholds for charged electrovae tile overlay states.
-        /// </summary>
-        public const float ChargedElectrovaeHighIntensityThreshold = 0.75f; // 1.5+ moles
-        public const float ChargedElectrovaeMediumIntensityThreshold = 0.5f; // 1.0+ moles
-        public const float ChargedElectrovaeLowIntensityThreshold = 0.25f;   // 0.5+ moles
-
-        /// <summary>
         /// Multiplier used to convert intensity to the probability of a lightning strike per tick.
         /// </summary>
         public const float ChargedElectrovaeLightningChanceMultiplier = 0.01f;

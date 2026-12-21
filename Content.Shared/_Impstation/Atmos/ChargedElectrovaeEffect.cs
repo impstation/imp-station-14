@@ -17,10 +17,4 @@ public struct ChargedElectrovaeEffect
     /// </summary>
     [ViewVariables]
     public float Intensity;
-
-    /// <summary>
-    /// Visual state for overlay effects (0-3).
-    /// </summary>
-    [ViewVariables]
-    public byte State;
 }

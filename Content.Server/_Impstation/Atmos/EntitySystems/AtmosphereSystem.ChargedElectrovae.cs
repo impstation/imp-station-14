@@ -108,7 +108,8 @@ public sealed partial class AtmosphereSystem
         }
 
         var chargedMoles = mixture.GetMoles(Gas.ChargedElectrovae);
-        if (chargedMoles < Atmospherics.ChargedElectrovaeMinimumMoles)
+        if (chargedMoles < Atmospherics.ChargedElectrovaeMinimumMoles
+            || mixture.GetMoles(Gas.Oxygen) < Atmospherics.ChargedElectrovaeMinimumMoles)
         {
             RestorePowerRequirements(tile);
             tile.ChargedEffect = default;
@@ -116,16 +117,9 @@ public sealed partial class AtmosphereSystem
             return;
         }
 
-        tile.ChargedEffect.Intensity = Math.Min(chargedMoles / Atmospherics.ChargedElectrovaeIntensityDivisor, 1f);
+        AddActiveTile(atmosphere, tile);
 
-        // Update visual state based on intensity
-        tile.ChargedEffect.State = tile.ChargedEffect.Intensity switch
-        {
-            >= Atmospherics.ChargedElectrovaeHighIntensityThreshold => 3,
-            >= Atmospherics.ChargedElectrovaeMediumIntensityThreshold => 2,
-            >= Atmospherics.ChargedElectrovaeLowIntensityThreshold => 1,
-            _ => 0,
-        };
+        tile.ChargedEffect.Intensity = Math.Min(chargedMoles / Atmospherics.ChargedElectrovaeIntensityDivisor, 1f);
 
         _entSet.Clear();
         _lookup.GetLocalEntitiesIntersecting(

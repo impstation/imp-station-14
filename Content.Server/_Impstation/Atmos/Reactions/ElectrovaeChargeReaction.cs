@@ -22,17 +22,11 @@ public sealed partial class ElectrovaeChargeReaction : IGasReactionEffect
         // Scale the reaction by efficiency and available electrovae
         var chargeAmount = Math.Min(initialE * efficiency * Atmospherics.ElectrovaeChargeChargingRateMultiplier, initialE);
 
+        if (chargeAmount <= 0f)
+            return ReactionResult.NoReaction;
+
         mixture.AdjustMoles(Gas.Electrovae, -chargeAmount);
         mixture.AdjustMoles(Gas.ChargedElectrovae, chargeAmount);
-
-        // Expose the tile to charged electrovae - AtmosphereSystem will handle the rest
-        if (holder is TileAtmosphere tileAtmos)
-        {
-            var intensity = Math.Min(mixture.GetMoles(Gas.ChargedElectrovae) / Atmospherics.ChargedElectrovaeIntensityDivisor, 1f);
-            atmosphereSystem.ChargedElectrovaeExpose(tileAtmos.GridIndex, tileAtmos, intensity);
-        }
-
-        // IMP TODO: add evil pipe bursting
 
         // Consume some heat energy during the charging process
         atmosphereSystem.AddHeat(mixture, -chargeAmount * Atmospherics.ElectrovaeChargeEnergyPerMole);
