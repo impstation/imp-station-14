@@ -95,7 +95,7 @@
   - type: Inventory
     speciesId: suppy
     templateId: suppy
-  - type: ContainerContainer
+  - type: ContainerContainer #these are needed since the Body component expects these containers to exist
     containers:
       body_root_part: !type:ContainerSlot
         showEnts: False
@@ -113,6 +113,10 @@
         showEnts: False
         occludes: False
         ent: null
+      body_organs: !type:Container
+        showEnts: False
+        occludes: True
+        ents: []
   - type: SentienceTarget
     flavorKind: station-event-random-sentience-flavor-superdense
   - type: InteractionPopup
