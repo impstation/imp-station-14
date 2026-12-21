@@ -39,6 +39,7 @@
     - Maintenance
     - Engineering
   - type: Appearance
+  - type: Body #needed to be put in disposals
   - type: Buckle
   - type: Climbing
   - type: Pullable
@@ -86,7 +87,7 @@
   - type: DamageOtherOnHit
     damage:
       types:
-        Blunt: 25
+        Blunt: 40
     soundHit:
       collection: MetalThud
   - type: StaminaDamageOnHit #if you launch suppy at someone, it'll bonk them bad and knock them on their ass
