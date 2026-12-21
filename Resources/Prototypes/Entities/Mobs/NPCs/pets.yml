@@ -592,6 +592,13 @@
     tags:
     - CannotSuicide
     - VimPilot
+  # imp start
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: pig
+      sprite: Mobs/Animals/pig.rsi
+  # imp end
 
 - type: entity
   name: Renault
@@ -813,6 +820,7 @@
   description: This masterpiece has gone through thousands of experiments. But it is the sweetest creature in the world. Smile Slime!
   components:
   - type: Sprite
+    sprite: Mobs/Aliens/slimes.rsi # Impstation: Slime Resprite
     layers:
     - map: [ "enum.DamageStateVisualLayers.Base" ]
       state: rainbow_baby_slime
