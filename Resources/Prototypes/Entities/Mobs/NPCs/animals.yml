@@ -252,7 +252,7 @@
     - DoorBumpOpener
     - Chicken
     - VimPilot
-  # - type: Reproductive    Imp 
+  # - type: Reproductive    Imp
   #   breedChance: 0.05     Replaced by ImpReproductive
   #   birthPopup: reproductive-laid-egg-popup
   #   makeOffspringInfant: false
@@ -312,7 +312,7 @@
     breedPrototype: HenSettings
   - type: Grammar
     attributes:
-      gender: female    
+      gender: female
   # imp edit end
 
 - type: entity
@@ -1190,7 +1190,7 @@
 #      - Goat
 #    offspring:
 #    - id: MobGoat
-#  - type: ReproductivePartner 
+#  - type: ReproductivePartner
   - type: Appearance
   - type: DamageStateVisuals
     states:
@@ -2156,7 +2156,7 @@
   # imp edit start
   - type: ImpReproductive
     hungerPerBirth: 20
-    sex: none  
+    sex: none
     breedPrototype: MouseSettings
     pregnancyLength: 30
     maxBreedDamage: 5
@@ -2991,6 +2991,11 @@
   - type: VentCrawler
     enterDelay: 3
   - type: Carriable #DeltaV
+  - type: NpcFactionMember
+    factions:
+    - Spider
+    - type: NPCRetaliation # imp add
+    - type: FactionException # imp add
   # imp edit end
 
 - type: entity

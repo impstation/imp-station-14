@@ -44,6 +44,31 @@
     proto: BulletAnomalocaridWaterShot
 
 - type: entity
+  categories: [ HideSpawnMenu ]
+  parent: AnomalocaridSpitGun
+  id: AnomalocaridBubbleGun
+  name: anomalocarid bubble gun
+  description: For anomalocarid bubbles
+  components:
+  - type: Gun
+    clumsyProof: true
+    cameraRecoilScalar: 0
+    fireRate: 4.2
+    angleDecay: 45
+    minAngle: 44
+    maxAngle: 45
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot:
+      path: /Audio/Effects/pop.ogg
+    soundEmpty: null
+    projectileSpeed: 1.2
+  - type: SolutionAmmoProvider
+    solutionId: chamber
+    proto: BulletBubbleShotWater
+
+- type: entity
   id: BulletAnomalocaridWaterShot
   parent: BulletWaterShot
   categories: [ HideSpawnMenu ]
@@ -68,3 +93,34 @@
     range: 0
   - type: WorldTargetAction
     event: !type:ActionGunShootEvent
+
+- type: entity
+  id: ActionAnomalocaridSpitBub
+  name: "[color=teal]Spit Bubbles[/color]"
+  description: Spit bubbles!
+  components:
+  - type: Action
+    icon:
+      sprite: _Impstation/Interface/Actions/anomalocarid.rsi
+      state: spit
+    itemIconStyle: BigAction
+    priority: 2
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+  - type: WorldTargetAction
+    event: !type:ActionGunShootEvent
+  - type: Gun
+    clumsyProof: true
+    cameraRecoilScalar: 0
+    fireRate: 4.2
+    angleDecay: 45
+    minAngle: 44
+    maxAngle: 45
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot:
+      path: /Audio/Effects/pop.ogg
+    soundEmpty: null
+    projectileSpeed: 1.2

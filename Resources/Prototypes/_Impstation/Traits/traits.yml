@@ -192,7 +192,6 @@
     statusEffects:
     - StatusEffectLumbago
   cost: -4
-    
 
 - type: trait
   id: NoVomit
@@ -203,3 +202,565 @@
   - !type:ApplyStatusEffectSpecial
     statusEffects:
     - NoVomitingStatusEffect
+
+- type: trait
+  id: Clumsy
+  name: trait-clumsy-name
+  description: trait-clumsy-desc
+  category: Traits
+  components:
+  - type: Clumsy
+  cost: -4
+
+# species specific
+
+# gray
+
+- type: trait
+  id: Radioactive
+  name: trait-rads-name
+  description: trait-rads-desc
+  category: Traits
+  excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Gastropoid
+    - Kodepiia
+    - Thaven
+    - Ungu
+    - Arachnid
+    - Diona
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
+  components:
+  - type: RadiationSource
+    intensity: 0.1
+  - type: ExplosionOnTrigger
+  - type: Explosive
+    explosionType: Radioactive
+    maxIntensity: 2
+    intensitySlope: 2
+    totalIntensity: 20
+    canCreateVacuum: false
+  - type: TriggerOnMobstateChange
+    mobState:
+    - Dead
+  - type: PointLight
+    radius: 1.7
+    falloff: 3
+    softness: 5
+    color: "#39FF14"
+    castShadows: true
+  cost: -5
+
+# decapoid
+
+- type: trait
+  id: Insulated
+  name: trait-insuls-name
+  description: trait-insuls-desc
+  category: Traits
+  excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Thaven
+    - Ungu
+    - Arachnid
+    - Diona
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
+  components:
+  - type: Insulated
+  cost: -5
+
+# diona
+
+- type: trait
+  id: Flowering
+  name: trait-flower-name
+  description: trait-flower-desc
+  replaceComponents: true
+  category: Traits
+  excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Thaven
+    - Ungu
+    - Arachnid
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Bee
+  cost: -5
+
+- type: trait
+  id: Overgrowth
+  name: trait-grow-name
+  description: trait-grow-desc
+  category: Traits
+  excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Thaven
+    - Ungu
+    - Arachnid
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
+  components:
+  - type: Sericulture
+    productionLength: 5
+    entityProduced: KudzuSlow
+    hungerCost: 50
+  cost: -5
+
+# ungu
+
+- type: trait
+  id: Charge
+  name: trait-charge-name
+  description: trait-charge-desc
+  category: Traits
+  replaceComponents: true
+  excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Diona
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Thaven
+    - Arachnid
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
+  components:
+  - type: MeleeWeapon
+    attackRate: 0.6
+    soundHit:
+      collection: Punch
+    angle: 30
+    animation: WeaponArcPunch
+    damage:
+      types:
+        Blunt: 10
+        Structural: 12
+  - type: CombatModeSprint
+    stunSeconds: 3
+    doImpactDamage: true
+    beginCombatMessage: "ungu-begin-combat-popup"
+  cost: -5
+
+# birds - vox, allu
+
+- type: trait
+  id: Chirp
+  name: trait-chirp-name
+  description: trait-chirp-desc
+  category: Traits
+  replaceComponents: true
+  excludedSpecies:
+    - Anomalocarid
+    - Diona
+    - Decapoid
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Ungu
+    - Thaven
+    - Arachnid
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+  components:
+  - type: HarpySinger
+  - type: SwappableInstrument
+    instrumentList:
+      "Bird Song": { 123: 0 }
+      "Flute": { 73: 0 }
+  - type: UserInterface
+    interfaces:
+      enum.InstrumentUiKey.Key:
+        type: InstrumentBoundUserInterface
+      enum.HumanoidMarkingModifierKey.Key:
+        type: HumanoidMarkingModifierBoundUserInterface
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface
+      enum.StoreUiKey.Key:
+        type: StoreBoundUserInterface
+  - type: InstrumentVisuals
+  - type: GenericVisualizer
+    visuals:
+      enum.InstrumentVisuals.Playing:
+        enum.InstrumentVisuals.Layer:
+          False: { visible: false }
+          True: { visible: true }
+  - type: Instrument
+    allowPercussion: false
+    program: 123
+  cost: -5
+
+- type: trait
+  id: Duck
+  name: trait-duck-name
+  description: trait-duck-desc
+  category: Traits
+  replaceComponents: true
+  excludedSpecies:
+    - Anomalocarid
+    - Diona
+    - Decapoid
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Ungu
+    - Thaven
+    - Arachnid
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+  components:
+  - type: Reactive
+    reactions:
+    - reagents: [Water]
+      methods: [Touch]
+      effects:
+      - !type:SpawnEntityInInventory
+        slot: head
+        entity: WaterDropletHat
+    - reagents: [ Water, SpaceCleaner, SoapReagent ]
+      methods: [ Touch ]
+      effects:
+      - !type:WashCreamPie
+  - type: Slippery
+    slipData:
+      knockdownTime: 0
+      launchForwardsMultiplier: 0.5
+  - type: StepTrigger
+    intersectRatio: 0.2
+
+# wings - moth, allu, vox
+
+- type: trait
+  id: Fly
+  name: trait-fly-name
+  description: trait-fly-desc
+  category: Traits
+  excludedSpecies:
+    - Anomalocarid
+    - Diona
+    - Decapoid
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Ungu
+    - Thaven
+    - Arachnid
+    - Dwarf
+    - Human
+    - Reptilian
+    - SlimePerson
+  components:
+  - type: JumpAbility
+    action: ActionVulpkaninGravityJump
+    canCollide: true
+    jumpDistance: 3
+    jumpSound:
+      path: /Audio/Weapons/punchmiss.ogg
+      params:
+        pitch: 1.33
+        volume: -5
+        variation: 0.05
+  cost: -5
+
+# arachnid + reptilian
+
+- type: trait
+  id: Toxic
+  name: trait-toxic-name
+  description: trait-toxic-desc
+  replaceComponents: true
+  category: Traits
+  excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Diona
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Ungu
+    - Thaven
+    - Dwarf
+    - Human
+    - Moth
+    - SlimePerson
+    - Vox
+  components:
+  - type: MeleeWeapon
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    damage:
+      types:
+        Piercing: 5
+        Poison: 2
+  cost: -5
+
+# anomalocarid
+
+- type: trait
+  id: Bubbles
+  name: trait-bub-name
+  description: trait-bub-desc
+  category: Traits
+  replaceComponents: true
+  excludedSpecies:
+    - Allulalo
+    - Decapoid
+    - Diona
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Thaven
+    - Ungu
+    - Arachnid
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
+  components:
+  - type: ActionGun
+    action: ActionAnomalocaridSpitBub
+    gunProto: AnomalocaridBubbleGun
+  cost: -5
+
+# thaven
+
+- type: trait
+  id: Shark
+  name: trait-shark-name
+  description: trait-shark-desc
+  category: Traits
+  replaceComponents: true
+  excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Diona
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Ungu
+    - Arachnid
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      body_organs: !type:AllSelector
+        children:
+        - id: OrganThavenTorso
+        - id: OrganThavenHead
+        - id: OrganThavenArmLeft
+        - id: OrganThavenArmRight
+        - id: OrganThavenHandRight
+        - id: OrganThavenHandLeft
+        - id: OrganThavenLegLeft
+        - id: OrganThavenLegRight
+        - id: OrganThavenFootLeft
+        - id: OrganThavenFootRight
+        - id: OrganThavenBrain
+        - id: OrganThavenEyes
+        - id: OrganThavenLungs
+        - id: OrganBloodsuckerHeart
+        - id: OrganBloodsuckerStomach
+        - id: OrganBloodsuckerLiver
+        - id: OrganThavenKidneys
+  cost: -5
+
+# moth
+
+- type: trait
+  id: Butterfly
+  name: trait-fruit-name
+  description: trait-fruit-desc
+  category: Traits
+  replaceComponents: true
+  excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Diona
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Ungu
+    - Thaven
+    - Arachnid
+    - Dwarf
+    - Human
+    - Reptilian
+    - SlimePerson
+    - Vox
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      body_organs: !type:AllSelector
+        children:
+        - id: OrganMothTorso
+        - id: OrganMothHead
+        - id: OrganMothArmLeft
+        - id: OrganMothArmRight
+        - id: OrganMothHandRight
+        - id: OrganMothHandLeft
+        - id: OrganMothLegLeft
+        - id: OrganMothLegRight
+        - id: OrganMothFootLeft
+        - id: OrganMothFootRight
+        - id: OrganMothBrain
+        - id: OrganMothEyes
+        - id: OrganMothTongue
+        - id: OrganMothAppendix
+        - id: OrganMothEars
+        - id: OrganMothLungs
+        - id: OrganMothHeart
+        - id: OrganMothFruitStomach
+        - id: OrganMothLiver
+        - id: OrganMothKidneys
+  cost: -5
+
+# slime
+
+- type: trait
+  id: Hollow
+  name: trait-hollow-name
+  description: trait-hollow-desc
+  category: Traits
+  replaceComponents: true
+  excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Diona
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Ungu
+    - Thaven
+    - Arachnid
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - Vox
+  components:
+  - type: Storage
+    clickInsert: false
+    grid:
+    - 0,0,2,2
+    maxItemSize: Large
+    storageInsertSound:
+      path: /Audio/Voice/Slime/slime_squish.ogg
+    openOnActivate: true
+
+- type: trait
+  id: SlimeFriend
+  name: trait-slimefriend-name
+  description: trait-slimefriend-desc
+  category: Traits
+  replaceComponents: true
+  excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Diona
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Ungu
+    - Thaven
+    - Arachnid
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - Vox
+  components:
+  - type: NpcFactionMember
+    factions:
+    - SlimeFriend
+  cost: -5
+
+# arachnid
+
+- type: trait
+  id: SpiderFriend
+  name: trait-spiderfriend-name
+  description: trait-spiderfriend-desc
+  category: Traits
+  replaceComponents: true
+  excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Diona
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Ungu
+    - Thaven
+    - Dwarf
+    - Human
+    - Moth
+    - SlimePerson
+    - Reptilian
+    - Vox
+  components:
+  - type: NpcFactionMember
+    factions:
+    - SpiderFriend
+  cost: -5

@@ -114,14 +114,6 @@ trait-unadapted-to-space-desc = Your body hasn't adapted to space, making you ta
 trait-vowelrotation-name = Vowel rotation
 trait-vowelrotation-desc = Yua'ri frum en udd curnir uf speci whiri iviry vuwil os shoftid uvir by uni. AEIOU -> EIOUA
 
-trait-hefty-name = Hefty
-trait-hefty-desc = You're heavier than average.
-                       Incompatible with Slight.
-
-trait-slight-name = Slight
-trait-slight-desc = You're lighter than average.
-                       Incompatible with Hefty.
-
 trait-soft-hands-name = Soft hands
 trait-soft-hands-desc = You're too weak to wield anything.
                        Incompatible with Allulalo.
@@ -141,3 +133,77 @@ trait-lumbago-desc = You have lower back pain that makes pulling slower. Occasio
 
 trait-no-vomit-name = No Vomiting
 trait-no-vomit-desc = For some reason, you are incapable of vomiting.
+
+trait-clumsy-name = Clumsy
+trait-clumsy-desc =
+    You have a severe deficiency in hand-eye-coordination, resulting in an inability to do some things that others would take for granted.
+    Any weapons you may try to use are more likely to injure yourself than others. You are unable to climb any objects without injuring yourself.
+
+trait-rads-name = Radioactive
+trait-rads-desc =
+    Your radioactive blood is more potent than most grays, causing you to glow green, emit a very small ammount of rads and cause a radioactive explosion on death.
+
+trait-insuls-name = Insulated
+trait-insuls-desc = Your carapce is fully resistant to electric shocks.
+
+trait-flower-name = Flowering
+trait-flower-desc = You must be in full bloom! Even the angriest of bees love you.
+
+trait-grow-name = Overgrowth
+trait-grow-desc = You can grow a relatively tame subspecies of kudzu from your body.
+
+trait-charge-name = Berserker
+trait-charge-desc = You hit slightly harder than the average Ungu but are stunned longer if you crash while in combat.
+
+trait-chirp-name = Bird Song
+trait-chirp-desc = You love to chirp and sing!
+
+trait-duck-name = Duck
+trait-duck-desc = Your shiny feathers keep you dry, causing water to slip right off ... and anyone who happens to stand on them.
+
+trait-fly-name = Flier
+trait-fly-desc = You can flap your powerful wings to leap foward, but watch where you land!
+
+trait-toxic-name = Venomous
+trait-toxic-desc = Your bite poisons enemies, as such you prefer to fight this way.
+
+trait-bub-name = Bubbles
+trait-bub-desc = You've mastered the art of blowing little bubbles.
+
+trait-shark-name = Shark
+trait-shark-desc = Your space aquatic ansestry traces back to the deadly shark minnow, as such you can heal by drinking blood.
+
+trait-fruit-name = Butterfly
+trait-fruit-desc = Rather than eating cloth you exclusively eat fruit.
+
+trait-hollow-name = Roomy
+trait-hollow-desc = Your internal slime storage has a little bit of extra space.
+
+trait-slimefriend-name = Slime Friend
+trait-slimefriend-desc = Vent slimes like you and generally wont cause you any harm.
+
+trait-spiderfriend-name = Spider Friend
+trait-spiderfriend-desc = Spiders like you and generally wont cause you any harm.
+
+# imp species raised by traits
+
+trait-raisedbyungu-name = Raised by Ungu
+trait-raisedbyungu-desc = You've lived with Ungu for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbyallulalo-name = Raised by Allulalo
+trait-raisedbyallulalo-desc = You've lived with Allulalo for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbyanomalocarid-name = Raised by Anomalocarids
+trait-raisedbyanomalocarid-desc = You've lived with Anomalocarids for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbydecapoid-name = Raised by Decapoids
+trait-raisedbydecapoid-desc = You've lived with Decapoids for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbygastropoid-name = Raised by Gastropoids
+trait-raisedbygastropoid-desc = You've lived with Gastropoids for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbykodepiia-name = Raised by Kodepiia
+trait-raisedbykodepiia-desc = You've lived with Kodepiia for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbythaven-name = Raised by Thaven
+trait-raisedbythavend-desc = You've lived with Thaven for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)

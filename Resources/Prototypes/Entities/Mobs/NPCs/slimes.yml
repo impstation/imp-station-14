@@ -199,7 +199,9 @@
   components:
     - type: NpcFactionMember
       factions:
-        - SimpleHostile
+      - Slime # imp change from SimpleHostile
+    - type: NPCRetaliation # imp add
+    - type: FactionException # imp add
     - type: GhostRole
       description: ghost-role-information-angry-slimes-description
       rules: ghost-role-information-angry-slimes-rules
@@ -251,7 +253,9 @@
   components:
     - type: NpcFactionMember
       factions:
-        - SimpleHostile
+      - Slime # imp change from SimpleHostile
+    - type: NPCRetaliation # imp add
+    - type: FactionException # imp add
     - type: GhostRole
       description: ghost-role-information-angry-slimes-description
       rules: ghost-role-information-angry-slimes-rules
@@ -302,7 +306,9 @@
   components:
     - type: NpcFactionMember
       factions:
-        - SimpleHostile
+      - Slime # imp change from SimpleHostile
+    - type: NPCRetaliation # imp add
+    - type: FactionException # imp add
     - type: GhostRole
       description: ghost-role-information-angry-slimes-description
       rules: ghost-role-information-angry-slimes-rules

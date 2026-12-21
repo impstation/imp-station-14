@@ -79,3 +79,17 @@
     sound: /Audio/Effects/pop.ogg
     embedOnThrow: false
     removalTime: 0.0
+
+- type: entity
+  parent: BulletBubbleShot
+  id: BulletBubbleShotWater
+  name: bubble
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      vapor:
+        maxVol: 1
+        reagents:
+        - ReagentId: Water
+          Quantity: 1

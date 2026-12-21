@@ -1,0 +1,10 @@
+
+- type: entity
+  id: KudzuSlow
+  name: kudzu
+  parent: Kudzu
+  description: A slow growing varient of kudzu produced by some Diona.
+  components:
+  - type: Kudzu
+    growthTickChance: 0.04
+    spreadChance: 0.04

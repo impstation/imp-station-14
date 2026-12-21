@@ -18,6 +18,11 @@
     - Replicator
     - Dog
     - DuctSpider
+    - Bee
+    - Slime
+    - SlimeFriend
+    - Spider
+    - SpiderFriend
 
 - type: npcFaction
   id: Penguin
@@ -52,6 +57,11 @@
   - AllHostile
   - Dog
   - DuctSpider
+  - Slime
+  - SlimeFriend
+  - Spider
+  - SpiderFriend
+  - Bee
 
 - type: npcFaction
   id: Dog
@@ -95,6 +105,79 @@
   - AllHostile
   - Dog
   - DuctSpider
+  - Slime
+  - SlimeFrined
+  - Spider
+  - SpiderFriend
+
+- type: npcFaction
+  id: Spider
+  hostile:
+  - NanoTrasen
+  - Dragon
+  - Mouse
+  - Passive
+  - PetsNT
+  - SimpleHostile
+  - SimpleNeutral
+  - Syndicate
+  - Xeno
+  - Zombie
+  - Revolutionary
+  - Wizard
+  - Xenoborg
+  - Changeling
+  - Heretic
+  - Dino
+  - Penguin
+  - AllHostile
+  - Dog
+  - Bee
+  - Slime
+  - Slime Friend
+
+- type: npcFaction
+  id: Slime
+  hostile:
+  - NanoTrasen
+  - Dragon
+  - Mouse
+  - Passive
+  - PetsNT
+  - SimpleHostile
+  - SimpleNeutral
+  - Syndicate
+  - Xeno
+  - Zombie
+  - Revolutionary
+  - Wizard
+  - Xenoborg
+  - Changeling
+  - Heretic
+  - Dino
+  - Penguin
+  - AllHostile
+  - Dog
+  - DuctSpider
+  - Spider
+  - Bee
+
+- type: npcFaction
+  id: SlimeFriend
+  hostile:
+  - SimpleHostile
+  - Syndicate
+  - Xeno
+  - Zombie
+  - Revolutionary
+  - Dragon
+  - AllHostile
+  - Wizard
+  - Xenoborg
+  - Dino
+  - Replicator
+  - Bee
+  - Spider
 
 - type: npcFaction
   id: DogOilTemp
