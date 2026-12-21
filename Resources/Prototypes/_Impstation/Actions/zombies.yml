@@ -16,7 +16,7 @@
       sprite: Interface/Actions/jump.rsi
       state: icon
   - type: InstantAction
-    event: !type:GravityJumpEvent {}
+    event: !type:GravityJumpEvent
 
 - type: entity
   parent: BaseMentalAction
@@ -30,49 +30,7 @@
       sprite: Mobs/Species/Skeleton/parts.rsi
       state: skull_icon
   - type: InstantAction
-    event: !type:UnstoppableActionEvent {}
-
-- type: entity
-  categories: [ HideSpawnMenu ]
-  id: ZombieSpitGun
-  name: zombie spit gun
-  description: hawk tuah
-  components:
-  - type: Gun
-    clumsyProof: true
-    cameraRecoilScalar: 0 #no recoil
-    fireRate: 6
-    burstFireRate: 12
-    availableModes:
-    - Burst
-    shotsPerBurst: 5
-    burstCooldown: 0
-    selectedMode: Burst #imp
-    soundGunshot:
-      path: /Audio/Weapons/Xeno/alien_spitacid.ogg
-  - type: SolutionContainerManager
-    solutions:
-      chamber:
-        maxVol: 100 #10 shots
-  - type: SolutionRegeneration
-    solution: chamber
-    generated:
-      reagents:
-      - ReagentId: PolytrinicAcid
-        Quantity: 10
-  - type: SolutionAmmoProvider
-    solutionId: chamber
-    proto: BulletZombieSpitShot
-    fireCost: 10
-
-- type: entity
-  id: BulletZombieSpitShot
-  parent: BulletWaterShot
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: EmitSoundOnSpawn
-    sound: /Audio/Weapons/Xeno/alien_spitacid.ogg
-    positional: true
+    event: !type:UnstoppableActionEvent
 
 - type: entity
   id: ActionZombieSpit

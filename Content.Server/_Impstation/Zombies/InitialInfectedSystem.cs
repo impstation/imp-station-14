@@ -21,7 +21,6 @@ public sealed partial class InitialInfectedSystem : SharedInitialInfectedSystem
     {
         SubscribeLocalEvent<InitialInfectedComponent, MutationShopActionEvent>(OnShop);
         SubscribeLocalEvent<InitialInfectedComponent, MutateLungeEvent>(OnMutateLunge);
-        SubscribeLocalEvent<InitialInfectedComponent, MutateUnstoppableEvent>(OnMutateUnstoppable);
         SubscribeLocalEvent<InitialInfectedComponent, UnstoppableActionEvent>(OnUseRevive);
     }
 
@@ -29,8 +28,6 @@ public sealed partial class InitialInfectedSystem : SharedInitialInfectedSystem
     {
         if (!TryComp<StoreComponent>(ent, out var store))
             return;
-
-        _store.ToggleUi(args.Performer, ent, store);
     }
 
     private void OnMutateLunge(Entity<InitialInfectedComponent> ent, ref MutateLungeEvent args)
@@ -40,20 +37,5 @@ public sealed partial class InitialInfectedSystem : SharedInitialInfectedSystem
         //(next day) actually yes i am fuck you
         var jump = EnsureComp<JumpAbilityComponent>(ent);
         _actions.RemoveAction(jump.ActionEntity); //gotta do this because adding jumpability adds a SECOND jump action but we need it for the FIRST one to WORK
-    }
-
-    private void OnMutateUnstoppable(Entity<InitialInfectedComponent> ent, ref MutateUnstoppableEvent args)
-    {
-        ent.Comp.RemainingRevives = 5;
-    }
-
-    private void OnUseRevive(Entity<InitialInfectedComponent> ent, ref UnstoppableActionEvent args)
-    {
-        if(ent.Comp.RemainingRevives <= 0 || _mobState.IsAlive(ent))
-        {
-            return;
-        }
-        ent.Comp.RemainingRevives--;
-        _rejuvenate.PerformRejuvenate(ent);
     }
 }

@@ -11,5 +11,5 @@ public sealed partial class InitialInfectedComponent : Component
     public ProtoId<FactionIconPrototype> StatusIcon = "InitialInfectedFaction";
 
     [DataField] //imp addition - special infected revivals
-    public int RemainingRevives = 0;
+    public int RemainingRevives = 5;
 }
