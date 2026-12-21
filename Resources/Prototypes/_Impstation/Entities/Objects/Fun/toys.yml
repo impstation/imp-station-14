@@ -7,6 +7,16 @@
   - type: Sprite
     sprite: _Impstation/Objects/Fun/toys.rsi
     state: plushie_finfin
+  - type: Clothing
+    quickEquip: false
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    equippedPrefix: plushie_finfin
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: plushie_finfin-equipped-HELMET
+        offset: "0, 0.0625" #0.0625 = 2 pixels. 1 pixel of offset is 0.03125 units.
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_Impstation/Items/Toys/finfin1.ogg
@@ -44,6 +54,12 @@
   - type: Sprite
     sprite: _Impstation/Objects/Fun/toys.rsi
     state: plushie_gray
+  - type: Item
+    inhandVisuals:
+      left:
+        - state: plushie_gray-inhand-left
+      right:
+        - state: plushie_gray-inhand-right
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_Impstation/Voice/Gray/gray_scream.ogg
@@ -81,6 +97,13 @@
   - type: Sprite
     sprite: _Impstation/Objects/Fun/toys.rsi
     state: minor
+  - type: Item
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    inhandVisuals:
+      left:
+        - state: minor-inhand-left
+      right:
+        - state: minor-inhand-right
   - type: Edible
     requiresSpecialDigestion: true
   - type: FlavorProfile
@@ -146,10 +169,10 @@
         - ReagentId: HeartbreakerToxin #anti-mice countermeasures
           Quantity: 10
       bugblood:
-        maxVol: 10
+        maxVol: 30
         reagents:
         - ReagentId: CopperBlood
-          Quantity: 10
+          Quantity: 30
   - type: Clothing
     quickEquip: false
     sprite: _Impstation/Objects/Fun/toys.rsi
@@ -159,7 +182,31 @@
     clothingVisuals:
       head:
       - state: bug-equipped-HELMET
-        offset: "0, 0.06"
+        offset: "0, 0.0625" #0.0625 = 2 pixels
+  - type: Damageable
+    damageContainer: Biological
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: desecration
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Voice/Arachnid/arachnid_scream.ogg
+      - !type:SpillBehavior
+        solution: bugblood
+      - !type:SpawnEntitiesBehavior
+        spawnInContainer: true
+        spawn:
+          OrganArachnidHeart:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
 
 - type: entity
   parent: BasePlushie
@@ -223,10 +270,10 @@
         - ReagentId: Razorium
           Quantity: 10
       bugblood:
-        maxVol: 10
+        maxVol: 30
         reagents:
         - ReagentId: CopperBlood
-          Quantity: 10
+          Quantity: 30
   - type: Clothing
     quickEquip: false
     sprite: _Impstation/Objects/Fun/toys.rsi
@@ -236,7 +283,31 @@
     clothingVisuals:
       head:
       - state: evilbug-equipped-HELMET
-        offset: "0, 0.06"
+        offset: "0, 0.0625"
+  - type: Damageable
+    damageContainer: Biological
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: desecration
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Voice/Arachnid/arachnid_scream.ogg
+      - !type:SpillBehavior
+        solution: bugblood
+      - !type:SpawnEntitiesBehavior
+        spawnInContainer: true
+        spawn:
+          OrganArachnidHeart:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
 
 - type: entity
   parent: BasePlushie
@@ -247,6 +318,13 @@
   - type: Sprite
     sprite: _Impstation/Objects/Fun/toys.rsi
     state: plushie_decapoid
+  - type: Item
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    inhandVisuals:
+      left:
+        - state: plushie_decapoid-inhand-left
+      right:
+        - state: plushie_decapoid-inhand-right
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_Impstation/Voice/Decapoid/decapoid_laugh.ogg
@@ -287,6 +365,12 @@
   - type: Sprite
     sprite: _Impstation/Objects/Fun/toys.rsi
     state: plushie_snail
+  - type: Item
+    inhandVisuals:
+      left:
+        - state: plushie_snail-inhand-left
+      right:
+        - state: plushie_snail-inhand-right
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_Impstation/Voice/Gastropoid/snail_scream.ogg
@@ -475,6 +559,12 @@
   - type: Sprite
     sprite: _Impstation/Objects/Fun/toys.rsi
     state: plushie_thaven
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: plushie_thaven-inhand-left
+      right:
+      - state: plushie_thaven-inhand-right
   - type: FlavorProfile
     flavors:
     - salty
@@ -491,6 +581,21 @@
   - type: Sprite
     sprite: _Impstation/Objects/Fun/toys.rsi
     state: plushie_thavenweird
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: plushie_thavenweird-inhand-left
+      right:
+      - state: plushie_thavenweird-inhand-right
+  - type: Clothing
+    quickEquip: false
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    equippedPrefix: odd
+    slots:
+    - NECK
+    clothingVisuals:
+      neck:
+      - state: plushie_thavenweird-equipped-NECK
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_Impstation/StrangeMoods/moods_changed_mono.ogg
@@ -545,6 +650,13 @@
   - type: Sprite
     sprite: _Impstation/Objects/Fun/toys.rsi
     state: plushie_goblin
+  - type: Item
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    inhandVisuals:
+      left:
+        - state: plushie_goblin-inhand-left
+      right:
+        - state: plushie_goblin-inhand-right
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_NF/Voice/Goblin/goblin_scream_1.ogg
@@ -572,6 +684,13 @@
   - type: Sprite
     sprite: _Impstation/Objects/Fun/toys.rsi
     state: plushie_gollylad
+  - type: Item
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    inhandVisuals:
+      left:
+        - state: plushie_gollylad-inhand-left
+      right:
+        - state: plushie_gollylad-inhand-right
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_NF/Voice/Goblin/goblin_throat_singing_1.ogg
@@ -601,6 +720,13 @@
   - type: Sprite
     sprite: _Impstation/Objects/Fun/toys.rsi
     state: plushie_apid
+  - type: Item
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    inhandVisuals:
+      left:
+        - state: plushie_apid-inhand-left
+      right:
+        - state: plushie_apid-inhand-right
   - type: EmitSoundOnUse
     sound:
       path: /Audio/Animals/mouse_squeak.ogg
@@ -669,6 +795,13 @@
     - state: plushie_dwarf
     - state: plushie_dwarf_unshaded
       shader: unshaded
+  - type: Item
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    inhandVisuals:
+      left:
+        - state: plushie_dwarf-inhand-left
+      right:
+        - state: plushie_dwarf-inhand-right
   - type: PointLight
     radius: 1.2
     color: "#00CCFF"
@@ -707,6 +840,12 @@
   - type: Sprite
     sprite: _Impstation/Objects/Fun/toys.rsi
     state: plushie_mascotgriffy
+  - type: Item
+    inhandVisuals:
+      left:
+        - state: plushie_mascotgriffy-inhand-left
+      right:
+        - state: plushie_mascotgriffy-inhand-right
   - type: Edible
     requiresSpecialDigestion: true
   - type: FlavorProfile
@@ -763,7 +902,7 @@
     clothingVisuals:
       head:
       - state: odds-equipped-HELMET
-        offset: "0, 0.06"
+        offset: "0, 0.0625"
 
 - type: entity
   parent: BaseItem
@@ -801,6 +940,13 @@
     layers:
     - state: plushie_kodepiia1
       map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: Item
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    inhandVisuals:
+      left:
+        - state: plushie_kodepiia-inhand-left #cant make random inhands match? simply make the inhand completely different
+      right:
+        - state: plushie_kodepiia-inhand-right
   - type: RandomSprite
     available:
     - enum.DamageStateVisualLayers.Base:
@@ -869,7 +1015,7 @@
     clothingVisuals:
       head:
       - state: iba-equipped-HELMET
-        offset: "0, 0.06"
+        offset: "0, 0.0625"
 
 - type: entity
   parent: BasePlushie
@@ -1018,7 +1164,12 @@
     sprite: _Impstation/Mobs/Animals/Bros/bros.rsi
     state: icon
   - type: Item
-    sprite: _Impstation/Mobs/Animals/Bros/bros.rsi
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    inhandVisuals:
+      left:
+      - state: plushie_bros-inhand-left
+      right:
+      - state: plushie_bros-inhand-right
   - type: SolutionContainerManager
     solutions:
       food:
@@ -1064,7 +1215,12 @@
     sprite: _Impstation/Mobs/Animals/Bros/sorb.rsi
     state: icon
   - type: Item
-    sprite: _Impstation/Mobs/Animals/Bros/sorb.rsi
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    inhandVisuals:
+      left:
+      - state: plushie_sorb-inhand-left
+      right:
+      - state: plushie_sorb-inhand-right
   - type: SolutionContainerManager
     solutions:
       food:
@@ -1154,6 +1310,20 @@
       shader: unshaded
   - type: Item
     size: Normal
+    inhandVisuals:
+      left:
+        - state: eeepy-inhand-left
+      right:
+        - state: eeepy-inhand-right
+  - type: Clothing
+    quickEquip: false
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    equippedPrefix: eeepy
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: eeepy-equipped-HELMET
   - type: SpeakOnTrigger
     pack: FigurinesEeep
   - type: Tag
@@ -1243,7 +1413,7 @@
     clothingVisuals:
       head:
       - state: raptor-equipped-HELMET
-        offset: "0, 0.06"
+        offset: "0, 0.0625"
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_Impstation/Allulalo/allulalo_say.ogg
@@ -1306,7 +1476,7 @@
     clothingVisuals:
       head:
       - state: imp-equipped-HELMET
-        offset: "0, 0.06"
+        offset: "0, 0.0625"
       head-ungu:
       - state: imp-equipped-HELMET-ungu
       head-allulalo:
@@ -1357,3 +1527,95 @@
     maxTransferAmount: 1
     minTransferAmount: 1
     canChangeTransferAmount: false
+
+- type: entity
+  parent: BasePlushie
+  id: PlushieAnt
+  name: ant plushie
+  description: Careful with this.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    state: plushie_ant
+  - type: Item
+    inhandVisuals:
+      left:
+        - state: plushie_ant-inhand-left
+      right:
+        - state: plushie_ant-inhand-right
+  - type: Clothing
+    quickEquip: false
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    equippedPrefix: plushie_ant
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: plushie_ant-equipped-HELMET
+        offset: "0, 0.0625"
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Ants
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - ants
+  - type: Damageable
+    damageContainer: Biological
+  - type: DamageOnHighSpeedImpact
+    minimumSpeed: 0.1
+    damage:
+      types:
+        Blunt: 1
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: desecration
+      - !type:SpillBehavior
+        solution: food
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: BasePlushie
+  id: PlushieOuroboros
+  name: weird snake plushie
+  description: Something about this plushie stresses you out.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    state: plushie_ouroboros
+  - type: Item
+    heldPrefix: plushie_ouroboros
+  - type: EmitSoundOnUse
+    sound: &PlushieSnakeSound
+      path: /Audio/Items/Toys/rattle.ogg
+  - type: EmitSoundOnLand
+    sound: *PlushieSnakeSound
+  - type: EmitSoundOnActivate
+    sound: *PlushieSnakeSound
+  - type: EmitSoundOnTrigger
+    sound: *PlushieSnakeSound
+  - type: EmitSoundOnCollide
+    sound: *PlushieSnakeSound
+  - type: Edible
+    useSound: *PlushieSnakeSound
+  - type: MeleeWeapon
+    wideAnimationRotation: 90
+    soundHit: *PlushieSnakeSound
+  - type: Clothing
+    sprite: _Impstation/Objects/Fun/toys.rsi
+    quickEquip: false
+    slots:
+    - NECK
+    clothingVisuals:
+      neck:
+      - state: plushie_ouroboros-equipped-NECK
