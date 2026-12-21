@@ -29,6 +29,11 @@
         minScale: 3
         clear: True
         time: 5
+      - !type:Oxygenate #thaven don't suffocate from any gases
+        scaling: true
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Thaven ]
 
 - type: reagent
   id: ChargedElectrovae
@@ -64,8 +69,8 @@
         minScale: 3
         clear: True
         time: 5
-  reactiveEffects:
-    Flammable:
-      methods: [ Touch ]
-      effects:
-      - !type:Flammable
+      - !type:Oxygenate #thaven don't suffocate from any gases
+        scaling: true
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Thaven ]
