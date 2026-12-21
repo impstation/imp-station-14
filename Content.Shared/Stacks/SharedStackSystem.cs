@@ -250,7 +250,20 @@ public abstract partial class SharedStackSystem : EntitySystem
     /// <param name="prototype">The intended prototype.</param>
     /// <param name="spawnPosition">The position it will spawn at.</param>
     /// <returns>The stack entity.</returns>
-    public EntityUid SpawnAtPosition(int count, StackPrototype prototype, EntityCoordinates spawnPosition)
+    public virtual EntityUid SpawnAtPosition(int count, StackPrototype prototype, EntityCoordinates spawnPosition)
+    {
+        return EntityUid.Invalid;
+    }
+
+    /// <summary>
+    ///     Impstation - virtual method to allow calling from shared.
+    ///     Does nothing on the client.
+    /// </summary>
+    /// <param name="count">The size of the spawned stack.</param>
+    /// <param name="prototype">The intended prototype.</param>
+    /// <param name="spawnPosition">The position it will spawn at.</param>
+    /// <returns>The stack entity.</returns>
+    public virtual EntityUid SpawnAtPosition(int count, ProtoId<StackPrototype> prototype, EntityCoordinates spawnPosition)
     {
         return EntityUid.Invalid;
     }

@@ -34,7 +34,12 @@ atm-really-confirm-label = Really Confirm
 
 #money withdrawal menu
 withdraw-menu-title = Withdrawal
+available-balance = Available: ${$balance}
 atm-withdraw-amount = Amount:
+
+#transaction history menu
+transaction-type-header = Type: {$type}
+transaction-amount = Amount: ${$amount}
 
 #pos system
 pos-window-title = Point-of-sale system

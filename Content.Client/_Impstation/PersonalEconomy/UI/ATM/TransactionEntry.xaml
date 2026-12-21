@@ -1,0 +1,25 @@
+﻿<BoxContainer
+    xmlns="https://spacestation14.io"
+    xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    Orientation="Vertical"
+    VerticalExpand="True"
+    HorizontalExpand="True"
+    Margin="0 5 0 5"
+    MinSize="40 20">
+    <PanelContainer
+        VerticalExpand="True"
+        HorizontalExpand="True"
+        MinSize="40 40">
+        <PanelContainer.PanelOverride>
+            <graphics:StyleBoxFlat
+                BackgroundColor="#1f171d"
+                BorderThickness="1"
+                BorderColor="#ff002b"/>
+        </PanelContainer.PanelOverride>
+        <BoxContainer
+            Orientation="Vertical">
+            <Label Name="TransactionType" Access="Public" Margin="2 2 2 2"/>
+            <Label Name="TransactionAmount" Access="Public" Margin="2 2 2 2"/>
+        </BoxContainer>
+    </PanelContainer>
+</BoxContainer>

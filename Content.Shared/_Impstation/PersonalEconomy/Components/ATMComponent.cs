@@ -1,6 +1,7 @@
 ﻿using Content.Shared._Impstation.PersonalEconomy.Systems;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Stacks;
+using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Impstation.PersonalEconomy.Components;
@@ -8,7 +9,7 @@ namespace Content.Shared._Impstation.PersonalEconomy.Components;
 /// <summary>
 /// This is used to mark things as ATMs.
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent]
 [Access(typeof(SharedATMSystem))]
 public sealed partial class ATMComponent : Component
 {

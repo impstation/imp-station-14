@@ -1,0 +1,16 @@
+﻿<BoxContainer
+    xmlns="https://spacestation14.io"
+    Orientation="Vertical"
+    VerticalExpand="True"
+    HorizontalExpand="True">
+    <ScrollContainer
+        Margin="10 10 10 10"
+        VerticalExpand="true"
+        HorizontalExpand="True">
+        <GridContainer
+            Name="Transactions"
+            Columns="1">
+
+        </GridContainer>
+    </ScrollContainer>
+</BoxContainer>

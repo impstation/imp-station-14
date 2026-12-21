@@ -59,7 +59,7 @@ namespace Content.Server.Stack
         /// </summary>
         /// <param name="count">The amount to set the spawned stack to.</param>
         [PublicAPI]
-        public EntityUid SpawnAtPosition(int count, StackPrototype prototype, EntityCoordinates spawnPosition)
+        public override EntityUid SpawnAtPosition(int count, StackPrototype prototype, EntityCoordinates spawnPosition) // Impstation - override virtual method
         {
             var entity = SpawnAtPosition(prototype.Spawn, spawnPosition); // The real SpawnAtPosition
 
@@ -69,7 +69,7 @@ namespace Content.Server.Stack
 
         /// <inheritdoc cref="SpawnAtPosition(int, StackPrototype, EntityCoordinates)"/>
         [PublicAPI]
-        public EntityUid SpawnAtPosition(int count, ProtoId<StackPrototype> id, EntityCoordinates spawnPosition)
+        public override EntityUid SpawnAtPosition(int count, ProtoId<StackPrototype> id, EntityCoordinates spawnPosition) // Impstation - override virtual method
         {
             var proto = _prototypeManager.Index(id);
             return SpawnAtPosition(count, proto, spawnPosition);

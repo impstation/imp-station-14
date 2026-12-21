@@ -6,6 +6,7 @@ using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Roles;
 using Content.Shared.Stacks;
+using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -19,7 +20,9 @@ public abstract partial class SharedBankingSystem : EntitySystem
     [Dependency] private readonly MetaDataSystem _metaData = null!;
     [Dependency] private readonly IGameTiming _timing = null!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private readonly INetManager _netManager = default!;
     [Dependency] private readonly SharedStackSystem _stackSystem = default!;
+    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -99,21 +102,6 @@ public abstract partial class SharedBankingSystem : EntitySystem
         //add transactions!
         AddTransaction(senderAccount.Value, recipientAccount.Value.Comp.Name, -amount, recipient, reason);
         AddTransaction(recipientAccount.Value, senderAccount.Value.Comp.Name, amount, senderAccount.Value.Comp.TransferNumber, reason);
-    }
-
-    private void AddTransaction(Entity<BankAccountComponent> account, string otherName, int amount, int from, string reason)
-    {
-        //limit reason length
-        if (reason.Length > 64) //todo make this length limit a cvar?
-            reason = reason[..64];
-
-        var timestamp = _timing.CurTime.TotalSeconds;
-        var transaction = new BankTransaction(from, otherName, amount, timestamp, reason);
-        account.Comp.Transactions.Insert(0, transaction);
-        if (account.Comp.Transactions.Count > 10) //todo make the history limit a cvar?
-            account.Comp.Transactions.RemoveAt(10);
-
-        Dirty(account);
     }
 
     private void OnExamined(Entity<BankCardComponent> ent, ref ExaminedEvent args)

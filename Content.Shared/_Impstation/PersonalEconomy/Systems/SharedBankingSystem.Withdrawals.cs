@@ -1,5 +1,7 @@
 ﻿using Content.Shared._Impstation.PersonalEconomy.Components;
 using Content.Shared._Impstation.PersonalEconomy.Events;
+using Robust.Shared.Map;
+using Robust.Shared.Network;
 
 namespace Content.Shared._Impstation.PersonalEconomy.Systems;
 
@@ -7,6 +9,9 @@ public abstract partial class SharedBankingSystem
 {
     private void AttemptWithdrawal(Entity<ATMComponent> entity, ref ATMAttemptWithdrawMessage args)
     {
+        if (_netManager.IsClient)
+            return;
+
         var ent = GetEntity(args.Account);
         if (ent == EntityUid.Invalid
             || entity.Comp.BankCardSlot.Item is not { Valid: true } bankCard
@@ -24,6 +29,7 @@ public abstract partial class SharedBankingSystem
 
         AdjustAccountBalance(bankCardComponent.AccessNumber, args.Quantity*-1);
 
+        AddTransaction((Entity<BankAccountComponent>)accountId, (string)$"{bankCardComponent.AccessNumber.Number:000000}", args.Quantity, TransactionType.Withdrawal);
         args.Succeeded = true;
     }
 }

@@ -28,6 +28,7 @@ public abstract partial class SharedBankingSystem
             return;
 
         account.Value.Comp.Balance = balance;
+        Dirty((Entity<BankAccountComponent>)account);
     }
 
     /// <summary>
@@ -41,5 +42,6 @@ public abstract partial class SharedBankingSystem
             return;
 
         account.Value.Comp.Balance += amount;
+        Dirty((Entity<BankAccountComponent>)account);
     }
 }

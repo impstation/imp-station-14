@@ -37,13 +37,39 @@ public sealed partial class BankAccountComponent : Component
 [DataDefinition, Serializable, NetSerializable]
 public sealed partial class BankTransaction
 {
-    public BankTransaction(TransferNumber other, string name, int amount, double timestamp, string reason)
+    /// <summary>
+    ///     Stores the data of a bank transfer for the UI to display.
+    ///     This version is intended for Transfers.
+    /// </summary>
+    /// <param name="other">The account being paid.</param>
+    /// <param name="name">The account doing the payment.</param>
+    /// <param name="amount">The amount paid.</param>
+    /// <param name="timestamp">When the transaction took place.</param>
+    /// <param name="reason">The reason entered in the ATM.</param>
+    /// <param name="type">The type of Transaction.</param>
+    public BankTransaction(TransferNumber other, string name, int amount, double timestamp, string reason, TransactionType type = TransactionType.Transfer)
     {
         OtherAccount = other;
         Name = name;
         Amount = amount;
         Timestamp = timestamp;
         Reason = reason;
+        Transaction = type;
+    }
+
+    /// <summary>
+    ///     Stores the data of a bank transfer for the UI to display.
+    /// </summary>
+    /// <param name="name">The account doing the payment.</param>
+    /// <param name="amount">The amount paid.</param>
+    /// <param name="timestamp">When the transaction took place.</param>
+    /// <param name="type">The type of Transaction.</param>
+    public BankTransaction(string name, int amount, double timestamp, TransactionType type)
+    {
+        Name = name;
+        Amount = amount;
+        Timestamp = timestamp;
+        Transaction = type;
     }
 
     [DataField] public TransferNumber OtherAccount= 0;
@@ -51,6 +77,15 @@ public sealed partial class BankTransaction
     [DataField] public int Amount = 0;
     [DataField] public double Timestamp = 0;
     [DataField] public string Reason = string.Empty; //limited to 64 chars
+    [DataField] public TransactionType Transaction = TransactionType.Transfer;
+}
+
+[Serializable, NetSerializable]
+public enum TransactionType
+{
+    Transfer,
+    Deposit,
+    Withdrawal
 }
 
 /// <summary>

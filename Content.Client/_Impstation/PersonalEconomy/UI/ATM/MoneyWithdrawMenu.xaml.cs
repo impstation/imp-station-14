@@ -12,11 +12,11 @@ public sealed partial class MoneyWithdrawMenu : BoxContainer
 
     public int WithdrawAmount;
 
-    public MoneyWithdrawMenu()
+    public MoneyWithdrawMenu(int availableBalance)
     {
         RobustXamlLoader.Load(this);
-        //ConfirmButton.OnPressed += _ => WithdrawConfirmed?.Invoke();
 
+        AvailableBalance.Text = Loc.GetString("available-balance", ("balance", $"{availableBalance:n0}"));
         WithdrawAmountBox.OnTextChanged += args =>
         {
             var amountStr = string.Concat(Enumerable.Where<char>(args.Text, char.IsDigit));
@@ -37,10 +37,5 @@ public sealed partial class MoneyWithdrawMenu : BoxContainer
 
             WithdrawAmountBox.Text = $"{WithdrawAmount:n0}";
         };
-    }
-
-    public bool AttemptWithdraw(int amount)
-    {
-        return false;
     }
 }

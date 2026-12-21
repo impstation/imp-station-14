@@ -83,13 +83,14 @@ public sealed partial class ATMMenu : FancyWindow
 
         infobox.OnTransactionButtonPressed += () => OnTransactionButtonPressed?.Invoke();
         infobox.WithdrawFundsButton.OnPressed += _ => DisplayWithdrawMenu();
+        infobox.TransactionHistoryButton.OnPressed += _ => DisplayTransactionsMenu();
     }
 
     public void DisplayWithdrawMenu()
     {
         ClearInfoBox();
 
-        var withdrawMenu = new MoneyWithdrawMenu();
+        var withdrawMenu = new MoneyWithdrawMenu(_account.Comp.Balance);
         AccountInfoContainer.AddChild(withdrawMenu);
 
         withdrawMenu.CancelButton.OnPressed += _ => DisplayMainMenu();
@@ -97,6 +98,14 @@ public sealed partial class ATMMenu : FancyWindow
                 _entityManager.GetNetEntity(_account.Owner),
                 withdrawMenu.WithdrawAmount
             ));
+    }
+
+    public void DisplayTransactionsMenu()
+    {
+        ClearInfoBox();
+
+        var transactionsMenu = new TransactionHistoryMenu(_account.Comp.Transactions);
+        AccountInfoContainer.AddChild(transactionsMenu);
     }
 
     public void DisplayTransactionMenu()

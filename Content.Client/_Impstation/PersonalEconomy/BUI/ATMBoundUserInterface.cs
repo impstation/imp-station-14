@@ -92,8 +92,8 @@ public sealed class ATMBoundUserInterface : BoundUserInterface
         if (!disposing)
             return;
 
-        _atmMenu?.Dispose();
-        _transactionMenu?.Dispose();
+        _atmMenu?.Close();
+        //_transactionMenu?.Close();
     }
 
     private void ClearMenu()
