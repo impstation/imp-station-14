@@ -5,6 +5,8 @@ using Content.Shared.Administration;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Roles;
+using Content.Shared.Stacks;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Impstation.PersonalEconomy.Systems;
@@ -12,10 +14,12 @@ namespace Content.Shared._Impstation.PersonalEconomy.Systems;
 /// <summary>
 /// The main banking system; handles all funds transfers and keeps track of bank accounts etc etc
 /// </summary>
-public abstract class SharedBankingSystem : EntitySystem
+public abstract partial class SharedBankingSystem : EntitySystem
 {
     [Dependency] private readonly MetaDataSystem _metaData = null!;
     [Dependency] private readonly IGameTiming _timing = null!;
+    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private readonly SharedStackSystem _stackSystem = default!;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -25,6 +29,12 @@ public abstract class SharedBankingSystem : EntitySystem
         SubscribeLocalEvent<PosSystemComponent, UpdatePoSSettingsMessage>(OnPoSSettingsUpdate);
         SubscribeLocalEvent<PosSystemComponent, PoSTransactionSucceededMessage>(OnTransactionSucceded);
         SubscribeLocalEvent<PosSystemComponent, PoSTransactionFailedMessage>(OnTransactionFailed);
+
+        Subs.BuiEvents<ATMComponent>(ATMUIKey.Key,
+            subs =>
+            {
+                subs.Event<ATMAttemptWithdrawMessage>(AttemptWithdrawal);
+            });
     }
 
     private void OnTransactionFailed(Entity<PosSystemComponent> ent, ref PoSTransactionFailedMessage args)
@@ -157,6 +167,25 @@ public abstract class SharedBankingSystem : EntitySystem
         return false;
     }
 
+    public bool TryGetNetAccount(AccessNumber accessNumber, [NotNullWhen(true)] out NetEntity? accountEnt, [NotNullWhen(true)] out BankAccountComponent? account)
+    {
+        accountEnt = null;
+        account = null;
+
+        var accountQuery = EntityQueryEnumerator<BankAccountComponent>();
+        while (accountQuery.MoveNext(out var uid, out var comp))
+        {
+            if (comp.AccessNumber == accessNumber)
+            {
+                accountEnt = GetNetEntity(uid);
+                account = comp;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /// <summary>
     /// Set the name for an account
     /// </summary>
@@ -168,22 +197,6 @@ public abstract class SharedBankingSystem : EntitySystem
             return;
 
         account.Value.Comp.Name = name;
-    }
-
-    public virtual void SetAccountSalary(AccessNumber accessNumber, int salary)
-    {
-        if (!TryGetAccount(accessNumber, out var account))
-            return;
-
-        account.Value.Comp.Salary = salary;
-    }
-
-    public virtual void SetAccountBalance(AccessNumber accessNumber, int balance)
-    {
-        if (!TryGetAccount(accessNumber, out var account))
-            return;
-
-        account.Value.Comp.Balance = balance;
     }
 
     /// <summary>

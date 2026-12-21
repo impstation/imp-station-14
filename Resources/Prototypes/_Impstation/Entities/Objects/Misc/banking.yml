@@ -5,16 +5,12 @@
   description: The little square of plastic that controls your life. No, the other one.
   components:
   - type: Sprite
-    sprite: Objects/Misc/id_cards.rsi
-    layers:
-    - state: default
-    - state: Passenger
-      sprite: Interface/Misc/job_icons.rsi
-      offset: -0.09375, 0.0625 #3 pixels left, 2 pixels up - copied from id cards
+    sprite: _Impstation/Objects/Specific/PersonalEconomy/bankcard.rsi
+    state: card
   - type: Clothing
     slots:
     - idcard
-    sprite: Objects/Misc/id_cards.rsi
+    sprite: _Impstation/Objects/Specific/PersonalEconomy/bankcard.rsi
   - type: Item
     size: Small
     heldPrefix: default
@@ -66,6 +62,18 @@
     energy: 1.6
     color: "#e6e227"
   - type: ATM
+    name: id-card-console-target-id
+    ejectSound: /Audio/Machines/id_swipe.ogg
+    insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+    ejectOnBreak: true
+    swap: false
+    whitelist:
+      components:
+      - BankCard
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      bankcard: !type:ContainerSlot
 
 - type: entity
   parent: BaseComputerAiAccess #ai accessible because it's really funny if someone convinces the AI to let them have all the money

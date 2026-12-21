@@ -1,0 +1,16 @@
+﻿<BoxContainer
+    xmlns="https://spacestation14.io"
+    Orientation="Vertical"
+    VerticalExpand="true">
+    <BoxContainer Orientation="Vertical" HorizontalAlignment="Center">
+        <Label Text="{Loc withdraw-menu-title}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0 5 0 5"></Label>
+        <BoxContainer>
+            <Label Text="{Loc atm-withdraw-amount}"></Label>
+            <LineEdit Name="WithdrawAmountBox" Access="Public" HorizontalExpand="True" PlaceHolder="000,000,000"></LineEdit>
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal">
+            <Button Name="CancelButton" Text="{Loc atm-cancel-button-label}" StyleClasses="OpenRight" Access="Public" HorizontalExpand="True"/>
+            <Button Name="ConfirmButton" Text="{Loc atm-confirm-button-label}" StyleClasses="OpenLeft" Access="Public" HorizontalExpand="True"/>
+        </BoxContainer>
+    </BoxContainer>
+</BoxContainer>

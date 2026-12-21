@@ -1,5 +1,6 @@
 ﻿using System.Numerics;
 using Content.Client._Impstation.PersonalEconomy.UI;
+using Content.Client._Impstation.PersonalEconomy.UI.ATM;
 using Content.Shared._Impstation.PersonalEconomy.Components;
 using Content.Shared._Impstation.PersonalEconomy.Events;
 using Robust.Client.UserInterface;
@@ -8,61 +9,38 @@ namespace Content.Client._Impstation.PersonalEconomy.BUI;
 
 public sealed class ATMBoundUserInterface : BoundUserInterface
 {
+    [Dependency] private readonly IEntityManager _entityManager = null!;
 
     private readonly ClientBankingSystem _banking;
 
-    private UI.ATM.ATMMenu? _atmMenu;
-    private UI.ATM.TransactionMenu? _transactionMenu;
+    private ATMMenu? _atmMenu;
+    private TransactionMenu? _transactionMenu;
+    private MoneyWithdrawMenu? _withdrawMenu;
     private Entity<BankAccountComponent>? _account;
+    private Entity<ATMComponent> _self;
 
     public ATMBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
         _banking = EntMan.System<ClientBankingSystem>();
+        if (_entityManager.TryGetComponent<ATMComponent>(owner, out var self))
+            _self = (owner, self);
     }
 
     protected override void Open()
     {
         base.Open();
+        IoCManager.InjectDependencies(this);
 
-        _atmMenu = this.CreateWindow<UI.ATM.ATMMenu>();
+        _atmMenu = this.CreateWindow<ATMMenu>();
         _atmMenu.OnClose += ClearMenu;
 
-        _atmMenu.OnNumberEntered += s =>
-        {
-            if (!int.TryParse(s, out var i) || !_banking.TryGetAccount(i, out var account))
-            {
-                ClearMenu();
-                return;
-            }
-
-            _atmMenu.CreateInfoBoxForAccount(account.Value);
-            _account = account.Value;
-        };
+        _atmMenu.OnNumberEntered += s => GetAccountFromString(s);
 
         _atmMenu.OnClearButtonPressed += ClearMenu;
 
-        _transactionMenu = new UI.ATM.TransactionMenu();
+        _transactionMenu = new TransactionMenu();
 
-        _atmMenu.OnTransactionButtonPressed += () =>
-        {
-            if (_transactionMenu.IsOpen)
-            {
-                _transactionMenu.Close();
-                return;
-            }
-
-            _transactionMenu.TransferNumberBox.Clear();
-            _transactionMenu.TransferAmountBox.Clear();
-            _transactionMenu.TransferReasonBox.Clear();
-            _transactionMenu.TransferAmount = 0;
-            _transactionMenu.ReallyConfirmButton.Disabled = true;
-            _transactionMenu.TransactionNotEnoughFundsLabel.Visible = false;
-            _transactionMenu.TransactionRecipientDoesNotExistLabel.Visible = false;
-
-            //todo make this part of the window and not a separate thing that just gets plonked next to it
-            //like the news manager console but I have no fucking idea how that does that tbh
-            _transactionMenu.Open(_atmMenu.Position + new Vector2(_atmMenu.Width, 0));
-        };
+        _atmMenu.OnTransactionButtonPressed += _atmMenu.DisplayTransactionMenu;
 
         _transactionMenu.TransactionConfirmAttempt += () =>
         {
@@ -98,8 +76,13 @@ public sealed class ATMBoundUserInterface : BoundUserInterface
                 );
 
             //finally, close the menu after a theoretically successful transaction
-            _transactionMenu.Close();
+            //_transactionMenu.Close();
         };
+
+        _atmMenu.Withdraw += AttemptFundsWithdraw;
+
+        GetAccountFromATM();
+        _atmMenu.DisplayAccountWindow(_account);
     }
 
     protected override void Dispose(bool disposing)
@@ -116,8 +99,6 @@ public sealed class ATMBoundUserInterface : BoundUserInterface
     private void ClearMenu()
     {
         _atmMenu?.CreateInvalidInfoBox();
-        _account = null;
-        _transactionMenu?.Close();
     }
 
     //todo move this into banking system
@@ -144,5 +125,54 @@ public sealed class ATMBoundUserInterface : BoundUserInterface
         }
 
         return verified;
+    }
+
+    private void GetAccountFromATM()
+    {
+        if (_self.Owner == EntityUid.Invalid
+            || _self.Comp.BankCardSlot.Item is not { Valid: true } bankCard
+            || !_entityManager.TryGetComponent<BankCardComponent>(bankCard, out var bankCardComponent))
+            return;
+
+        GetAccountFromString($"{bankCardComponent.AccessNumber.Number:000000}");
+    }
+
+    private void GetAccountFromString(string account)
+    {
+        if (!int.TryParse(account, out var i) || !_banking.TryGetNetAccount(i, out var accountId, out var accountComp))
+        {
+            ClearMenu();
+            return;
+        }
+
+        var ent = _entityManager.GetEntity(accountId);
+
+        if (ent == null)
+            return;
+
+        var realEnt = ((EntityUid)ent, accountComp);
+        _atmMenu?.CreateInfoBoxForAccount(realEnt);
+        _account = realEnt;
+    }
+
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        if (message is not ATMCardChangeMessage cardMessage)
+            return;
+
+        if (_atmMenu != null)
+        {
+            _atmMenu.CheckForCard(cardMessage);
+        }
+
+        var ent = _entityManager.GetEntity(message.Entity);
+
+        if (ent == EntityUid.Invalid && _account != null)
+            _account = null;
+    }
+
+    private void AttemptFundsWithdraw(ATMAttemptWithdrawMessage ev)
+    {
+        SendMessage(ev);
     }
 }

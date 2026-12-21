@@ -17,6 +17,8 @@ atm-invalid-account-number = Please enter a valid account number or present a va
 
 transactions-container-title = Transactions
 transfer-funds-button-title = Transfer Funds
+withdraw-funds-button-title = Withdraw Funds
+transaction-history-button-title = Transaction History
 
 #transaction window
 transaction-window-title = Transfer Funds
@@ -30,10 +32,14 @@ atm-cancel-button-label = Cancel
 atm-confirm-button-label = Confirm
 atm-really-confirm-label = Really Confirm
 
+#money withdrawal menu
+withdraw-menu-title = Withdrawal
+atm-withdraw-amount = Amount:
+
 #pos system
 pos-window-title = Point-of-sale system
 pos-begin-setup-text = This device has not been set up, please press the button below to begin
-pos-begin-setup-present-card = This device has not been set up, please enter a valid account number or present a valid bank card to continue
+pos-begin-setup-present-card = This device has not been set up, please enter a valid account number or insert a valid bank card to continue
 pos-begin-setup-button-text = Begin Setup
 pos-setup-recipient-account-number = Recipient Account Number
 pos-setup-charge-amount = Charge Amount
@@ -44,7 +50,7 @@ pos-setup-confirmed = settings updated!
 pos-clear-setup-button-label = Clear Setup
 pos-confirm-setup-button-label = Confirm
 
-pos-payment-present-card = Please enter a valid account number or present a valid bank card to continue
+pos-payment-present-card = Please enter a valid account number or insert a valid bank card to continue
 pos-payment-name-and-number = {$name} (#{$number})
 pos-payment-is-trying-to-charge = Is trying to charge you
 pos-payment-spesito-amount = ${$amount} Spesitos

@@ -85,7 +85,6 @@ public sealed class ServerBankingSystem : SharedBankingSystem
 
     private Entity<BankAccountComponent> CreateNewAccount(string name)
     {
-
         //since we don't cache the list of accounts anywhere, first we need to build a list of every transfer number & every access number
         //todo cache list of accounts
         var accountNumbers = new HashSet<int>();
