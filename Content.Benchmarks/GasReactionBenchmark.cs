@@ -10,12 +10,7 @@ using Robust.Shared;
 using Robust.Shared.Analyzers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Maths;
-// imp start
-using Content.Server._Impstation.Atmos.Reactions;
-using Robust.Shared.Map;
-using System.Collections.Generic;
-using System.Numerics;
-// imp end
+using Content.Server._Impstation.Atmos.Reactions; // imp
 
 namespace Content.Benchmarks;
 
@@ -29,14 +24,6 @@ namespace Content.Benchmarks;
 public class GasReactionBenchmark
 {
     private const int Iterations = 1000;
-
-    /// <summary>
-    /// Imp.
-    /// Number of entities to spawn for tile processing benchmarks.
-    /// Can be adjusted to test different density scenarios.
-    /// </summary>
-    [Params(1000)]
-    public int EntityCount { get; set; }
     private TestPair _pair = default!;
     private AtmosphereSystem _atmosphereSystem = default!;
 
@@ -64,7 +51,7 @@ public class GasReactionBenchmark
     private GasMixture _waterVaporMixture = default!;
     private GasMixture _electrovaeProductionMixture = default!; // imp
     private GasMixture _electrovaeChargeMixture = default!; // imp
-    private GasMixture _chargedElectrovaeDischargeM = default!; // imp
+    private GasMixture _chargedElectrovaeDischargeMixture = default!; // imp
 
     [GlobalSetup]
     public async Task SetupAsync()
@@ -181,57 +168,12 @@ public class GasReactionBenchmark
 
         // Charged Electrovae Discharge: ChargedElectrovae + O2 -> Electrovae (slow conversion)
         // Provides power to nearby machines and batteries
-        _chargedElectrovaeDischargeM = new GasMixture(Atmospherics.CellVolume)
+        _chargedElectrovaeDischargeMixture = new GasMixture(Atmospherics.CellVolume)
         {
             Temperature = Atmospherics.T20C
         };
-        _chargedElectrovaeDischargeM.AdjustMoles(Gas.ChargedElectrovae, 100f);
-        _chargedElectrovaeDischargeM.AdjustMoles(Gas.Oxygen, 10f); // Needs oxygen to discharge
-
-        // Setup tile processing benchmark entities
-        var entMan = _pair.Server.ResolveDependency<IEntityManager>();
-
-        // Create a tile with charged electrovae gas
-        var testIndices = new Vector2i(5, 5);
-        _tileProcessingTile = new TileAtmosphere(_testGrid, testIndices, new GasMixture(Atmospherics.CellVolume)
-        {
-            Temperature = Atmospherics.T20C
-        });
-
-        // Add charged electrovae gas (2 moles = full intensity)
-        _tileProcessingTile.Air!.AdjustMoles(Gas.ChargedElectrovae, 2f);
-        _tileProcessingTile.Air.AdjustMoles(Gas.Oxygen, 10f);
-
-        _tileProcessingEntities = [];
-
-        // Spawn mix of entities based on EntityCount parameter
-        // Distribution: 20% batteries, 60% machines, 20% mobs
-        var batteryCount = (int)(EntityCount * 0.2f);
-        var machineCount = (int)(EntityCount * 0.6f);
-        var mobCount = EntityCount - batteryCount - machineCount;
-
-        var tileCenter = new Vector2(testIndices.X + 0.5f, testIndices.Y + 0.5f);
-
-        // Spawn batteries (SMES, APCs)
-        for (var i = 0; i < batteryCount; i++)
-        {
-            var ent = entMan.SpawnEntity("SMESBasic", new EntityCoordinates(_testGrid, tileCenter));
-            _tileProcessingEntities.Add(ent);
-        }
-
-        // Spawn machines with power receivers (computers, consoles, etc.)
-        for (var i = 0; i < machineCount; i++)
-        {
-            var ent = entMan.SpawnEntity("ComputerAlert", new EntityCoordinates(_testGrid, tileCenter));
-            _tileProcessingEntities.Add(ent);
-        }
-
-        // Spawn mobs (for lightning strike testing)
-        for (var i = 0; i < mobCount; i++)
-        {
-            var ent = entMan.SpawnEntity("MobHuman", new EntityCoordinates(_testGrid, tileCenter));
-            _tileProcessingEntities.Add(ent);
-        }
+        _chargedElectrovaeDischargeMixture.AdjustMoles(Gas.ChargedElectrovae, 100f);
+        _chargedElectrovaeDischargeMixture.AdjustMoles(Gas.Oxygen, 10f); // Needs oxygen to discharge
         // imp end
     }
 
@@ -375,35 +317,8 @@ public class GasReactionBenchmark
         {
             for (var i = 0; i < Iterations; i++)
             {
-                var mixture = CloneMixture(_chargedElectrovaeDischargeM);
+                var mixture = CloneMixture(_chargedElectrovaeDischargeMixture);
                 _chargedElectrovaeDischargeReaction.React(mixture, _testTile, _atmosphereSystem, 1f);
-            }
-        });
-    }
-
-    private List<EntityUid> _tileProcessingEntities = default!;
-    private TileAtmosphere _tileProcessingTile = default!;
-
-    /// <summary>
-    /// Benchmarks the real-world performance of charged electrovae discharge with realistic entity counts.
-    /// Tests the tile-based processing system including entity iteration, battery charging,
-    /// capacity expansion, power toggling, and lightning strikes.
-    /// This simulates the actual atmos tick processing cost.
-    /// </summary>
-    [Benchmark]
-    public async Task ProcessChargedElectrovaeTile()
-    {
-        await _pair.Server.WaitPost(() =>
-        {
-            // Run the discharge reaction which triggers tile processing
-            for (var i = 0; i < Iterations; i++)
-            {
-                // Clone the mixture to reset state each iteration
-                var mixture = CloneMixture(_tileProcessingTile.Air);
-
-                // The discharge reaction internally calls ChargedElectrovaeExpose
-                // which marks the tile and triggers entity processing
-                _chargedElectrovaeDischargeReaction.React(mixture, _tileProcessingTile, _atmosphereSystem, 1f);
             }
         });
     }
@@ -412,17 +327,6 @@ public class GasReactionBenchmark
     [GlobalCleanup]
     public async Task CleanupAsync()
     {
-        // imp start
-        await _pair.Server.WaitPost(() =>
-        {
-            var entMan = _pair.Server.ResolveDependency<IEntityManager>();
-            foreach (var ent in _tileProcessingEntities)
-            {
-                entMan.DeleteEntity(ent);
-            }
-        });
-        // imp end
-
         await _pair.DisposeAsync();
         PoolManager.Shutdown();
     }
