@@ -114,14 +114,6 @@ trait-unadapted-to-space-desc = Your body hasn't adapted to space, making you ta
 trait-vowelrotation-name = Vowel rotation
 trait-vowelrotation-desc = Yua'ri frum en udd curnir uf speci whiri iviry vuwil os shoftid uvir by uni. AEIOU -> EIOUA
 
-trait-hefty-name = Hefty
-trait-hefty-desc = You're heavier than average.
-                       Incompatible with Slight.
-
-trait-slight-name = Slight
-trait-slight-desc = You're lighter than average.
-                       Incompatible with Hefty.
-
 trait-soft-hands-name = Soft hands
 trait-soft-hands-desc = You're too weak to wield anything.
                        Incompatible with Allulalo.
@@ -141,3 +133,41 @@ trait-lumbago-desc = You have lower back pain that makes pulling slower. Occasio
 
 trait-no-vomit-name = No Vomiting
 trait-no-vomit-desc = For some reason, you are incapable of vomiting.
+
+trait-speedy-name = Speedy
+trait-speedy-desc =
+    You navigate the world faster than others.
+    Your movement speed is increased by 16%.
+                       Incompatible with Gastropids, Ungu and Allulalo.
+
+trait-clumsy-name = Clumsy
+trait-clumsy-desc =
+    You have a severe deficiency in hand-eye-coordination, resulting in an inability to do some things that others would take for granted.
+    Any weapons you may try to use are more likely to injure yourself than others. You are unable to climb any objects without injuring yourself.
+
+trait-glow-name = Glowing
+trait-glow-desc =
+    You glow softly at a similar brightness to a PDA light.
+
+# imp species raised by traits
+
+trait-raisedbyungu-name = Raised by Ungu
+trait-raisedbyungu-desc = You've lived with Ungu for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbyallulalo-name = Raised by Allulalo
+trait-raisedbyallulalo-desc = You've lived with Allulalo for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbyanomalocarid-name = Raised by Anomalocarids
+trait-raisedbyanomalocarid-desc = You've lived with Anomalocarids for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbydecapoid-name = Raised by Decapoids
+trait-raisedbydecapoid-desc = You've lived with Decapoids for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbygastropoid-name = Raised by Gastropoids
+trait-raisedbygastropoid-desc = You've lived with Gastropoids for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbykodepiia-name = Raised by Kodepiia
+trait-raisedbykodepiia-desc = You've lived with Kodepiia for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbythaven-name = Raised by Thaven
+trait-raisedbythavend-desc = You've lived with Thaven for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)

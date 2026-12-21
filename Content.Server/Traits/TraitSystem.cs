@@ -62,7 +62,8 @@ public sealed class TraitSystem : EntitySystem
             else // imp end
             {
                 if (traitPrototype.Components.Count > 0)
-                EntityManager.AddComponents(args.Mob, traitPrototype.Components, false);
+                EntityManager.AddComponents(args.Mob, traitPrototype.Components, traitPrototype.ReplaceComponents); // Harmony change. See TraitPrototype.cs
+
             }
 
             // Add all JobSpecials required by the prototype

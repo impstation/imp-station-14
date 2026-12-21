@@ -192,7 +192,47 @@
     statusEffects:
     - StatusEffectLumbago
   cost: -4
-    
+
+- type: trait
+  id: Clumsy
+  name: trait-clumsy-name
+  description: trait-clumsy-desc
+  category: Traits
+  components:
+  - type: Clumsy
+  cost: -4
+
+- type: trait
+  id: Speedy
+  name: trait-speedy-name
+  description: trait-speedy-desc
+  cost: 4
+  category: Traits
+  excludedSpecies:
+    - Allulalo
+    - Ungu
+    - Gastropoid
+  components:
+  - type: MovementSpeedModifier
+    sprintModifier: -0.84
+    walkModifier: -0.84
+    requiredTriggeredSpeedModifier: -0.84
+  subcategories:
+    - Speed
+
+- type: trait
+  id: Glow
+  name: trait-glow-name
+  description: trait-glow-desc
+  cost: 2
+  category: Traits
+  components:
+  - type: PointLight
+    radius: 1.7
+    falloff: 3
+    softness: 10
+    color: "#FFFFFF"
+    castShadows: true
 
 - type: trait
   id: NoVomit

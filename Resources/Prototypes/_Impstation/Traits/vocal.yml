@@ -1,0 +1,96 @@
+- type: trait
+  id: RaisedByUngu
+  name: trait-raisedbyungu-name
+  description: trait-raisedbyungu-desc
+  replaceComponents: true
+  cost: 1
+  category: VocalTraits
+  components:
+  - type: Speech
+    speechSounds: Ungu
+  - type: TypingIndicator
+    proto: Ungu
+
+- type: trait
+  id: RaisedByAllulalo
+  name: trait-raisedbyallulalo-name
+  description: trait-raisedbyallulalo-desc
+  replaceComponents: true
+  cost: 1
+  category: VocalTraits
+  components:
+  - type: Speech
+    speechSounds: Allulalo
+    speechVerb: Allulalo
+  - type: AllulaloAccent
+  - type: TypingIndicator
+    proto: allulalo
+
+- type: trait
+  id: RaisedByAnomalocarid
+  name: trait-raisedbyanomalocarid-name
+  description: trait-raisedbyanomalocarid-desc
+  replaceComponents: true
+  cost: 1
+  category: VocalTraits
+  components:
+  - type: TypingIndicator
+    proto: anomalocarid
+  - type: Speech
+    speechVerb: Anomalocarid
+    speechSounds: Anomalocarid
+
+- type: trait
+  id: RaisedByDecapoid
+  name: trait-raisedbydecapoid-name
+  description: trait-raisedbydecapoid-desc
+  replaceComponents: true
+  cost: 1
+  category: VocalTraits
+  components:
+  - type: Speech
+    speechSounds: Decapoid
+  - type: TypingIndicator # not sure if i should add this but ehh
+    proto: robot
+
+- type: trait
+  id: RaisedByGastropoid
+  name: trait-raisedbygastropoid-name
+  description: trait-raisedbygastropoid-desc
+  replaceComponents: true
+  cost: 1
+  category: VocalTraits
+  components:
+  - type: TypingIndicator
+    proto: Gastropoid
+  - type: GastropoidAccent
+  - type: Speech
+    speechSounds: Gastropoid
+
+- type: trait
+  id: RaisedByKodepiia
+  name: trait-raisedbykodepiia-name
+  description: trait-raisedbykodepiia-desc
+  replaceComponents: true
+  cost: 1
+  category: VocalTraits
+  components:
+  - type: TypingIndicator
+    proto: kodepiia
+  - type: Speech
+    speechSounds: Kodepiia
+    speechVerb: Kodepiia
+
+- type: trait
+  id: RaisedByThaven
+  name: trait-raisedbythaven-name
+  description: trait-raisedbythaven-desc
+  replaceComponents: true
+  cost: 1
+  category: VocalTraits
+  components:
+  - type: Speech
+    speechSounds: Alto
+  - type: ThavenAccent
+  - type: TypingIndicator
+    proto: thaven
