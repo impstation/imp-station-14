@@ -1,19 +1,6 @@
 ﻿Entries:
 - author: DinnerCalzone
   changes:
-  - message: Ungu are a bit more susceptible to high body temperatures, as their guidebook
-      entry suggested.
-    type: Tweak
-  - message: Ungu's death threshold has been lowered to 200 damage from 250. Their
-      crit threshold is unchanged.
-    type: Tweak
-  - message: Ungu no longer take three times the suffocation damage as other species.
-    type: Fix
-  id: 2604
-  time: '2026-02-04T22:43:03.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4076
-- author: DinnerCalzone
-  changes:
   - message: Slime people no longer lose extra blood while bleeding.
     type: Remove
   - message: 'This feature can now be selected as a character trait: Hemorrhaging!'
@@ -4038,3 +4025,10 @@
   id: 3103
   time: '2026-12-20T21:03:34.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4860
+- author: ATDoop
+  changes:
+  - message: Most impstation plushies now have inhands!
+    type: Add
+  id: 3104
+  time: '2026-12-21T20:20:35.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4865
