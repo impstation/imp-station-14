@@ -5,6 +5,7 @@ humanoid-profile-editor-antag-roll-reminder-bottom =  "Be a passenger if prefere
 humanoid-profile-editor-appearance-random-button = Randomize appearance
 
 trait-category-traits = Traits
+trait-category-vocal = Vocal
 trait-subcategory-visual = Visual Impairment
 trait-subcategory-unrevivability = Unrevivability
 trait-subcategory-speech = Speech Impairment
