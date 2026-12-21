@@ -206,4 +206,4 @@ trait-raisedbykodepiia-name = Raised by Kodepiia
 trait-raisedbykodepiia-desc = You've lived with Kodepiia for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
 
 trait-raisedbythaven-name = Raised by Thaven
-trait-raisedbythavend-desc = You've lived with Thaven for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+trait-raisedbythaven-desc = You've lived with Thaven for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
