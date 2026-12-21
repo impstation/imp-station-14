@@ -150,7 +150,7 @@ trait-flower-name = Flowering
 trait-flower-desc = You must be in full bloom! Even the angriest of bees love you.
 
 trait-grow-name = Overgrowth
-trait-grow-desc = You can grow a relatively tame subspecies of kudzu from your body.
+trait-grow-desc = You grow Kudzu as a last ditch self preservation attempt upon reaching Critical health.
 
 trait-charge-name = Berserker
 trait-charge-desc = You hit slightly harder than the average Ungu but are stunned longer if you crash while in combat.
@@ -167,23 +167,32 @@ trait-fly-desc = You can flap your powerful wings to leap forward, but watch whe
 trait-toxic-name = Venomous
 trait-toxic-desc = Your bite poisons enemies, as such you prefer to fight this way.
 
-trait-bub-name = Bubbles
-trait-bub-desc = You've mastered the art of blowing little bubbles.
-
-trait-shark-name = Shark
-trait-shark-desc = Your space aquatic ancestry traces back to the deadly shark minnow, as such you can heal by drinking blood.
-
-trait-fruit-name = Butterfly
-trait-fruit-desc = Rather than eating cloth you exclusively eat fruit.
-
 trait-hollow-name = Roomy
 trait-hollow-desc = Your internal slime storage has a little bit of extra space.
 
 trait-slimefriend-name = Slime Friend
-trait-slimefriend-desc = Vent slimes like you and generally wont cause you any harm.
+trait-slimefriend-desc = Vent Slimes aren't bothered by you and generally wont cause you any harm if you ignore them.
 
 trait-spiderfriend-name = Spider Friend
-trait-spiderfriend-desc = Spiders like you and generally wont cause you any harm.
+trait-spiderfriend-desc = Spiders aren't bothered by you and generally wont cause you any harm if you ignore them.
+
+trait-dark-name = Darkvision
+trait-dark-desc = You are able to see quite well in the darkness.
+
+trait-nimble-name = Nimble
+trait-nimble-desc = Your small for allowes you to move between the gaps in Kudzu.
+
+trait-mimic-name = Natural Camouflage
+trait-mimic-desc = If you stay still for a while your body will shift colors to better blend in with your enviroment.
+
+trait-pets-name = Good Petter
+trait-pets-desc = If humans are good at anything, it's giving animals pats.
+
+trait-carp-name = Cosmicly Aquatic
+trait-carp-desc = You are Able to 'swim' through the void of space.
+
+trait-nomouth-name = Evanescent
+trait-nomouth-desc = You have no mouth and must find alternative ways to eat.
 
 # imp species raised by traits
 

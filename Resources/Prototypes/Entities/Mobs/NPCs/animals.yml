@@ -2995,6 +2995,7 @@
     factions:
     - Spider
   - type: NPCRetaliation # imp add
+    anyInteraction: true
   - type: FactionException # imp add
   # imp edit end
 

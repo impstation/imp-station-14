@@ -214,6 +214,55 @@
 
 # species specific
 
+- type: trait
+  id: DarkVision
+  name: trait-dark-name
+  description: trait-dark-desc
+  category: Traits
+  excludedSpecies:
+    - Anomalocarid
+    - Decapoid
+    - Gastropoid
+    - Thaven
+    - Ungu
+    - Diona
+    - Human
+    - Moth
+    - Vox
+  components:
+  - type: NightVision # EE edit
+    isActive: false
+    toggleAction: ToggleNightVision
+    color: "#50595C"
+    activateSound: null
+    deactivateSound: null
+  cost: 8
+
+# small - gray + allu
+
+- type: trait
+  id: Nimble
+  name: trait-nimble-name
+  description: trait-nimble-desc
+  category: Traits
+  excludedSpecies:
+    - Anomalocarid
+    - Decapoid
+    - Gastropoid
+    - Kodepiia
+    - Thaven
+    - Ungu
+    - Arachnid
+    - Diona
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
+  components:
+  - type: IgnoreKudzu
+
 # gray
 
 - type: trait
@@ -258,6 +307,41 @@
     castShadows: true
   cost: -6
 
+# kodepiia + reptilian + gastropoid
+
+- type: trait
+  id: Mimic
+  name: trait-mimic-name
+  description: trait-mimic-desc
+  category: Traits
+  excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Gray
+    - Thaven
+    - Ungu
+    - Arachnid
+    - Diona
+    - Dwarf
+    - Human
+    - Moth
+    - SlimePerson
+    - Vox
+  components:
+  - type: Stealth
+    enabled: true
+    enabledOnDeath: false
+    hadOutline: true
+    lastVisibility: 1
+    minVisibility: 0.4
+    maxVisibility: 1
+    useAltShader: false
+  - type: StealthOnMove
+    passiveVisibilityRate: -0.05
+    movementVisibilityRate: 0.40
+  cost: -8
+
 # decapoid
 
 - type: trait
@@ -283,7 +367,36 @@
     - Vox
   components:
   - type: Insulated
-  cost: -6
+  cost: 12
+
+# human
+
+- type: trait
+  id: Pets
+  name: trait-pets-name
+  description: trait-pets-desc
+  replaceComponents: true
+  category: Traits
+  excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Diona
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Thaven
+    - Ungu
+    - Arachnid
+    - Dwarf
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
+  components:
+  - type: PettingChanceModifier
+    modifier: 1.2
+  cost: 1
 
 # diona
 
@@ -313,7 +426,7 @@
   - type: NpcFactionMember
     factions:
     - Bee
-  cost: -4
+  cost: 4
 
 - type: trait
   id: Overgrowth
@@ -337,11 +450,12 @@
     - SlimePerson
     - Vox
   components:
-  - type: Sericulture
-    productionLength: 5
-    entityProduced: KudzuSlow
-    hungerCost: 50
-  cost: -4
+  - type: SpawnOnTrigger
+    proto: KudzuSlow
+  - type: TriggerOnMobstateChange
+    mobState:
+    - Critical
+  cost: 4
 
 # ungu
 
@@ -382,7 +496,7 @@
     stunSeconds: 3
     doImpactDamage: true
     beginCombatMessage: "ungu-begin-combat-popup"
-  cost: -5
+  cost: 5
 
 # birds - vox, allu
 
@@ -433,7 +547,7 @@
   - type: Instrument
     allowPercussion: false
     program: 123
-  cost: -2
+  cost: 2
 
 - type: trait
   id: Duck
@@ -475,7 +589,7 @@
       launchForwardsMultiplier: 0.5
   - type: StepTrigger
     intersectRatio: 0.2
-  cost: -6
+  cost: 5
 
 # wings - moth, allu, vox
 
@@ -502,6 +616,7 @@
   - type: JumpAbility
     action: ActionVulpkaninGravityJump
     canCollide: true
+    collideKnockdown: 3
     jumpDistance: 3
     jumpSound:
       path: /Audio/Weapons/punchmiss.ogg
@@ -509,9 +624,9 @@
         pitch: 1.33
         volume: -5
         variation: 0.05
-  cost: -6
+  cost: 8
 
-# arachnid + reptilian
+# arachnid + reptilian + kodepiia
 
 - type: trait
   id: Toxic
@@ -526,7 +641,6 @@
     - Diona
     - Gastropoid
     - Gray
-    - Kodepiia
     - Ungu
     - Thaven
     - Dwarf
@@ -543,44 +657,14 @@
       types:
         Piercing: 5
         Poison: 2
-  cost: -4
-
-# anomalocarid
-
-- type: trait
-  id: Bubbles
-  name: trait-bub-name
-  description: trait-bub-desc
-  category: Traits
-  replaceComponents: true
-  excludedSpecies:
-    - Allulalo
-    - Decapoid
-    - Diona
-    - Gastropoid
-    - Gray
-    - Kodepiia
-    - Thaven
-    - Ungu
-    - Arachnid
-    - Dwarf
-    - Human
-    - Moth
-    - Reptilian
-    - SlimePerson
-    - Vox
-  components:
-  - type: ActionGun
-    action: ActionAnomalocaridSpitBub
-    gunProto: AnomalocaridBubbleGun
-  cost: -2
+  cost: 5
 
 # thaven
 
 - type: trait
-  id: Shark
-  name: trait-shark-name
-  description: trait-shark-desc
+  id: CosmiclyAquatic
+  name: trait-carp-name
+  description: trait-carp-desc
   category: Traits
   replaceComponents: true
   excludedSpecies:
@@ -600,35 +684,17 @@
     - SlimePerson
     - Vox
   components:
-  - type: EntityTableContainerFill
-    containers:
-      body_organs: !type:AllSelector
-        children:
-        - id: OrganThavenTorso
-        - id: OrganThavenHead
-        - id: OrganThavenArmLeft
-        - id: OrganThavenArmRight
-        - id: OrganThavenHandRight
-        - id: OrganThavenHandLeft
-        - id: OrganThavenLegLeft
-        - id: OrganThavenLegRight
-        - id: OrganThavenFootLeft
-        - id: OrganThavenFootRight
-        - id: OrganThavenBrain
-        - id: OrganThavenEyes
-        - id: OrganThavenLungs
-        - id: OrganBloodsuckerHeart
-        - id: OrganBloodsuckerStomach
-        - id: OrganBloodsuckerLiver
-        - id: OrganThavenKidneys
-  cost: -6
+  - type: MovementAlwaysTouching
+  - type: MovementIgnoreGravity
+    weightless: true
+  cost: 12
 
 # moth
 
 - type: trait
-  id: Butterfly
-  name: trait-fruit-name
-  description: trait-fruit-desc
+  id: Evanescent
+  name: trait-nomouth-name
+  description: trait-nomouth-desc
   category: Traits
   replaceComponents: true
   excludedSpecies:
@@ -647,32 +713,18 @@
     - Reptilian
     - SlimePerson
     - Vox
+  traitGear: Syringe
   components:
-  - type: EntityTableContainerFill
-    containers:
-      body_organs: !type:AllSelector
-        children:
-        - id: OrganMothTorso
-        - id: OrganMothHead
-        - id: OrganMothArmLeft
-        - id: OrganMothArmRight
-        - id: OrganMothHandRight
-        - id: OrganMothHandLeft
-        - id: OrganMothLegLeft
-        - id: OrganMothLegRight
-        - id: OrganMothFootLeft
-        - id: OrganMothFootRight
-        - id: OrganMothBrain
-        - id: OrganMothEyes
-        - id: OrganMothTongue
-        - id: OrganMothAppendix
-        - id: OrganMothEars
-        - id: OrganMothLungs
-        - id: OrganMothHeart
-        - id: OrganMothFruitStomach
-        - id: OrganMothLiver
-        - id: OrganMothKidneys
-  cost: 0
+    - type: IngestionBlocker
+    - type: Muted
+      mutedEmotes: true
+      mutedScream: true
+      mutedSpeech: true
+  subcategories:
+    - Speech
+    - Echolalia
+  cost: -8
+
 
 # slime
 
@@ -707,7 +759,7 @@
     storageInsertSound:
       path: /Audio/Voice/Slime/slime_squish.ogg
     openOnActivate: true
-  cost: -6
+  cost: 6
 
 - type: trait
   id: SlimeFriend
@@ -735,7 +787,7 @@
   - type: NpcFactionMember
     factions:
     - SlimeFriend
-  cost: -6
+  cost: 6
 
 # arachnid
 
@@ -765,4 +817,4 @@
   - type: NpcFactionMember
     factions:
     - SpiderFriend
-  cost: -6
+  cost: 6

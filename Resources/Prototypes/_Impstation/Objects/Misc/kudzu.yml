@@ -2,9 +2,10 @@
 - type: entity
   id: KudzuSlow
   name: kudzu
+  suffix: Diona
   parent: Kudzu
-  description: A slow growing varient of kudzu produced by some Diona.
+  description: A slow growing varient of kudzu produced by some Diona as a self defense mechanism.
   components:
   - type: Kudzu
-    growthTickChance: 0.04
-    spreadChance: 0.04
+    growthTickChance: 0.1
+    spreadChance: 0.05
