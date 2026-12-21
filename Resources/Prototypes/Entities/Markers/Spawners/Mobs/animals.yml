@@ -286,3 +286,17 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSlug
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSlurgle
+  name: Slurgle Spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: slurgle
+      sprite: _Impstation/Mobs/Aliens/slurgle.rsi
+  - type: EntityTableSpawner
+    table:
+      id: MobSlurgle

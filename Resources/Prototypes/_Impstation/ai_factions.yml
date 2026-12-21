@@ -58,6 +58,7 @@
   hostile:
   - Courier
   - DogHated #i know these seems redundant but there's a bug with faction clothing
+  - DogOilTemp # Also seems redundant, but avoids conflicts with other temp factions.
 
 - type: npcFaction
   id: Courier
@@ -70,3 +71,30 @@
 
 - type: npcFaction
   id: DogHated
+
+- type: npcFaction
+  id: Bee
+  hostile:
+  - NanoTrasen
+  - Dragon
+  - Mouse
+  - Passive
+  - PetsNT
+  - SimpleHostile
+  - SimpleNeutral
+  - Syndicate
+  - Xeno
+  - Zombie
+  - Revolutionary
+  - Wizard
+  - Xenoborg
+  - Changeling
+  - Heretic
+  - Dino
+  - Penguin
+  - AllHostile
+  - Dog
+  - DuctSpider
+
+- type: npcFaction
+  id: DogOilTemp

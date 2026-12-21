@@ -133,6 +133,7 @@
   - EmergencyWheat # imp
   - EmergencyAquatic # imp
   - EmergencyDiscount # imp
+  - EmergencySlime # imp
   - EmergencyNitrogen
   - EmergencyOxygen
   - LoadoutSpeciesAquaticFullTank # Imp
@@ -763,6 +764,7 @@
   - LoadoutSpeciesVoxNitrogen
   - EmergencyMeatClown # imp
   - EmergencyWheatClown # imp
+  - EmergencySlimeClown # imp
   - EmergencyAquaticClown # imp
   - EmergencyDiscountClown # imp
   - LoadoutSpeciesAquaticFullTank # Imp
@@ -774,6 +776,7 @@
   loadouts:
   - LizardPlushieClown
   - FlowerWaterClown
+  - BubbleWandClown # imp
 
 - type: loadoutGroup
   id: MimeHead
@@ -844,6 +847,7 @@
   - LoadoutSpeciesVoxNitrogen
   - EmergencyMeatMime # imp
   - EmergencyWheatMime # imp
+  - EmergencySlimeMime # imp
   - EmergencyAquaticMime # imp
   - EmergencyDiscountMime # imp
   - LoadoutSpeciesAquaticFullTank # Imp
@@ -945,6 +949,7 @@
   - QuartermasterMantle
   - QuartermasterGreatcoat # imp
   - ScarfBrown # imp
+  - ScarfYellow # imp
 
 - type: loadoutGroup
   id: QuartermasterOuterClothing
@@ -1083,6 +1088,7 @@
   - ChiefEngineerCloak
   - ChiefEngineerMantle
   - ScarfOrange # imp
+  - ScarfYellow # imp
 
 - type: loadoutGroup
   id: ChiefEngineerOuterClothing
@@ -1234,6 +1240,7 @@
   - LoadoutSpeciesVoxNitrogen
   - EmergencyMeatExtended # imp
   - EmergencyWheatExtended # imp
+  - EmergencySlimeExtended # imp
   - EmergencyAquaticExtended # imp
   - EmergencyDiscountExtended # imp
   - LoadoutSpeciesAquaticFullTank # Imp
@@ -1639,6 +1646,7 @@
   - LoadoutSpeciesVoxNitrogen
   - EmergencyMeatSecurity # imp
   - EmergencyWheatSecurity # imp
+  - EmergencySlimeSecurity # imp
   - EmergencyAquaticSecurity # imp
   - EmergencyDiscountSecurity # imp
   - LoadoutSpeciesAquaticFullTank # Imp
@@ -1686,6 +1694,7 @@
   - LoadoutSpeciesVoxNitrogen
   - EmergencyMeatSyndicate # imp
   - EmergencyWheatSyndicate # imp
+  - EmergencySlimeSyndicate # imp
   - EmergencyAquaticSyndicate # imp
   - EmergencyDiscountSyndicate # imp
   - LoadoutSpeciesAquaticFullTank # Imp

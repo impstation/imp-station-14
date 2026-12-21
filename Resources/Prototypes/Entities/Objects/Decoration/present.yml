@@ -5,9 +5,20 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: _Wizden/Objects/Decoration/present.rsi
+    sprite: _Impstation/Objects/Decoration/present.rsi # Impstation: Christmas Resprite
     layers:
-      - state: present
+    - state: present # Impstation: Christmas Resprite
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+  # Impstation: Christmas Resprite
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        present: ""
+    - enum.DamageStateVisualLayers.Base:
+        present2: ""
+    - enum.DamageStateVisualLayers.Base:
+        present3: ""    
+  # End Impstation: Christmas Resprite
 
 - type: entity
   id: Present
@@ -462,7 +473,7 @@
   description: Carefully folded, taped, and tied with a bow. Then ceremoniously ripped apart and tossed on the floor.
   components:
   - type: Sprite
-    sprite: Objects/Decoration/present.rsi
+    sprite: _Impstation/Objects/Decoration/present.rsi # Impstation: Christmas Resprite
     layers:
       - state: unwrapped
   - type: Tag

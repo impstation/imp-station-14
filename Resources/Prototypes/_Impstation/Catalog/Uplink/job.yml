@@ -113,10 +113,6 @@
     makeHidden: true
     whitelist:
     - Botanist
-  - !type:BuyerWhitelistCondition
-    blacklist:
-      components:
-      - SurplusBundle
 
 - type: listing
   id: uplinkCleanerGrenadeBleach
@@ -139,6 +135,24 @@
     blacklist:
       components:
       - SurplusBundle
+
+- type: listing
+  id: uplinkTrashCrusher
+  name: uplink-trash-crusher-name
+  description: uplink-trash-crusher-desc
+  productEntity: CrateTrashCartCrusher
+  discountCategory: rareDiscounts
+  discountDownTo:
+    Telecrystal: 8
+  cost:
+    Telecrystal: 10
+  categories:
+  - UplinkJob
+  conditions:
+  - !type:BuyerJobCondition
+    makeHidden: true
+    whitelist:
+    - Janitor
 
 - type: listing
   id: uplinkAdvancedMimery
