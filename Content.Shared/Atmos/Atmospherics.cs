@@ -251,10 +251,10 @@ namespace Content.Shared.Atmos
         /// This value must be between 0 and 1 (0 = no decay, 1 = instant decay).
         /// </summary>
         public const float ChargedElectrovaeDecayConstant = 0.025f;
-        public const float ElectrovaeProductionNitrogenRatio = 0.06f; // rename this
+        public const float ElectrovaeProductionNitrogenFactor = 0.06f;
 
         /// <summary>
-        /// CO2 proportion at which the inhibition factor reaches 50%. Higher values = less sensitive.
+        /// CO2 proportion at which the inhibition factor reaches 100%. Higher values = less sensitive.
         /// </summary>
         public const float ElectrovaeProductionInhibitorSensitivity = 0.05f;
 
@@ -282,27 +282,16 @@ namespace Content.Shared.Atmos
         /// <summary>
         /// Energy consumed per mole charged, in joules
         /// </summary>
-        public const float ElectrovaeChargeEnergyPerMole = 5000f;
+        public const float ElectrovaeChargeEnergyPerMole = 40000f;
 
         public const float ChargedElectrovaeMinimumMoles = 0.01f;
+        public const float ChargedElectrovaeMinimumIntensityToCharge = 0.1f;
 
         /// <summary>
         /// Divisor used to convert charged electrovae moles into a 0-1 intensity value.
         /// 2 moles or more will clamp intensity to 1.0.
         /// </summary>
         public const float ChargedElectrovaeIntensityDivisor = 2f;
-
-        public const float ChargedElectrovaeMinimumIntensityToCharge = 0.1f;
-        public const float ChargedElectrovaeChargeRatePerIntensity = 400f; // Watts
-
-        /// <summary>
-        /// Multiplier used to convert intensity to the probability of a lightning strike per tick.
-        /// </summary>
-        public const float ChargedElectrovaeLightningChanceMultiplier = 0.01f;
-        public const int ChargedElectrovaeLightningBaseDamage = 5;
-        public const int ChargedElectrovaeLightningDamagePerIntensity = 5;
-        public const float ChargedElectrovaeLightningBaseStunSeconds = 1f;
-        public const float ChargedElectrovaeLightningStunSecondsPerIntensity = 2f;
         // imp end
 
         public const float FrezonCoolLowerTemperature = 23.15f;

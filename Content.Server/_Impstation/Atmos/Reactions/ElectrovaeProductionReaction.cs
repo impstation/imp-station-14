@@ -30,7 +30,7 @@ public sealed partial class ElectrovaeProductionReaction : IGasReactionEffect
         var totalMoles = mixture.TotalMoles;
 
         var catalystProportion = initialN2 / totalMoles;
-        var catalystFactor = Math.Clamp(catalystProportion / Atmospherics.ElectrovaeProductionNitrogenRatio, 0f, 1f);
+        var catalystFactor = Math.Clamp(catalystProportion / Atmospherics.ElectrovaeProductionNitrogenFactor, 0f, 1f);
 
         // CO2 acts as an inhibitor, higher concentrations reduce reaction rate
         var inhibitorProportion = initialCO2 / totalMoles;
@@ -65,6 +65,9 @@ public sealed partial class ElectrovaeProductionReaction : IGasReactionEffect
 
     private static float CalculateArrheniusEfficiency(float temperature)
     {
+        if (temperature <= Atmospherics.ElectrovaeProductionMinTemperature)
+            return 0f;
+
         if (temperature >= Atmospherics.ElectrovaeProductionMaxTemperature)
             return 1f;
 

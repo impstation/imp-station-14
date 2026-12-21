@@ -1,3 +1,5 @@
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
+
 namespace Content.Server._Impstation.Atmos.Components;
 
 /// <summary>
@@ -5,7 +7,7 @@ namespace Content.Server._Impstation.Atmos.Components;
 /// Used to track and restore battery capacity and power states when the entity
 /// leaves the gas or the gas dissipates.
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, AutoGenerateComponentPause]
 public sealed partial class ChargedElectrovaeAffectedComponent : Component
 {
     /// <summary>
@@ -21,4 +23,10 @@ public sealed partial class ChargedElectrovaeAffectedComponent : Component
     /// </summary>
     [DataField]
     public bool? OriginalNeedsPower;
+
+    [DataField]
+    public float ChargeRate;
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan RemovalTime;
 }

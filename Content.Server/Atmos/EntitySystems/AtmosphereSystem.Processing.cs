@@ -448,10 +448,9 @@ namespace Content.Server.Atmos.EntitySystems
         }
 
         // imp start
-        private bool ProcessChargedElectrovaeTiles(
-            Entity<GridAtmosphereComponent, GasTileOverlayComponent, MapGridComponent, TransformComponent> ent)
+        private bool ProcessChargedElectrovaeTiles(Entity<GridAtmosphereComponent> ent)
         {
-            var atmosphere = ent.Comp1;
+            var atmosphere = ent.Comp;
             if (!atmosphere.ProcessingPaused)
                 QueueRunTiles(atmosphere.CurrentRunTiles, atmosphere.ChargedElectrovaeTiles);
 
@@ -470,9 +469,6 @@ namespace Content.Server.Atmos.EntitySystems
                     return false;
                 }
             }
-
-            // Clean up entities that left the gas after processing all tiles
-            CleanupChargedElectrovaeEntities(ent);
 
             return true;
         }

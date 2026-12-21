@@ -21,7 +21,6 @@ public sealed partial class ElectrovaeChargeReaction : IGasReactionEffect
 
         // Scale the reaction by efficiency and available electrovae
         var chargeAmount = Math.Min(initialE * efficiency * Atmospherics.ElectrovaeChargeChargingRateMultiplier, initialE);
-
         if (chargeAmount <= 0f)
             return ReactionResult.NoReaction;
 
@@ -29,7 +28,7 @@ public sealed partial class ElectrovaeChargeReaction : IGasReactionEffect
         mixture.AdjustMoles(Gas.ChargedElectrovae, chargeAmount);
 
         // Consume some heat energy during the charging process
-        atmosphereSystem.AddHeat(mixture, -chargeAmount * Atmospherics.ElectrovaeChargeEnergyPerMole);
+        atmosphereSystem.AddHeat(mixture, -chargeAmount * Atmospherics.ElectrovaeChargeEnergyPerMole / heatScale);
 
         return ReactionResult.Reacting;
     }
@@ -40,6 +39,9 @@ public sealed partial class ElectrovaeChargeReaction : IGasReactionEffect
     private static float CalculateHeatBasedEfficiency(float temperature)
     {
         // Efficient above 1508K, peaks around 1984K+
+        if (temperature <= Atmospherics.ElectrovaeChargeMinTemperature)
+            return 0f;
+
         if (temperature >= Atmospherics.ElectrovaeChargeMaxTemperature)
             return 1f;
 
