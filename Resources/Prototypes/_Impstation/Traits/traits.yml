@@ -256,7 +256,7 @@
     softness: 5
     color: "#39FF14"
     castShadows: true
-  cost: -5
+  cost: -6
 
 # decapoid
 
@@ -283,7 +283,7 @@
     - Vox
   components:
   - type: Insulated
-  cost: -5
+  cost: -6
 
 # diona
 
@@ -313,7 +313,7 @@
   - type: NpcFactionMember
     factions:
     - Bee
-  cost: -5
+  cost: -4
 
 - type: trait
   id: Overgrowth
@@ -341,7 +341,7 @@
     productionLength: 5
     entityProduced: KudzuSlow
     hungerCost: 50
-  cost: -5
+  cost: -4
 
 # ungu
 
@@ -433,7 +433,7 @@
   - type: Instrument
     allowPercussion: false
     program: 123
-  cost: -5
+  cost: -2
 
 - type: trait
   id: Duck
@@ -475,6 +475,7 @@
       launchForwardsMultiplier: 0.5
   - type: StepTrigger
     intersectRatio: 0.2
+  cost: -6
 
 # wings - moth, allu, vox
 
@@ -508,7 +509,7 @@
         pitch: 1.33
         volume: -5
         variation: 0.05
-  cost: -5
+  cost: -6
 
 # arachnid + reptilian
 
@@ -542,7 +543,7 @@
       types:
         Piercing: 5
         Poison: 2
-  cost: -5
+  cost: -4
 
 # anomalocarid
 
@@ -572,7 +573,7 @@
   - type: ActionGun
     action: ActionAnomalocaridSpitBub
     gunProto: AnomalocaridBubbleGun
-  cost: -5
+  cost: -2
 
 # thaven
 
@@ -620,7 +621,7 @@
         - id: OrganBloodsuckerStomach
         - id: OrganBloodsuckerLiver
         - id: OrganThavenKidneys
-  cost: -5
+  cost: -6
 
 # moth
 
@@ -671,7 +672,7 @@
         - id: OrganMothFruitStomach
         - id: OrganMothLiver
         - id: OrganMothKidneys
-  cost: -5
+  cost: 0
 
 # slime
 
@@ -706,6 +707,7 @@
     storageInsertSound:
       path: /Audio/Voice/Slime/slime_squish.ogg
     openOnActivate: true
+  cost: -6
 
 - type: trait
   id: SlimeFriend
@@ -733,7 +735,7 @@
   - type: NpcFactionMember
     factions:
     - SlimeFriend
-  cost: -5
+  cost: -6
 
 # arachnid
 
@@ -763,4 +765,4 @@
   - type: NpcFactionMember
     factions:
     - SpiderFriend
-  cost: -5
+  cost: -6

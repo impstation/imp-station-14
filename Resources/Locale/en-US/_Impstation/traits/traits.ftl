@@ -141,10 +141,10 @@ trait-clumsy-desc =
 
 trait-rads-name = Radioactive
 trait-rads-desc =
-    Your radioactive blood is more potent than most grays, causing you to glow green, emit a very small ammount of rads and cause a radioactive explosion on death.
+    Your radioactive blood is more potent than most grays, causing you to glow green, emit a very small amount of rads and cause a radioactive explosion on death.
 
 trait-insuls-name = Insulated
-trait-insuls-desc = Your carapce is fully resistant to electric shocks.
+trait-insuls-desc = Your carapace is fully resistant to electric shocks.
 
 trait-flower-name = Flowering
 trait-flower-desc = You must be in full bloom! Even the angriest of bees love you.
@@ -161,8 +161,8 @@ trait-chirp-desc = You love to chirp and sing!
 trait-duck-name = Duck
 trait-duck-desc = Your shiny feathers keep you dry, causing water to slip right off ... and anyone who happens to stand on them.
 
-trait-fly-name = Flier
-trait-fly-desc = You can flap your powerful wings to leap foward, but watch where you land!
+trait-fly-name = Flight
+trait-fly-desc = You can flap your powerful wings to leap forward, but watch where you land!
 
 trait-toxic-name = Venomous
 trait-toxic-desc = Your bite poisons enemies, as such you prefer to fight this way.
@@ -171,7 +171,7 @@ trait-bub-name = Bubbles
 trait-bub-desc = You've mastered the art of blowing little bubbles.
 
 trait-shark-name = Shark
-trait-shark-desc = Your space aquatic ansestry traces back to the deadly shark minnow, as such you can heal by drinking blood.
+trait-shark-desc = Your space aquatic ancestry traces back to the deadly shark minnow, as such you can heal by drinking blood.
 
 trait-fruit-name = Butterfly
 trait-fruit-desc = Rather than eating cloth you exclusively eat fruit.
