@@ -15,9 +15,9 @@ public sealed partial class SpecificExamineTextSystem : EntitySystem
 
     private void OnExamined(Entity<SpecificExamineTextComponent> ent, ref ExaminedEvent args)
     {
-        if (_whitelist.CheckBoth(args.Examiner, whitelist: ent.Comp.Whitelist))
+        if (_whitelist.CheckBoth(args.Examiner, ent.Comp.Blacklist, ent.Comp.Whitelist))
         {
-            args.PushMarkup(markup: Loc.GetString(ent.Comp.Message));
+            args.PushMarkup(Loc.GetString(ent.Comp.Message));
         }
     }
 }

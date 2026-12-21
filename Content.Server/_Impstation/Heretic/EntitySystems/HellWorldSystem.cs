@@ -20,7 +20,6 @@ using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
-using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -36,7 +35,7 @@ namespace Content.Server._Impstation.Heretic.EntitySystems;
 /// <summary>
 /// Handles moving people in and out of hell during heretic sacrifices, as well as adding sacrifice debuffs
 /// </summary>
-public sealed class HellWorldSystem : SharedHellWorldSystem
+public sealed class HellWorldSystem : EntitySystem
 {
 
     [Dependency] private readonly BlindableSystem _blind = default!;
@@ -136,16 +135,22 @@ public sealed class HellWorldSystem : SharedHellWorldSystem
                     //if the tag we're looking at is the tag of a heretic-usable organ (check is here so we don't attempt multiple replaces),
                     if (_tagsToSouls.ContainsKey(organTag))
                     {
-                        //then, randomly replace it with a corresponding soul part.
+                        //then randomly delete it and add its tag back into the missing tags to be replaced with a soul part later.
                         if (_random.Prob(_organReplaceChance))
                         {
-                            _tagsToSouls.TryGetValue(organTag, out var partToSpawn);
-                            EntityManager.DeleteEntity(organ);
-                            var partEnt = Spawn(partToSpawn, _xform.GetMapCoordinates(uid));
-                            _gibbing.FlingDroppedEntity(partEnt);
+                            missingTags.Add(organTag);
+                            Del(organ);
                         }
                     }
+                    else
+                    {
+                        continue; //if the tag we're looking at isn't a heretic-usable organ tag, skip to the next one
+                    }
                 }
+            }
+            else //if for some reason we get an organ that's tagless, skip over it
+            {
+                continue;
             }
         }
 
