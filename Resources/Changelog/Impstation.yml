@@ -1,128 +1,4 @@
 ﻿Entries:
-- author: TheGrimbeeper
-  changes:
-  - message: Fixed infinite TC & traitor objectives bug when mindswapping into a Traitor
-      Reinforcement or Syndicate Infiltraitor (or if they were polymorphed)
-    type: Fix
-  id: 2589
-  time: '2026-01-29T01:10:10.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4046
-- author: TheGrimbeeper
-  changes:
-  - message: Cockroaches may once again be targeted by sentience events.
-    type: Tweak
-  id: 2590
-  time: '2026-01-29T06:40:53.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4055
-- author: hivehum
-  changes:
-  - message: Tall species now tend to work like a lightning rod...
-    type: Tweak
-  id: 2591
-  time: '2026-01-29T08:54:20.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4000
-- author: TheGrimbeeper
-  changes:
-  - message: Stationwide destruction artifact effects are once again called "Stationwide
-      destruction", instead of "imminent doom".
-    type: Tweak
-  id: 2592
-  time: '2026-02-01T01:57:36.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4067
-- author: widgetbeck
-  changes:
-  - message: NT lawbound silicons now have their laws synchronized with the station
-      AI.
-    type: Add
-  - message: The Research Director now has a tool that allows them to re-synchronize
-      any errant silicons.
-    type: Add
-  id: 2593
-  time: '2026-02-01T22:06:09.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4019
-- author: starlighthowls
-  changes:
-  - message: The frigate class ship Monarch has been moved into IMP sector space.
-    type: Add
-  id: 2594
-  time: '2026-02-01T22:10:19.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4032
-- author: widgetbeck
-  changes:
-  - message: Added customizable lawboards, so antags can write their own laws to upload
-      into the AI. (currently unobtainable)
-    type: Add
-  id: 2595
-  time: '2026-02-01T22:09:53.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4028
-- author: DVDPlayerOfDiscordFame
-  changes:
-  - message: The Svalinn will shoots its dinky red lasers once more
-    type: Fix
-  id: 2596
-  time: '2026-02-01T22:25:35.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4058
-- author: honeyed-lemons
-  changes:
-  - message: Mr. Chang has slightly more edible looking noodles!
-    type: Tweak
-  id: 2597
-  time: '2026-02-01T22:28:09.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4064
-- author: DVDPlayerOfDiscordFame
-  changes:
-  - message: Blaster and Starflare Cells fit in security belts now
-    type: Fix
-  id: 2598
-  time: '2026-02-01T22:30:53.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4069
-- author: DinnerCalzone
-  changes:
-  - message: '"Retro" radiators can now be crafted through the construction menu.
-      An old, chunky friend has returned.'
-    type: Add
-  id: 2599
-  time: '2026-02-02T18:49:01.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3975
-- author: DVDPlayerOfDiscordFame
-  changes:
-  - message: The Energy Crossbow is now the Taipan, where now the "E" stands for "Echion",
-      with new behavior!
-    type: Tweak
-  id: 2600
-  time: '2026-02-02T20:19:27.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4061
-- author: FlapWrap
-  changes:
-  - message: Mimes, you're still Blue, but of a much darker variety...
-    type: Tweak
-  - message: Extra TLC and tweaks to Mime clothing
-    type: Tweak
-  - message: Blushing Mime/Clown mask moved from the E-Mag inventory to Contraband
-      inventory for TheaterVend
-    type: Tweak
-  - message: The Security Mime mask has been added to the Security loadout
-    type: Add
-  - message: A new set of clothing for mimes!
-    type: Add
-  id: 2601
-  time: '2026-02-02T20:20:23.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4039
-- author: mqole
-  changes:
-  - message: Pointing while holding a gun is now more threatening.
-    type: Add
-  id: 2602
-  time: '2026-02-02T20:24:21.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3337
-- author: lobsterpaw
-  changes:
-  - message: The Gorlex Marauders budgeting crisis has ended. Declaring war will once
-      again give operatives 40 extra telecrystals.
-    type: Tweak
-  id: 2603
-  time: '2026-02-03T22:36:11.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4084
 - author: DinnerCalzone
   changes:
   - message: Ungu are a bit more susceptible to high body temperatures, as their guidebook
@@ -4028,3 +3904,137 @@
   id: 3088
   time: '2026-12-16T11:15:49.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4841
+- author: starlighthowls
+  changes:
+  - message: Many, many Aufeis changes and fixes.
+    type: Tweak
+  - message: The ice tile now uses the upstream version.
+    type: Tweak
+  id: 3089
+  time: '2026-12-17T01:58:11.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4843
+- author: MattFright
+  changes:
+  - message: Dash has once again been improved in many small ways!
+    type: Tweak
+  id: 3090
+  time: '2026-12-17T20:54:04.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4844
+- author: otterpopd
+  changes:
+  - message: Spellbooks can now go in book bags!
+    type: Fix
+  id: 3091
+  time: '2026-12-18T01:30:48.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4848
+- author: otterpopd
+  changes:
+  - message: Even more conspiracies!
+    type: Tweak
+  id: 3092
+  time: '2026-12-18T01:31:47.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4849
+- author: snaviian
+  changes:
+  - message: Geode Outpost is now available in regular map rotation.
+    type: Tweak
+  id: 3093
+  time: '2026-12-18T21:14:52.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4826
+- author: fancyplanks, mousesweater, portfiend
+  changes:
+  - message: A brand new animal breeding system!
+    type: Add
+  - message: Animals can now crossbreed (Currently only possible with Wild Boars &
+      Pigs)
+    type: Add
+  - message: Male variants of the four farm animals (Goat, Cow, Pig, Chicken)
+    type: Add
+  - message: Incubators specifically for eggs. Sorry though chefs, they only work
+      with laid eggs. Your box of 10 is useless for it.
+    type: Add
+  - message: New cargo crate orders for animals. It's cheaper to buy the pairing crates
+      so keep that in mind when making a farm!
+    type: Add
+  - message: Mobs will seek out specific partners when ready to breed
+    type: Tweak
+  - message: New sprites for pigs
+    type: Tweak
+  - message: Farm Animals are now fully Vegan, capable of eating both fruits and vegetables!
+    type: Tweak
+  - message: Mobs will now keep eating & drinking until full
+    type: Fix
+  id: 3094
+  time: '2026-12-19T05:07:53.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/3946
+- author: FancyPlanks
+  changes:
+  - message: Ported the Artifact Container from Aurora's Song!
+    type: Tweak
+  id: 3095
+  time: '2026-12-19T11:21:20.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4854
+- author: FancyPlanks
+  changes:
+  - message: Ported the Chemmaster Sprite from Aurora's Song!
+    type: Tweak
+  id: 3096
+  time: '2026-12-19T12:11:21.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4855
+- author: FancyPlanks
+  changes:
+  - message: Resprited vent Slimes
+    type: Tweak
+  id: 3097
+  time: '2026-12-19T14:02:34.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4856
+- author: starlighthowls
+  changes:
+  - message: Slimes now take damage from drinking water.
+    type: Add
+  - message: Slime's survival boxes have juice in them rather than water.
+    type: Tweak
+  - message: Command Ungu now get their special flask.
+    type: Fix
+  - message: Nitrogen breathing clowns now have funny nitrogen tanks.
+    type: Tweak
+  id: 3098
+  time: '2026-12-19T18:14:50.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4834
+- author: FancyPlanks
+  changes:
+  - message: Sometimes Hen eggs might hatch into a different chicken than you expect...
+    type: Add
+  - message: Chickens are looking different...
+    type: Tweak
+  id: 3099
+  time: '2026-12-19T18:40:10.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4859
+- author: FancyPlanks
+  changes:
+  - message: Added a new section to the Animal Husbandry guidebook page.
+    type: Add
+  id: 3100
+  time: '2026-12-19T18:46:49.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4858
+- author: coyragon96
+  changes:
+  - message: Zookeepers can now attach their muldoon to their dart belt!
+    type: Tweak
+  id: 3101
+  time: '2026-12-19T18:48:59.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4830
+- author: FancyPlanks
+  changes:
+  - message: Chicks look a lil rounder
+    type: Tweak
+  id: 3102
+  time: '2026-12-20T15:40:49.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4862
+- author: ATDoop
+  changes:
+  - message: Anomalocarids now have their own laugh, yawn, and cough.
+    type: Add
+  id: 3103
+  time: '2026-12-20T21:03:34.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4860

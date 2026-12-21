@@ -520,6 +520,7 @@
   name: shoveled snow
   baseTurf: FloorPermafrost
   itemDrop: SnowPile
+  weather: true
 
 - type: tile
   parent: FloorAstroSnow
@@ -527,6 +528,7 @@
   name: snow
   baseTurf: FloorPermafrost
   itemDrop: SnowPile
+  weather: true
 
 - type: tile
   parent: FloorAstroIce
@@ -534,6 +536,7 @@
   name: ice
   baseTurf: FloorPermafrost
   itemDrop: PuddleWater
+  weather: true
 
 - type: tile
   id: FloorSnowDugTile
@@ -551,6 +554,7 @@
   deconstructTools: [ Prying ]
   footstepSounds:
     collection: FootstepSnow
+  weather: true
 
 - type: tile # to do, remove this once winter monarch is swapped out. (FloorSnowDugTile is the same thing but better)
   id: FloorAstroSnowDug
@@ -578,6 +582,7 @@
   itemDrop: SnowPile
   heatCapacity: 100000
   indestructible: true
+  weather: true
 
 # other permafrost tiles (im sorry to the tiles menu, YOU CANT GIVE THESE SUFFIXES)
 
@@ -590,63 +595,80 @@
   parent: [BaseTurfPermafrost, FloorConcreteMono ]
   id: FrostFloorConcreteMono
   name: cold stone tile
+  itemDrop: FrostFloorConcreteMono
+  weather: true
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorGrayConcreteMono ]
   id: FrostFloorGrayConcreteMono
   name: cold stone tile
+  itemDrop: FrostFloorGrayConcreteMono
+  weather: true
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorKitchen ]
   id: FrostFloorKitchen
   name: cold kitchen tile
+  itemDrop: FrostFloorKitchen
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorLaundry ]
   id: FrostFloorLaundry
   name: cold laundry tile
+  itemDrop: FrostFloorLaundry
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorMetalDiamond ]
   id: FrostFloorMetalDiamond
   name: cold metal tile
+  itemDrop: FrostFloorMetalDiamond
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorOldConcrete ]
   id: FrostFloorOldConcrete
   name: cold stone tile
+  itemDrop: FrostFloorOldConcrete
+  weather: true
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorOldConcreteMono ]
   id: FrostFloorOldConcreteMono
   name: cold stone tile
+  itemDrop: FrostFloorOldConcreteMono
+  weather: true
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorReinforcedHardened ]
   id: FrostFloorReinforcedHardened
   name: cold metal
+  itemDrop: PartRodMetal1 # normal tile does this so ??
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorTechMaint3 ]
   id: FrostFloorTechMaint3
   name: cold metal
+  itemDrop: FrostFloorTechMaint3
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorWhite ]
   id: FrostFloorWhite
   name: cold white tile
+  itemDrop: FrostFloorWhite
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorWhiteMono ]
   id: FrostFloorWhiteMono
   name: cold white tile
+  itemDrop: FrostFloorWhiteMono
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorWoodChessDark ]
   id: FrostFloorWoodChessDark
   name: cold dark wood planks
+  itemDrop: FrostFloorWoodChessDark
 
 - type: tile
   parent: [BaseTurfPermafrost, FloorWoodDark ]
   id: FrostFloorWoodDark
   name: cold dark wood planks
+  itemDrop: FrostFloorWoodDark
