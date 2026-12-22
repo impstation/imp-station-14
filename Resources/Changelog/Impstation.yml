@@ -1,24 +1,4 @@
 ﻿Entries:
-- author: DinnerCalzone
-  changes:
-  - message: Most species' guidebook pages have been updated to better reflect their
-      mechanics.
-    type: Tweak
-  id: 2606
-  time: '2026-02-04T22:50:37.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4072
-- author: JustASpaceNugget
-  changes:
-  - message: Added Black, Brown, White, and Fancy cowboy chaps to the theater drobe.
-      Don't forget your pants!!
-    type: Add
-  - message: Added Cow print and black leather vests to the theater drobe.
-    type: Add
-  - message: Added Giant Cowboy Hat to theater drobe.
-    type: Add
-  id: 2607
-  time: '2026-02-08T20:52:16.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3578
 - author: msTheowo
   changes:
   - message: Anomalocards now vomit Discount Dan's ShrimpSips!
@@ -4037,3 +4017,17 @@
   id: 3105
   time: '2026-12-22T02:35:47.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4508
+- author: DinnerCalzone
+  changes:
+  - message: Suppy can once again be shoved into disposals.
+    type: Fix
+  id: 3106
+  time: '2026-12-22T20:29:43.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4871
+- author: dubdubchan
+  changes:
+  - message: Smile and reagent slimes no longer spam your console when they move.
+    type: Fix
+  id: 3107
+  time: '2026-12-22T20:30:26.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4870
