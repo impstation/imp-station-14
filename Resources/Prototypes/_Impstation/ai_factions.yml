@@ -20,9 +20,7 @@
     - DuctSpider
     - Bee
     - Slime
-    - SlimeFriend
     - Spider
-    - SpiderFriend
 
 - type: npcFaction
   id: Penguin
@@ -84,91 +82,12 @@
 
 - type: npcFaction
   id: Bee
-  hostile:
-  - NanoTrasen
-  - Dragon
-  - Mouse
-  - Passive
-  - PetsNT
-  - SimpleHostile
-  - SimpleNeutral
-  - Syndicate
-  - Xeno
-  - Zombie
-  - Revolutionary
-  - Wizard
-  - Xenoborg
-  - Changeling
-  - Heretic
-  - Dino
-  - Penguin
-  - AllHostile
-  - Dog
-  - DuctSpider
-  - Slime
-  - SlimeFriend
-  - Spider
-  - SpiderFriend
-
-- type: npcFaction
-  id: SpiderFriend
-
-- type: npcFaction
-  id: Slime
-  hostile:
-  - NanoTrasen
-  - Dragon
-  - Mouse
-  - Passive
-  - PetsNT
-  - SimpleHostile
-  - SimpleNeutral
-  - Syndicate
-  - Xeno
-  - Zombie
-  - Revolutionary
-  - Wizard
-  - Xenoborg
-  - Changeling
-  - Heretic
-  - Dino
-  - Penguin
-  - AllHostile
-  - Dog
-  - DuctSpider
-  - Spider
-  - SpiderFriend
-  - Bee
 
 - type: npcFaction
   id: Spider
-  hostile:
-  - NanoTrasen
-  - Dragon
-  - Mouse
-  - Passive
-  - PetsNT
-  - SimpleHostile
-  - SimpleNeutral
-  - Syndicate
-  - Xeno
-  - Zombie
-  - Revolutionary
-  - Wizard
-  - Xenoborg
-  - Changeling
-  - Heretic
-  - Dino
-  - Penguin
-  - AllHostile
-  - Dog
-  - DuctSpider
-  - Slime
-  - SlimeFriend
-  - Bee
 
 - type: npcFaction
-  id: SlimeFriend
+  id: Slime
 
 - type: npcFaction
   id: DogOilTemp

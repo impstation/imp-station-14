@@ -166,6 +166,7 @@
   - type: FactionException
   - type: NpcFactionMember
     factions:
+    - Bee # imp add
     - Passive
   - type: HTN
     rootTask:
@@ -204,7 +205,8 @@
       task: SimpleHostileCompound
   - type: NpcFactionMember
     factions:
-    - Bee # imp change from SimpleHostile
+    - Bee # imp add
+    - SimpleHostile
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -2994,9 +2996,10 @@
   - type: NpcFactionMember
     factions:
     - Spider
-  - type: NPCRetaliation # imp add
+    - SimpleHostile
+  - type: NPCRetaliation
     anyInteraction: true
-  - type: FactionException # imp add
+  - type: FactionException
   # imp edit end
 
 - type: entity

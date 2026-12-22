@@ -423,10 +423,14 @@
     - SlimePerson
     - Vox
   components:
-  - type: NpcFactionMember
-    factions:
-    - Bee
-  cost: 4
+  - type: HatedByDogs
+    faction: Bee
+  - type: FabricateCandy # Borg Candy - DeltaV
+    fabricationSound: !type:SoundPathSpecifier
+      path: /Audio/Effects/plant_rustle.ogg
+    actions:
+    - ActionSummonBees # dw about it
+  cost: 5
 
 - type: trait
   id: Overgrowth
@@ -776,9 +780,8 @@
     - Reptilian
     - Vox
   components:
-  - type: NpcFactionMember
-    factions:
-    - SlimeFriend
+  - type: HatedByDogs
+    faction: Slime
   cost: 6
 
 # arachnid
@@ -806,7 +809,6 @@
     - Reptilian
     - Vox
   components:
-  - type: NpcFactionMember
-    factions:
-    - SpiderFriend
+  - type: HatedByDogs
+    faction: Spider
   cost: 6

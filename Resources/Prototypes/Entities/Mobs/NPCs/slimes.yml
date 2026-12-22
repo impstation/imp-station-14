@@ -254,7 +254,8 @@
   components:
     - type: NpcFactionMember
       factions:
-      - Slime # imp change from SimpleHostile
+      - Slime # imp add
+      - SimpleHostile
     - type: NPCRetaliation # imp add
       anyInteraction: true
     - type: FactionException # imp add

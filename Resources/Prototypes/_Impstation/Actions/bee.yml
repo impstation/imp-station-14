@@ -1,0 +1,14 @@
+- type: entity
+  parent: BaseAction
+  id: ActionSummonBees
+  name: Summon Bees
+  description: Summon friendly bees.
+  components:
+  - type: Action
+    useDelay: 190
+    icon:
+      sprite: _Impstation/Objects/Fun/toys.rsi
+      state: plushie_apid
+  - type: InstantAction
+    event: !type:FabricateCandyActionEvent
+      item: MobFriendBee
