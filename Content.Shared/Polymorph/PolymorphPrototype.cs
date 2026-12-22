@@ -172,14 +172,6 @@ public sealed partial record PolymorphConfiguration
     /// </summary>
     [DataField]
     public ProtoId<CloningSettingsPrototype>? PolymorphCloningSettings;
-
-
-    /// <summary>
-    ///     Imp. Whether we try to transfer chemicals & blood in the body across polymorphs
-    /// </summary>
-    [DataField(serverOnly: true)]
-    public bool TransferBloodstream = true;
-
 }
 
 public enum PolymorphInventoryChange : byte
