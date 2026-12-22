@@ -45,11 +45,13 @@ public sealed partial class ElectrovaeProductionReaction : IGasReactionEffect
         possibleSets *= catalystFactor;
         possibleSets *= inhibitorFactor;
 
-        // Arrhenius: Yield is highest at high temperatures and drops to zero as temperature decreases.
-        var arrheniusEfficiency = CalculateArrheniusEfficiency(mixture.Temperature);
+        // Yield is highest at high temperatures and drops to zero as temperature decreases.
+        var efficiency = CalculateHeatBasedEfficiency(mixture.Temperature);
 
         // Scale the reaction by the thermal efficiency.
-        var reactionSets = possibleSets * arrheniusEfficiency;
+        var reactionSets = possibleSets * efficiency;
+        if (reactionSets <= 0f)
+            return ReactionResult.NoReaction;
 
         var h2oUsed = reactionSets * Atmospherics.ElectrovaeProductionH2ORatio;
         var n2oUsed = reactionSets * Atmospherics.ElectrovaeProductionN2ORatio;
@@ -60,10 +62,13 @@ public sealed partial class ElectrovaeProductionReaction : IGasReactionEffect
         mixture.AdjustMoles(Gas.Electrovae, electrovaeProduced);
         mixture.AdjustMoles(Gas.Oxygen, electrovaeProduced);
 
-        return reactionSets > 0 ? ReactionResult.Reacting : ReactionResult.NoReaction;
+        return ReactionResult.Reacting;
     }
 
-    private static float CalculateArrheniusEfficiency(float temperature)
+    /// <summary>
+    /// Calculate production efficiency based on temperature
+    /// </summary>
+    private static float CalculateHeatBasedEfficiency(float temperature)
     {
         if (temperature <= Atmospherics.ElectrovaeProductionMinTemperature)
             return 0f;
@@ -71,10 +76,7 @@ public sealed partial class ElectrovaeProductionReaction : IGasReactionEffect
         if (temperature >= Atmospherics.ElectrovaeProductionMaxTemperature)
             return 1f;
 
-        var normalizedEfficiency = (temperature - Atmospherics.ElectrovaeProductionMinTemperature) / (Atmospherics.ElectrovaeProductionMaxTemperature - Atmospherics.ElectrovaeProductionMinTemperature);
-
-        normalizedEfficiency = MathF.Pow(normalizedEfficiency, Atmospherics.ElectrovaeProductionTemperatureExponent);
-
-        return Math.Clamp(normalizedEfficiency, 0f, 1f);
+        var normalized = (temperature - Atmospherics.ElectrovaeProductionMinTemperature) / (Atmospherics.ElectrovaeProductionMaxTemperature - Atmospherics.ElectrovaeProductionMinTemperature);
+        return MathF.Pow(normalized, Atmospherics.ElectrovaeProductionTemperatureExponent);
     }
 }

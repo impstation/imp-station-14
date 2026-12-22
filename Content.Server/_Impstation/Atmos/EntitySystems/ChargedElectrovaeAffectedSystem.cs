@@ -62,28 +62,12 @@ public sealed class ChargedElectrovaeAffectedSystem : EntitySystem
     private void OnChargedElectrovaeAffectedShutdown(Entity<ChargedElectrovaeAffectedComponent> ent, ref ComponentShutdown args)
     {
         // Restore battery capacity if this entity had it expanded
-        if (TryComp<BatteryComponent>(ent, out var battery))
-            RestoreBatteryCapacity((ent, battery, ent.Comp));
+        if (ent.Comp.OriginalBatteryMaxCharge is { } originalMaxCharge)
+            _battery.SetMaxCharge(ent.Owner, originalMaxCharge);
 
         // Restore power requirements if this entity had them bypassed
-        if (ent.Comp.OriginalNeedsPower is { } needsPower && TryComp<ApcPowerReceiverComponent>(ent, out var receiver))
-        {
-            _powerReceiver.SetNeedsPower(ent, needsPower, receiver);
-            ent.Comp.OriginalNeedsPower = null;
-        }
-    }
-
-    /// <summary>
-    /// Restores battery capacity to its original value before charged electrovae expansion.
-    /// Clears the stored original capacity after restoration.
-    /// </summary>
-    private void RestoreBatteryCapacity(Entity<BatteryComponent, ChargedElectrovaeAffectedComponent> ent)
-    {
-        if (ent.Comp2.OriginalBatteryMaxCharge is { } originalMaxCharge)
-        {
-            _battery.SetMaxCharge((ent, ent.Comp1), originalMaxCharge);
-            ent.Comp2.OriginalBatteryMaxCharge = null;
-        }
+        if (ent.Comp.OriginalNeedsPower is { } needsPower)
+            _powerReceiver.SetNeedsPower(ent, needsPower);
     }
 
     private void OnChargedElectrovaeAffectedRemove(Entity<ChargedElectrovaeAffectedComponent> ent, ref ComponentRemove args)
@@ -136,7 +120,7 @@ public sealed class ChargedElectrovaeAffectedSystem : EntitySystem
         var expansionMultiplier = 1f + (1f - MathF.Exp(-chargedMoles / ExpansionDecayConstant));
 
         var newMaxCharge = ent.Comp2.OriginalBatteryMaxCharge.Value * expansionMultiplier;
-        _battery.SetMaxCharge((ent, ent.Comp1), newMaxCharge);
+        _battery.SetMaxCharge(ent.AsNullable(), newMaxCharge);
     }
 
     /// <summary>
@@ -149,7 +133,7 @@ public sealed class ChargedElectrovaeAffectedSystem : EntitySystem
             return;
 
         ent.Comp2.ChargeRate = chargeRate;
-        _battery.RefreshChargeRate((ent, ent.Comp1));
+        _battery.RefreshChargeRate(ent.AsNullable());
     }
 
     /// <summary>

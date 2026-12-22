@@ -9,7 +9,7 @@ namespace Content.Server._Impstation.Atmos.Reactions;
 /// <summary>
 /// Chemical Equation: H₄N₂₂O₁₁ + Heat → H₄N₂₂O₁₁⁺
 /// This reaction converts electrovae to charged electrovae using thermal energy
-/// Higher temperatures increase efficiency (Arrhenius)
+/// Higher temperatures increase efficiency
 /// </summary>
 [UsedImplicitly]
 public sealed partial class ElectrovaeChargeReaction : IGasReactionEffect
