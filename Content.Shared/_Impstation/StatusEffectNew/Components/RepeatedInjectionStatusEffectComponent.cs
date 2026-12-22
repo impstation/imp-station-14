@@ -47,7 +47,7 @@ public sealed partial class RepeatedInjectionStatusEffectComponent : Component
     ///     Defaults to 10.
     /// </summary>
     [DataField(required: true), AutoNetworkedField]
-    public TimeSpan TimeBetweenInjections = 10;
+    public TimeSpan TimeBetweenInjections = TimeSpan.FromSeconds(10);
 
     /// <summary>
     ///     When the next injection happens.
