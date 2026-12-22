@@ -279,19 +279,6 @@
       - Paper
       - Pill
 
-# imp add start
-- type: entity
-  parent: [ OrganMothInternal, OrganBaseStomach, OrganMothMetabolizer ]
-  id: OrganMothFruitStomach
-  name: moth stomach
-  components:
-  - type: Stomach
-    specialDigestible:
-      tags:
-      - Pill
-      - Fruit
-# imp add end
-
 - type: entity
   parent: [ OrganMothInternal, OrganBaseLiver, OrganSpriteHumanInternal, OrganAnimalMetabolizer ]
   id: OrganMothLiver

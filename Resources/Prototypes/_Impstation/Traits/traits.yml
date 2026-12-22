@@ -583,13 +583,7 @@
       methods: [ Touch ]
       effects:
       - !type:WashCreamPie
-  - type: Slippery
-    slipData:
-      knockdownTime: 0
-      launchForwardsMultiplier: 0.5
-  - type: StepTrigger
-    intersectRatio: 0.2
-  cost: 5
+  cost: 1
 
 # wings - moth, allu, vox
 

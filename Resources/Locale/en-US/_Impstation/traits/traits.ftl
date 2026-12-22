@@ -159,7 +159,7 @@ trait-chirp-name = Bird Song
 trait-chirp-desc = You love to chirp and sing!
 
 trait-duck-name = Duck
-trait-duck-desc = Your shiny feathers keep you dry, causing water to slip right off ... and anyone who happens to stand on them.
+trait-duck-desc = Your shiny feathers keep you dry, causing water to slip right off.
 
 trait-fly-name = Flight
 trait-fly-desc = You can flap your powerful wings to leap forward, but watch where you land!
