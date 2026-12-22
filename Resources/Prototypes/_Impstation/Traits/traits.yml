@@ -248,6 +248,31 @@
     deactivateSound: null
   cost: 8
 
+- type: trait
+  id: Bioluminescent
+  name: trait-glowb-name
+  description: trait-glowb-desc
+  category: Traits
+  excludedSpecies:
+    - Allulalo
+    - Gray
+    - Ungu
+    - Arachnid
+    - Diona
+    - Human
+    - Moth
+    - Reptilian
+    - Vox
+  components:
+  - type: PointLight
+    radius: 1.5
+    falloff: 3
+    softness: 5
+    color: "#00b3ff"
+    energy: 4
+    castShadows: true
+  cost: 0
+
 # small - gray + allu
 
 - type: trait
@@ -695,7 +720,7 @@
   - type: MovementAlwaysTouching
   cost: 12
 
-# moth
+# moth + gray
 
 - type: trait
   id: Evanescent
@@ -709,7 +734,6 @@
     - Decapoid
     - Diona
     - Gastropoid
-    - Gray
     - Kodepiia
     - Ungu
     - Thaven
@@ -726,11 +750,14 @@
       mutedEmotes: true
       mutedScream: true
       mutedSpeech: true
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - NoVomitingStatusEffect
   subcategories:
     - Speech
     - Echolalia
   cost: -8
-
 
 # slime
 

@@ -136,8 +136,7 @@ trait-no-vomit-desc = For some reason, you are incapable of vomiting.
 
 trait-clumsy-name = Clumsy
 trait-clumsy-desc =
-    You have a severe deficiency in hand-eye-coordination, resulting in an inability to do some things that others would take for granted.
-    Any weapons you may try to use are more likely to injure yourself than others. You are unable to climb any objects without injuring yourself.
+    You have a severe deficiency in hand-eye-coordination resulting in frequent injuries.
 
 trait-rads-name = Radioactive
 trait-rads-desc =
@@ -196,6 +195,9 @@ trait-nomouth-desc = You have no mouth and must find alternative ways to eat.
 
 trait-waddle-name = Waddle
 trait-waddle-desc = You walk with a joyous skip.
+
+trait-glowb-name = Bioluminescent
+trait-glowb-desc = You naturally glow a deep blue colour.
 
 # imp species raised by traits
 
