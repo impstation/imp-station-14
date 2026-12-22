@@ -175,8 +175,8 @@ trait-slimefriend-desc = Vent Slimes aren't bothered by you and generally wont c
 trait-spiderfriend-name = Spider Friend
 trait-spiderfriend-desc = Spiders aren't bothered by you and generally wont cause you any harm if you ignore them.
 
-trait-dark-name = Darkvision
-trait-dark-desc = You are able to see quite well in the darkness.
+trait-dark-name = Dark Vision
+trait-dark-desc = You are able to see in the dark.
 
 trait-nimble-name = Nimble
 trait-nimble-desc = Your small form allows you to move between the gaps in Kudzu.
