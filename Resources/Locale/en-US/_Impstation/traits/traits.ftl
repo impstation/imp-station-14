@@ -196,23 +196,20 @@ trait-nomouth-desc = You have no mouth and must find alternative ways to eat.
 
 # imp species raised by traits
 
-trait-raisedbyungu-name = Raised by Ungu
-trait-raisedbyungu-desc = You've lived with Ungu for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+trait-raisedbyungu-name = Ungu Voice
+trait-raisedbyungu-desc = You sound like an Ungu. (Replace speech sounds, verbs and typing indicator.)
 
-trait-raisedbyallulalo-name = Raised by Allulalo
-trait-raisedbyallulalo-desc = You've lived with Allulalo for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+trait-raisedbyallulalo-name = Allulalo Voice
+trait-raisedbyallulalo-desc = You sound like an Allulalo. (Replace speech sounds, verbs and typing indicator.)
 
-trait-raisedbyanomalocarid-name = Raised by Anomalocarids
-trait-raisedbyanomalocarid-desc = You've lived with Anomalocarids for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+trait-raisedbyanomalocarid-name = Anomalocarid Voice
+trait-raisedbyanomalocarid-desc = You sound like an Anomalocarid. (Replace speech sounds, verbs and typing indicator.)
 
-trait-raisedbydecapoid-name = Raised by Decapoids
-trait-raisedbydecapoid-desc = You've lived with Decapoids for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+trait-raisedbydecapoid-name = Decapoid Voice
+trait-raisedbydecapoid-desc = You sound like a Decapoid. (Replace speech sounds, verbs and typing indicator.)
 
-trait-raisedbygastropoid-name = Raised by Gastropoids
-trait-raisedbygastropoid-desc = You've lived with Gastropoids for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+trait-raisedbygastropoid-name = Gastropoid Voice
+trait-raisedbygastropoid-desc = You sound like a Gastropoid. (Replace speech sounds, verbs and typing indicator.)
 
-trait-raisedbykodepiia-name = Raised by Kodepiia
-trait-raisedbykodepiia-desc = You've lived with Kodepiia for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
-
-trait-raisedbythaven-name = Raised by Thaven
-trait-raisedbythaven-desc = You've lived with Thaven for so long that you sound like them. (Replace speech sounds, verbs and typing indicator.)
+trait-raisedbythaven-name = Thaven Voice
+trait-raisedbythaven-desc = You sound like a Thaven. (Replace speech sounds, verbs and typing indicator.)

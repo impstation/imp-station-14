@@ -6,7 +6,21 @@
   cost: 1
   category: VocalTraits
   excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Gastropoid
+    - Gray
+    - Thaven
     - Ungu
+    - Arachnid
+    - Diona
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
   components:
   - type: Speech
     speechSounds: Ungu
@@ -22,6 +36,20 @@
   category: VocalTraits
   excludedSpecies:
     - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Gastropoid
+    - Gray
+    - Thaven
+    - Ungu
+    - Arachnid
+    - Diona
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
   components:
   - type: Speech
     speechSounds: Allulalo
@@ -38,7 +66,21 @@
   cost: 1
   category: VocalTraits
   excludedSpecies:
+    - Allulalo
     - Anomalocarid
+    - Decapoid
+    - Gastropoid
+    - Gray
+    - Thaven
+    - Ungu
+    - Arachnid
+    - Diona
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
   components:
   - type: TypingIndicator
     proto: anomalocarid
@@ -54,7 +96,21 @@
   cost: 1
   category: VocalTraits
   excludedSpecies:
+    - Allulalo
+    - Anomalocarid
     - Decapoid
+    - Gastropoid
+    - Gray
+    - Thaven
+    - Ungu
+    - Arachnid
+    - Diona
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
   components:
   - type: Speech
     speechSounds: Decapoid
@@ -69,29 +125,27 @@
   cost: 1
   category: VocalTraits
   excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
     - Gastropoid
+    - Gray
+    - Thaven
+    - Ungu
+    - Arachnid
+    - Diona
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
   components:
   - type: TypingIndicator
     proto: Gastropoid
   - type: GastropoidAccent
   - type: Speech
     speechSounds: Gastropoid
-
-- type: trait
-  id: RaisedByKodepiia
-  name: trait-raisedbykodepiia-name
-  description: trait-raisedbykodepiia-desc
-  replaceComponents: true
-  cost: 1
-  category: VocalTraits
-  excludedSpecies:
-    - Kodepiia
-  components:
-  - type: TypingIndicator
-    proto: kodepiia
-  - type: Speech
-    speechSounds: Kodepiia
-    speechVerb: Kodepiia
 
 - type: trait
   id: RaisedByThaven
@@ -101,7 +155,21 @@
   cost: 1
   category: VocalTraits
   excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Gastropoid
+    - Gray
     - Thaven
+    - Ungu
+    - Arachnid
+    - Diona
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
   components:
   - type: Speech
     speechSounds: Alto
