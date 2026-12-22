@@ -3004,9 +3004,9 @@
   id: MobSpiderAngryBase
   abstract: true
   components:
-  - type: NpcFactionMember
-    factions:
-      - Xeno
+#  - type: NpcFactionMember # imp remove so it inherits correctly
+#    factions:
+#      - Xeno
   - type: InputMover
   - type: MobMover
   - type: HTN

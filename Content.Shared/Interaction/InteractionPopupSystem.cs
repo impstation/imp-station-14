@@ -105,7 +105,6 @@ public sealed partial class InteractionPopupSystem : EntitySystem
         // MACRO END
 
         if (_random.Prob(successChance)) // MACRO: component.SuccessChance -> successChance
-        // macro add end
         {
             if (component.InteractSuccessString != null)
                 msg = Loc.GetString(component.InteractSuccessString, ("target", Identity.Entity(uid, EntityManager))); // Success message (localized).
