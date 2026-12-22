@@ -297,10 +297,14 @@ public sealed partial class PolymorphSystem : EntitySystem
             _cloning.CloneComponents(uid, child, settings);
 
             // for geras :)
-            if (settings.CopyInternalStorage == true)
-            {
+            if (settings.CopyInternalStorage)
                 _cloning.CopyStorage(uid, child);
-            }
+
+            if (settings.CopyImplants)
+                _cloning.CopyImplants(uid, child);
+
+            if (settings.CopyStatusEffects)
+                _cloning.CopyStatusEffects(uid, child);
         }
 
         // visual effect spawn
