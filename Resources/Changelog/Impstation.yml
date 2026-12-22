@@ -1,15 +1,6 @@
 ﻿Entries:
 - author: DinnerCalzone
   changes:
-  - message: Slime people no longer lose extra blood while bleeding.
-    type: Remove
-  - message: 'This feature can now be selected as a character trait: Hemorrhaging!'
-    type: Add
-  id: 2605
-  time: '2026-02-04T22:46:40.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4075
-- author: DinnerCalzone
-  changes:
   - message: Most species' guidebook pages have been updated to better reflect their
       mechanics.
     type: Tweak
@@ -4032,3 +4023,17 @@
   id: 3104
   time: '2026-12-21T20:20:35.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4865
+- author: Kandiyaki
+  changes:
+  - message: Added 7 soul fragments, each corresponding to an organ and usable in
+      Heretic rituals.
+    type: Add
+  - message: Instead of spawning the organs of victims, Heretic sacrifices will sometimes
+      spawn one of 7 soul fragments.
+    type: Tweak
+  - message: If a species without all 7 main organs is sacrificed at a transmutation
+      circle, the corresponding soul part will be spawned to replace what is missing.
+    type: Tweak
+  id: 3105
+  time: '2026-12-22T02:35:47.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4508
