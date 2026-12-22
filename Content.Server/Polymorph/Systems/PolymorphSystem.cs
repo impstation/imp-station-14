@@ -399,10 +399,14 @@ public sealed partial class PolymorphSystem : EntitySystem
             _cloning.CloneComponents(uid, parent, settings);
 
             // for geras :)
-            if (settings.CopyInternalStorage == true)
-            {
+            if (settings.CopyInternalStorage)
                 _cloning.CopyStorage(uid, parent);
-            }
+
+            if (settings.CopyImplants)
+                _cloning.CopyImplants(uid, parent);
+
+            if (settings.CopyStatusEffects)
+                _cloning.CopyStatusEffects(uid, parent);
         }
 
         // Raise an event to inform anything that wants to know about the entity swap
