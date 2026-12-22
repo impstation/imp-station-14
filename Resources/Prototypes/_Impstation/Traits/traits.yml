@@ -306,7 +306,7 @@
     softness: 5
     color: "#39FF14"
     castShadows: true
-  cost: -6
+  cost: 0 # i cant decide if this is a good or bad thing so
 
 # kodepiia + reptilian + gastropoid
 
@@ -657,7 +657,7 @@
 # thaven
 
 - type: trait
-  id: CosmiclyAquatic
+  id: CosmicallyAquatic
   name: trait-carp-name
   description: trait-carp-desc
   category: Traits

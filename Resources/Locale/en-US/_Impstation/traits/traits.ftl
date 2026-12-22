@@ -188,7 +188,7 @@ trait-mimic-desc = If you stay still for a while your body will shift colors to 
 trait-pets-name = Good Petter
 trait-pets-desc = A well known human skill.
 
-trait-carp-name = Cosmicly Aquatic
+trait-carp-name = Cosmically Aquatic
 trait-carp-desc = You are Able to 'swim' through the void of space.
 
 trait-nomouth-name = Evanescent
