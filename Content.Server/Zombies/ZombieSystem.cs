@@ -66,15 +66,12 @@ namespace Content.Server.Zombies
 
             SubscribeLocalEvent<ZombieComponent, MeleeHitEvent>(OnMeleeHit);
             SubscribeLocalEvent<ZombieComponent, MobStateChangedEvent>(OnMobState);
-            SubscribeLocalEvent<ZombieComponent, CloningEvent>(OnZombieCloning);
+            SubscribeLocalEvent<ZombieComponent, CloningPodEvent>(OnZombieCloning); // imp. use cloningPodEvent instead
             SubscribeLocalEvent<ZombieComponent, TryingToSleepEvent>(OnSleepAttempt);
             SubscribeLocalEvent<ZombieComponent, GetCharactedDeadIcEvent>(OnGetCharacterDeadIC);
             SubscribeLocalEvent<ZombieComponent, GetCharacterUnrevivableIcEvent>(OnGetCharacterUnrevivableIC);
             SubscribeLocalEvent<ZombieComponent, MindAddedMessage>(OnMindAdded);
             SubscribeLocalEvent<ZombieComponent, MindRemovedMessage>(OnMindRemoved);
-
-            // imp
-            SubscribeLocalEvent<ZombieComponent, PolymorphedEvent>(OnPolymorph);
 
             SubscribeLocalEvent<PendingZombieComponent, MapInitEvent>(OnPendingMapInit);
             SubscribeLocalEvent<PendingZombieComponent, BeforeRemoveAnomalyOnDeathEvent>(OnBeforeRemoveAnomalyOnDeath);
@@ -82,6 +79,9 @@ namespace Content.Server.Zombies
             SubscribeLocalEvent<IncurableZombieComponent, MapInitEvent>(OnPendingMapInit);
 
             SubscribeLocalEvent<ZombifyOnDeathComponent, MobStateChangedEvent>(OnDamageChanged);
+
+            // imp
+            SubscribeLocalEvent<ZombieComponent, PolymorphedEvent>(OnPolymorph);
         }
 
         private void OnBeforeRemoveAnomalyOnDeath(Entity<PendingZombieComponent> ent, ref BeforeRemoveAnomalyOnDeathEvent args)
@@ -314,7 +314,8 @@ namespace Content.Server.Zombies
             return true;
         }
 
-        private void OnZombieCloning(Entity<ZombieComponent> ent, ref CloningEvent args)
+        // imp. use cloningPodEvent instead
+        private void OnZombieCloning(Entity<ZombieComponent> ent, ref CloningPodEvent args)
         {
             UnZombify(ent.Owner, args.CloneUid, ent.Comp);
         }
