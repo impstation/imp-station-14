@@ -729,6 +729,38 @@
   - type: MovementAlwaysTouching
   cost: 12
 
+- type: trait
+  id: Shark
+  name: trait-shark-name
+  description: trait-shark-desc
+  category: Traits
+  replaceComponents: true
+  excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Diona
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Ungu
+    - Arachnid
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
+  components:
+  - type: MeleeWeapon
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    damage:
+      types:
+        Piercing: 6
+  cost: 1
+
 # moth + gray
 
 - type: trait

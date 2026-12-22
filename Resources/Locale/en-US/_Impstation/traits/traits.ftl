@@ -202,6 +202,9 @@ trait-waddle-desc = You walk with a joyous skip.
 trait-glowb-name = Bioluminescent
 trait-glowb-desc = You naturally glow a deep blue colour.
 
+trait-shark-name = Shark
+trait-shark-desc = You tend to be a little more.. aggressive than other Thaven in unarmed combat.
+
 # imp species raised by traits
 
 trait-raisedbyungu-name = Ungu Voice
