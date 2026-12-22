@@ -4,7 +4,6 @@ using Content.Server.Humanoid;
 using Content.Server.Mind;
 using Content.Server.PDA;
 using Content.Server.Station.Components;
-using Content.Shared._Impstation.PersonalEconomy.Components;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.CCVar;
@@ -18,7 +17,6 @@ using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Roles;
 using Content.Shared.Station;
-using Content.Shared.Storage;
 using JetBrains.Annotations;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
@@ -26,7 +24,9 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using Robust.Shared.GameObjects.Components.Localization; //imp
-using Content.Shared._Impstation.Notifier;//imp
+using Content.Shared._Impstation.Notifier;
+using Content.Shared._Impstation.PersonalEconomy.Components;
+using Content.Shared.Storage; //imp
 
 namespace Content.Server.Station.Systems;
 
@@ -37,20 +37,18 @@ namespace Content.Server.Station.Systems;
 [PublicAPI]
 public sealed class StationSpawningSystem : SharedStationSpawningSystem
 {
-    [Dependency] private SharedAccessSystem _accessSystem = default!;
-    [Dependency] private ActorSystem _actors = default!;
-    [Dependency] private IdCardSystem _cardSystem = default!;
-    [Dependency] private IConfigurationManager _configurationManager = default!;
-    [Dependency] private HumanoidProfileSystem _humanoidProfile = default!;
-    [Dependency] private SharedVisualBodySystem _visualBody = default!;
-    [Dependency] private IdentitySystem _identity = default!;
-    [Dependency] private MetaDataSystem _metaSystem = default!;
-    [Dependency] private PdaSystem _pdaSystem = default!;
-    [Dependency] private MindSystem _mindSystem = default!;
-    [Dependency] private ServerBankingSystem _banking = default!; // funky
+    [Dependency] private readonly SharedAccessSystem _accessSystem = default!;
+    [Dependency] private readonly ActorSystem _actors = default!;
+    [Dependency] private readonly IdCardSystem _cardSystem = default!;
+    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
+    [Dependency] private readonly HumanoidAppearanceSystem _humanoidSystem = default!;
+    [Dependency] private readonly IdentitySystem _identity = default!;
+    [Dependency] private readonly MetaDataSystem _metaSystem = default!;
+    [Dependency] private readonly PdaSystem _pdaSystem = default!;
+    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private readonly MindSystem _mindSystem = default!;
     [Dependency] private readonly GrammarSystem _grammar = default!; // imp
-
-    protected override bool DeferMissingSlotStorage => true; // funky, see SharedStationSpawningSystem
+    [Dependency] private readonly ServerBankingSystem _banking = default!; // funky, imp added readonly
 
     /// <summary>
     /// Attempts to spawn a player character onto the given station.
@@ -256,7 +254,7 @@ public sealed class StationSpawningSystem : SharedStationSpawningSystem
         string? fallback = null;
         var found = false;
 
-        foreach (var dept in ProtoMan.EnumeratePrototypes<DepartmentPrototype>())
+        foreach (var dept in _prototypeManager.EnumeratePrototypes<DepartmentPrototype>())
         {
             if (!dept.Roles.Contains(jobId))
                 continue;

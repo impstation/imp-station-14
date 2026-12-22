@@ -19,7 +19,11 @@ public sealed partial class ClientBankingSystem : SharedBankingSystem
 
     public int? LocalAccount { get; private set; }
 
-    // is the local player holding the card for this account in their hand right now?
+    /// <summary>
+    ///     Is the local player holding the card for this account in their hand right now?
+    /// </summary>
+    /// <param name="account">The account we're checking.</param>
+    /// <returns>True if it is their account.</returns>
     public bool LocalHoldsAccount(int account)
     {
         return _player.LocalEntity is { } ent
@@ -60,6 +64,9 @@ public sealed partial class ClientBankingSystem : SharedBankingSystem
         UpdateAllAtmUis();
     }
 
+    /// <summary>
+    ///     Updates every ATM's UI.
+    /// </summary>
     private void UpdateAllAtmUis()
     {
         var query = EntityQueryEnumerator<ATMComponent>();
@@ -69,12 +76,20 @@ public sealed partial class ClientBankingSystem : SharedBankingSystem
         }
     }
 
+    /// <summary>
+    ///     Updates the ATM's interface.
+    /// </summary>
+    /// <param name="uid">Our ATM.</param>
     private void UpdateAtmUi(EntityUid uid)
     {
         if (_ui.TryGetOpenUi(uid, ATMUIKey.Key, out var bui))
             bui.Update();
     }
 
+    /// <summary>
+    ///     Called when the pin is entered.
+    /// </summary>
+    /// <param name="ev"></param>
     private void OnPinResponse(BankPinResponseEvent ev)
     {
         LocalAccount = ev.AccountNumber;
@@ -82,7 +97,10 @@ public sealed partial class ClientBankingSystem : SharedBankingSystem
         _pinLabel?.Text = Loc.GetString("bank-character-pin", ("pin", $"{ev.Pin:0000}"));
     }
 
-    // adds the player's account number and PIN to character info so they always have it
+    /// <summary>
+    ///     Adds the player's account number and PIN to character info so they always have it.
+    /// </summary>
+    /// <param name="ev"></param>
     private void OnGetCharacterInfoControls(ref CharacterInfoSystem.GetCharacterInfoControlsEvent ev)
     {
         var accountNumber = LocalAccount;
@@ -116,6 +134,11 @@ public sealed partial class ClientBankingSystem : SharedBankingSystem
         ev.Controls.Add(box);
     }
 
+    /// <summary>
+    ///     Get the account belonging to the Entity.
+    /// </summary>
+    /// <param name="player">The player whose account we're after.</param>
+    /// <returns>Their account.</returns>
     private Entity<BankAccountComponent>? GetOwnedAccount(EntityUid player)
     {
         if (!TryGetIdBankCard(player, out var card))

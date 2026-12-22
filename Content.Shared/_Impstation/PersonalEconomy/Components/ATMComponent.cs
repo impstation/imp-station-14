@@ -6,7 +6,9 @@
 [RegisterComponent]
 public sealed partial class ATMComponent : Component
 {
-    // slot the bank card goes in
+    /// <summary>
+    ///     Slot the bank card goes in.
+    /// </summary>
     [DataField]
     public string CardSlotId = "card_slot";
 }

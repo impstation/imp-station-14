@@ -42,6 +42,6 @@ public sealed partial class CurrencyExchangeBoundUserInterface : BoundUserInterf
         if (cashUid == null || !EntMan.TryGetComponent<StackComponent>(cashUid, out var stack))
             return null;
 
-        return (stack.Count, stack.StackTypeId == "Scrip", exchange.TaxPercent, _cfg.GetCVar(CCVars.ScripPerSpeso));
+        return (stack.Count, stack.StackTypeId == "Credit", exchange.TaxPercent, _cfg.GetCVar(CCVars.ScripPerSpeso)); // Changed Scrip to Credit
     }
 }

@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using Content.Server.Cargo.Systems;
 using Content.Server.DeviceLinking.Systems;
 using Content.Server.Stack;
+using Content.Server.StationRecords.Systems;
 using Content.Server.Storage.EntitySystems;
 using Content.Shared._Impstation.PersonalEconomy;
 using Content.Shared._Impstation.PersonalEconomy.Components;
@@ -21,8 +22,6 @@ using Content.Shared.Storage;
 using Content.Shared.CCVar;
 using Content.Shared.Station;
 using Content.Shared.StationRecords;
-using Content.Shared.StationRecords.Components;
-using Content.Shared.StationRecords.Systems;
 using Robust.Server.GameStates;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
@@ -33,6 +32,8 @@ namespace Content.Server._Impstation.PersonalEconomy;
 
 /// <summary>
 /// This handles...
+///     Keeping the above comment for archiving purposes. What does it mean?
+///     Anyway this handles all the Banking code on the Server Side.
 /// </summary>
 public sealed partial class ServerBankingSystem : SharedBankingSystem
 {
@@ -56,7 +57,7 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
 
     private readonly EntProtoId _bankAccountProto = "BankAccount";
     private readonly EntProtoId _bankCardProto = "BankCard";
-    private readonly ProtoId<StackPrototype> _scripStack = "Scrip";
+    private readonly ProtoId<StackPrototype> _scripStack = "Credit"; // Changed Scrip to Credit
 
     // job, stacked salary
     private readonly Dictionary<string, int> _salaryByJob = new();
@@ -85,7 +86,11 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         PopulateSalaries();
     }
 
-    // command can cash the stations scrip reserves into spesos cargos bank acc
+    /// <summary>
+    ///     Command can cash the stations scrip reserves into spesos cargos bank acc.
+    /// </summary>
+    /// <param name="ent">The account management console doing the conversion.</param>
+    /// <param name="args">Our event.</param>
     private void OnConvertStationScrip(Entity<AccountManagementConsoleComponent> ent, ref ConvertStationScripMessage args)
     {
         if (!_cfg.GetCVar(CCVars.ScripStationCashout))
@@ -119,7 +124,11 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         _cargo.UpdateBankAccount((station.Value, cargoBank), spesos, cargoBank.PrimaryAccount);
     }
 
-    // creates an account for a business so players can register stuff separate from their personal acc
+    /// <summary>
+    ///     Creates an account for a business so players can register stuff separate from their personal account.
+    /// </summary>
+    /// <param name="ent">The account management console.</param>
+    /// <param name="args">Our event.</param>
     private void OnCreateBusinessAccount(Entity<AccountManagementConsoleComponent> ent, ref CreateBusinessAccountMessage args)
     {
         if (!ConsoleAllowed(ent, args.Actor))
@@ -138,7 +147,11 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         WriteAccountToCard((cardUid.Value, cardComp), account.Comp.AccountNumber);
     }
 
-    // first valid unlock claims the pos system for that account
+    /// <summary>
+    ///     First valid unlock claims the pos system for that account.
+    /// </summary>
+    /// <param name="ent"></param>
+    /// <param name="args"></param>
     private void OnUnlockPos(Entity<PoSSystemComponent> ent, ref UnlockPosMessage args)
     {
         AccountNumber ownerToCheck;

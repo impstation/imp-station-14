@@ -28,6 +28,10 @@ public sealed class ATMBoundUserInterface : BoundUserInterface
         _station = EntMan.System<SharedStationSystem>();
     }
 
+    /// <summary>
+    ///     Cracks open our ATM's interface.
+    ///     This assigns the actions for the different ATM buttons and keypad.
+    /// </summary>
     protected override void Open()
     {
         base.Open();
@@ -110,6 +114,10 @@ public sealed class ATMBoundUserInterface : BoundUserInterface
         Update();
     }
 
+    /// <summary>
+    ///     Gets the account and updates our ATM state.
+    ///     TODO: Move getting the account out of here.
+    /// </summary>
     public override void Update()
     {
         if (_atmMenu == null || !EntMan.TryGetComponent<ATMComponent>(Owner, out var atm))
@@ -127,6 +135,10 @@ public sealed class ATMBoundUserInterface : BoundUserInterface
         _atmMenu.UpdateState(_account, cardUid != null, GetPayroll());
     }
 
+    /// <summary>
+    ///     Gets the Pay Roll from the Station.
+    /// </summary>
+    /// <returns>How much money you get.</returns>
     private StationPayrollComponent? GetPayroll()
     {
         var station = _station.GetOwningStation(Owner);
@@ -153,6 +165,12 @@ public sealed class ATMBoundUserInterface : BoundUserInterface
 
     //todo move this into banking system
     //actually this kinda can't get moved into there since it needs to convey UI-specific info? maybe have an overload that returns a TransactionFailureReason enum or smth?
+    /// <summary>
+    ///     Verifies whether a transaction can take place.
+    /// </summary>
+    /// <param name="recipient">The receiver.</param>
+    /// <param name="amount">The amount they get.</param>
+    /// <returns></returns>
     private bool VerifyTransaction(string recipient, int amount)
     {
         var verified = true;

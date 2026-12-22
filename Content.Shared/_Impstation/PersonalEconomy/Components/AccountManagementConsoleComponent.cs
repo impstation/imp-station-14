@@ -6,7 +6,9 @@
 [RegisterComponent]
 public sealed partial class AccountManagementConsoleComponent : Component
 {
-    // slot a card goes in so its banking details can be (re)written
+    /// <summary>
+    ///     Slot accepting the bank card so that it can be written to.
+    /// </summary>
     [DataField]
     public string CardSlotId = "card_slot";
 }
