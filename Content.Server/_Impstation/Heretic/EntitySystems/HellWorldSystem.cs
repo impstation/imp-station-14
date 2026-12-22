@@ -5,7 +5,6 @@ using Content.Server.Cloning;
 using Content.Server.EUI;
 using Content.Server.Humanoid;
 using Content.Shared._Impstation.Heretic.Components;
-using Content.Shared._Impstation.Heretic.EntitySystems;
 using Content.Shared.Examine;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Eye.Blinding.Systems;
