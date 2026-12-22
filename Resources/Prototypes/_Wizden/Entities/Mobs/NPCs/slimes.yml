@@ -17,31 +17,23 @@
     factions:
     - NanoTrasen
   - type: MultiHandedItem
-  - type: Geras
   - type: Item
     size: Huge
   - type: Sprite
-    color: "#FFFFFF55"
+    sprite: _Impstation/Mobs/Aliens/slimes.rsi
     layers:
-      - sprite: _Impstation/Mobs/Aliens/slimes.rsi
-        map: [ "enum.DamageStateVisualLayers.Base" ]
-        state: white_adult_slime
-      - sprite: Mobs/Aliens/slimes.rsi
-        state: aslime-_3
-      - sprite: _Impstation/Mobs/Aliens/slimes.rsi
-        map: [ "colorMap" ]
-        state: white_adult_slime
-      - sprite: Mobs/Aliens/slimes.rsi
-        map: [ "faceMap" ]
-        state: aslime-_3
-        shader: unshaded
-      - map: [ "eyesMap" ]
-        state: aslime-_3
-        shader: unshaded
+    - map: [ "colorMap" ]
+      state: white_adult_slime
+    - map: [ "faceMap" ]
+      state: aslime_mischievous
+      shader: unshaded
+    - map: [ "eyesMap" ]
+      state: slime_geras_eyes
+      shader: unshaded
   - type: RandomSprite
     selected:
       colorMap:
-        slime_geras: "#0000FF"
+        white_adult_slime: "#0000FF"
       eyesMap:
         slime_geras_eyes: "#0000FF"
   - type: MeleeWeapon
@@ -49,12 +41,6 @@
     damage:
       types:
         Blunt: 4
-  - type: DamageStateVisuals
-    states:
-      Alive:
-        Base: white_adult_slime
-      Dead:
-        Base: white_adult_slime_dead
   - type: PassiveDamage # copied from slime person scaled
     allowedStates:
     - Alive

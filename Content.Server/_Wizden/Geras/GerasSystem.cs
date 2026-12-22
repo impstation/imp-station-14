@@ -57,6 +57,7 @@ public sealed class GerasSystem : SharedGerasSystem
 
         args.Handled = true;
     }
+
     private (Color, Color)? GrabHumanoidColors(EntityUid entity) // imp
     {
         if (TryComp<HumanoidAppearanceComponent>(entity, out var humanoid)) //Get Humanoid Appearance
