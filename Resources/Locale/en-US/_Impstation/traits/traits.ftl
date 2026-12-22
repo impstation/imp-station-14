@@ -194,6 +194,9 @@ trait-carp-desc = You are Able to 'swim' through the void of space.
 trait-nomouth-name = Evanescent
 trait-nomouth-desc = You have no mouth and must find alternative ways to eat.
 
+trait-waddle-name = Waddle
+trait-waddle-desc = You walk with a joyous skip.
+
 # imp species raised by traits
 
 trait-raisedbyungu-name = Ungu Voice

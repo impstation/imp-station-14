@@ -212,6 +212,16 @@
   - type: Clumsy
   cost: -4
 
+- type: trait
+  id: Waddle
+  name: trait-waddle-name
+  description: trait-waddle-desc
+  category: Traits
+  components:
+  - type: WaddleAnimation
+  - type: AnimationPlayer
+  cost: 1
+
 # species specific
 
 - type: trait
