@@ -167,16 +167,16 @@ trait-fly-name = Flight
 trait-fly-desc = You can flap your powerful wings to leap forward, but watch where you land!
 
 trait-toxic-name = Venomous
-trait-toxic-desc = Your bite poisons enemies, as such you prefer to fight this way.
+trait-toxic-desc = Your bite poisons enemies, as such you prefer to fight with your teeth.
 
 trait-hollow-name = Roomy
 trait-hollow-desc = Your internal slime storage has a little bit of extra space.
 
 trait-slimefriend-name = Slime Friend
-trait-slimefriend-desc = Vent Slimes aren't bothered by you and generally wont cause you any harm if you ignore them.
+trait-slimefriend-desc = Vent Slimes aren't bothered by you and generally wont cause you any harm.
 
 trait-spiderfriend-name = Spider Friend
-trait-spiderfriend-desc = Spiders aren't bothered by you and generally wont cause you any harm if you ignore them.
+trait-spiderfriend-desc = Spiders aren't bothered by you and generally wont cause you any harm.
 
 trait-dark-name = Dark Vision
 trait-dark-desc = You are able to see in the dark.
