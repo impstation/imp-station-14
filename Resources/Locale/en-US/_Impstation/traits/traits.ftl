@@ -186,7 +186,7 @@ trait-mimic-name = Natural Camouflage
 trait-mimic-desc = If you stay still for a while your body will shift colors to better blend in with your environment.
 
 trait-pets-name = Good Petter
-trait-pets-desc = If humans are good at anything, it's giving animals pats.
+trait-pets-desc = A well known human skill.
 
 trait-carp-name = Cosmicly Aquatic
 trait-carp-desc = You are Able to 'swim' through the void of space.

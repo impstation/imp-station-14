@@ -262,6 +262,7 @@
     - Vox
   components:
   - type: IgnoreKudzu
+  cost: 3
 
 # gray
 
@@ -340,7 +341,7 @@
   - type: StealthOnMove
     passiveVisibilityRate: -0.05
     movementVisibilityRate: 0.40
-  cost: -8
+  cost: 8
 
 # decapoid
 
