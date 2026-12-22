@@ -24,7 +24,7 @@ public sealed partial class CurrencyExchangeSystem : EntitySystem
     [Dependency] private IConfigurationManager _cfg = default!;
 
     private static readonly ProtoId<StackPrototype> Spesos = "Credit";
-    private static readonly ProtoId<StackPrototype> Scrip = "Credit"; // Changed Scrip to Credit
+    private static readonly ProtoId<StackPrototype> Scrip = "Scrip"; // Future note: Change Scrip to Credit if people want Spesos
 
     public override void Initialize()
     {

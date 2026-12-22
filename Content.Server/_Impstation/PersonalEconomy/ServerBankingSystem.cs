@@ -57,7 +57,7 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
 
     private readonly EntProtoId _bankAccountProto = "BankAccount";
     private readonly EntProtoId _bankCardProto = "BankCard";
-    private readonly ProtoId<StackPrototype> _scripStack = "Credit"; // Changed Scrip to Credit
+    private readonly ProtoId<StackPrototype> _scripStack = "Scrip"; // Future note: Change Scrip to Credit if people want Spesos
 
     // job, stacked salary
     private readonly Dictionary<string, int> _salaryByJob = new();
