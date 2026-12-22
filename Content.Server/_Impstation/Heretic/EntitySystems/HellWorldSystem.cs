@@ -141,15 +141,7 @@ public sealed class HellWorldSystem : EntitySystem
                             Del(organ);
                         }
                     }
-                    else
-                    {
-                        continue; //if the tag we're looking at isn't a heretic-usable organ tag, skip to the next one
-                    }
                 }
-            }
-            else //if for some reason we get an organ that's tagless, skip over it
-            {
-                continue;
             }
         }
 
