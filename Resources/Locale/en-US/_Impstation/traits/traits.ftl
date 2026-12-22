@@ -138,6 +138,9 @@ trait-clumsy-name = Clumsy
 trait-clumsy-desc =
     You have a severe deficiency in hand-eye-coordination resulting in frequent injuries.
 
+trait-steady-name = Sure-footed
+trait-steady-desc = You are able to remain standing when a shuttle crosses into or out of FTL space.
+
 trait-rads-name = Radioactive
 trait-rads-desc =
     Your radioactive blood is more potent than most grays, causing you to glow green, emit a very small amount of rads and cause a radioactive explosion on death.

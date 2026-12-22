@@ -222,6 +222,15 @@
   - type: AnimationPlayer
   cost: 0
 
+- type: trait
+  id: Steady
+  name: trait-steady-name
+  description: trait-steady-desc
+  category: Traits
+  components:
+  - type: FTLSmashImmune
+  cost: 5
+
 # species specific
 
 - type: trait
@@ -622,7 +631,7 @@
       methods: [ Touch ]
       effects:
       - !type:WashCreamPie
-  cost: 1
+  cost: 0
 
 # wings - moth, allu, vox
 
