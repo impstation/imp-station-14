@@ -31,9 +31,6 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Spawners;
-using Content.Server.Destructible;
-using JetBrains.Annotations;
-using Content.Shared.Damage.Systems;
 
 namespace Content.Server._Impstation.Supermatter.Systems;
 
@@ -46,7 +43,6 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
     [Dependency] private readonly GameTicker _gameTicker = default!;
     [Dependency] private readonly GravityWellSystem _gravityWell = default!;
     [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
 
     /// <summary>
     /// This is used for the gravitational disturbances produced by the supermatter.
@@ -72,11 +68,11 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         SubscribeLocalEvent<SupermatterComponent, SupermatterDoAfterEvent>(OnGetSliver);
         SubscribeLocalEvent<SupermatterComponent, GravPulseEvent>(OnGravPulse);
 
+        SubscribeLocalEvent<SupermatterComponent, SupermatterStatusChangedEvent>(OnSupermatterStatusChanged);
         SubscribeLocalEvent<SupermatterComponent, SupermatterDamagedEvent>(OnSupermatterDamaged);
         SubscribeLocalEvent<SupermatterComponent, SupermatterDelaminationStartedEvent>(OnSupermatterDelaminationStarted);
         SubscribeLocalEvent<SupermatterComponent, SupermatterDelaminationCancelledEvent>(OnSupermatterDelaminationCancelled);
         SubscribeLocalEvent<SupermatterComponent, SupermatterAnnouncementEvent>(OnSupermatterAnnouncement);
-        SubscribeLocalEvent<SupermatterComponent, DamageThresholdReached>(OnDamageThresholdReached);
     }
 
     protected override void OnSupermatterDelamination(EntityUid uid, SupermatterComponent sm, SupermatterDelaminationEvent args)
@@ -479,14 +475,8 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         SetNextAnnouncementTime((uid, sm));
     }
 
-    private void OnDamageThresholdReached(Entity<SupermatterComponent> ent, ref DamageThresholdReached args)
+    private void OnSupermatterStatusChanged(Entity<SupermatterComponent> ent, ref SupermatterStatusChangedEvent args)
     {
-        if ((SupermatterStatusType)args.Threshold.Stage == SupermatterStatusType.Warning
-            && ent.Comp.Status == SupermatterStatusType.Danger)
-            ent.Comp.Status = SupermatterStatusType.Normal;
-        else
-            ent.Comp.Status = (SupermatterStatusType)args.Threshold.Stage;
-
         UpdateAppearanceFromState(ent);
         UpdateLinkedPorts(ent);
         UpdateSpeech(ent);
@@ -551,6 +541,21 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
             <= 5 => TimeSpan.FromSeconds(1),
             _ => entity.Comp.AnnounceInterval
         };
+    }
+
+    /// <summary>
+    /// Checks the supermatter's status and updates it accordingly, then raises a status changed event if it has changed.
+    /// </summary>
+    private void UpdateSupermatterStatus(Entity<SupermatterComponent> ent)
+    {
+        var currentStatus = CalculateSupermatterStatus(ent.AsNullable());
+
+        if (ent.Comp.Status == currentStatus)
+            return;
+
+        ent.Comp.Status = currentStatus;
+        var ev = new SupermatterStatusChangedEvent();
+        RaiseLocalEvent(ent, ref ev);
     }
 
     /// <summary>

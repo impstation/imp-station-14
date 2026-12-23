@@ -25,6 +25,7 @@ public sealed class FlickeringLightsRule : StationEventSystem<FlickeringLightsRu
         _lightQuery = GetEntityQuery<PoweredLightComponent>();
     }
 
+    // IMP TODO: LOOK THIS OVER
     protected override void Started(EntityUid uid, FlickeringLightsRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
         base.Started(uid, component, gameRule, args);

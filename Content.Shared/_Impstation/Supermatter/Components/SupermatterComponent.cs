@@ -574,3 +574,9 @@ public record struct SupermatterDelaminationEvent;
 /// </summary>
 [ByRefEvent]
 public record struct SupermatterAnnouncementEvent;
+
+/// <summary>
+/// Raised when the supermatter's status changes.
+/// </summary>
+[ByRefEvent]
+public record struct SupermatterStatusChangedEvent;
