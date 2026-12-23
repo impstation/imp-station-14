@@ -148,6 +148,9 @@ trait-rads-desc =
 trait-insuls-name = Insulated
 trait-insuls-desc = Your carapace is fully resistant to electric shocks.
 
+trait-magnet-name = Magnetic Core
+trait-magnet-desc = Magboots? Who needs 'em.
+
 trait-flower-name = Flowering
 trait-flower-desc = You must be in full bloom! Even the angriest of bees love you.
 

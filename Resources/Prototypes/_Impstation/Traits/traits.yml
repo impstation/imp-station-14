@@ -282,6 +282,33 @@
     castShadows: true
   cost: 0
 
+# dwarf
+
+- type: trait
+  id: Magnet
+  name: trait-magnet-name
+  description: trait-magnet-desc
+  category: Traits
+  excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Thaven
+    - Ungu
+    - Arachnid
+    - Diona
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
+  components:
+  - type: Magboots
+  cost: 6
+
 # small - gray + allu
 
 - type: trait
