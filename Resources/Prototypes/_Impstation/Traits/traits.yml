@@ -347,7 +347,7 @@
     castShadows: true
   cost: 1
 
-# kodepiia + reptilian + gastropoid
+# kodepiia + reptilian + gastropoid + allulalo
 
 - type: trait
   id: Mimic
@@ -355,6 +355,7 @@
   description: trait-mimic-desc
   category: Traits
   allowedSpecies:
+    - Allulalo
     - Gastropoid
     - Kodepiia
     - Reptilian
