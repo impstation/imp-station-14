@@ -24,7 +24,6 @@ namespace Content.Server.Heretic.EntitySystems;
 /// </summary>
 public sealed partial class HereticRitualSystem : EntitySystem
 {
-    [Dependency] private readonly IComponentFactory _factory = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly IAdminLogManager _adminLogManager = default!;
