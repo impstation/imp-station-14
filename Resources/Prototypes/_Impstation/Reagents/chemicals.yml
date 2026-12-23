@@ -7,3 +7,36 @@
   color: "#7e009e"
   boilingPoint: -127.3 # Same as plasma
   meltingPoint: -186.4
+
+- type: reagent
+  id: retrochronoium
+  name: reagent-name-retrochronoium
+  desc: reagent-desc-retrochronoium
+  contrabandSeverity: Magical
+  physicalDesc: reagent-physical-desc-backwards
+  flavor: temporal
+  color: "#faf170ef"
+  evaporationSpeed: 2
+  metabolisms:
+    Medicine:
+      effects:
+      - !type:EvenHealthChange
+        damage: # ideally this would heal structural damage as well, but it didn't seem to like that so whatevs. someone fix that later maybe
+          Burn: -5
+          Toxin: -5
+          Airloss: -5
+          Brute: -5
+          Genetic: -5
+          Metaphysical: -5
+      - !type:AdjustReagent
+        conditions:
+        - !type:ReagentCondition
+          reagent: retrochronoium
+          min: 1
+        reagent: Chronotoxin
+        amount: -1
+      - !type:PopupMessage
+        type: Local
+        visualType: Large
+        messages: [ "retrochronoium-effect" ]
+        probability: 0.08 # test if this is a good number

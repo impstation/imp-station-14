@@ -192,7 +192,7 @@
     statusEffects:
     - StatusEffectLumbago
   cost: -4
-    
+
 
 - type: trait
   id: NoVomit
@@ -203,3 +203,16 @@
   - !type:ApplyStatusEffectSpecial
     statusEffects:
     - NoVomitingStatusEffect
+
+- type: trait
+  id: ChronicallyIll
+  name: trait-chronically-ill-name
+  description: trait-chronically-ill-desc
+  traitGear: PillCanisterCyalanxidrenStartingGear
+  category: Traits
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - StatusEffectChronicallyIll
+  # components: #idk if it'll apply any components at all. delete this line if not.
+  cost: -5

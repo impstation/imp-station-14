@@ -141,3 +141,6 @@ trait-lumbago-desc = You have lower back pain that makes pulling slower. Occasio
 
 trait-no-vomit-name = No Vomiting
 trait-no-vomit-desc = For some reason, you are incapable of vomiting.
+
+trait-chronically-ill-name = Chronically Ill
+trait-chronically-ill-desc = You have Chronic Bluespace Exposure Syndrome. You will slowly degrade away over time, unless you take medicine to counteract it regularly.

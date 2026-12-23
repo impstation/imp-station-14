@@ -12,6 +12,7 @@ flavor-base-gooey = gooey
 flavor-base-ants = like ants
 flavor-base-light = light
 flavor-base-dog = dog
+flavor-base-temporal = temporal
 
 flavor-complex-raktaccino = fantastically bitter
 flavor-complex-moscowmule = like a kick in the teeth
@@ -141,3 +142,5 @@ flavor-complex-magic = like your head is swirling and spinning
 flavor-complex-blind = like your vision is fading
 
 flavor-complex-vanilla-cafe-latte = like a creamy vanilla morning
+
+flavor-complex-chronotoxin = like spacetime itself is attacking you
