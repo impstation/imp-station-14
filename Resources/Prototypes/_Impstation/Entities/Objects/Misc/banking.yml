@@ -1,0 +1,253 @@
+﻿- type: entity
+  parent: BaseItem
+  id: BankCard
+  name: bank card
+  description: A card that can be used to access banking funds.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Misc/bank_card.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+    storedRotation: -90
+  - type: BankCard
+
+- type: entity
+  parent: BankCard
+  id: BlankBankCard
+  name: blank bank card
+  description: A fresh bank card, ready to be programmed at an account management console.
+  components:
+  - type: BankCard
+
+- type: entity
+  name: bank card box
+  parent: BoxCardboard
+  id: BoxBankCard
+  description: A box of extra blank bank cards.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: BlankBankCard
+        amount: 4
+  - type: Sprite
+    layers:
+      - state: box
+      - state: pda
+
+# todo: look at this more critically i doubt we need this to be an ent
+- type: entity
+  id: BankAccount
+  name: Bank Account
+  description: if you're seeing this, something has gone horribly wrong. admins yell at me and I'll make these properly interactable at some point.
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: BankAccount
+
+- type: entity
+  parent: BaseComputerAiAccess #ai accessible because it's really funny if the AI convinces someone to let it steal all of their money
+  id: ATMMachine
+  name: atm machine
+  description: A machine that accesses a bank account.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Structures/Machines/atm.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      state: "off"
+    - map: ["computerLayerScreen"]
+      state: normal-unshaded
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: panel
+  - type: ActivatableUI
+    key: enum.ATMUIKey.Key
+    singleUser: true
+  - type: UserInterface
+    interfaces:
+      enum.ATMUIKey.Key:
+        type: ATMBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: ATMMachineCircuitboard
+  - type: PointLight
+    radius: 2.4
+    energy: 1.6
+    color: "#e6e227"
+  - type: ATM
+  - type: ItemSlots
+    slots:
+      card_slot:
+        name: bank-card-slot-name
+        whitelist:
+          components:
+          - BankCard
+
+- type: entity
+  parent: BaseComputerAiAccess #ai accessible because it's really funny if someone convinces the AI to let them have all the money
+  id: AccountManagementConsole
+  name: account management console
+  description: A device that allows you to manage scrip bank accounts.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: account
+      sprite: _Impstation/Structures/Machines/computers.rsi
+    - map: ["computerLayerKeys"]
+      state: generic_keys
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: ActivatableUI
+    key: enum.AccountManagementUIKey.Key
+    singleUser: true
+  - type: UserInterface
+    interfaces:
+      enum.AccountManagementUIKey.Key:
+        type: AccountManagementConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: AccountManagementConsoleCircuitboard
+  - type: PointLight
+    radius: 2.4
+    energy: 1.6
+    color: "#e6e227"
+  - type: AccountManagementConsole
+  - type: AccessReader
+    access: [[ "Command" ]]
+  - type: ItemSlots
+    slots:
+      card_slot:
+        name: bank-card-slot-name
+        whitelist:
+          components:
+          - BankCard
+
+- type: entity
+  parent: BaseComputerAiAccess
+  id: CurrencyExchangeComputer
+  name: currency exchange
+  description: Converts spesos into scrip.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: solar_screen
+    - map: ["computerLayerKeys"]
+      state: generic_keys
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: ActivatableUI
+    key: enum.CurrencyExchangeUIKey.Key
+    singleUser: true
+  - type: UserInterface
+    interfaces:
+      enum.CurrencyExchangeUIKey.Key:
+        type: CurrencyExchangeBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: CurrencyExchangeComputerCircuitboard
+  - type: PointLight
+    radius: 2.4
+    energy: 1.6
+    color: "#5ea66f"
+  - type: CurrencyExchange
+  - type: ItemSlots
+    slots:
+      cash_slot:
+        name: currency-exchange-slot-name
+        whitelist:
+          components:
+          - Cash
+
+- type: entity
+  parent: BaseItem
+  id: PoSSystem
+  name: payment square
+  description: Historians believe these were invented largely to assist with scams and bribery. Nanotrasen continues this proud tradition, in the name of historical preservation.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Economy/pay-square.rsi
+    state: icon
+  - type: Item
+    sprite: _Impstation/Objects/Economy/pay-square.rsi
+    storedRotation: -90
+  - type: UseDelay
+    delay: 0.5
+  - type: Anchorable
+  - type: ActivatableUI
+    key: enum.POSUIKey.Key
+    singleUser: true
+  - type: UserInterface
+    interfaces:
+      enum.POSUIKey.Key:
+        type: PoSBoundUserInterface
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+  - type: DeviceLinkSource
+    ports:
+    - POSTransactionSucceeded
+    - POSTransactionFailed
+  - type: WirelessNetworkConnection
+    range: 200
+  - type: PoSSystem
+  - type: PhysicalComposition
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: ATMMachineCircuitboard
+  name: atm machine computer board
+  description: A computer printed circuit board for an ATM machine.
+  components:
+  - type: Sprite
+    state: cpu_service
+  - type: ComputerBoard
+    prototype: ATMMachine
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: AccountManagementConsoleCircuitboard
+  name: account management console board
+  description: A computer printed circuit board for an account management console.
+  components:
+  - type: Sprite
+    state: cpu_command
+  - type: ComputerBoard
+    prototype: AccountManagementConsole
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: CurrencyExchangeComputerCircuitboard
+  name: currency exchange computer board
+  description: A computer printed circuit board for a currency exchange.
+  components:
+  - type: Sprite
+    state: cpu_supply
+  - type: ComputerBoard
+    prototype: CurrencyExchangeComputer
+
+- type: entity
+  name: payment square box
+  parent: BoxCardboard
+  id: BoxPaymentSquare
+  description: A box of unclaimed payment squares.
+  components:
+    - type: EntityTableContainerFill
+      containers:
+        storagebase:
+          id: PoSSystem
+          amount: 4
+    - type: Sprite
+      layers:
+        - state: box

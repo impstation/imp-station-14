@@ -1,3 +1,4 @@
+using Content.Server._Impstation.PersonalEconomy;
 using Content.Server.Access.Systems;
 using Content.Server.Humanoid;
 using Content.Server.Mind;
@@ -23,7 +24,9 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using Robust.Shared.GameObjects.Components.Localization; //imp
-using Content.Shared._Impstation.Notifier;//imp
+using Content.Shared._Impstation.Notifier;
+using Content.Shared._Impstation.PersonalEconomy.Components;
+using Content.Shared.Storage; //imp
 
 namespace Content.Server.Station.Systems;
 
@@ -45,6 +48,7 @@ public sealed class StationSpawningSystem : SharedStationSpawningSystem
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly MindSystem _mindSystem = default!;
     [Dependency] private readonly GrammarSystem _grammar = default!; // imp
+    [Dependency] private readonly ServerBankingSystem _banking = default!; // funky, imp added readonly
 
     /// <summary>
     /// Attempts to spawn a player character onto the given station.
@@ -208,6 +212,27 @@ public sealed class StationSpawningSystem : SharedStationSpawningSystem
         if (_prototypeManager.Resolve(jobPrototype.Icon, out var jobIcon))
             _cardSystem.TryChangeJobIcon(cardId, jobIcon, card);
 
+        // funky edit start - set up bank cards for players that spawn with PDAs
+        Entity<BankCardComponent>? bankCard = null;
+        if (pdaComponent?.BankCardSlot?.ContainerSlot?.ContainedEntity is { } containedCard
+            && TryComp<BankCardComponent>(containedCard, out var containedComp))
+        {
+            bankCard = (containedCard, containedComp);
+        }
+        else if (HasComp<StorageComponent>(idUid))
+        {
+            bankCard = _banking.GiveBankCard(entity);
+        }
+
+        if (bankCard is { } realCardRealTrue)
+        {
+            var accountNumber = _banking.CreateCardAccount(realCardRealTrue, characterName, _banking.GetSalaryForJob(jobPrototype.ID));
+
+            if (TryGetPrimaryDepartment(jobPrototype.ID, out var department, out var isCommand))
+                _banking.SetAccountDepartment(accountNumber, department, isCommand);
+        }
+        // funky edit end
+
         var extendedAccess = false;
         if (station != null)
         {
@@ -221,6 +246,42 @@ public sealed class StationSpawningSystem : SharedStationSpawningSystem
             _pdaSystem.SetOwner(idUid.Value, pdaComponent, entity, characterName);
     }
 
+    // funky start
+    private bool TryGetPrimaryDepartment(string jobId, out string department, out bool isCommand)
+    {
+        department = string.Empty;
+        isCommand = false;
+        string? fallback = null;
+        var found = false;
+
+        foreach (var dept in _prototypeManager.EnumeratePrototypes<DepartmentPrototype>())
+        {
+            if (!dept.Roles.Contains(jobId))
+                continue;
+
+            // non-primary departments (Command, CentralCommand) mark a job as command
+            if (!dept.Primary)
+            {
+                isCommand = true;
+                fallback ??= dept.ID;
+                continue;
+            }
+
+            // prefer a primary department for grouping
+            department = dept.ID;
+            found = true;
+        }
+
+        if (!found)
+        {
+            if (fallback == null)
+                return false;
+            department = fallback;
+        }
+
+        return true;
+    }
+    // funky end
 
     #endregion Player spawning helpers
 }
