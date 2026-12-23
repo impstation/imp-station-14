@@ -22,7 +22,7 @@ namespace Content.Server.Entry
             "OptionsVisualizer",
             "AnomalyScannerScreen",
             "MultipartMachineGhost",
-            "SupermatterVisuals"
+            "SupermatterVisuals" // imp
         };
     }
 }
