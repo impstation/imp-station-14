@@ -227,6 +227,8 @@
   name: trait-steady-name
   description: trait-steady-desc
   category: Traits
+  excludedSpecies:
+    - Diona
   components:
   - type: FTLSmashImmune
   cost: 5
@@ -531,6 +533,82 @@
     - Critical
   cost: 4
 
+- type: trait
+  id: Garden
+  name: trait-garden-name
+  description: trait-garden-desc
+  category: Traits
+  replaceComponents: true
+  excludedSpecies:
+    - Allulalo
+    - Anomalocarid
+    - Decapoid
+    - Gastropoid
+    - Gray
+    - Kodepiia
+    - Thaven
+    - Ungu
+    - Arachnid
+    - Dwarf
+    - Human
+    - Moth
+    - Reptilian
+    - SlimePerson
+    - Vox
+  cost: 8
+  traitGear: HydroponicsToolMiniHoe
+  components:
+  - type: PlantHolder
+  - type: RefillableSolution
+    solution: soil
+    maxRefill: 50
+  - type: Reactive
+    groups:
+      Flammable: [ Touch ]
+      Extinguish: [ Touch ]
+      Acidic: [Touch, Ingestion]
+    reactions:
+    - reagents: [Water, SpaceCleaner]
+      methods: [Touch]
+      effects:
+      - !type:WashCreamPie
+    - reagents: [Water]
+      methods: [Touch]
+      effects:
+      - !type:AddReagentToSolution
+        reagent: Water
+        solution: soil
+    - reagents: [ PlantBGone ]
+      methods: [ Touch ]
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Blunt: 0.05
+            Slash: 0.05
+            Piercing: 0.075
+      - !type:PopupMessage
+        type: Local
+        visualType: Large
+        messages: [ "diona-hurt-by-herbicide-popup" ]
+        probability: 0.66
+    - reagents: [ WeedKiller ]
+      methods: [ Touch ]
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.125
+      - !type:PopupMessage
+        type: Local
+        visualType: Large
+        messages: [ "diona-hurt-by-herbicide-popup" ]
+        probability: 0.66
+  - type: SolutionContainerManager
+    solutions:
+      soil:
+        maxVol: 200
+
 # ungu
 
 - type: trait
@@ -784,7 +862,7 @@
       path: /Audio/Effects/bite.ogg
     damage:
       types:
-        Piercing: 6
+        Piercing: 4
   cost: 1
 
 # moth + gray
@@ -799,7 +877,6 @@
     - Allulalo
     - Anomalocarid
     - Decapoid
-    - Diona
     - Gastropoid
     - Kodepiia
     - Ungu

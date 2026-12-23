@@ -157,6 +157,9 @@ trait-flower-desc = You must be in full bloom! Even the angriest of bees love yo
 trait-grow-name = Overgrowth
 trait-grow-desc = You grow Kudzu as a last ditch self preservation attempt upon reaching Critical health.
 
+trait-garden-name = Garden
+trait-garden-desc = You can use seeds to grow plants in your body! Splash water on and push produce into your branches to keep your garden healthy.
+
 trait-charge-name = Berserker
 trait-charge-desc = You hit slightly harder than the average Ungu but are stunned longer if you crash while in combat.
 
