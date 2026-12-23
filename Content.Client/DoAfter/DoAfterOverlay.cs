@@ -135,15 +135,15 @@ public sealed class DoAfterOverlay : Overlay
 
                 Color color;
                 float elapsedRatio;
-                var multiplier = 1f;
+                var multiplier = 1f; // begin imp - doafter modifier component
                 if (_entManager.TryGetComponent(uid, out DoAfterModifierComponent? modifier))
-                    multiplier = modifier.DoAfterMultiplier;
+                    multiplier = modifier.DoAfterMultiplier; // end imp
 
                 // if we're cancelled then flick red / off.
                 if (doAfter.CancelledTime != null)
                 {
                     var elapsed = doAfter.CancelledTime.Value - doAfter.StartTime;
-                    elapsedRatio = (float)Math.Min(1, elapsed.TotalSeconds / (doAfter.Args.Delay.TotalSeconds*multiplier));
+                    elapsedRatio = (float)Math.Min(1, elapsed.TotalSeconds / (doAfter.Args.Delay.TotalSeconds*multiplier)); //imp (adds *multiplier)
                     var cancelElapsed = (time - doAfter.CancelledTime.Value).TotalSeconds;
                     var flash = Math.Floor(cancelElapsed / FlashTime) % 2 == 0;
                     color = GetProgressColor(0, flash ? alpha : 0);
@@ -151,7 +151,7 @@ public sealed class DoAfterOverlay : Overlay
                 else
                 {
                     var elapsed = time - doAfter.StartTime;
-                    elapsedRatio = (float)Math.Min(1, elapsed.TotalSeconds / (doAfter.Args.Delay.TotalSeconds*multiplier));
+                    elapsedRatio = (float)Math.Min(1, elapsed.TotalSeconds / (doAfter.Args.Delay.TotalSeconds*multiplier)); //imp (adds *multiplier)
                     color = GetProgressColor(elapsedRatio, alpha);
                 }
 

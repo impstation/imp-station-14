@@ -78,11 +78,11 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
                 continue;
             }
 
-            var multiplier = 1f;
+            var multiplier = 1f; // begin imp - doafter modifier component
             if (TryComp<DoAfterModifierComponent>(uid, out var modifier))
-                multiplier = modifier.DoAfterMultiplier;
+                multiplier = modifier.DoAfterMultiplier; //end imp
 
-            if (time - doAfter.StartTime >= doAfter.Args.Delay*multiplier)
+            if (time - doAfter.StartTime >= doAfter.Args.Delay*multiplier) //imp (adds *multiplier)
             {
                 TryComplete(doAfter, comp);
                 dirty = true;

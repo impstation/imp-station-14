@@ -102,11 +102,11 @@ public sealed class DoAfterSystem : SharedDoAfterSystem
             @event = candidateEvent;
             doAfter = candidate;
             var elapsed = time - doAfter.StartTime;
-            var multiplier = 1f;
+            var multiplier = 1f; // begin imp - doafter modifier component
             if (TryComp<DoAfterModifierComponent>(playerEntity, out DoAfterModifierComponent? modifier))
-                multiplier = modifier.DoAfterMultiplier;
+                multiplier = modifier.DoAfterMultiplier; //end imp
 
-            progress = (float) Math.Min(1, elapsed.TotalSeconds / (doAfter.Args.Delay.TotalSeconds*multiplier));
+            progress = (float) Math.Min(1, elapsed.TotalSeconds / (doAfter.Args.Delay.TotalSeconds*multiplier)); //imp (adds *multiplier)
 
             return true;
         }
