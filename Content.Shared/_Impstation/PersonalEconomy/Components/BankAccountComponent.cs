@@ -5,48 +5,80 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._Impstation.PersonalEconomy.Components;
 
 /// <summary>
-/// This is used for keeping track of the data of one bank account
+///     This is used for keeping track of the data of one bank account.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class BankAccountComponent : Component
 {
+    /// <summary>
+    ///     The name of the account.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public string Name = string.Empty;
 
+    /// <summary>
+    ///     The identifying number.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public AccountNumber AccountNumber;
 
-    // the pin should never be replicated to all clients
+    /// <summary>
+    ///     The account pin number. <br/>
+    ///     This should stay private to its client, not replicated to all.
+    /// </summary>
     [DataField]
     public Pin Pin;
 
-    // store user id to tell proper player their pin
+    /// <summary>
+    ///     The UserID of the player the account belongs to so we can be sure only they know the pin.
+    /// </summary>
     public NetUserId? OwnerUserId;
 
+    /// <summary>
+    ///     How much currency the account has.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public int Balance = 0;
+
+    /// <summary>
+    ///     How much the account is paid per cycle.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public int Salary = 0;
 
-    // whether this account gets paid out on the payroll cycle. suspended accounts are skipped
+    /// <summary>
+    ///     Whether the account gets paid or skipped this cycle.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public PaymentStatus Status = PaymentStatus.Eligible;
+
+    /// <summary>
+    ///     The reason given when skipping payment.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public string StatusReason = string.Empty;
 
-    // department proto id this account belongs to.
+    /// <summary>
+    ///     The department ProtoID the account belongs to.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public string Department = string.Empty;
 
-    // command roles are skipped by department-wide pay suspension unless command itself is targeted
+    /// <summary>
+    ///     Command roles are skipped by department-wide pay suspension unless command itself is targeted.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public bool IsCommand;
 
-    // station record id of the owner, used to auto-withhold pay for wanted/detained crew
+    /// <summary>
+    ///     Station record id of the owner, used to auto-withhold pay for wanted/detained crew.
+    /// </summary>
     [DataField]
     public uint StationRecordId;
 
-    // true for the station's scrip-pool account; hidden from the management console crew list
+    /// <summary>
+    ///     True for the station's scrip-pool account; hidden from the management console crew list.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public bool IsStationAccount;
 
@@ -58,6 +90,10 @@ public sealed partial class BankAccountComponent : Component
     //basically I don't want to be replicating every transaction to every player all the time because that will potentially be a lot of network traffic
     //ok yeah I think I've convinced myself that ent-ifying bank accounts is the way to go?
     //I'll only store 10 transactions, also this lets everything be in shared, so everything seems good?
+
+    /// <summary>
+    ///     The transactions that this account has made.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public List<BankTransaction> Transactions = [];
 }

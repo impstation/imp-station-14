@@ -8,14 +8,26 @@ namespace Content.Shared._Impstation.PersonalEconomy.Components;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class CurrencyExchangeComponent : Component
 {
-    // slot the cash to convert goes in
+    /// <summary>
+    ///     Slot the cash we're converting goes into.
+    /// </summary>
     [DataField]
     public string CashSlotId = "cash_slot";
 
-    // percentage skimmed off each conversion
+    /// <summary>
+    ///     The % taken from each conversion.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public int TaxPercent = 10;
 
+    /// <summary>
+    ///     Calculates the conversion between Scrip and Spesos.
+    /// </summary>
+    /// <param name="count">The amount being converted.</param>
+    /// <param name="inputIsScrip">Tells us which to convert.</param>
+    /// <param name="taxPercent">The % of the conversion we take.</param>
+    /// <param name="scripPerSpeso">The amount of Scrip per 1 Spesos.</param>
+    /// <returns>The new amount.</returns>
     public static int ComputeConversion(int count, bool inputIsScrip, int taxPercent, int scripPerSpeso)
     {
         if (scripPerSpeso <= 0)
