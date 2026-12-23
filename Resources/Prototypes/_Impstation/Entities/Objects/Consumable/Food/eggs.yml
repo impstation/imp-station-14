@@ -1,0 +1,26 @@
+- type: entity
+  id: FoodEggRoosterFertilized
+  parent: FoodEgg
+  suffix: Fertilized, Rooster
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/eggs.rsi
+    layers:
+      - state: roosterEgg
+        map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: Icon
+    state: roosterEgg
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/eggs.rsi
+  - type: Gestating
+    deleteSelfOnSpawn: true
+    entityToSpawn: MobRoosterChick
+  - type: Tag
+    tags:
+    - Egg
+    - Meat
+    - Incubated
+  - type: Incubatable
+  - type: RandomSprite
+    available:
+      - enum.DamageStateVisualLayers.Base:
+          roosterEgg: ""
