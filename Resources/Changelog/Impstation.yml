@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: msTheowo
-  changes:
-  - message: Anomalocards now vomit Discount Dan's ShrimpSips!
-    type: Tweak
-  id: 2608
-  time: '2026-02-08T21:10:14.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3932
 - author: starlighthowls
   changes:
   - message: Remade the AAC tablet word list.
@@ -4031,3 +4024,13 @@
   id: 3107
   time: '2026-12-22T20:30:26.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4870
+- author: Kandiyaki
+  changes:
+  - message: ported Aurora Song's traits menu reskin.
+    type: Tweak
+  - message: the Slight and Hefty traits no longer cost trait points, as they have
+      built-in upsides and downsides.
+    type: Tweak
+  id: 3108
+  time: '2026-12-23T21:24:32.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4725
