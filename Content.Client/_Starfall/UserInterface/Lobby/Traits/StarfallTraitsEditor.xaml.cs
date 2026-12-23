@@ -108,7 +108,7 @@ public sealed partial class StarfallTraitsEditor : BoxContainer
         {
             Text = Loc.GetString(
                 "humanoid-profile-editor-trait-count-hint",
-                ("current", selectionCount),
+                ("current", maximum - selectionCount), //imp edit - count points backwards
                 ("max", maximum)),
             FontColorOverride = Color.Gray,
         });

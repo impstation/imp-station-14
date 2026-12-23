@@ -203,3 +203,36 @@
   - !type:ApplyStatusEffectSpecial
     statusEffects:
     - NoVomitingStatusEffect
+
+
+# test/example traits, uncomment for debug use
+#- type: trait
+#  id: TestPointCost
+#  name: TestPointCost
+#  description: does nothing. 
+#  category: Traits
+#  cost: 4
+
+#- type: trait
+#  id: TestRequires
+#  name: TestRequires
+#  description: does nothing. requires lumbago.
+#  category: Traits
+#  requires:
+#    - Lumbago
+
+#- type: trait
+#  id: TestAllowedSpecies
+#  name: TestAllowedSpecies
+#  description: does nothing. only available to reptilians.
+#  category: Traits
+#  allowedSpecies:
+#    - Reptilian
+
+#- type: trait
+#  id: TestExcludedSpecies
+#  name: TestExcludedSpecies
+#  description: does nothing. not available to reptilians.
+#  category: Traits
+#  excludedSpecies:
+#    - Reptilian

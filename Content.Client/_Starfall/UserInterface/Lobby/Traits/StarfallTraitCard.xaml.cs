@@ -111,10 +111,10 @@ public sealed partial class StarfallTraitCard : Control
     // Updates the cost label and its color based on the trait's cost.
     private void UpdateCost()
     {
-        // If the cost is positive (uses points), we display it in red with a "+" sign.
+        // If the cost is positive (uses points), we display it in red. //imp - remove plus sign for positive costs, looks weird
         if (Cost > 0)
         {
-            CostLabel.Text = $"+{Cost}";
+            CostLabel.Text = $"{Cost}";
             CostLabel.AddStyleClass("StarfallTraitCostPositive"); // Aurora's Song
         }
         // If the cost is negative (gives points), we display it in green
