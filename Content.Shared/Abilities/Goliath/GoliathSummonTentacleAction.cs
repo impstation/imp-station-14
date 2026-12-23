@@ -28,4 +28,11 @@ public sealed partial class GoliathSummonTentacleAction : WorldTargetActionEvent
     /// </summary>
     [DataField]
     public int ExtraSpawns = 3;
+
+    /// <summary>
+    /// Imp.
+    /// Popup to show on use
+    /// </summary>
+    [DataField]
+    public LocId OnUsePopup = "tentacle-ability-use-popup";
 };

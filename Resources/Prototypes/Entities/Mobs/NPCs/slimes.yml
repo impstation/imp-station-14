@@ -9,10 +9,11 @@
     enterDelay: 3
   - type: Sprite
     drawdepth: Mobs
-    sprite: Mobs/Aliens/slimes.rsi
+    # sprite: Mobs/Aliens/slimes.rsi # Impstation: Slime Resprite
     layers:
-    - map: [ "enum.DamageStateVisualLayers.Base" ]
-      state: blue_adult_slime
+    - map: [ "enum.DamageStateVisualLayers.Base", "movement" ]
+      state: slime # Impstation: Slime Resprite
+      sprite: _Impstation/Mobs/Aliens/greyslime.rsi # Impstation: Slime Resprite
   - type: Carriable #DeltaV
   - type: Fixtures
     fixtures:
@@ -120,6 +121,15 @@
     color: "#50595C"
     activateSound: null
     deactivateSound: null
+    # Impstation: Slime Resprite
+  - type: SpriteMovement
+    movementLayers:
+      movement:
+        state: slime
+    noMovementLayers:
+      movement:
+        state: move
+    # End Impstation: Slime Resprite
 
 - type: entity
   name: basic slime
@@ -164,9 +174,22 @@
   - type: DamageStateVisuals
     states:
       Alive:
-        Base: blue_adult_slime
+        Base: slime # Impstation: Slime Resprite
       Dead:
-        Base: blue_adult_slime_dead
+        Base: dead # Impstation: Slime Resprite
+    # Impstation: Slime Resprite
+  - type: Sprite
+    color: "#00bfff"
+  - type: SpriteMovement
+    movementLayers:
+      movement:
+        state: move
+        color: "#00bfff"
+    noMovementLayers:
+      movement:
+        state: slime
+        color: "#00bfff"
+    # End Impstation: Slime Resprite
 
 - type: entity
   name: blue slime
@@ -191,15 +214,16 @@
   id: MobAdultSlimesGreen
   components:
     - type: Sprite
-      layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
-        state: green_adult_slime
+      color: "#00ff37" # Impstation: Slime Resprite
+      #layers:
+      #- map: [ "enum.DamageStateVisualLayers.Base" ]
+      #  state: green_adult_slime
     - type: DamageStateVisuals
       states:
         Alive:
-          Base: green_adult_slime
+          Base: slime # Impstation: Slime Resprite
         Dead:
-          Base: green_adult_slime_dead
+          Base: dead # Impstation: Slime Resprite
     - type: MeleeWeapon
       damage:
         types:
@@ -207,6 +231,17 @@
           Structural: 4
           Caustic: 1
           Poison: 4
+      # Impstation: Slime Resprite
+    - type: SpriteMovement
+      movementLayers:
+        movement:
+          state: move
+          color: "#00ff37"
+      noMovementLayers:
+        movement:
+          state: slime
+          color: "#00ff37"
+      # End Impstation: Slime Resprite
 
 - type: entity
   name: green slime
@@ -231,21 +266,33 @@
   id: MobAdultSlimesYellow
   components:
     - type: Sprite
-      layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
-        state: yellow_adult_slime
+      color: "#eeff00" # Impstation: Slime Resprite
+      #layers:
+      #- map: [ "enum.DamageStateVisualLayers.Base" ]
+      #  state: yellow_adult_slime
     - type: DamageStateVisuals
       states:
         Alive:
-          Base: yellow_adult_slime
+          Base: slime # Impstation: Slime Resprite
         Dead:
-          Base: yellow_adult_slime_dead
+          Base: dead # Impstation: Slime Resprite
     - type: MeleeWeapon
       damage:
         types:
           Blunt: 6
           Structural: 4
           Caustic: 4
+      # Impstation: Slime Resprite
+    - type: SpriteMovement
+      movementLayers:
+        movement:
+          state: move
+          color: "#eeff00"
+      noMovementLayers:
+        movement:
+          state: slime
+          color: "#eeff00"
+      # End Impstation: Slime Resprite
 
 - type: entity
   name: yellow slime

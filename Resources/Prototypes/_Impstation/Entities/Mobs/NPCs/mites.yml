@@ -134,8 +134,6 @@
   - type: NpcFactionMember
     factions:
     - DuctSpider
-  - type: Spider
-    spawnOneWeb: true
   - type: IgnoreSpiderWeb
   - type: NoSlip
   - type: MeleeWeapon
@@ -187,7 +185,7 @@
       task: BoarCompound
   - type: NPCRetaliation
     attackMemoryLength: 100
-    anyInteraction: true
+    anyInteraction: false
   - type: Physics
   - type: MobState
   - type: Deathgasp
