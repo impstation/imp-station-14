@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 270.1.0
+  engineVersion: 270.1.9
   forkId: ""
   forkVersion: ""
-  time: 10/16/2026 05:47:25
-  entityCount: 25049
+  time: 12/04/2026 05:55:39
+  entityCount: 25095
 maps:
 - 1
 grids:
@@ -54,6 +54,7 @@ tilemap:
   5: FloorShuttleGrey
   16: FloorShuttleRed
   18: FloorShuttleWhite
+  24: FloorSnow
   9: FloorSteel
   70: FloorSteelCheckerDark
   56: FloorSteelCheckerLight
@@ -114,7 +115,7 @@ entities:
           version: 7
         -1,-4:
           ind: -1,-4
-          tiles: LAAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAOAAAAAAAACQAAAAADAAkAAAAAAAAJAAAAAAIACQAAAAABAAkAAAAAAQAOAAAAAAAALgAAAAAAAC4AAAAAAAAuAAAAAAAALgAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAADgAAAAAAAAkAAAAAAwAJAAAAAAAACQAAAAACAAkAAAAAAAAJAAAAAAIADgAAAAAAAC4AAAAAAAAuAAAAAAAALgAAAAAAAC4AAAAAAAAuAAAAAAAALgAAAAAAACwAAAAAAAAuAAAAAAAALgAAAAAAAA4AAAAAAAAJAAAAAAIACQAAAAAAAAkAAAAAAAAJAAAAAAIADgAAAAAAAA4AAAAAAAAuAAAAAAAALgAAAAAAAC4AAAAAAAAsAAAAAAAALgAAAAAAAC4AAAAAAAAsAAAAAAAALgAAAAAAAC4AAAAAAAAOAAAAAAAACQAAAAAAAAkAAAAAAAAJAAAAAAEACQAAAAADAA4AAAAAAAAsAAAAAAAALgAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAAC4AAAAAAAAuAAAAAAAALAAAAAAAAC4AAAAAAAAuAAAAAAAADgAAAAAAAAkAAAAAAwAJAAAAAAEACQAAAAABAAkAAAAAAgAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAACwAAAAAAAAOAAAAAAAALAAAAAAAACwAAAAAAAAuAAAAAAAALgAAAAAAAA4AAAAAAAAJAAAAAAAACQAAAAABAAkAAAAAAAAJAAAAAAAADgAAAAAAABwAAAAAAwAcAAAAAAAAHAAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAAkAAAAAAwAJAAAAAAMACQAAAAADAA4AAAAAAAAJAAAAAAMACQAAAAABAAkAAAAAAwAcAAAAAAEAHAAAAAABABwAAAAAAgAcAAAAAAMADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAJAAAAAAMACQAAAAADAAkAAAAAAwAJAAAAAAEACQAAAAADAAkAAAAAAQAJAAAAAAMACQAAAAAAAAkAAAAAAAAcAAAAAAEAHAAAAAABAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAbAAAAAAAACQAAAAACAAkAAAAAAQAJAAAAAAIADgAAAAAAABwAAAAAAQAcAAAAAAAAHAAAAAAAABwAAAAAAwAcAAAAAAIAHAAAAAABABwAAAAAAQAbAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAAkAAAAAAQAJAAAAAAAACQAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAABwAAAAAAgAcAAAAAAIADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAJAAAAAAIACQAAAAAAAAkAAAAAAgABAAAAAAEAAQAAAAABAAEAAAAAAgABAAAAAAAAAQAAAAADACMAAAAAAgAcAAAAAAIAHAAAAAABAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAACQAAAAADAAkAAAAAAQAJAAAAAAMAAQAAAAADAAEAAAAAAQABAAAAAAMAAQAAAAAAAAEAAAAAAQAjAAAAAAEACQAAAAAAAAkAAAAAAwAOAAAAAAAAIwAAAAABACMAAAAAAwAjAAAAAAIADgAAAAAAAAkAAAAAAwAJAAAAAAEACQAAAAACAAEAAAAAAQABAAAAAAAAAQAAAAACAAEAAAAAAAABAAAAAAMAIwAAAAAAAAkAAAAAAQAJAAAAAAEACQAAAAAAACMAAAAAAAAjAAAAAAIAIwAAAAADAA4AAAAAAAAJAAAAAAIACQAAAAAAAAkAAAAAAAAOAAAAAAAAAQAAAAABAAEAAAAAAwABAAAAAAAADgAAAAAAACMAAAAAAQAOAAAAAAAACQAAAAADAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAACQAAAAADAAkAAAAAAgAJAAAAAAMACQAAAAACAAkAAAAAAAAJAAAAAAAACQAAAAABAAkAAAAAAwAJAAAAAAEAIwAAAAABACMAAAAAAQAjAAAAAAIAIwAAAAADACMAAAAAAAAOAAAAAAAACQAAAAACAAkAAAAAAQAJAAAAAAIACQAAAAAAAAkAAAAAAAAJAAAAAAEACQAAAAACAAkAAAAAAgAJAAAAAAMACQAAAAAAAA==
+          tiles: LAAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAOAAAAAAAACQAAAAADAAkAAAAAAAAJAAAAAAIACQAAAAABAAkAAAAAAQAOAAAAAAAALgAAAAAAAC4AAAAAAAAuAAAAAAAALgAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAADgAAAAAAAAkAAAAAAwAJAAAAAAAACQAAAAACAAkAAAAAAAAJAAAAAAIADgAAAAAAAC4AAAAAAAAuAAAAAAAALgAAAAAAAC4AAAAAAAAuAAAAAAAALgAAAAAAACwAAAAAAAAuAAAAAAAALgAAAAAAAA4AAAAAAAAJAAAAAAIACQAAAAAAAAkAAAAAAAAJAAAAAAIADgAAAAAAAA4AAAAAAAAuAAAAAAAALgAAAAAAAC4AAAAAAAAsAAAAAAAALgAAAAAAAC4AAAAAAAAsAAAAAAAALgAAAAAAAC4AAAAAAAAOAAAAAAAACQAAAAAAAAkAAAAAAAAJAAAAAAEACQAAAAADAA4AAAAAAAAsAAAAAAAALgAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAAC4AAAAAAAAuAAAAAAAALAAAAAAAAC4AAAAAAAAuAAAAAAAADgAAAAAAAAkAAAAAAwAJAAAAAAEACQAAAAABAAkAAAAAAgAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAACwAAAAAAAAOAAAAAAAALAAAAAAAACwAAAAAAAAuAAAAAAAALgAAAAAAAA4AAAAAAAAJAAAAAAAACQAAAAABAAkAAAAAAAAJAAAAAAAADgAAAAAAABwAAAAAAwAcAAAAAAAAHAAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAAkAAAAAAwAJAAAAAAMACQAAAAADAA4AAAAAAAAJAAAAAAMACQAAAAABAAkAAAAAAwAcAAAAAAEAHAAAAAABABwAAAAAAgAcAAAAAAMADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAJAAAAAAMACQAAAAADAAkAAAAAAwAJAAAAAAEACQAAAAADAAkAAAAAAQAJAAAAAAMACQAAAAAAAAkAAAAAAAAcAAAAAAEAHAAAAAABAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAbAAAAAAAACQAAAAACAAkAAAAAAQAJAAAAAAIADgAAAAAAABwAAAAAAQAcAAAAAAAAHAAAAAAAABwAAAAAAwAcAAAAAAIAHAAAAAABABwAAAAAAQAbAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAAkAAAAAAQAJAAAAAAAACQAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAABwAAAAAAgAcAAAAAAIADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAJAAAAAAIACQAAAAAAAAkAAAAAAgAYAAAAAAAAGAAAAAAAABgAAAAAAAAYAAAAAAAAGAAAAAAAACMAAAAAAgAcAAAAAAIAHAAAAAABAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAACQAAAAADAAkAAAAAAQAJAAAAAAMAGAAAAAAAABgAAAAAAAAYAAAAAAAAGAAAAAAAABgAAAAAAAAjAAAAAAEACQAAAAAAAAkAAAAAAwAOAAAAAAAAIwAAAAABACMAAAAAAwAjAAAAAAIADgAAAAAAAAkAAAAAAwAJAAAAAAEACQAAAAACABgAAAAAAAAYAAAAAAAAGAAAAAAAABgAAAAAAAAYAAAAAAAAIwAAAAAAAAkAAAAAAQAJAAAAAAEACQAAAAAAACMAAAAAAAAjAAAAAAIAIwAAAAADAA4AAAAAAAAJAAAAAAIACQAAAAAAAAkAAAAAAAAOAAAAAAAAGAAAAAAAABgAAAAAAAAYAAAAAAAADgAAAAAAACMAAAAAAQAOAAAAAAAACQAAAAADAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAACQAAAAADAAkAAAAAAgAJAAAAAAMACQAAAAACAAkAAAAAAAAJAAAAAAAACQAAAAABAAkAAAAAAwAJAAAAAAEAIwAAAAABACMAAAAAAQAjAAAAAAIAIwAAAAADACMAAAAAAAAOAAAAAAAACQAAAAACAAkAAAAAAQAJAAAAAAIACQAAAAAAAAkAAAAAAAAJAAAAAAEACQAAAAACAAkAAAAAAgAJAAAAAAMACQAAAAAAAA==
           version: 7
         -1,-5:
           ind: -1,-5
@@ -230,7 +231,7 @@ entities:
           version: 7
         0,-4:
           ind: 0,-4
-          tiles: LgAAAAAAAC4AAAAAAAAuAAAAAAAALgAAAAAAAC4AAAAAAAAuAAAAAAAALgAAAAAAAA4AAAAAAAAJAAAAAAMACQAAAAAAAAkAAAAAAgAJAAAAAAAACQAAAAACAA4AAAAAAAAOAAAAAAAADgAAAAAAAC4AAAAAAAAuAAAAAAAALgAAAAAAAC4AAAAAAAAuAAAAAAAALgAAAAAAAC4AAAAAAAAOAAAAAAAACQAAAAAAAAkAAAAAAAAJAAAAAAMACQAAAAADAAkAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAuAAAAAAAALAAAAAAAAC4AAAAAAAAsAAAAAAAALgAAAAAAAC4AAAAAAAAuAAAAAAAADgAAAAAAAA4AAAAAAAAJAAAAAAEACQAAAAAAAAkAAAAAAQAOAAAAAAAADgAAAAAAABsAAAAAAAAOAAAAAAAALgAAAAAAACwAAAAAAAAuAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAALgAAAAAAACwAAAAAAAAOAAAAAAAACQAAAAAAAAkAAAAAAwAJAAAAAAAADgAAAAAAABsAAAAAAAAOAAAAAAAADgAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAAkAAAAAAwAJAAAAAAAACQAAAAAAAA4AAAAAAAAbAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAABwAAAAAAgAcAAAAAAEAHAAAAAABAA4AAAAAAAAJAAAAAAMACQAAAAAAAAkAAAAAAQAOAAAAAAAAGwAAAAAAAA4AAAAAAAAOAAAAAAAAHAAAAAABABwAAAAAAgAcAAAAAAEAHAAAAAABAA4AAAAAAAAcAAAAAAAAHAAAAAACABwAAAAAAQAOAAAAAAAACQAAAAABAAkAAAAAAQAJAAAAAAAAGwAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAAkAAAAAAgAJAAAAAAMACQAAAAABAAkAAAAAAQAcAAAAAAEAHAAAAAADABwAAAAAAQAcAAAAAAEAHAAAAAACAAkAAAAAAAAJAAAAAAAACQAAAAABAA4AAAAAAAAxAAAAAAAADgAAAAAAAA4AAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAwAcAAAAAAEADgAAAAAAABwAAAAAAgAcAAAAAAIAHAAAAAAAAA4AAAAAAAAJAAAAAAEACQAAAAABAAkAAAAAAQAOAAAAAAAAMQAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAACQAAAAAAAAkAAAAAAgAJAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAACMAAAAAAgAjAAAAAAEAIwAAAAADACMAAAAAAQABAAAAAAIAAQAAAAAAAAEAAAAAAQABAAAAAAMAAQAAAAADAAkAAAAAAwAJAAAAAAIACQAAAAADAA4AAAAAAAAJAAAAAAIACQAAAAABAAkAAAAAAwAjAAAAAAEAIwAAAAADACMAAAAAAgAjAAAAAAEAAQAAAAABAAEAAAAAAgABAAAAAAMAAQAAAAAAAAEAAAAAAAAJAAAAAAAACQAAAAACAAkAAAAAAgAOAAAAAAAACQAAAAAAAAkAAAAAAQAJAAAAAAEAIwAAAAAAACMAAAAAAwAjAAAAAAIAIwAAAAAAAAEAAAAAAgABAAAAAAAAAQAAAAACAAEAAAAAAQABAAAAAAAACQAAAAADAAkAAAAAAQAJAAAAAAAAJAAAAAAAAAkAAAAAAwAJAAAAAAEACQAAAAAAACMAAAAAAwAjAAAAAAIAIwAAAAAAACMAAAAAAgAOAAAAAAAAAQAAAAABAAEAAAAAAwABAAAAAAEADgAAAAAAAAkAAAAAAgAJAAAAAAMACQAAAAADAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAJAAAAAAMACQAAAAABAAkAAAAAAwAJAAAAAAMACQAAAAADAAkAAAAAAwAJAAAAAAEACQAAAAAAAAkAAAAAAQAJAAAAAAAACQAAAAAAAAkAAAAAAAAkAAAAAAAAJAAAAAAAACQAAAAAAAAkAAAAAAAACQAAAAABAAkAAAAAAQAJAAAAAAEACQAAAAACAAkAAAAAAgAJAAAAAAMACQAAAAADAAkAAAAAAwAJAAAAAAEACQAAAAACAAkAAAAAAwAJAAAAAAAAJAAAAAAAACQAAAAAAAAkAAAAAAAAJAAAAAAAAA==
+          tiles: LgAAAAAAAC4AAAAAAAAuAAAAAAAALgAAAAAAAC4AAAAAAAAuAAAAAAAALgAAAAAAAA4AAAAAAAAJAAAAAAMACQAAAAAAAAkAAAAAAgAJAAAAAAAACQAAAAACAA4AAAAAAAAOAAAAAAAADgAAAAAAAC4AAAAAAAAuAAAAAAAALgAAAAAAAC4AAAAAAAAuAAAAAAAALgAAAAAAAC4AAAAAAAAOAAAAAAAACQAAAAAAAAkAAAAAAAAJAAAAAAMACQAAAAADAAkAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAuAAAAAAAALAAAAAAAAC4AAAAAAAAsAAAAAAAALgAAAAAAAC4AAAAAAAAuAAAAAAAADgAAAAAAAA4AAAAAAAAJAAAAAAEACQAAAAAAAAkAAAAAAQAOAAAAAAAADgAAAAAAABsAAAAAAAAOAAAAAAAALgAAAAAAACwAAAAAAAAuAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAALgAAAAAAACwAAAAAAAAOAAAAAAAACQAAAAAAAAkAAAAAAwAJAAAAAAAADgAAAAAAABsAAAAAAAAOAAAAAAAADgAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAAkAAAAAAwAJAAAAAAAACQAAAAAAAA4AAAAAAAAbAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAABwAAAAAAgAcAAAAAAEAHAAAAAABAA4AAAAAAAAJAAAAAAMACQAAAAAAAAkAAAAAAQAOAAAAAAAAGwAAAAAAAA4AAAAAAAAOAAAAAAAAHAAAAAABABwAAAAAAgAcAAAAAAEAHAAAAAABAA4AAAAAAAAcAAAAAAAAHAAAAAACABwAAAAAAQAOAAAAAAAACQAAAAABAAkAAAAAAQAJAAAAAAAAGwAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAAkAAAAAAgAJAAAAAAMACQAAAAABAAkAAAAAAQAcAAAAAAEAHAAAAAADABwAAAAAAQAcAAAAAAEAHAAAAAACAAkAAAAAAAAJAAAAAAAACQAAAAABAA4AAAAAAAAxAAAAAAAADgAAAAAAAA4AAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAwAcAAAAAAEADgAAAAAAABwAAAAAAgAcAAAAAAIAHAAAAAAAAA4AAAAAAAAJAAAAAAEACQAAAAABAAkAAAAAAQAOAAAAAAAAMQAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAACQAAAAAAAAkAAAAAAgAJAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAACMAAAAAAgAjAAAAAAEAIwAAAAADACMAAAAAAQAYAAAAAAAAGAAAAAAAABgAAAAAAAAYAAAAAAAAGAAAAAAAAAkAAAAAAwAJAAAAAAIACQAAAAADAA4AAAAAAAAJAAAAAAIACQAAAAABAAkAAAAAAwAjAAAAAAEAIwAAAAADACMAAAAAAgAjAAAAAAEAGAAAAAAAABgAAAAAAAAYAAAAAAAAGAAAAAAAABgAAAAAAAAJAAAAAAAACQAAAAACAAkAAAAAAgAOAAAAAAAACQAAAAAAAAkAAAAAAQAJAAAAAAEAIwAAAAAAACMAAAAAAwAjAAAAAAIAIwAAAAAAABgAAAAAAAAYAAAAAAAAGAAAAAAAABgAAAAAAAAYAAAAAAAACQAAAAADAAkAAAAAAQAJAAAAAAAAJAAAAAAAAAkAAAAAAwAJAAAAAAEACQAAAAAAACMAAAAAAwAjAAAAAAIAIwAAAAAAACMAAAAAAgAOAAAAAAAAGAAAAAAAABgAAAAAAAAYAAAAAAAADgAAAAAAAAkAAAAAAgAJAAAAAAMACQAAAAADAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAJAAAAAAMACQAAAAABAAkAAAAAAwAJAAAAAAMACQAAAAADAAkAAAAAAwAJAAAAAAEACQAAAAAAAAkAAAAAAQAJAAAAAAAACQAAAAAAAAkAAAAAAAAkAAAAAAAAJAAAAAAAACQAAAAAAAAkAAAAAAAACQAAAAABAAkAAAAAAQAJAAAAAAEACQAAAAACAAkAAAAAAgAJAAAAAAMACQAAAAADAAkAAAAAAwAJAAAAAAEACQAAAAACAAkAAAAAAwAJAAAAAAAAJAAAAAAAACQAAAAAAAAkAAAAAAAAJAAAAAAAAA==
           version: 7
         0,-5:
           ind: 0,-5
@@ -1734,8 +1735,6 @@ entities:
             color: '#FFFFFFFF'
             id: BushDOne
           decals:
-            15623: -1.8747854,-52.058655
-            15624: -5.9705667,-52.45476
             18315: -11.886084,12.918579
         - node:
             color: '#FFFFFFFF'
@@ -1758,31 +1757,14 @@ entities:
         - node:
             zIndex: 1
             color: '#FFFFFFFF'
-            id: Bushd1
-          decals:
-            15614: 7.348914,-51.72509
-        - node:
-            zIndex: 1
-            color: '#FFFFFFFF'
             id: Bushd2
           decals:
             15615: 4.7642984,-51.339405
-            15616: 4.0035048,-54.07047
-        - node:
-            zIndex: 1
-            color: '#FFFFFFFF'
-            id: Bushd3
-          decals:
-            15617: 7.9039936,-54.060047
-            15619: 5.4926233,-51.047535
-            15620: -2.8335946,-51.047535
-            15621: -2.8231728,-54.080894
         - node:
             zIndex: 1
             color: '#FFFFFFFF'
             id: Bushd4
           decals:
-            15625: -4.6991034,-51.641697
             18316: -11.448366,13.179177
         - node:
             color: '#FFFFFFFF'
@@ -1806,25 +1788,11 @@ entities:
           decals:
             18318: -11.647733,14.357079
         - node:
-            zIndex: 1
-            color: '#FFFFFFFF'
-            id: Bushi1
-          decals:
-            15645: -4.580308,-53.828274
-            15653: -4.264282,-52.553818
-            15654: -3.7223463,-51.980503
-        - node:
             zIndex: 2
             color: '#FFFFFFFF'
             id: Bushi1
           decals:
             17962: 33.222042,-2.3265424
-        - node:
-            zIndex: 3
-            color: '#FFFFFFFF'
-            id: Bushi1
-          decals:
-            15637: 3.8748503,-53.025635
         - node:
             color: '#FFFFFFFF'
             id: Bushi2
@@ -1839,13 +1807,6 @@ entities:
             18320: -16.03246,13.673138
             18321: -11.905412,15.490874
         - node:
-            zIndex: 2
-            color: '#FFFFFFFF'
-            id: Bushi2
-          decals:
-            15646: -5.0076036,-54.109722
-            15647: -4.257231,-54.18269
-        - node:
             color: '#FFFFFFFF'
             id: Bushi3
           decals:
@@ -1856,10 +1817,6 @@ entities:
             color: '#FFFFFFFF'
             id: Bushi3
           decals:
-            15627: 7.3632383,-54.21396
-            15628: 7.873908,-53.630222
-            15629: -3.5804038,-51.034668
-            15630: -4.1640263,-51.62883
             18319: -16.053303,14.444507
         - node:
             color: '#FFFFFFFF'
@@ -1872,12 +1829,6 @@ entities:
             color: '#FFFFFFFF'
             id: Bushi4
           decals:
-            15631: -4.1640263,-51.13891
-            15648: -5.9038815,-51.9207
-            15649: -5.5599613,-52.681644
-            15650: -1.9610562,-53.09586
-            15651: -2.075696,-53.585785
-            15652: -3.6493936,-52.678905
             17796: 33.100418,-3.2685184
             18322: -11.936677,17.16912
         - node:
@@ -1885,27 +1836,7 @@ entities:
             color: '#FFFFFFFF'
             id: Bushi4
           decals:
-            15635: 3.9999118,-52.58783
             17961: 32.93023,-1.607293
-        - node:
-            zIndex: 3
-            color: '#FFFFFFFF'
-            id: Bushi4
-          decals:
-            15636: 4.2917233,-52.93182
-        - node:
-            zIndex: 4
-            color: '#FFFFFFFF'
-            id: Bushi4
-          decals:
-            15638: 4.1770835,-53.463436
-        - node:
-            zIndex: 1
-            color: '#FFFFFFFF'
-            id: Bushl1
-          decals:
-            15639: 6.2718725,-51.701797
-            15640: 5.5631876,-51.19103
         - node:
             color: '#FFFFFFFF'
             id: Bushm1
@@ -1923,12 +1854,6 @@ entities:
           decals:
             15802: 47.78584,-19.945581
             15803: 48.25459,-19.867456
-        - node:
-            zIndex: 1
-            color: '#FFFFFFFF'
-            id: Bushn1
-          decals:
-            15641: 6.0217485,-51.38908
         - node:
             color: '#3EB38896'
             id: CheckerNESW
@@ -3093,8 +3018,6 @@ entities:
             7744: -6,-27
             7745: -15,-35
             7746: -14,-35
-            7758: -5,-53
-            7759: -4,-53
             7762: -5,-56
             7763: -8,-57
             7765: -8,-60
@@ -5994,9 +5917,7 @@ entities:
             12649: 2,-48
             12650: 5,-50
             12651: 11,-50
-            12654: 8,-54
             12655: 9,-55
-            12656: 8,-53
             12657: 10,-56
             12658: 10,-58
             12659: 11,-60
@@ -6311,7 +6232,6 @@ entities:
           decals:
             1595: -17,10
             3976: 8,-55
-            3978: 7,-54
             3979: 8,-56
             3980: 8,-57
             3981: 7,-57
@@ -6330,7 +6250,6 @@ entities:
             3997: -5,-49
             3998: -7,-48
             3999: -8,-50
-            4001: -5,-53
             4003: -9,-53
             4004: -8,-55
             4005: -8,-56
@@ -6552,7 +6471,6 @@ entities:
             5296: 11,-52
             5297: 10,-53
             5298: 10,-54
-            5299: 8,-54
             5300: 10,-57
             5301: 10,-58
             5302: 11,-59
@@ -6577,7 +6495,6 @@ entities:
             5362: -8,-53
             5363: -9,-52
             5364: -8,-52
-            5366: -5,-53
             5369: -6,-55
             5370: -5,-55
             5373: -6,-56
@@ -7146,9 +7063,6 @@ entities:
             15557: 0,-56
             15558: -3,-56
             15559: -3,-57
-            15560: -3,-52
-            15561: -2,-52
-            15562: -3,-51
             15564: 0,-51
             15565: 2,-51
             15566: 2,-52
@@ -9888,13 +9802,6 @@ entities:
             color: '#FFFFFFFF'
             id: Grassc1
           decals:
-            15602: -5.0673695,-51.198616
-            15603: -2.071126,-54.07047
-            15604: 5.0193954,-54.007927
-            15655: -4.02458,-52.82484
-            15656: -2.7635374,-53.908924
-            15657: -5.264778,-53.846382
-            15658: -5.9109316,-53.231373
             18307: -16.99055,13.033243
             18308: -11.800474,12.19933
             20437: 11.983781,-38.847492
@@ -9907,21 +9814,9 @@ entities:
             20053: -23.309286,-18.008474
             20054: -19.01549,-17.028627
         - node:
-            zIndex: 1
-            color: '#FFFFFFFF'
-            id: Grassc2
-          decals:
-            15605: 7.939578,-52.058655
-            15606: -2.7613235,-52.079502
-            15659: -1.9610562,-52.61636
-            15660: -3.6389718,-54.02359
-            15661: -5.285622,-52.387035
-            15662: -3.5243318,-51.448883
-        - node:
             color: '#FFFFFFFF'
             id: Grassc3
           decals:
-            15677: 4.112058,-53.992317
             19739: -38.45957,-29.93543
             20056: -22.746506,-17.99805
             22015: -19.11408,3.955556
@@ -9932,11 +9827,6 @@ entities:
             color: '#FFFFFFFF'
             id: Grassc3
           decals:
-            15607: -5.825343,-54.060047
-            15663: -4.5560937,-51.657364
-            15664: -3.3263166,-52.553818
-            15665: -4.5977807,-52.65806
-            15666: -4.2955475,-53.283493
             18326: -10.894494,15.021798
             18327: -16.98517,15.053069
             18328: -16.484922,16.251818
@@ -9944,8 +9834,6 @@ entities:
             color: '#FFFFFFFF'
             id: Grassc4
           decals:
-            15675: 4.257964,-52.251526
-            15676: 6.0400977,-51.21956
             19749: -37.69688,-30.591555
             20058: -18.984224,-16.298954
             22041: -21.041206,-12.8342
@@ -9959,7 +9847,6 @@ entities:
             color: '#FFFFFFFF'
             id: Grassd1
           decals:
-            15674: 7.8534985,-53.022892
             15739: -10.963169,12.20098
             19740: -37.21937,-30.863157
             22033: -24.39704,-15.805014
@@ -9972,10 +9859,6 @@ entities:
             color: '#FFFFFFFF'
             id: Grassd1
           decals:
-            15608: -5.63775,-53.392914
-            15609: -5.575218,-51.662548
-            15610: -2.532043,-52.78833
-            15611: 5.379187,-52.74663
             18338: -11.238655,12.828213
             18339: -17.304165,13.515579
             18340: -17.304165,12.400222
@@ -9989,34 +9872,15 @@ entities:
             color: '#FFFFFFFF'
             id: Grassd2
           decals:
-            15678: 5.248039,-53.76299
-            15679: 7.009329,-51.344646
             15735: -16.135044,15.48223
             22086: -27.222666,-13.651961
             22098: -23.879179,-15.111395
-        - node:
-            zIndex: 1
-            color: '#FFFFFFFF'
-            id: Grassd2
-          decals:
-            15612: 7.09879,-51.235165
-            15680: 6.9572196,-52.18898
-            15681: -5.836478,-53.929775
-            15682: -4.8776693,-51.302948
         - node:
             color: '#FFFFFFFF'
             id: Grassd3
           decals:
             15734: -16.228794,12.935355
             15740: -11.588169,15.29473
-        - node:
-            zIndex: 1
-            color: '#FFFFFFFF'
-            id: Grassd3
-          decals:
-            15667: 4.4455566,-53.992317
-            15668: 6.894689,-53.950623
-            15683: -3.0746922,-51.59482
         - node:
             zIndex: 2
             color: '#FFFFFFFF'
@@ -10046,7 +9910,6 @@ entities:
             color: '#FFFFFFFF'
             id: Grasse1
           decals:
-            15613: 4.2119412,-51.996113
             17963: 33.159508,-2.7539225
             17964: 33.159508,-1.8261949
             18310: -10.091294,12.147211
@@ -10072,7 +9935,6 @@ entities:
             color: '#FFFFFFFF'
             id: Grasse2
           decals:
-            15669: 5.8733487,-53.961044
             17798: 33.17337,-3.8209858
             18312: -15.927523,16.295923
             18324: -11.686554,16.324785
@@ -10081,8 +9943,6 @@ entities:
             color: '#FFFFFFFF'
             id: Grasse3
           decals:
-            15672: 6.67583,-51.261253
-            15673: 5.4147882,-51.2821
             15733: -17.02567,12.29473
             15737: -11.744419,13.66973
             17804: 33.12126,-4.1337028
@@ -10093,8 +9953,6 @@ entities:
             color: '#FFFFFFFF'
             id: Grasse3
           decals:
-            15670: 6.2068477,-53.210526
-            15671: 6.5507684,-52.2411
             17799: 33.142105,-1.0482265
             17965: 33.17679,-4.960602
             18306: -16.172466,17.015173
@@ -13441,6 +13299,38 @@ entities:
           decals:
             22008: -33,19
         - node:
+            zIndex: 1
+            color: '#FFFFFFFF'
+            id: bushsnowa1
+          decals:
+            23845: -5.8191237,-51.785973
+            23846: -4.2722487,-51.770348
+            23847: 4.304952,-54.067223
+            23848: 7.8987026,-51.848473
+        - node:
+            zIndex: 1
+            color: '#FFFFFFFF'
+            id: bushsnowa3
+          decals:
+            23855: 7.950569,-53.660973
+            23856: 7.919319,-52.551598
+        - node:
+            zIndex: 1
+            color: '#FFFFFFFF'
+            id: bushsnowb1
+          decals:
+            23849: -3.2720528,-52.520348
+        - node:
+            zIndex: 1
+            color: '#FFFFFFFF'
+            id: bushsnowb3
+          decals:
+            23850: -4.662678,-52.739098
+            23851: -2.1314278,-53.629723
+            23852: -5.787678,-53.004723
+            23853: 4.3099446,-51.864098
+            23854: 4.9505696,-52.785973
+        - node:
             cleanable: True
             zIndex: 5
             color: '#C74EBDFF'
@@ -13491,6 +13381,85 @@ entities:
             23749: 17.911379,-54.23633
             23750: 18.270754,-53.73633
             23751: 18.458254,-54.126953
+        - node:
+            zIndex: 1
+            color: '#FFFFFFFF'
+            id: grasssnow02
+          decals:
+            23822: -3.8173316,-51.3272
+            23823: -2.9423316,-52.29595
+            23824: -4.504832,-52.405327
+        - node:
+            zIndex: 1
+            color: '#FFFFFFFF'
+            id: grasssnow05
+          decals:
+            23825: -2.2302487,-51.967827
+            23826: -3.9177487,-51.10845
+            23827: -5.3552485,-51.79595
+            23828: 5.4915786,-52.801598
+            23829: 6.5228286,-52.410973
+        - node:
+            zIndex: 1
+            color: '#FFFFFFFF'
+            id: grasssnow10
+          decals:
+            23811: -5.5381827,-52.42095
+            23812: -5.5850577,-53.67095
+            23813: -2.6631827,-53.561577
+            23814: 4.5455465,-53.7647
+            23815: 4.1706057,-52.342827
+            23816: 7.6706057,-53.936577
+        - node:
+            zIndex: 1
+            color: '#FFFFFFFF'
+            id: grasssnow11
+          decals:
+            23817: 6.7956057,-53.967827
+            23818: 7.9518557,-52.530327
+            23819: 6.3893557,-51.42095
+            23820: 7.7643557,-52.061577
+            23821: -2.1454566,-52.686577
+        - node:
+            zIndex: 1
+            color: '#FFFFFFFF'
+            id: grasssnow13
+          decals:
+            23830: 7.3197036,-52.364098
+            23831: 6.3040786,-51.223473
+            23832: 5.4759536,-51.051598
+        - node:
+            zIndex: 1
+            color: '#FFFFFFFF'
+            id: grasssnowb1
+          decals:
+            23843: 7.2154775,-53.864098
+            23844: 6.6529775,-52.051598
+        - node:
+            zIndex: 1
+            color: '#FFFFFFFF'
+            id: grasssnowb2
+          decals:
+            23840: -2.585123,-54.004723
+            23841: -4.006998,-52.301598
+            23842: 7.3873525,-52.739098
+        - node:
+            zIndex: 1
+            color: '#FFFFFFFF'
+            id: grasssnowc1
+          decals:
+            23833: 4.3040786,-52.660973
+            23834: 5.0228286,-53.942223
+            23835: -2.3203275,-52.504723
+            23839: -5.600748,-53.801598
+        - node:
+            zIndex: 1
+            color: '#FFFFFFFF'
+            id: grasssnowc3
+          decals:
+            23836: -3.8359525,-51.176598
+            23837: -5.4609528,-52.489098
+            23838: 5.4811015,-52.645348
         - node:
             color: '#FFFFFFFF'
             id: heart
@@ -68714,6 +68683,31 @@ entities:
     - type: Transform
       pos: -9.50037,24.554146
       parent: 2
+  - uid: 25090
+    components:
+    - type: Transform
+      pos: -35.30442,-9.153268
+      parent: 2
+  - uid: 25091
+    components:
+    - type: Transform
+      pos: -35.30442,-9.153268
+      parent: 2
+  - uid: 25092
+    components:
+    - type: Transform
+      pos: -35.30442,-9.153268
+      parent: 2
+  - uid: 25093
+    components:
+    - type: Transform
+      pos: -35.30442,-9.153268
+      parent: 2
+  - uid: 25094
+    components:
+    - type: Transform
+      pos: -35.30442,-9.153268
+      parent: 2
 - proto: ClothingHeadHatStrawHat
   entities:
   - uid: 1731
@@ -69012,6 +69006,13 @@ entities:
     - type: Transform
       pos: 72.44567,-77.43635
       parent: 2
+- proto: ClothingOuterHardsuitSanta
+  entities:
+  - uid: 25095
+    components:
+    - type: Transform
+      pos: -24.627264,-50.91649
+      parent: 2
 - proto: ClothingOuterHardsuitSecurity
   entities:
   - uid: 20660
@@ -69048,6 +69049,33 @@ entities:
     components:
     - type: Transform
       pos: -0.33976388,-31.405243
+      parent: 2
+- proto: ClothingOuterSanta
+  entities:
+  - uid: 25085
+    components:
+    - type: Transform
+      pos: -35.30442,-9.512643
+      parent: 2
+  - uid: 25086
+    components:
+    - type: Transform
+      pos: -35.30442,-9.512643
+      parent: 2
+  - uid: 25087
+    components:
+    - type: Transform
+      pos: -35.30442,-9.512643
+      parent: 2
+  - uid: 25088
+    components:
+    - type: Transform
+      pos: -35.30442,-9.512643
+      parent: 2
+  - uid: 25089
+    components:
+    - type: Transform
+      pos: -35.30442,-9.512643
       parent: 2
 - proto: ClothingOuterWinterBar
   entities:
@@ -78767,13 +78795,6 @@ entities:
       parent: 2
     - type: Battery
       startingCharge: 30000
-  - uid: 7879
-    components:
-    - type: Transform
-      pos: 12.5,28.5
-      parent: 2
-    - type: Battery
-      startingCharge: 30000
   - uid: 7880
     components:
     - type: Transform
@@ -79043,6 +79064,12 @@ entities:
       parent: 2
     - type: Battery
       startingCharge: 30000
+  - uid: 17585
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 11.5,26.5
+      parent: 2
   - uid: 18371
     components:
     - type: Transform
@@ -82981,26 +83008,6 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -37.509537,-30.435543
       parent: 2
-  - uid: 4626
-    components:
-    - type: Transform
-      pos: 7.666235,-51.78729
-      parent: 2
-  - uid: 4637
-    components:
-    - type: Transform
-      pos: -2.334277,-51.76644
-      parent: 2
-  - uid: 4638
-    components:
-    - type: Transform
-      pos: -4.6896114,-51.756016
-      parent: 2
-  - uid: 4639
-    components:
-    - type: Transform
-      pos: 5.37343,-51.964497
-      parent: 2
   - uid: 22274
     components:
     - type: Transform
@@ -83016,12 +83023,43 @@ entities:
     - type: Transform
       pos: -10.780342,16.194176
       parent: 2
+- proto: FloraTreeChristmas02
+  entities:
+  - uid: 4637
+    components:
+    - type: Transform
+      pos: 1.4161624,-50.623352
+      parent: 2
+- proto: FloraTreeConifer
+  entities:
+  - uid: 4638
+    components:
+    - type: Transform
+      pos: -2.3248923,-51.717102
+      parent: 2
+  - uid: 25050
+    components:
+    - type: Transform
+      pos: 5.6319947,-51.623352
+      parent: 2
 - proto: FloraTreeLarge
   entities:
   - uid: 6630
     components:
     - type: Transform
       pos: -19.469257,30.462284
+      parent: 2
+- proto: FloraTreeSnow
+  entities:
+  - uid: 4626
+    components:
+    - type: Transform
+      pos: 7.5284834,-51.685852
+      parent: 2
+  - uid: 4639
+    components:
+    - type: Transform
+      pos: -4.434267,-51.670227
       parent: 2
 - proto: FloraTreeStump
   entities:
@@ -118043,43 +118081,6 @@ entities:
       fixtures: {}
 - proto: LockableButtonCaptain
   entities:
-  - uid: 195
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -28.5,-49.5
-      parent: 2
-    - type: DeviceLinkSource
-      linkedPorts:
-        4701:
-        - - Pressed
-          - Toggle
-        4782:
-        - - Pressed
-          - Toggle
-        4796:
-        - - Pressed
-          - Toggle
-        4698:
-        - - Pressed
-          - Toggle
-        4699:
-        - - Pressed
-          - Toggle
-        4700:
-        - - Pressed
-          - Toggle
-        4721:
-        - - Pressed
-          - Toggle
-        186:
-        - - Pressed
-          - Toggle
-        21880:
-        - - Pressed
-          - Toggle
-    - type: Fixtures
-      fixtures: {}
   - uid: 15649
     components:
     - type: MetaData
@@ -118231,6 +118232,43 @@ entities:
       fixtures: {}
 - proto: LockableButtonCommand
   entities:
+  - uid: 2679
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -28.5,-49.5
+      parent: 2
+    - type: DeviceLinkSource
+      linkedPorts:
+        4701:
+        - - Pressed
+          - Toggle
+        4782:
+        - - Pressed
+          - Toggle
+        4796:
+        - - Pressed
+          - Toggle
+        4698:
+        - - Pressed
+          - Toggle
+        4699:
+        - - Pressed
+          - Toggle
+        4700:
+        - - Pressed
+          - Toggle
+        4721:
+        - - Pressed
+          - Toggle
+        21880:
+        - - Pressed
+          - Toggle
+        186:
+        - - Pressed
+          - Toggle
+    - type: Fixtures
+      fixtures: {}
   - uid: 15629
     components:
     - type: MetaData
@@ -125412,6 +125450,11 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 11.5,-8.5
       parent: 2
+  - uid: 195
+    components:
+    - type: Transform
+      pos: 12.5,28.5
+      parent: 2
   - uid: 233
     components:
     - type: Transform
@@ -125500,12 +125543,6 @@ entities:
     components:
     - type: Transform
       pos: 6.5,-30.5
-      parent: 2
-  - uid: 5060
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: 11.5,27.5
       parent: 2
   - uid: 5204
     components:
@@ -126700,6 +126737,178 @@ entities:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: -45.5,2.5
+      parent: 2
+- proto: PresentRandom
+  entities:
+  - uid: 25051
+    components:
+    - type: Transform
+      pos: 8.353317,-9.5405655
+      parent: 2
+  - uid: 25052
+    components:
+    - type: Transform
+      pos: 7.4381332,-28.443203
+      parent: 2
+  - uid: 25053
+    components:
+    - type: Transform
+      pos: 7.4850082,-30.458828
+      parent: 2
+  - uid: 25054
+    components:
+    - type: Transform
+      pos: 7.4850082,-34.458828
+      parent: 2
+  - uid: 25055
+    components:
+    - type: Transform
+      pos: 19.02541,-48.346916
+      parent: 2
+  - uid: 25056
+    components:
+    - type: Transform
+      pos: 0.22048998,-50.582787
+      parent: 2
+  - uid: 25057
+    components:
+    - type: Transform
+      pos: 2.767365,-50.41091
+      parent: 2
+  - uid: 25058
+    components:
+    - type: Transform
+      pos: -2.02951,-52.25466
+      parent: 2
+  - uid: 25059
+    components:
+    - type: Transform
+      pos: 5.361115,-53.47341
+      parent: 2
+  - uid: 25060
+    components:
+    - type: Transform
+      pos: 8.0329895,-52.051537
+      parent: 2
+  - uid: 25061
+    components:
+    - type: Transform
+      pos: -4.90451,-51.957787
+      parent: 2
+  - uid: 25062
+    components:
+    - type: Transform
+      pos: -19.411644,-67.356346
+      parent: 2
+  - uid: 25063
+    components:
+    - type: Transform
+      pos: -48.565258,-60.508575
+      parent: 2
+  - uid: 25064
+    components:
+    - type: Transform
+      pos: -46.478317,-57.21943
+      parent: 2
+  - uid: 25065
+    components:
+    - type: Transform
+      pos: -41.660538,-44.800972
+      parent: 2
+  - uid: 25066
+    components:
+    - type: Transform
+      pos: -37.50037,-46.100784
+      parent: 2
+  - uid: 25067
+    components:
+    - type: Transform
+      pos: -33.520847,-39.29174
+      parent: 2
+  - uid: 25068
+    components:
+    - type: Transform
+      pos: -12.749855,-28.460928
+      parent: 2
+  - uid: 25069
+    components:
+    - type: Transform
+      pos: -13.292643,-24.373774
+      parent: 2
+  - uid: 25070
+    components:
+    - type: Transform
+      pos: -18.65983,-22.170649
+      parent: 2
+  - uid: 25071
+    components:
+    - type: Transform
+      pos: -19.6597,-12.21361
+      parent: 2
+  - uid: 25072
+    components:
+    - type: Transform
+      pos: -33.712852,-13.510099
+      parent: 2
+  - uid: 25073
+    components:
+    - type: Transform
+      pos: -54.18674,-14.069733
+      parent: 2
+  - uid: 25074
+    components:
+    - type: Transform
+      pos: -51.922062,-1.265068
+      parent: 2
+  - uid: 25075
+    components:
+    - type: Transform
+      pos: -50.760494,12.171995
+      parent: 2
+  - uid: 25076
+    components:
+    - type: Transform
+      pos: -39.219334,22.608023
+      parent: 2
+  - uid: 25077
+    components:
+    - type: Transform
+      pos: -25.523376,23.419813
+      parent: 2
+  - uid: 25078
+    components:
+    - type: Transform
+      pos: 18.506392,17.603807
+      parent: 2
+  - uid: 25079
+    components:
+    - type: Transform
+      pos: 39.036198,20.814745
+      parent: 2
+  - uid: 25080
+    components:
+    - type: Transform
+      pos: 57.20347,10.685051
+      parent: 2
+  - uid: 25081
+    components:
+    - type: Transform
+      pos: 74.561295,2.576418
+      parent: 2
+  - uid: 25082
+    components:
+    - type: Transform
+      pos: 89.3809,-30.600395
+      parent: 2
+  - uid: 25083
+    components:
+    - type: Transform
+      pos: 65.60542,-59.511948
+      parent: 2
+  - uid: 25084
+    components:
+    - type: Transform
+      pos: 57.262707,-54.566635
       parent: 2
 - proto: PrinterDoc
   entities:
@@ -129853,6 +130062,11 @@ entities:
     - type: Transform
       pos: -2.5,9.5
       parent: 2
+  - uid: 5060
+    components:
+    - type: Transform
+      pos: 9.5,13.5
+      parent: 2
   - uid: 5978
     components:
     - type: Transform
@@ -129982,11 +130196,6 @@ entities:
     components:
     - type: Transform
       pos: -6.5,12.5
-      parent: 2
-  - uid: 17585
-    components:
-    - type: Transform
-      pos: 14.5,13.5
       parent: 2
   - uid: 17586
     components:
@@ -137475,11 +137684,10 @@ entities:
       fixtures: {}
 - proto: SignMail
   entities:
-  - uid: 2679
+  - uid: 7879
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
-      pos: 17.5,13.5
+      pos: 14.5,13.5
       parent: 2
     - type: Fixtures
       fixtures: {}

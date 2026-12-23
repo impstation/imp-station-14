@@ -39,6 +39,26 @@
 
 - type: entity
   parent: BaseFoodCondimentPacket
+  id: FoodCondimentPacketCaramexinin
+  name: caramexinin
+  description: An artificial sweetener that treats and prevents Theobromine poisoning in animals.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: Caramexinin
+          Quantity: 10
+  - type: Icon
+    state: packet-salt
+    sprite: Objects/Consumable/Food/condiments.rsi
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    maxFillLevels: 2
+    fillBaseName: packet-solid-
+
+- type: entity
+  parent: BaseFoodCondimentPacket
   id: FoodCondimentPacketDanPersonal
   name: packet of Dan's Personal Hotsauce
   description:

@@ -1,0 +1,105 @@
+﻿- type: entity
+  id: SnowballDispenser
+  parent: BaseStructure
+  name: pile of snow
+  description: A big, cold pile of snow. You could make some nice snowballs out of this stuff.
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _Impstation/Structures/Decoration/snowpile.rsi
+    state: snowpile
+  - type: Damageable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: ContainerContainer
+    containers:
+      bin-container: !type:Container
+  - type: Bin
+    initialContents:
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    - Snowball
+    whitelist:
+      requireAll: true
+      tags:
+      - Snowball
+  - type: Construction
+    graph: SnowballDispenser
+    node: SnowballDispenser
+
+# window frost
+- type: entity
+  id: FrostSingle
+  name: frost
+  description: A layer of ice glimmers dimly across the window.
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wallmount
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Misc/frost.rsi
+    state: single
+  - type: WallMount
+    arc: 360
+  - type: Rotatable
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Glass
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Clickable
+
+- type: entity
+  parent: FrostSingle
+  id: FrostFull
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Misc/frost.rsi
+    state: full
+
+- type: entity
+  parent: FrostSingle
+  id: FrostLeft
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Misc/frost.rsi
+    state: left
+
+- type: entity
+  parent: FrostSingle
+  id: FrostRight
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Misc/frost.rsi
+    state: right

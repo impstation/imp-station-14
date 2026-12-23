@@ -5,7 +5,6 @@ using Content.Server.Cloning;
 using Content.Server.EUI;
 using Content.Server.Humanoid;
 using Content.Shared._Impstation.Heretic.Components;
-using Content.Shared.Cloning;
 using Content.Shared.Examine;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Eye.Blinding.Systems;
@@ -15,6 +14,7 @@ using Content.Shared.Heretic.Prototypes;
 using Content.Shared.Humanoid;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
+using Content.Shared.Tag;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.EntitySerialization;
@@ -48,13 +48,25 @@ public sealed class HellWorldSystem : EntitySystem
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly SharedMindSystem _mind = default!;
     [Dependency] private readonly SharedTransformSystem _xform = default!;
-    [Dependency] private readonly CloningSystem _cloning = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] private readonly CloningSystem _cloning = default!;
     [Dependency] private readonly AntagSelectionSystem _antag = default!;
     [Dependency] private readonly GibbingSystem _gibbing = default!;
 
     private readonly ResPath _mapPath = new("Maps/_Impstation/Nonstations/InfiniteArchives.yml");
-    private readonly ProtoId<CloningSettingsPrototype> _cloneSettings = "HellClone";
+
+    private readonly Dictionary<ProtoId<TagPrototype>, EntProtoId> _tagsToSouls = new()
+    {
+        {"Eyes", "SoulFragmentSight" },
+        {"Stomach", "SoulFragmentHunger" },
+        {"Brain", "SoulFragmentDreams" },
+        {"Lungs", "SoulFragmentBreath" },
+        {"Kidneys", "SoulFragmentStone" },
+        {"Liver", "SoulFragmentLife" },
+        {"Heart", "SoulFragmentHeart" }
+    };
+
+    private readonly float _organReplaceChance = 0.5f;
 
     public override void Initialize()
     {
@@ -99,9 +111,47 @@ public sealed class HellWorldSystem : EntitySystem
         //spawn a clone of the victim
         _cloning.TryCloning(uid, _transform.GetMapCoordinates(uid), uid.Comp.CloneSettings, out var clone);
 
-        //gib clone to get matching organs.
-        if (clone != null)
-            _gibbing.Gib(clone.Value);
+        //gib clone to get matching organs. some might be deleted later.
+        if (clone == null)
+        {
+            return;
+        }
+        //get a list of all those organs
+        var organs = _gibbing.Gib(clone.Value);
+        var missingTags = _tagsToSouls.Keys.ToList();
+
+        //for each organ that was just spawned,
+        foreach (var organ in organs)
+        {
+            //get its tags,
+            if (TryComp<TagComponent>(organ, out var tagComp))
+            {
+                //and remove each of those tags from the list of missing tags.
+                foreach (var organTag in tagComp.Tags)
+                {
+                    missingTags.Remove(organTag);
+
+                    //if the tag we're looking at is the tag of a heretic-usable organ (check is here so we don't attempt multiple replaces),
+                    if (_tagsToSouls.ContainsKey(organTag))
+                    {
+                        //then randomly delete it and add its tag back into the missing tags to be replaced with a soul part later.
+                        if (_random.Prob(_organReplaceChance))
+                        {
+                            missingTags.Add(organTag);
+                            Del(organ);
+                        }
+                    }
+                }
+            }
+        }
+
+        //spawn soul parts for all the missing tags.
+        foreach (var tag in missingTags)
+        {
+            _tagsToSouls.TryGetValue(tag, out var partToSpawn);
+            var partEnt = Spawn(partToSpawn, _xform.GetMapCoordinates(uid));
+            _gibbing.FlingDroppedEntity(partEnt);
+        }
 
         //set original body to put the mind back in later
         uid.Comp.OriginalBody = uid;
@@ -137,7 +187,12 @@ public sealed class HellWorldSystem : EntitySystem
         mindComp.PreventGhosting = true;
 
         //make clone
-        _cloning.TryCloning(uid, _xform.GetMapCoordinates(newSpawn.Uid), _cloneSettings, out var clone); //RIP SacrifialWhiteBoy variable name
+        _cloning.TryCloning(uid, _xform.GetMapCoordinates(newSpawn.Uid), uid.Comp.CloneSettings, out var clone); //RIP SacrifialWhiteBoy variable name
+
+        if (clone != null)
+        {
+            inHell.CloneBody = clone;
+        }
 
         if (TryComp<BlindableComponent>(clone, out _))
         {
@@ -153,7 +208,7 @@ public sealed class HellWorldSystem : EntitySystem
     }
 
     /// <summary>
-    /// Handles moving the mind back into the clone and applying the status effect
+    /// Handles moving the mind back into the original body and applying the status effect
     /// </summary>
     private void OnReturn(Entity<InHellComponent> uid, ref HereticReturnFromHellEvent args)
     {
@@ -194,6 +249,9 @@ public sealed class HellWorldSystem : EntitySystem
             var brief = Loc.GetString(hellVictim.Effect.Message);
             _antag.SendBriefing(session, brief, Color.MediumPurple, new SoundPathSpecifier("/Audio/_Goobstation/Heretic/Ambience/Antag/Heretic/heretic_gain.ogg"));
         }
+
+        //delete hell clone
+        Del(inHell.CloneBody);
     }
 
     /// <summary>
@@ -215,7 +273,6 @@ public sealed class HellWorldSystem : EntitySystem
     /// adds the component disallowing sacrifice
     /// happens BEFORE onreturn, so effects are generated here
     /// </summary>
-
     private void SacrificeCleanup(EntityUid uid, HereticSacrificeEffectPrototype? effect = null)
     {
         EnsureComp<NoSacrificeComponent>(uid);

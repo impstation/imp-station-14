@@ -391,7 +391,7 @@
         - id: EmergencyMedipen
         - id: Flare
         - id: WheatBushel
-        - id: DrinkWaterBottleFull
+        - id: DrinkCommandFlaskFull
 
 - type: entity
   parent: BoxSurvivalUngu
@@ -536,7 +536,7 @@
         - id: EmergencyMedipen
         - id: Flare
         - id: WheatBushel
-        - id: DrinkWaterBottleFull
+        - id: DrinkCommandFlaskFull
 
 - type: entity
   parent: BoxSurvivalUngu
@@ -554,7 +554,9 @@
         - id: EmergencyMedipen
         - id: Flare
         - id: WheatBushel
-        - id: DrinkWaterBottleFull
+        - id: DrinkCommandFlaskFull
+
+# Decapoid
 
 - type: entity
   parent: BoxSurvival
@@ -574,7 +576,7 @@
     sprite: _Impstation/Objects/Storage/boxes.rsi
     layers:
     - state: internals
-    - state: vaportank 
+    - state: vaportank
   - type: Label
     currentLabel: H2O
 
@@ -645,7 +647,7 @@
   parent: BoxSurvivalAquatic
   id: BoxSurvivalCommandAquatic
   name: command survival box
-  description: It's a box with ornate but otherwise basic internals inside. 
+  description: It's a box with ornate but otherwise basic internals inside.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -742,7 +744,7 @@
     sprite: _Impstation/Objects/Storage/boxes.rsi
     layers:
     - state: internals
-    - state: emergencytankcommandvapor 
+    - state: emergencytankcommandvapor
 
 - type: entity
   parent: BoxSurvivalCommandAquatic
@@ -981,3 +983,206 @@
         - id: DiscountDanLighter
         - !type:NestedSelector
           tableId: RandomSoakedSmokeTable
+
+ # Slime
+
+- type: entity
+  parent: BoxCardboard
+  id: BoxSurvivalSlime
+  name: survival box
+  suffix: Slime
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskBreath
+        - id: EmergencyNitrogenTankFilled
+        - id: EmergencyMedipen
+        - id: Flare
+        - id: FoodSnackNutribrick
+        - id: DrinkBerryBottleFull
+  - type: Sprite
+    sprite: _Impstation/Objects/Storage/boxes.rsi
+    layers:
+    - state: internals
+    - state: emergencytankcommand
+
+- type: entity
+  parent: BoxSurvivalSlime
+  id: BoxSurvivalCommandSlime
+  name: command survival box
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskBreathCommand
+        - id: EmergencyNitrogenTankCommandFilled
+        - id: EmergencyMedipen
+        - id: Flare
+        - id: FoodSnackNutribrick
+        - id: DrinkCommandFlaskBerryFull
+
+- type: entity
+  parent: BoxSurvivalSlime
+  id: BoxHugSlime
+  name: box of hugs
+  components:
+  - type: Sprite
+    sprite: _Wizden/Objects/Storage/boxes.rsi
+    layers:
+    - state: box_hug
+    - state: heart
+  - type: Item
+    heldPrefix: hug
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskBreath
+        - id: EmergencyFunnyNitrogenTankFilled
+        - id: EmergencyMedipen
+        - id: Flare
+        - id: FoodSnackNutribrick
+        - id: DrinkBerryBottleFull
+  - type: Tag
+    tags:
+    - BoxHug
+
+- type: entity
+  parent: BoxSurvivalSlime
+  id: BoxMimeSlime
+  suffix: Mime, Slime
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskBreath
+        - id: EmergencyNitrogenTankFilled
+        - id: EmergencyMedipen
+        - id: Flare
+        - id: FoodSnackNutribrick
+        - id: DrinkBerryBottleFull
+
+- type: entity
+  parent: BoxSurvivalSlime
+  id: BoxSurvivalSyndicateSlime
+  name: extended-capacity survival box
+  description: It's a box with basic internals inside. This one is labelled to contain an extended-capacity tank.
+  suffix: Syndicate, Slime
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskGasSyndicate
+        - id: ExtendedEmergencyNitrogenTankFilled
+        - id: EmergencyMedipen
+        - id: Flare
+        - id: FoodSnackNutribrick
+
+- type: entity
+  parent: BoxSurvivalSlime
+  id: BoxSurvivalEngineeringSlime
+  name: extended-capacity survival box
+  description: It's a box with basic internals inside. This one is labelled to contain an extended-capacity tank.
+  suffix: Extended, Slime
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskBreath
+        - id: ExtendedEmergencyNitrogenTankFilled
+        - id: EmergencyMedipen
+        - id: Flare
+        - id: FoodSnackNutribrick
+        - id: DrinkBerryBottleFull
+
+- type: entity
+  parent: BoxSurvivalSlime
+  id: BoxSurvivalSecuritySlime
+  name: survival box
+  suffix: Security, Slime
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskGasSecurity
+        - id: EmergencyNitrogenTankFilled
+        - id: EmergencyMedipen
+        - id: Flare
+        - id: FoodSnackNutribrick
+        - id: DrinkBerryBottleFull
+
+- type: entity
+  parent: BoxSurvivalSlime
+  id: BoxSurvivalMedicalSlime
+  name: survival box
+  suffix: Medical, Slime
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskBreathMedical
+        - id: EmergencyNitrogenTankFilled
+        - id: EmergencyMedipen
+        - id: Flare
+        - id: FoodSnackNutribrick
+        - id: DrinkBerryBottleFull
+
+- type: entity
+  parent: BoxSurvivalSlime
+  id: BoxSurvivalBrigmedicSlime
+  suffix: MedSec, Slime
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskBreathMedicalSecurity
+        - id: EmergencyNitrogenTankFilled
+        - id: EmergencyMedipen
+        - id: Flare
+        - id: FoodSnackNutribrick
+        - id: DrinkBerryBottleFull
+
+- type: entity
+  parent: BoxSurvivalSlime
+  id: BoxSurvivalEngineeringCommandSlime
+  name: extended command survival box
+  description: It's a box with ornate but otherwise basic internals inside. This one is labelled to contain an extended-capacity tank.
+  suffix: Extended, Slime
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskBreathCommand
+        - id: ExtendedEmergencyNitrogenTankCommandFilled
+        - id: EmergencyMedipen
+        - id: Flare
+        - id: FoodSnackNutribrick
+        - id: DrinkCommandFlaskBerryFull
+
+- type: entity
+  parent: BoxSurvivalSlime
+  id: BoxSurvivalSecurityCommandSlime
+  name: command survival box
+  description: It's a box with ornate but otherwise basic internals inside.
+  suffix: Slime
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskGasHOS
+        - id: EmergencyNitrogenTankCommandFilled
+        - id: EmergencyMedipen
+        - id: Flare
+        - id: FoodSnackNutribrick
+        - id: DrinkCommandFlaskBerryFull

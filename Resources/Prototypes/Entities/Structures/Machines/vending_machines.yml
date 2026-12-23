@@ -1557,6 +1557,16 @@
     guides:
     - Salvage
 
+# WIZDEN EARLY MERGE, REMOVE COMMENTS ONCE MERGED
+- type: entity
+  parent: VendingMachineSalvage
+  id: VendingMachineSalvageCargo
+  suffix: Cargo Access
+  components:
+  - type: AccessReader
+    access: [["Salvage"], ["Cargo"]]
+# WIZDEN EARLY MERGE END
+
 - type: entity
   parent: VendingMachine
   id: VendingMachineDonut
@@ -2369,6 +2379,16 @@
     guides:
     - Chemicals
     - Chemist
+
+# WIZDEN EARLY MERGE, REMOVE COMMENTS ONCE MERGED
+- type: entity
+  parent: VendingMachineChemicals
+  id: VendingMachineChemicalsMed
+  suffix: Medical Access
+  components:
+  - type: AccessReader
+    access: [["Chemistry"], ["Medical"]]
+# WIZDEN EARLY MERGE END
 
 - type: entity
   parent: VendingMachineChemicals
