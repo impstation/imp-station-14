@@ -822,7 +822,7 @@
   - type: Sprite
     sprite: Mobs/Aliens/slimes.rsi # Impstation: Slime Resprite
     layers:
-    - map: [ "enum.DamageStateVisualLayers.Base" ]
+    - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Impstation: Slime Resprite
       state: rainbow_baby_slime
     - map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
       state: aslime-_3
@@ -894,6 +894,13 @@
     attributes:
       proper: true
       gender: female
+  - type: SpriteMovement # Impstation: Slime Resprite
+    movementLayers:
+      movement:
+        state: rainbow_baby_slime
+    noMovementLayers:
+      movement:
+        state: rainbow_baby_slime
 
 - type: entity
   name: Pun Pun

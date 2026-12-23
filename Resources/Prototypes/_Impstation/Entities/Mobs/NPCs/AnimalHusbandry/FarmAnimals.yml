@@ -142,6 +142,7 @@
   parent: MobChicken
   id: MobHenChick
   description: Watch where you walk!
+  suffix: White
   components:
   - type: ImpReproductive
   - type: Bloodstream
@@ -161,7 +162,7 @@
     layers:
     - map: ["enum.DamageStateVisualLayers.Base", "movement"]
       state: chick
-      sprite: _Impstation/Mobs/Animals/Livestock/chicken_infant.rsi
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/Chicks/chick.rsi
   - type: DamageStateVisuals
     states:
       Alive:
@@ -173,7 +174,7 @@
   - type: SpriteMovement
     movementLayers:
       movement:
-        state: chick-moving 
+        state: chick
     noMovementLayers:
       movement:
         state: chick
@@ -182,6 +183,7 @@
   name: chick
   parent: MobHenChick
   id: MobRoosterChick
+  suffix: Rooster
   description: Watch where you walk!
   components:
   - type: Grammar

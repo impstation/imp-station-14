@@ -1,68 +1,4 @@
 ﻿Entries:
-- author: mqole
-  changes:
-  - message: Pointing while holding a gun is now more threatening.
-    type: Add
-  id: 2602
-  time: '2026-02-02T20:24:21.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3337
-- author: lobsterpaw
-  changes:
-  - message: The Gorlex Marauders budgeting crisis has ended. Declaring war will once
-      again give operatives 40 extra telecrystals.
-    type: Tweak
-  id: 2603
-  time: '2026-02-03T22:36:11.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4084
-- author: DinnerCalzone
-  changes:
-  - message: Ungu are a bit more susceptible to high body temperatures, as their guidebook
-      entry suggested.
-    type: Tweak
-  - message: Ungu's death threshold has been lowered to 200 damage from 250. Their
-      crit threshold is unchanged.
-    type: Tweak
-  - message: Ungu no longer take three times the suffocation damage as other species.
-    type: Fix
-  id: 2604
-  time: '2026-02-04T22:43:03.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4076
-- author: DinnerCalzone
-  changes:
-  - message: Slime people no longer lose extra blood while bleeding.
-    type: Remove
-  - message: 'This feature can now be selected as a character trait: Hemorrhaging!'
-    type: Add
-  id: 2605
-  time: '2026-02-04T22:46:40.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4075
-- author: DinnerCalzone
-  changes:
-  - message: Most species' guidebook pages have been updated to better reflect their
-      mechanics.
-    type: Tweak
-  id: 2606
-  time: '2026-02-04T22:50:37.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4072
-- author: JustASpaceNugget
-  changes:
-  - message: Added Black, Brown, White, and Fancy cowboy chaps to the theater drobe.
-      Don't forget your pants!!
-    type: Add
-  - message: Added Cow print and black leather vests to the theater drobe.
-    type: Add
-  - message: Added Giant Cowboy Hat to theater drobe.
-    type: Add
-  id: 2607
-  time: '2026-02-08T20:52:16.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3578
-- author: msTheowo
-  changes:
-  - message: Anomalocards now vomit Discount Dan's ShrimpSips!
-    type: Tweak
-  id: 2608
-  time: '2026-02-08T21:10:14.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3932
 - author: starlighthowls
   changes:
   - message: Remade the AAC tablet word list.
@@ -4039,3 +3975,62 @@
   id: 3101
   time: '2026-12-19T18:48:59.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4830
+- author: FancyPlanks
+  changes:
+  - message: Chicks look a lil rounder
+    type: Tweak
+  id: 3102
+  time: '2026-12-20T15:40:49.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4862
+- author: ATDoop
+  changes:
+  - message: Anomalocarids now have their own laugh, yawn, and cough.
+    type: Add
+  id: 3103
+  time: '2026-12-20T21:03:34.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4860
+- author: ATDoop
+  changes:
+  - message: Most impstation plushies now have inhands!
+    type: Add
+  id: 3104
+  time: '2026-12-21T20:20:35.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4865
+- author: Kandiyaki
+  changes:
+  - message: Added 7 soul fragments, each corresponding to an organ and usable in
+      Heretic rituals.
+    type: Add
+  - message: Instead of spawning the organs of victims, Heretic sacrifices will sometimes
+      spawn one of 7 soul fragments.
+    type: Tweak
+  - message: If a species without all 7 main organs is sacrificed at a transmutation
+      circle, the corresponding soul part will be spawned to replace what is missing.
+    type: Tweak
+  id: 3105
+  time: '2026-12-22T02:35:47.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4508
+- author: DinnerCalzone
+  changes:
+  - message: Suppy can once again be shoved into disposals.
+    type: Fix
+  id: 3106
+  time: '2026-12-22T20:29:43.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4871
+- author: dubdubchan
+  changes:
+  - message: Smile and reagent slimes no longer spam your console when they move.
+    type: Fix
+  id: 3107
+  time: '2026-12-22T20:30:26.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4870
+- author: Kandiyaki
+  changes:
+  - message: ported Aurora Song's traits menu reskin.
+    type: Tweak
+  - message: the Slight and Hefty traits no longer cost trait points, as they have
+      built-in upsides and downsides.
+    type: Tweak
+  id: 3108
+  time: '2026-12-23T21:24:32.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4725

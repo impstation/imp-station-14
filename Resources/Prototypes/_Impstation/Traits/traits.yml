@@ -5,8 +5,8 @@
   category: Traits
   components:
     - type: RandomUnrevivable
-  subcategories:
-    - Unrevivability
+  disallows:
+    - Unrevivable
   cost: -2
 
 - type: trait
@@ -21,8 +21,8 @@
           tags:
             - SGD
       failMessage: sgdrequired-cant-speak
-  subcategories:
-    - Speech
+  disallows:
+    - Muted
   cost: -1
 
 - type: trait
@@ -119,8 +119,8 @@
     minimumWait: 300
     maximumWait: 600 # triggers once every 5-10 minutes
     learnChance: 0.1
-  subcategories:
-    - Echolalia
+  disallows:
+    - Muted
   cost: -1
 
 - type: trait
@@ -993,3 +993,35 @@
   - type: HatedByDogs
     faction: Spider
   cost: 6
+
+# test/example traits, uncomment for debug use
+#- type: trait
+#  id: TestPointCost
+#  name: TestPointCost
+#  description: does nothing. 
+#  category: Traits
+#  cost: 4
+
+#- type: trait
+#  id: TestRequires
+#  name: TestRequires
+#  description: does nothing. requires lumbago.
+#  category: Traits
+#  requires:
+#    - Lumbago
+
+#- type: trait
+#  id: TestAllowedSpecies
+#  name: TestAllowedSpecies
+#  description: does nothing. only available to reptilians.
+#  category: Traits
+#  allowedSpecies:
+#    - Reptilian
+
+#- type: trait
+#  id: TestExcludedSpecies
+#  name: TestExcludedSpecies
+#  description: does nothing. not available to reptilians.
+#  category: Traits
+#  excludedSpecies:
+#    - Reptilian
