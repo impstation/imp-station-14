@@ -38,14 +38,25 @@
     - id: MobSupermatterSpider
       prob: 0.05
 
+# IMP TODO: set the timer up on this to mirror old imple
 - type: entity
-  id: SupermatterCascadeDelamRule
+  id: CascadeRule
   parent: BaseDelaminationRule
   components:
   - type: CascadeRule
 
+# IMP TODO: mirror cascaderuletimer
 - type: entity
-  parent: BaseGameRule
+  id: CascadeDisruptEvacuationRule
+  parent: BaseDelaminationRule
+  components:
+  - type: DisruptEvacuationRule
+    evacRecallAnnouncement: emergancy-shuttle-cascade-enroute
+    evacRecallAnnouncementSender: emergancy-shuttle-announcement-sender
+    consoleCancelMessage: emergancy-shuttle-cascade-call-unavailable
+
+- type: entity
+  parent: BaseStationEvent
   id: BaseDelaminationRule
 
 - type: entity
