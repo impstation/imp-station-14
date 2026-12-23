@@ -16,7 +16,6 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
-using Content.Shared.Roles;
 using Content.Shared.Stacks;
 using Content.Shared.Storage;
 using Content.Shared.CCVar;
@@ -31,8 +30,8 @@ using Robust.Shared.Random;
 namespace Content.Server._Impstation.PersonalEconomy;
 
 /// <summary>
-/// This handles...
-///     Keeping the above comment for archiving purposes. What does it mean?
+/// This handles... <br/>
+///     Keeping the above comment for archiving purposes. What does it mean? <br/>
 ///     Anyway this handles all the Banking code on the Server Side.
 /// </summary>
 public sealed partial class ServerBankingSystem : SharedBankingSystem
@@ -182,6 +181,11 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         _ui.ServerSendUiMessage(ent.Owner, POSUIKey.Key, new PosUnlockedMessage(), args.Actor);
     }
 
+    /// <summary>
+    ///     Called when a PoS user updates its settings such as its recipient, charge or reason.
+    /// </summary>
+    /// <param name="ent">The PoS we're updating.</param>
+    /// <param name="args">The event carrying our changes.</param>
     private void OnPoSSettingsUpdate(Entity<PoSSystemComponent> ent, ref UpdatePoSSettingsMessage args)
     {
         if (ent.Comp.UnlockedBy != args.Actor || args.Amount < 0)
@@ -202,12 +206,23 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         Dirty(ent);
     }
 
+    /// <summary>
+    ///     Clears the variable of who unlocked the PoS.
+    /// </summary>
+    /// <param name="ent">The PoS we're editing.</param>
+    /// <param name="args">Our event.</param>
     private void OnPosUiClosed(Entity<PoSSystemComponent> ent, ref BoundUIClosedEvent args)
     {
         if (ent.Comp.UnlockedBy == args.Actor)
             ent.Comp.UnlockedBy = null;
     }
 
+    /// <summary>
+    ///     Called when interacting with a PoS. <br/>
+    ///     This checks if the held card, user account and station scrip account are valid and then links the PoS.
+    /// </summary>
+    /// <param name="ent">The PoS we're interacting with.</param>
+    /// <param name="args">The event carrying our user.</param>
     private void OnPosInteractUsing(Entity<PoSSystemComponent> ent, ref InteractUsingEvent args)
     {
         if (args.Handled || ent.Comp.OwnerAccount.Number != 0)
@@ -234,6 +249,10 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         _popup.PopupEntity(Loc.GetString("pos-station-linked"), ent, args.User);
     }
 
+    /// <summary>
+    ///     Handles sending a success or fail signal on usage.
+    /// </summary>
+    /// <param name="msg">The message holding if we succeeded or not.</param>
     private void OnSignal(PoSWiredMessage msg)
     {
         _deviceLink.InvokePort(msg.Ent.Owner, msg.Success ? msg.Ent.Comp.SuccessPort : msg.Ent.Comp.FailPort);
@@ -242,6 +261,12 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         _audio.PlayPvs(msg.Success ? msg.Ent.Comp.PurchaseSound : msg.Ent.Comp.DeclineSound, msg.Ent.Owner);
     }
 
+    /// <summary>
+    ///     Handles withdrawing from an ATM. <br/>
+    ///     This prompts for a pin and then spawns the amount in the users hands.
+    /// </summary>
+    /// <param name="ent">The ATM we're using.</param>
+    /// <param name="args">The message holding our user details.</param>
     private void OnWithdraw(Entity<ATMComponent> ent, ref WithdrawMessage args)
     {
         if (args.Amount <= 0)
@@ -263,6 +288,12 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         _hands.PickupOrDrop(args.Actor, stack);
     }
 
+    /// <summary>
+    ///     Handles depositing funds into an ATM. <br/>
+    ///     This will grab the currency stack from the users hand and then adjust the balance.
+    /// </summary>
+    /// <param name="ent">The ATM we're depositing into.</param>
+    /// <param name="args">The message carrying our account.</param>
     private void OnDeposit(Entity<ATMComponent> ent, ref DepositMessage args)
     {
         if (!TryGetSlotAccount(ent, out var account))
@@ -284,6 +315,12 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         AdjustBalanceWithLog(account.Value.Comp.AccountNumber, total, Loc.GetString("nanobank-cash"), Loc.GetString("nanobank-deposit-reason"));
     }
 
+    /// <summary>
+    ///     Called when requesting a transfer at an ATM. <br/>
+    ///     This checks the pin number then passes into TryMakeTransaction.
+    /// </summary>
+    /// <param name="ent">The ATM we're transferring at.</param>
+    /// <param name="args">The message carrying the input pin.</param>
     private void OnTransferRequested(Entity<ATMComponent> ent, ref RequestTransactionMessage args)
     {
         if (!TryGetSlotAccount(ent, out var account) || args.Pin != account.Value.Comp.Pin.Number)
@@ -292,6 +329,13 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         TryMakeTransaction(account.Value.Comp.AccountNumber, args.RecipientAccount, args.Amount, args.Reason);
     }
 
+    /// <summary>
+    ///     Attempts to get the account from the card inserted into the ATM.
+    /// </summary>
+    /// <param name="ent">The ATM we're checking at.</param>
+    /// <param name="account">The outputted account we receive.</param>
+    /// <returns>True if the attempt was successful as well as passes the account through the <paramref name="account"/> parameter. <br/></returns>
+    /// <returns>False if the attempt failed as well as passes null through the <paramref name="account"/> parameter.</returns>
     private bool TryGetSlotAccount(Entity<ATMComponent> ent, [NotNullWhen(true)] out Entity<BankAccountComponent>? account)
     {
         account = null;
@@ -303,8 +347,11 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         return TryGetAccount(card.AccountNumber, out account);
     }
 
-    // link the account to its owner's station record so payroll can read criminal status.
-    // the record key lives on the PDA in the id slot, which is also where the bank card is
+    /// <summary>
+    ///     Link the account to its owner's station record so payroll can read criminal status. <br/>
+    ///     The record key lives on the PDA in the id slot, which is also where the bank card is.
+    /// </summary>
+    /// <param name="ev">The event called when a player has spawned.</param>
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent ev)
     {
         if (!TryGetOwnedAccount(ev.Mob, out var account))
@@ -327,7 +374,12 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         }
     }
 
-    // the pin needs to be kept secret so thats why we request it this way
+    /// <summary>
+    ///     Called when the server asks for a pin to be given to a player. <br/>
+    ///     Pins are secret and stored in the Character menu.
+    /// </summary>
+    /// <param name="ev">The requester event.</param>
+    /// <param name="args">The entity session event.</param>
     private void OnRequestPin(RequestBankPinEvent ev, EntitySessionEventArgs args)
     {
         if (args.SenderSession.AttachedEntity is not { } player)
@@ -345,12 +397,26 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
     }
 
     // resolves the account belonging to a player via the bank card in their PDA
+
+    /// <summary>
+    ///     Attempts to get the account belonging to a player via the bank card in their PDA.
+    /// </summary>
+    /// <param name="player">The player we're checking.</param>
+    /// <param name="account">The output account.</param>
+    /// <returns>True on success and passes the account through the <paramref name="account"/> parameter. <br/></returns>
+    /// <returns>False on success and passes null through the <paramref name="account"/> parameter.</returns>
     private bool TryGetOwnedAccount(EntityUid player, [NotNullWhen(true)] out Entity<BankAccountComponent>? account)
     {
         account = null;
         return TryGetIdBankCard(player, out var card) && TryGetAccount(card.Comp.AccountNumber, out account);
     }
 
+    /// <summary>
+    ///     Gives an entity a bank card. <br/>
+    ///     Capitalism has no opt out.
+    /// </summary>
+    /// <param name="mob">The entity being given the keys to currency.</param>
+    /// <returns>The new card.</returns>
     public Entity<BankCardComponent> GiveBankCard(EntityUid mob)
     {
         var uid = Spawn(_bankCardProto, Transform(mob).Coordinates);
@@ -373,7 +439,28 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         return card;
     }
 
-    // sums every PaymentSalaryPrototype a job appears in (e.g. base wage + hazard pay)
+    /// <summary>
+    ///     Combines all the <see cref="PaymentSalaryPrototype"/> a job appears in to decide its salary. <br/>
+    /// <example>
+    ///     - type: paymentSalary <br/>
+    ///    id: SecuritySalary <br/>
+    ///        salary: 150 <br/>
+    ///    roles: <br/>
+    ///    - SecurityCadet <br/>
+    ///    - SecurityOfficer <br/>
+    ///    - Detective <br/>
+    ///    - Warden <br/>
+    ///    - HeadOfSecurity <br/>
+    ///      <br/>
+    ///    - type: paymentSalary <br/>
+    ///        id: SecurityLeadSalary <br/>
+    ///        salary: 50 <br/>
+    ///    roles: <br/>
+    ///    - HeadOfSecurity <br/>
+    ///     <br/>
+    ///    = HOS receiving 200 per payment.
+    /// </example>
+    /// </summary>
     private void PopulateSalaries()
     {
         _salaryByJob.Clear();
@@ -387,13 +474,22 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
     }
 
     /// <summary>
-    /// Stacked salary for a job, or 0 if no salary prototype covers it.
+    ///     Stacked salary for a job, or 0 if no salary prototype covers it.
     /// </summary>
+    /// <param name="jobId">The job we're checking the salary for.</param>
     public int GetSalaryForJob(string jobId)
     {
         return _salaryByJob.GetValueOrDefault(jobId);
     }
 
+    /// <summary>
+    ///     Creates an account for a bank card. <br/>
+    ///     This sets the salary, starting balance and account details.
+    /// </summary>
+    /// <param name="card">The card we're setting up for.</param>
+    /// <param name="name">The account name.</param>
+    /// <param name="salary">The starting salary.</param>
+    /// <returns>The created account number.</returns>
     public AccountNumber CreateCardAccount(Entity<BankCardComponent> card, string name, int salary)
     {
         var account = CreateNewAccount(name, ResolveAccountParent(card));
@@ -403,8 +499,13 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         return account.Comp.AccountNumber;
     }
 
-    // accounts get parented to the station so they're cleaned up with it
-    // i didnt like the _cheeseWorld sorry
+    /// <summary>
+    ///     Grabs the station an account is parented to. <br/>
+    ///     Accounts are parented to the station so they're cleaned up with it.
+    /// </summary>
+    /// <param name="source">The account we're checking.</param>
+    /// <returns>The Station ID.</returns>
+    /// <remarks>RIP cheese world.</remarks>
     private EntityUid? ResolveAccountParent(EntityUid source)
     {
         var owning = _station.GetOwningStation(source);
@@ -416,6 +517,12 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         return stations.Count > 0 ? stations[0] : null;
     }
 
+    /// <summary>
+    ///     Creates a new account with a new pin, account number and then indexes it.
+    /// </summary>
+    /// <param name="name">Our account name.</param>
+    /// <param name="parent">The parent of our account.</param>
+    /// <returns>The bank account entity & component.</returns>
     public Entity<BankAccountComponent> CreateNewAccount(string name, EntityUid? parent)
     {
         //generate a unique account number (the public address)

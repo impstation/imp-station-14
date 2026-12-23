@@ -19,6 +19,7 @@ public sealed class PoSBoundUserInterface : BoundUserInterface
         _cfg = IoCManager.Resolve<IConfigurationManager>();
     }
 
+    /// <inheritdoc/>
     protected override void Open()
     {
         base.Open();
@@ -51,13 +52,20 @@ public sealed class PoSBoundUserInterface : BoundUserInterface
         return comp.RecipientAccount != 0 && comp.Amount > 0;
     }
 
+    /// <summary>
+    ///     Checks if the person interacting is the owner.
+    ///     Owner must be holding their card to access the settings view.
+    /// </summary>
+    /// <param name="comp">The PoS doing the check.</param>
+    /// <returns>True if this is the owner.</returns>
     private bool IsOwner(PoSSystemComponent comp)
     {
-        // owner must be holding their card to access the settings view
         return comp.OwnerAccount != 0 && _banking.LocalHoldsAccount(comp.OwnerAccount.Number);
     }
 
-    // this is what the owner of the keypad sees
+    /// <summary>
+    ///     This is what the owner of the keypad sees.
+    /// </summary>
     private void ShowLockBox()
     {
         var claimed = EntMan.GetComponent<PoSSystemComponent>(Owner).OwnerAccount != 0;
@@ -71,7 +79,9 @@ public sealed class PoSBoundUserInterface : BoundUserInterface
         };
     }
 
-    // this what customers see
+    /// <summary>
+    ///     This what customers see.
+    /// </summary>
     private void ShowCustomerBox()
     {
         var box = _menu!.CreateInvalidPaymentBox();
@@ -79,6 +89,11 @@ public sealed class PoSBoundUserInterface : BoundUserInterface
         _menu.OnNumberEntered = OnCustomerAccountEntered;
     }
 
+    /// <summary>
+    ///     Converts the inputted account string into an Entity<BankAccountComponent> via the banking system and sends
+    ///     it to ShowPaymentBox()
+    /// </summary>
+    /// <param name="s">The account ID as a string.</param>
     private void OnCustomerAccountEntered(string s)
     {
         var comp = EntMan.GetComponent<PoSSystemComponent>(Owner);
@@ -98,6 +113,11 @@ public sealed class PoSBoundUserInterface : BoundUserInterface
         ShowPaymentBox(comp, customerAccount);
     }
 
+    /// <summary>
+    ///     Shows the box for making a payment to a PoS.
+    /// </summary>
+    /// <param name="comp">The PoS we're paying.</param>
+    /// <param name="customerAccount">The account doing the payment.</param>
     private void ShowPaymentBox(PoSSystemComponent comp, int customerAccount)
     {
         var box = _menu!.CreatePaymentBox();
@@ -126,6 +146,10 @@ public sealed class PoSBoundUserInterface : BoundUserInterface
         };
     }
 
+    /// <summary>
+    ///     Shows the setup box for a PoS.
+    ///     This is where they enter their account, charge and reason for transaction.
+    /// </summary>
     private void ShowSetupBox()
     {
         var comp = EntMan.GetComponent<PoSSystemComponent>(Owner);
@@ -177,7 +201,10 @@ public sealed class PoSBoundUserInterface : BoundUserInterface
         };
     }
 
-    // shows tip on purchase lol
+    /// <summary>
+    ///     Opens the menu for people to enter a tip.
+    /// </summary>
+    /// <param name="subtotal">The pre-tip amount.</param>
     private void OpenTipMenu(int subtotal)
     {
         var tipMenu = this.CreateDisposableControl<TipMenu>();
@@ -191,7 +218,13 @@ public sealed class PoSBoundUserInterface : BoundUserInterface
         tipMenu.OpenCentered();
     }
 
-    //todo these should probably be in a helpers file?
+    /// <summary>
+    ///     Verifies the recipient of the transation.
+    ///     todo these should probably be in a helpers file?
+    /// </summary>
+    /// <param name="recipient">The alleged recipient.</param>
+    /// <param name="recipientNumber">The number of the recipient outputted..</param>
+    /// <returns>True if the recipient matches.</returns>
     private bool VerifyRecipient(string recipient, out int recipientNumber)
     {
         recipientNumber = 0;
@@ -203,6 +236,13 @@ public sealed class PoSBoundUserInterface : BoundUserInterface
         return true;
     }
 
+    /// <summary>
+    ///     Verifies if the transaction can take place.
+    /// </summary>
+    /// <param name="recipient">The receiver of the transation.</param>
+    /// <param name="sender">The sender of payment.</param>
+    /// <param name="amount">The amount paid.</param>
+    /// <returns>True if the recipient and sender are legitimate as well as if the sender can afford the transaction.</returns>
     private bool VerifyTransaction(int recipient, int sender, int amount)
     {
         return _banking.TryGetAccount(recipient, out _)

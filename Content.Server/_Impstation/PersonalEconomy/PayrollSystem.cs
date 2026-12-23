@@ -8,7 +8,7 @@ using Robust.Shared.Timing;
 namespace Content.Server._Impstation.PersonalEconomy;
 
 /// <summary>
-/// the payroll systemmmm
+///     The system handling paying out peoples paycheques.
 /// </summary>
 public sealed partial class PayrollSystem : EntitySystem
 {
@@ -24,6 +24,12 @@ public sealed partial class PayrollSystem : EntitySystem
         SubscribeLocalEvent<StationPayrollComponent, ComponentStartup>(OnStartup);
     }
 
+    /// <summary>
+    ///     Sets up the account for the station to pay out salaries from.
+    ///     Also sets up when the first payout will be.
+    /// </summary>
+    /// <param name="ent">The station getting a bank account.</param>
+    /// <param name="args">The startup event.</param>
     private void OnStartup(Entity<StationPayrollComponent> ent, ref ComponentStartup args)
     {
         if (ent.Comp.AccountCreated)
@@ -40,6 +46,10 @@ public sealed partial class PayrollSystem : EntitySystem
         Dirty(ent);
     }
 
+    /// <summary>
+    ///     Checks if it's time to pay the workers.
+    ///     This loops through all stations capable of doing a payroll, in the event that there's more than one.
+    /// </summary>
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -67,6 +77,11 @@ public sealed partial class PayrollSystem : EntitySystem
         }
     }
 
+    /// <summary>
+    ///     Pays into the station itself based on the amount of crew there are that belong to the station.
+    ///     Any crew being withheld funding will cause a subtraction.
+    /// </summary>
+    /// <param name="station">The station being funded.</param>
     private void FundStationPool(Entity<StationPayrollComponent> station)
     {
         if (!_banking.TryGetAccount(station.Comp.StationAccount, out var stationAccount))
@@ -86,6 +101,11 @@ public sealed partial class PayrollSystem : EntitySystem
         _banking.SetAccountBalance(station.Comp.StationAccount, stationAccount.Value.Comp.Balance + funding);
     }
 
+    /// <summary>
+    ///     Runs a payment cycle.
+    ///     This function funds the station for the cycle and then pays those who are currently receiving salary.
+    /// </summary>
+    /// <param name="station">The generous station.</param>
     private void RunCycle(Entity<StationPayrollComponent> station)
     {
         if (!_banking.TryGetAccount(station.Comp.StationAccount, out _))
@@ -113,7 +133,15 @@ public sealed partial class PayrollSystem : EntitySystem
         }
     }
 
-    // pay is withheld for manually-suspended accounts and for wanted/detained crew
+    /// <summary>
+    ///     Handles checking if an account should have its payment withheld.
+    ///     Pay is withheld manually or automatically for wanted/detained crew.
+    ///     This does not give the HOP legitimate reason to beat inmates to death.
+    /// </summary>
+    /// <param name="station">The station the account is under.</param>
+    /// <param name="comp">The account we're checking.</param>
+    /// <param name="reason">The reason the pay is withheld.</param>
+    /// <returns>Returns true if the payment is withheld.</returns>
     private bool ShouldWithhold(EntityUid station, BankAccountComponent comp, out string reason)
     {
         if (comp.Status == PaymentStatus.Suspended)
@@ -142,6 +170,12 @@ public sealed partial class PayrollSystem : EntitySystem
         return false;
     }
 
+    /// <summary>
+    ///     Checks if an account belongs to the station.
+    /// </summary>
+    /// <param name="account">The account we're checking.</param>
+    /// <param name="station">The station we're checking.</param>
+    /// <returns>True if the account belongs.</returns>
     private bool BelongsToStation(EntityUid account, EntityUid station)
     {
         return _xform.GetParentUid(account) == station;

@@ -22,6 +22,7 @@ public sealed partial class CurrencyExchangeBoundUserInterface : BoundUserInterf
         _itemSlots = EntMan.System<ItemSlotsSystem>();
     }
 
+    /// <inheritdoc/>
     protected override void Open()
     {
         base.Open();
@@ -33,6 +34,10 @@ public sealed partial class CurrencyExchangeBoundUserInterface : BoundUserInterf
         _menu.OnConvertPressed += () => SendPredictedMessage(new ConvertCurrencyMessage());
     }
 
+    /// <summary>
+    ///     Gets the current state of our currency exchange.
+    /// </summary>
+    /// <returns></returns>
     private (int Count, bool IsScrip, int Tax, int ScripPerSpeso)? GetState()
     {
         if (!EntMan.TryGetComponent<CurrencyExchangeComponent>(Owner, out var exchange))

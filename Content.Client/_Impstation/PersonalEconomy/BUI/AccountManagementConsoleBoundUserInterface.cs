@@ -20,6 +20,9 @@ public sealed class AccountManagementConsoleBoundUserInterface : BoundUserInterf
         _station = EntMan.System<SharedStationSystem>();
     }
 
+    /// <summary>
+    ///     Opens the Account Management Window
+    /// </summary>
     protected override void Open()
     {
         base.Open();
@@ -48,6 +51,10 @@ public sealed class AccountManagementConsoleBoundUserInterface : BoundUserInterf
         _window.OnCashOut += amount => SendPredictedMessage(new ConvertStationScripMessage(amount));
     }
 
+    /// <summary>
+    ///     Gets the current Payroll Component attached to the Station we are on.
+    /// </summary>
+    /// <returns>The Payroll Component.</returns>
     private StationPayrollComponent? GetPayroll()
     {
         var station = _station.GetOwningStation(Owner);
@@ -57,6 +64,10 @@ public sealed class AccountManagementConsoleBoundUserInterface : BoundUserInterf
         return payroll;
     }
 
+    /// <summary>
+    ///     Gets the card currently in the machine.
+    /// </summary>
+    /// <returns>The inserted card.</returns>
     private BankCardComponent? GetInsertedCard()
     {
         if (!EntMan.TryGetComponent<AccountManagementConsoleComponent>(Owner, out var console))

@@ -35,6 +35,11 @@ public sealed partial class CurrencyExchangeSystem : EntitySystem
         SubscribeLocalEvent<CurrencyExchangeComponent, ConvertCurrencyMessage>(OnConvert);
     }
 
+    /// <summary>
+    ///     Attempts to insert the inputted currency into the exchange computer.
+    /// </summary>
+    /// <param name="ent">The exchange computer.</param>
+    /// <param name="args">The event carrying the currency.</param>
     private void OnInsertCash(Entity<CurrencyExchangeComponent> ent, ref InsertCashMessage args)
     {
         // grab the first cheese stack in player hands
@@ -48,6 +53,11 @@ public sealed partial class CurrencyExchangeSystem : EntitySystem
         }
     }
 
+    /// <summary>
+    ///     Attempts to eject the currency from the computer into the users hands.
+    /// </summary>
+    /// <param name="ent">The exchange computer.</param>
+    /// <param name="args">The event carrying our user.</param>
     private void OnEjectCash(Entity<CurrencyExchangeComponent> ent, ref EjectCashMessage args)
     {
         if (!_itemSlots.TryGetSlot(ent.Owner, ent.Comp.CashSlotId, out var slot))
@@ -56,6 +66,11 @@ public sealed partial class CurrencyExchangeSystem : EntitySystem
         _itemSlots.TryEjectToHands(ent, slot, args.Actor);
     }
 
+    /// <summary>
+    ///     Handles converting between Spesos and Scrip as well as taxing the exchange.
+    /// </summary>
+    /// <param name="ent"></param>
+    /// <param name="args"></param>
     private void OnConvert(Entity<CurrencyExchangeComponent> ent, ref ConvertCurrencyMessage args)
     {
         var cashUid = _itemSlots.GetItemOrNull(ent.Owner, ent.Comp.CashSlotId);
@@ -86,7 +101,11 @@ public sealed partial class CurrencyExchangeSystem : EntitySystem
         _hands.PickupOrDrop(args.Actor, result);
     }
 
-    // adds the skimmed tax to the owning stations scrip pool
+    /// <summary>
+    ///     Adds the skimmed tax to the owning stations scrip pool.
+    /// </summary>
+    /// <param name="exchange">The exchanging computer.</param>
+    /// <param name="taxScrip">The taxed Scrip.</param>
     private void DepositTaxToStation(EntityUid exchange, int taxScrip)
     {
         if (taxScrip <= 0)
@@ -99,11 +118,22 @@ public sealed partial class CurrencyExchangeSystem : EntitySystem
         _banking.AdjustBalanceWithLog(payroll.StationAccount, taxScrip, Loc.GetString("nanobank-exchange-tax-name"), Loc.GetString("nanobank-exchange-tax-reason"));
     }
 
+    /// <summary>
+    ///     Checks if the given stack is a valid currency.
+    /// </summary>
+    /// <param name="stackType">The stack we're checking.</param>
+    /// <returns>True if the stack is Spesos or Scrip.</returns>
     private bool IsCurrency(ProtoId<StackPrototype> stackType)
     {
         return stackType == Spesos || stackType == Scrip;
     }
 
+    /// <summary>
+    ///     Check if the stack is Spesos or Scrip and swaps between them.
+    /// </summary>
+    /// <param name="input">The inputted currency.</param>
+    /// <param name="output">The output currency.</param>
+    /// <returns>True if the input is either Spesos or Scrip.</returns>
     private bool TryGetOutput(ProtoId<StackPrototype> input, out ProtoId<StackPrototype> output)
     {
         if (input == Spesos)
