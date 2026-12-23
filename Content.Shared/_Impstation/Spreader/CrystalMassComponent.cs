@@ -1,8 +1,9 @@
 using Content.Shared.Maps;
+using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server._Impstation.CrystalMass;
+namespace Content.Shared._Impstation.Spreader;
 
 /// <summary>
 /// Handles spreading of crystal mass
@@ -29,41 +30,11 @@ public sealed partial class CrystalMassComponent : Component
     [DataField]
     public float SecondaryChance;
 
-    /// <summary>
-    /// If the crystal mass should set its appearance on startup
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public bool StartupAppearance;
+    [DataField]
+    public EntityWhitelist? DeletionBlacklist;
 
-    /// <summary>
-    /// Number of sprite variations for crystal mass
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public int SpriteVariants = 5;
-
-    /// <summary>
-    /// If the crystal mass is a light source
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public bool IsLight;
-
-    /// <summary>
-    /// pointlight radius after clearing tile
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public float LightRadius = 10f;
-
-    /// <summary>
-    /// pointlight energy after clearing tile
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public float LightEnergy = 2f;
-
-    /// <summary>
-    /// pointlight color after clearing tile
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public Color LightColor = Color.FromHex("#FBFF23");
+    [DataField]
+    public EntityWhitelist? DeletionSoundWhitelist;
 
     [DataField]
     public SoundSpecifier DustSound = new SoundPathSpecifier("/Audio/_Impstation/Supermatter/supermatter.ogg")

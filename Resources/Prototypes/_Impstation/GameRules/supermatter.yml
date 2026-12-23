@@ -52,7 +52,7 @@
   parent: BaseDelaminationRule
   id: DelaminationNewSharedThavenMood
   components:
-  - type: ThavenMoodUpsetRule
+  - type: StrangeMoodsUpsetRule
     newSharedMoods: true
 
 - type: entity
