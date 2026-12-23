@@ -19,6 +19,7 @@
   - type: WorldTargetAction
     event: !type:GoliathSummonTentacleAction
       entityId: EffectCurseTentacleSpawn
+      extraSpawns: 5
       onUsePopup: curse-ability-use-popup
 
 - type: entity
