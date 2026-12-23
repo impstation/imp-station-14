@@ -2,6 +2,7 @@ using Content.Server._Impstation.Heretic.Ritual;
 using Content.Shared._Impstation.Heretic.Ritual;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Fluids.Components;
+using Content.Shared.Heretic.Prototypes;
 using Content.Shared.Popups;
 using Robust.Shared.Prototypes;
 namespace Content.Server.Heretic.Ritual;
@@ -11,6 +12,7 @@ namespace Content.Server.Heretic.Ritual;
 /// </summary>
 public sealed partial class ReagentPuddleBehaviorSystem : SharedRitualBehaviorSystem
 {
+    [Dependency] private readonly IComponentFactory _factory = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
@@ -25,8 +27,11 @@ public sealed partial class ReagentPuddleBehaviorSystem : SharedRitualBehaviorSy
         base.Initialize();
     }
 
-    public bool DoRitual(EntityUid performer, EntityUid platform, ReagentPuddleBehaviorComponent comp)
+    public override bool DoRitual(EntityUid performer, EntityUid platform, HereticRitualPrototype ritual)
     {
+        if (!ritual.Components.TryGetComponent<ReagentPuddleBehaviorComponent>(_factory, out var comp))
+            return false;
+
         // We need reagents to not be null.
         if (comp.Reagents == null)
         {
@@ -75,7 +80,7 @@ public sealed partial class ReagentPuddleBehaviorSystem : SharedRitualBehaviorSy
         return false;
     }
 
-    public void DoRitualEffect()
+    public override void DoRitualEffect(EntityUid performer, EntityUid platform, HereticRitualPrototype ritual)
     {
         // Delete all the puddles on ritual success.
         foreach (var uid in _puddles)

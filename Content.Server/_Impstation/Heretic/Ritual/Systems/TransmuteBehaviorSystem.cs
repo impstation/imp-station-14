@@ -2,7 +2,6 @@ using Content.Server._Impstation.Heretic.Ritual;
 using Content.Shared._Impstation.Heretic.Components;
 using Content.Shared._Impstation.Heretic.Ritual;
 using Content.Shared.Heretic.Prototypes;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server.Heretic.Ritual;
 
@@ -11,13 +10,24 @@ namespace Content.Server.Heretic.Ritual;
 /// </summary>
 public sealed partial class TransmuteBehaviorSystem : SharedRitualBehaviorSystem
 {
+    [Dependency] private readonly IComponentFactory _factory = default!;
+
     public override void Initialize()
     {
         base.Initialize();
     }
 
-    public void DoRitualEffect(EntityUid performer, EntityUid platform, TransmuteBehaviorComponent comp)
+    public override bool DoRitual(EntityUid performer, EntityUid platform, HereticRitualPrototype ritual)
     {
+        // Do nothing!!
+        return true;
+    }
+
+    public override void DoRitualEffect(EntityUid performer, EntityUid platform, HereticRitualPrototype ritual)
+    {
+        if (!ritual.Components.TryGetComponent<TransmuteBehaviorComponent>(_factory, out var comp))
+            return;
+
         foreach (var ent in comp.OutputItems.Keys)
         {
             for (var i = 0; i < comp.OutputItems[ent]; i++)

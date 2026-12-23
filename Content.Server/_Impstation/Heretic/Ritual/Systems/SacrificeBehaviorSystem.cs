@@ -23,6 +23,7 @@ namespace Content.Server.Heretic.Ritual;
 [Virtual]
 public partial class SacrificeBehaviorSystem : SharedRitualBehaviorSystem
 {
+    [Dependency] private readonly IComponentFactory _factory = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly HereticSystem _heretic = default!;
     [Dependency] private readonly SharedMindSystem _mind = default!;
@@ -40,9 +41,10 @@ public partial class SacrificeBehaviorSystem : SharedRitualBehaviorSystem
         base.Initialize();
     }
 
-    public bool DoRitual(EntityUid performer, EntityUid platform, SacrificeBehaviorComponent comp)
+    public override bool DoRitual(EntityUid performer, EntityUid platform, HereticRitualPrototype ritual)
     {
-
+        if (!ritual.Components.TryGetComponent<SacrificeBehaviorComponent>(_factory, out var comp))
+            return false;
 
         // Check if there's even anything on the circle, if there is, add it to a list.
         var lookup = _lookup.GetEntitiesInRange(platform, .75f);
@@ -81,8 +83,11 @@ public partial class SacrificeBehaviorSystem : SharedRitualBehaviorSystem
         return true;
     }
 
-    public void DoRitualEffect(EntityUid performer, SacrificeBehaviorComponent comp)
+    public override void DoRitualEffect(EntityUid performer, EntityUid platform, HereticRitualPrototype ritual)
     {
+        if (!ritual.Components.TryGetComponent<SacrificeBehaviorComponent>(_factory, out var comp))
+            return;
+
         // TryDoRitual already checks this, but we need hereticComp later.
         if (!TryComp<HereticComponent>(performer, out var hereticComp))
             return;

@@ -13,6 +13,7 @@ namespace Content.Server.Heretic.Ritual;
 /// </summary>
 public sealed partial class TemperatureBehaviorSystem : SharedRitualBehaviorSystem
 {
+    [Dependency] private readonly IComponentFactory _factory = default!;
     [Dependency] private readonly AtmosphereSystem _atmos = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
 
@@ -21,8 +22,11 @@ public sealed partial class TemperatureBehaviorSystem : SharedRitualBehaviorSyst
         base.Initialize();
     }
 
-    public bool DoRitual(EntityUid performer, EntityUid platform, TemperatureBehaviorComponent comp)
+    public override bool DoRitual(EntityUid performer, EntityUid platform, HereticRitualPrototype ritual)
     {
+        if (!ritual.Components.TryGetComponent<TemperatureBehaviorComponent>(_factory, out var comp))
+            return false;
+
         // Get the gas mixture for the center tile of the platform.
         var mix = _atmos.GetTileMixture(platform);
 
@@ -41,5 +45,11 @@ public sealed partial class TemperatureBehaviorSystem : SharedRitualBehaviorSyst
         }
 
         return true;
+    }
+
+    public override void DoRitualEffect(EntityUid performer, EntityUid platform, HereticRitualPrototype ritual)
+    {
+        // Do nothing!
+        return;
     }
 }

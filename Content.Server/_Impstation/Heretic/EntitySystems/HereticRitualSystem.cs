@@ -179,63 +179,80 @@ public sealed partial class HereticRitualSystem : EntitySystem
             return;
 
         // Check all other conditions are met.
-        // There are probably better ways to do this.
-        if (ritual.Components.TryGetComponent<AshAscendBehaviorComponent>(_factory, out var ashComp))
+        foreach (var comp in ritual.Components)
         {
-            if (!_ashAscend.DoRitual(args.User, ent, ashComp) || _ashAscend.DoAshAscendRitual(args.User, ent, ashComp))
-                return;
-        }
-        else if (ritual.Components.TryGetComponent<HuntAscendBehaviorComponent>(_factory, out var huntComp))
-        {
-            if (!_huntAscend.DoRitual(args.User, ent, huntComp) || _huntAscend.DoHuntAscendRitual(args.User, ent, huntComp))
-                return;
-        }
-        else if (ritual.Components.TryGetComponent<MuteGhoulifyBehaviorComponent>(_factory, out var muteComp))
-        {
-            if (!_muteGhoulify.DoRitual(args.User, ent, muteComp))
-                return;
-        }
-        else if (ritual.Components.TryGetComponent<ReagentPuddleBehaviorComponent>(_factory, out var reagentComp))
-        {
-            if (!_reagentPuddle.DoRitual(args.User, ent, reagentComp))
-                return;
-        }
-        else if (ritual.Components.TryGetComponent<SacrificeBehaviorComponent>(_factory, out var sacrificeComp))
-        {
-            if (!_sacrifice.DoRitual(args.User, ent, sacrificeComp))
-                return;
-        }
-        else if (ritual.Components.TryGetComponent<TemperatureBehaviorComponent>(_factory, out var tempComp))
-        {
-            if (!_temperature.DoRitual(args.User, ent, tempComp))
-                return;
+            switch (comp.Key)
+            {
+                case "AshAscendBehavior":
+                    if (!_ashAscend.DoRitual(args.User, ent, ritual) || !_ashAscend.DoAshAscendRitual(args.User, ent, ritual))
+                        return;
+                    break;
+
+                case "HuntAscendBehavior":
+                    if (!_huntAscend.DoRitual(args.User, ent, ritual) || !_huntAscend.DoHuntAscendRitual(args.User, ent, ritual))
+                        return;
+                    break;
+
+                case "MuteGhoulifyBehavior":
+                    if (!_muteGhoulify.DoRitual(args.User, ent, ritual))
+                        return;
+                    break;
+
+                case "ReagentPuddleBehavior":
+                    if (!_reagentPuddle.DoRitual(args.User, ent, ritual))
+                        return;
+                    break;
+
+                case "SacrificeBehavior":
+                    if (!_sacrifice.DoRitual(args.User, ent, ritual))
+                        return;
+                    break;
+
+                case "TemperatureBehavior":
+                    if (!_temperature.DoRitual(args.User, ent, ritual))
+                        return;
+                    break;
+
+                case "TransmuteBehavior":
+                    if (!_transmute.DoRitual(args.User, ent, ritual))
+                        return;
+                    break;
+            }
         }
 
         // Execute the ritual behaviors.
-        if (ritual.Components.TryGetComponent<AshAscendBehaviorComponent>(_factory, out _))
+        foreach (var comp in ritual.Components)
         {
-            // I don't entirely understand why the earlier ashComp is in scope here. It's Concerning.
-            _ashAscend.DoRitualEffect(args.User, ashComp ?? new());
-        }
-        else if (ritual.Components.TryGetComponent<HuntAscendBehaviorComponent>(_factory, out var huntComp))
-        {
-            _huntAscend.DoRitualEffect(args.User, huntComp);
-        }
-        else if (ritual.Components.TryGetComponent<MuteGhoulifyBehaviorComponent>(_factory, out _))
-        {
-            _muteGhoulify.DoMuteGhoulifyRitualEffect(args.User);
-        }
-        else if (ritual.Components.TryGetComponent<ReagentPuddleBehaviorComponent>(_factory, out _))
-        {
-            _reagentPuddle.DoRitualEffect();
-        }
-        else if (ritual.Components.TryGetComponent<SacrificeBehaviorComponent>(_factory, out var sacrificeComp))
-        {
-            _sacrifice.DoRitualEffect(args.User, sacrificeComp);
-        }
-        else if (ritual.Components.TryGetComponent<TransmuteBehaviorComponent>(_factory, out var transComp))
-        {
-            _transmute.DoRitualEffect(args.User, args.Target, transComp);
+            switch (comp.Key)
+            {
+                case "AshAscendBehavior":
+                    _ashAscend.DoRitualEffect(args.User, ent, ritual);
+                    break;
+
+                case "HuntAscendBehavior":
+                    _huntAscend.DoRitualEffect(args.User, ent, ritual);
+                    break;
+
+                case "MuteGhoulifyBehavior":
+                    _muteGhoulify.DoRitualEffect(args.User, ent, ritual);
+                    break;
+
+                case "ReagentPuddleBehavior":
+                    _reagentPuddle.DoRitualEffect(args.User, ent, ritual);
+                    break;
+
+                case "SacrificeBehavior":
+                    _sacrifice.DoRitualEffect(args.User, ent, ritual);
+                    break;
+
+                case "TemperatureBehavior":
+                    _temperature.DoRitualEffect(args.User, ent, ritual);
+                    break;
+
+                case "TransmuteBehavior":
+                    _transmute.DoRitualEffect(args.User, ent, ritual);
+                    break;
+            }
         }
 
         // Delete entities that need to be deleted.
