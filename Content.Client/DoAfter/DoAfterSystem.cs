@@ -4,6 +4,7 @@ using Content.Shared.Hands.Components;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Prototypes;
+using Content.Shared._Impstation.DoAfterModifier;
 
 namespace Content.Client.DoAfter;
 
@@ -101,7 +102,11 @@ public sealed class DoAfterSystem : SharedDoAfterSystem
             @event = candidateEvent;
             doAfter = candidate;
             var elapsed = time - doAfter.StartTime;
-            progress = (float) Math.Min(1, elapsed.TotalSeconds / doAfter.Args.Delay.TotalSeconds);
+            var multiplier = 1f;
+            if (TryComp<DoAfterModifierComponent>(playerEntity, out DoAfterModifierComponent? modifier))
+                multiplier = modifier.DoAfterMultiplier;
+
+            progress = (float) Math.Min(1, elapsed.TotalSeconds / (doAfter.Args.Delay.TotalSeconds*multiplier));
 
             return true;
         }

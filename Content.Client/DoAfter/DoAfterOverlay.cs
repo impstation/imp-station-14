@@ -9,6 +9,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Robust.Shared.Containers;
+using Content.Shared._Impstation.DoAfterModifier;
 
 namespace Content.Client.DoAfter;
 
@@ -134,12 +135,15 @@ public sealed class DoAfterOverlay : Overlay
 
                 Color color;
                 float elapsedRatio;
+                var multiplier = 1f;
+                if (_entManager.TryGetComponent(uid, out DoAfterModifierComponent? modifier))
+                    multiplier = modifier.DoAfterMultiplier;
 
                 // if we're cancelled then flick red / off.
                 if (doAfter.CancelledTime != null)
                 {
                     var elapsed = doAfter.CancelledTime.Value - doAfter.StartTime;
-                    elapsedRatio = (float)Math.Min(1, elapsed.TotalSeconds / doAfter.Args.Delay.TotalSeconds);
+                    elapsedRatio = (float)Math.Min(1, elapsed.TotalSeconds / (doAfter.Args.Delay.TotalSeconds*multiplier));
                     var cancelElapsed = (time - doAfter.CancelledTime.Value).TotalSeconds;
                     var flash = Math.Floor(cancelElapsed / FlashTime) % 2 == 0;
                     color = GetProgressColor(0, flash ? alpha : 0);
@@ -147,7 +151,7 @@ public sealed class DoAfterOverlay : Overlay
                 else
                 {
                     var elapsed = time - doAfter.StartTime;
-                    elapsedRatio = (float)Math.Min(1, elapsed.TotalSeconds / doAfter.Args.Delay.TotalSeconds);
+                    elapsedRatio = (float)Math.Min(1, elapsed.TotalSeconds / (doAfter.Args.Delay.TotalSeconds*multiplier));
                     color = GetProgressColor(elapsedRatio, alpha);
                 }
 
