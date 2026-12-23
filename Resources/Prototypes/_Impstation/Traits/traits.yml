@@ -121,6 +121,7 @@
     learnChance: 0.1
   disallows:
     - Muted
+    - Evanescent
   cost: -1
 
 - type: trait
@@ -202,6 +203,8 @@
   - !type:ApplyStatusEffectSpecial
     statusEffects:
     - NoVomitingStatusEffect
+  disallows:
+    - Evanescent
 
 - type: trait
   id: Clumsy
@@ -250,6 +253,8 @@
     - Human
     - Moth
     - Vox
+  disallows:
+    - Blindness
   components:
   - type: NightVision # EE edit
     isActive: false
@@ -291,22 +296,8 @@
   name: trait-magnet-name
   description: trait-magnet-desc
   category: Traits
-  excludedSpecies:
-    - Allulalo
-    - Anomalocarid
-    - Decapoid
-    - Gastropoid
-    - Gray
-    - Kodepiia
-    - Thaven
-    - Ungu
-    - Arachnid
-    - Diona
-    - Human
-    - Moth
-    - Reptilian
-    - SlimePerson
-    - Vox
+  allowedSpecies:
+    - Dwarf
   components:
   - type: Magboots
   cost: 6
@@ -318,20 +309,10 @@
   name: trait-nimble-name
   description: trait-nimble-desc
   category: Traits
-  excludedSpecies:
-    - Anomalocarid
-    - Decapoid
-    - Gastropoid
-    - Kodepiia
-    - Thaven
-    - Ungu
-    - Arachnid
-    - Diona
-    - Human
-    - Moth
-    - Reptilian
-    - SlimePerson
-    - Vox
+  allowedSpecies:
+    - Allulalo
+    - Dwarf
+    - Gray
   components:
   - type: IgnoreKudzu
   cost: 3
@@ -343,22 +324,8 @@
   name: trait-rads-name
   description: trait-rads-desc
   category: Traits
-  excludedSpecies:
-    - Allulalo
-    - Anomalocarid
-    - Decapoid
-    - Gastropoid
-    - Kodepiia
-    - Thaven
-    - Ungu
-    - Arachnid
-    - Diona
-    - Dwarf
-    - Human
-    - Moth
-    - Reptilian
-    - SlimePerson
-    - Vox
+  allowedSpecies:
+    - Gray
   components:
   - type: RadiationSource
     intensity: 0.1
@@ -387,19 +354,10 @@
   name: trait-mimic-name
   description: trait-mimic-desc
   category: Traits
-  excludedSpecies:
-    - Anomalocarid
-    - Decapoid
-    - Gray
-    - Thaven
-    - Ungu
-    - Arachnid
-    - Diona
-    - Dwarf
-    - Human
-    - Moth
-    - SlimePerson
-    - Vox
+  allowedSpecies:
+    - Gastropoid
+    - Kodepiia
+    - Reptilian
   components:
   - type: Stealth
     enabled: true
@@ -421,22 +379,8 @@
   name: trait-insuls-name
   description: trait-insuls-desc
   category: Traits
-  excludedSpecies:
-    - Allulalo
-    - Anomalocarid
-    - Gastropoid
-    - Gray
-    - Kodepiia
-    - Thaven
-    - Ungu
-    - Arachnid
-    - Diona
-    - Dwarf
-    - Human
-    - Moth
-    - Reptilian
-    - SlimePerson
-    - Vox
+  allowedSpecies:
+    - Decapoid
   components:
   - type: Insulated
   cost: 12
@@ -449,22 +393,8 @@
   description: trait-pets-desc
   replaceComponents: true
   category: Traits
-  excludedSpecies:
-    - Allulalo
-    - Anomalocarid
-    - Decapoid
-    - Diona
-    - Gastropoid
-    - Gray
-    - Kodepiia
-    - Thaven
-    - Ungu
-    - Arachnid
-    - Dwarf
-    - Moth
-    - Reptilian
-    - SlimePerson
-    - Vox
+  allowedSpecies:
+    - Human
   components:
   - type: PettingChanceModifier
     modifier: 1.2
@@ -478,22 +408,8 @@
   description: trait-flower-desc
   replaceComponents: true
   category: Traits
-  excludedSpecies:
-    - Allulalo
-    - Anomalocarid
-    - Decapoid
-    - Gastropoid
-    - Gray
-    - Kodepiia
-    - Thaven
-    - Ungu
-    - Arachnid
-    - Dwarf
-    - Human
-    - Moth
-    - Reptilian
-    - SlimePerson
-    - Vox
+  allowedSpecies:
+    - Diona
   components:
   - type: HatedByDogs
     faction: Bee
@@ -509,22 +425,8 @@
   name: trait-grow-name
   description: trait-grow-desc
   category: Traits
-  excludedSpecies:
-    - Allulalo
-    - Anomalocarid
-    - Decapoid
-    - Gastropoid
-    - Gray
-    - Kodepiia
-    - Thaven
-    - Ungu
-    - Arachnid
-    - Dwarf
-    - Human
-    - Moth
-    - Reptilian
-    - SlimePerson
-    - Vox
+  allowedSpecies:
+    - Diona
   components:
   - type: SpawnOnTrigger
     proto: KudzuSlow
@@ -539,22 +441,8 @@
   description: trait-garden-desc
   category: Traits
   replaceComponents: true
-  excludedSpecies:
-    - Allulalo
-    - Anomalocarid
-    - Decapoid
-    - Gastropoid
-    - Gray
-    - Kodepiia
-    - Thaven
-    - Ungu
-    - Arachnid
-    - Dwarf
-    - Human
-    - Moth
-    - Reptilian
-    - SlimePerson
-    - Vox
+  allowedSpecies:
+    - Diona
   cost: 8
   traitGear: HydroponicsToolMiniHoe
   components:
@@ -617,22 +505,8 @@
   description: trait-charge-desc
   category: Traits
   replaceComponents: true
-  excludedSpecies:
-    - Allulalo
-    - Anomalocarid
-    - Decapoid
-    - Diona
-    - Gastropoid
-    - Gray
-    - Kodepiia
-    - Thaven
-    - Arachnid
-    - Dwarf
-    - Human
-    - Moth
-    - Reptilian
-    - SlimePerson
-    - Vox
+  allowedSpecies:
+    - Ungu
   components:
   - type: MeleeWeapon
     attackRate: 0.6
@@ -658,21 +532,12 @@
   description: trait-chirp-desc
   category: Traits
   replaceComponents: true
-  excludedSpecies:
-    - Anomalocarid
-    - Diona
-    - Decapoid
-    - Gastropoid
-    - Gray
-    - Kodepiia
-    - Ungu
-    - Thaven
-    - Arachnid
-    - Dwarf
-    - Human
-    - Moth
-    - Reptilian
-    - SlimePerson
+  disallows:
+    - Muted
+    - Evanescent
+  allowedSpecies:
+    - Allulalo
+    - Vox
   components:
   - type: HarpySinger
   - type: SwappableInstrument
@@ -707,21 +572,9 @@
   description: trait-duck-desc
   category: Traits
   replaceComponents: true
-  excludedSpecies:
-    - Anomalocarid
-    - Diona
-    - Decapoid
-    - Gastropoid
-    - Gray
-    - Kodepiia
-    - Ungu
-    - Thaven
-    - Arachnid
-    - Dwarf
-    - Human
-    - Moth
-    - Reptilian
-    - SlimePerson
+  allowedSpecies:
+    - Allulalo
+    - Vox
   components:
   - type: Reactive
     reactions:
@@ -744,20 +597,10 @@
   name: trait-fly-name
   description: trait-fly-desc
   category: Traits
-  excludedSpecies:
-    - Anomalocarid
-    - Diona
-    - Decapoid
-    - Gastropoid
-    - Gray
-    - Kodepiia
-    - Ungu
-    - Thaven
-    - Arachnid
-    - Dwarf
-    - Human
-    - Reptilian
-    - SlimePerson
+  allowedSpecies:
+    - Allulalo
+    - Moth
+    - Vox
   components:
   - type: JumpAbility
     action: ActionVulpkaninGravityJump
@@ -780,20 +623,10 @@
   description: trait-toxic-desc
   replaceComponents: true
   category: Traits
-  excludedSpecies:
-    - Allulalo
-    - Anomalocarid
-    - Decapoid
-    - Diona
-    - Gastropoid
-    - Gray
-    - Ungu
-    - Thaven
-    - Dwarf
-    - Human
-    - Moth
-    - SlimePerson
-    - Vox
+  allowedSpecies:
+    - Arachnid
+    - Kodepiia
+    - Reptilian
   components:
   - type: MeleeWeapon
     animation: WeaponArcBite
@@ -813,22 +646,8 @@
   description: trait-carp-desc
   category: Traits
   replaceComponents: true
-  excludedSpecies:
-    - Allulalo
-    - Anomalocarid
-    - Decapoid
-    - Diona
-    - Gastropoid
-    - Gray
-    - Kodepiia
-    - Ungu
-    - Arachnid
-    - Dwarf
-    - Human
-    - Moth
-    - Reptilian
-    - SlimePerson
-    - Vox
+  allowedSpecies:
+    - Thaven
   components:
   - type: MovementAlwaysTouching
   cost: 12
@@ -839,22 +658,8 @@
   description: trait-shark-desc
   category: Traits
   replaceComponents: true
-  excludedSpecies:
-    - Allulalo
-    - Anomalocarid
-    - Decapoid
-    - Diona
-    - Gastropoid
-    - Gray
-    - Kodepiia
-    - Ungu
-    - Arachnid
-    - Dwarf
-    - Human
-    - Moth
-    - Reptilian
-    - SlimePerson
-    - Vox
+  allowedSpecies:
+    - Thaven
   components:
   - type: MeleeWeapon
     animation: WeaponArcBite
@@ -865,7 +670,7 @@
         Piercing: 4
   cost: 1
 
-# moth + gray
+# moth + gray + diona
 
 - type: trait
   id: Evanescent
@@ -873,20 +678,15 @@
   description: trait-nomouth-desc
   category: Traits
   replaceComponents: true
-  excludedSpecies:
-    - Allulalo
-    - Anomalocarid
-    - Decapoid
-    - Gastropoid
-    - Kodepiia
-    - Ungu
-    - Thaven
-    - Arachnid
-    - Dwarf
-    - Human
-    - Reptilian
-    - SlimePerson
-    - Vox
+  disallows:
+    - Muted
+    - Echolalia
+    - NoVomit
+    - Chirp
+  allowedSpecies:
+    - Diona
+    - Gray
+    - Moth
   traitGear: Syringe
   components:
     - type: IngestionBlocker
@@ -898,9 +698,6 @@
   - !type:ApplyStatusEffectSpecial
     statusEffects:
     - NoVomitingStatusEffect
-  subcategories:
-    - Speech
-    - Echolalia
   cost: -8
 
 # slime
@@ -911,22 +708,8 @@
   description: trait-hollow-desc
   category: Traits
   replaceComponents: true
-  excludedSpecies:
-    - Allulalo
-    - Anomalocarid
-    - Decapoid
-    - Diona
-    - Gastropoid
-    - Gray
-    - Kodepiia
-    - Ungu
-    - Thaven
-    - Arachnid
-    - Dwarf
-    - Human
-    - Moth
-    - Reptilian
-    - Vox
+  allowedSpecies:
+    - SlimePerson
   components:
   - type: Storage
     clickInsert: false
@@ -944,22 +727,8 @@
   description: trait-slimefriend-desc
   category: Traits
   replaceComponents: true
-  excludedSpecies:
-    - Allulalo
-    - Anomalocarid
-    - Decapoid
-    - Diona
-    - Gastropoid
-    - Gray
-    - Kodepiia
-    - Ungu
-    - Thaven
-    - Arachnid
-    - Dwarf
-    - Human
-    - Moth
-    - Reptilian
-    - Vox
+  allowedSpecies:
+    - SlimePerson
   components:
   - type: HatedByDogs
     faction: Slime
@@ -973,32 +742,19 @@
   description: trait-spiderfriend-desc
   category: Traits
   replaceComponents: true
-  excludedSpecies:
-    - Allulalo
-    - Anomalocarid
-    - Decapoid
-    - Diona
-    - Gastropoid
-    - Gray
-    - Kodepiia
-    - Ungu
-    - Thaven
-    - Dwarf
-    - Human
-    - Moth
-    - SlimePerson
-    - Reptilian
-    - Vox
+  allowedSpecies:
+    - Arachnid
   components:
   - type: HatedByDogs
     faction: Spider
   cost: 6
 
+
 # test/example traits, uncomment for debug use
 #- type: trait
 #  id: TestPointCost
 #  name: TestPointCost
-#  description: does nothing. 
+#  description: does nothing.
 #  category: Traits
 #  cost: 4
 
