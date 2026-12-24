@@ -1,0 +1,23 @@
+- type: job
+  id: MaintTech
+  name: job-name-maint-tech
+  playTimeTracker: JobMaintTech
+  icon: JobIconMaintTech
+  startingGear: MaintTechGear
+  access:
+  - Service
+  - Janitor
+  - Maintenance
+  - Engineering
+
+- type: startingGear
+  id: MaintTechGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMaintTech
+    shoes: ClothingShoesBootsWork
+    id: MaintTechPDA
+    back: ClothingBackpackDuffleMaintTech
+    head: ClothingHeadHatMaintTechSoft
+    ears: ClothingHeadsetMaintTech
+    belt: ClothingBeltUtilityFilled
+    pocket1: CigPackNewport

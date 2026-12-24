@@ -122,6 +122,24 @@
     job: Passenger
     name: Sir Gollylad
 
+- type: entity
+  parent: IDCardStandard
+  id: MaintTechIDCard
+  name: maintenance technician ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - state: stripe_top
+      color: "#d5ba48"
+    - state: stripe_bottom
+      color: "#474642"
+    - sprite: *imp-icon-rsi
+      offset: *icon-offset
+      state: MaintTech
+  - type: PresetIdCard
+    job: MaintTech
+
 # Antags
 
 - type: entity

@@ -374,6 +374,41 @@
     state: pda-mascotgriffy
 
 - type: entity
+  parent: BasePDA
+  id: MaintTechPDA
+  name: maintenance technician PDA
+  description: A sturdy brown PDA for the people who keeps things running smoothly behind the scenes.
+  components:
+  - type: Pda
+    id: MaintTechIDCard
+  - type: Sprite
+    sprite: _Impstation/Objects/Devices/maint_tech_pda.rsi
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ] 
+      sprite: _Impstation/Objects/Devices/maint_tech_pda.rsi
+      state: pda-maint-tech
+    - sprite: Objects/Devices/pda.rsi
+      state: "light_overlay"
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: "unshaded"
+      visible: false
+    - sprite: Objects/Devices/pda.rsi
+      state: "id_overlay"
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: "unshaded"
+      visible: false
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-maint-tech
+  - type: PdaBorderColor
+    borderColor: "#a07c61"
+    accentVColor: "#d5ba48"
+  - type: Icon
+    state: pda-maint-tech
+
+- type: entity
   parent: CentcomPDA
   id: CentcommInternPDA
   name: CentComm intern PDA

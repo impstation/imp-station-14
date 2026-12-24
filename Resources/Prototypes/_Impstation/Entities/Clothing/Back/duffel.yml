@@ -32,9 +32,11 @@
 
 - type: entity
   parent: [ClothingBackpackDuffel]
-  id: ClothingBackpackDuffleCourier
-  name: courier duffle bag
-  description: A duffle bag for couriers. Comes with a red lever to serve as status symbol & also to play with if you're bored.
+  id: ClothingBackpackDuffleMaintTech
+  name: maintenance technician duffle bag
+  description: A duffle bag for maintenance technicians. Smells like stale air and dark hallways.
   components:
   - type: Sprite
-    sprite: _Impstation/Clothing/Back/Duffels/courierduffle.rsi
+    sprite: _Impstation/Clothing/Back/Duffels/maint_tech.rsi
+
+

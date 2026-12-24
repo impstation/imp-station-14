@@ -52,6 +52,16 @@
       settings: VisitorHospitalityDirector
 
 - type: entity
+  id: RandomHumanoidVisitorMaintTech
+  name: visiting maintenance technician ghost role
+  components:
+    - type: Sprite
+      sprite: _Impstation/Markers/jobs.rsi
+      state: maint_tech
+    - type: RandomHumanoidSpawner
+      settings: VisitorMaintTech
+
+- type: entity
   id: RandomHumanoidVisitorLibrarianCryptid
   name: visiting librarian ghost role
   components:
