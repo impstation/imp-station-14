@@ -745,13 +745,43 @@ namespace Content.Shared.Preferences
                 var existing = groups.GetOrNew(category.ID);
                 existing += traitProto.Cost;
 
-                // Too expensive.
-                if (existing > category.MaxTraitPoints)
-                    continue;
+                //// Too expensive.
+                //if (existing > category.MaxTraitPoints)
+                //    continue;
 
                 groups[category.ID] = existing;
                 result.Add(trait);
             }
+
+            //imp edit - fix loss of traits on initial load
+            foreach (var trait in traits)
+            {
+                //if the trait's group has a max trait point limit,
+                //and the current selection exceeds that limit,
+                //and the trait is a positive trait,
+                //remove the trait.
+                if (!protoManager.TryIndex(trait, out var traitProto))
+                    continue;
+
+                // Always valid.
+                if (traitProto.Category == null)
+                {
+                    result.Add(trait);
+                    continue;
+                }
+
+                // No category so dump it.
+                if (!protoManager.Resolve(traitProto.Category, out var category))
+                    continue;
+
+                var existing = groups.GetOrNew(category.ID);
+                if(existing > category.MaxTraitPoints && traitProto.Cost > 0)
+                {
+                    existing -= traitProto.Cost;
+                    result.Remove(trait);
+                }
+            }
+            //end imp edit
 
             return result;
         }
