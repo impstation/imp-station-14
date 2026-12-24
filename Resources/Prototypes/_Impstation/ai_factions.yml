@@ -18,12 +18,14 @@
     - Replicator
     - Dog
     - DuctSpider
+    - EveryoneHateMe
 
 - type: npcFaction
   id: Penguin
   hostile:
   - Dragon
   - Replicator
+  - EveryoneHateMe
 
 # Initial infected should be ignored by zombies
 - type: npcFaction
@@ -52,12 +54,14 @@
   - AllHostile
   - Dog
   - DuctSpider
+  - EveryoneHateMe
 
 - type: npcFaction
   id: Dog
   hostile:
   - Courier
   - DogHated #i know these seems redundant but there's a bug with faction clothing
+  - EveryoneHateMe
   - DogOilTemp # Also seems redundant, but avoids conflicts with other temp factions.
 
 - type: npcFaction
@@ -68,10 +72,14 @@
   id: DuctSpider
   hostile:
   - Mouse
+  - EveryoneHateMe
 
 - type: npcFaction
   id: DogHated
 
+- type: npcFaction
+  id: EveryoneHateMe
+  
 - type: npcFaction
   id: Bee
   hostile:

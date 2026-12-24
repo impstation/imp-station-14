@@ -89,6 +89,9 @@
     - id: RealCapfruitSeeds #THESE WEREN'T MEANT TO BE HARMFUL OH MY GOD. WHAT DO YOU MEAN FAKE CAPFRUIT IS THE ONE THAT SHOOTS REAL BULLETS
       amount: !type:RangeNumberSelector
         range: 0, 1
+    - id: DragonFruitSeeds
+      amount: !type:RangeNumberSelector
+        range: 0, 1
 
 - type: entityTable
   id: RandomOppaPouchMedicinalTable
@@ -172,6 +175,9 @@
       amount: !type:RangeNumberSelector
         range: 0, 1
     - id: TomatoSeeds
+      amount: !type:RangeNumberSelector
+        range: 0, 1
+    - id: TalkShroomSeeds
       amount: !type:RangeNumberSelector
         range: 0, 1
 

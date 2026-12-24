@@ -20,6 +20,9 @@ public sealed partial class JumpInSlotsOperator : HTNOperator
     [DataField]
     public bool IgnoreFail = false;
 
+    [DataField]
+    public List<string> Slots = new() { "pocket1", "pocket2" };
+
     public override void Initialize(IEntitySystemManager sysManager)
     {
         base.Initialize(sysManager);
@@ -32,7 +35,7 @@ public sealed partial class JumpInSlotsOperator : HTNOperator
         var owner = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
         var target = blackboard.GetValue<EntityUid>(Key);
 
-        var result = _inventory.TryJumpIntoSlots(owner, target);
+        var result = _inventory.TryJumpIntoSlots(owner, target, Slots);
 
         return result || IgnoreFail ? HTNOperatorStatus.Finished : HTNOperatorStatus.Failed;
     }

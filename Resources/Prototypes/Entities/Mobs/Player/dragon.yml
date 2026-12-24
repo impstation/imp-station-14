@@ -124,6 +124,8 @@
     spawned:
     - id: FoodMeatDragon
       amount: 2
+    - id: DragonFruitSeeds # imp add
+      ammount: 1
   - type: InteractionPopup
     successChance: 0.25 # It's no goose, but you better smell like carp.
     interactSuccessString: petting-success-dragon
