@@ -633,18 +633,16 @@ namespace Content.Client.Lobby.UI
 
                 TraitsEditor.AddTraitGrid(traitGrid); // Aurora's Song
 
-                foreach (var selector in selectors)
+                //imp edit -
+                //we're basically doing the same thing twice, here
+                //we need to do it like this because if a trait with a cost happens to be first alphabetically,
+                //it will load first and the code will think that means we're at a point deficit
+                foreach (var selector in selectors) //traits that give points
                 {
-                    if (selector == null || selector.Trait == null)
+                    if (selector == null || selector.Trait == null || selector.Cost > 0) 
                         continue;
 
-                    if (category is { MaxTraitPoints: >= 0 } &&
-                        !selector.Preference && // Aurora's Song
-                        selector.Cost + selectionCount > category.MaxTraitPoints)
-                    {
-                        selector.SetUnavailable(true); // Aurora's Song
-                    }
-                    //begin imp edit - disallow traits that have requirements that are not fulfilled by currently selected traits
+                    //disallow traits that have requirements that are not fulfilled by currently selected traits
                     if (selector.Requires.Count > 0 && selector.Trait != null && !unlocked.Contains(selector.Trait))
                     {
                         selector.SetUnavailable(true);
@@ -655,9 +653,34 @@ namespace Content.Client.Lobby.UI
                     {
                         selector.SetUnavailable(true);
                     }
-                    //end imp edit
                     traitGrid.AddChild(selector); // Aurora's Song
                 }
+
+                foreach (var selector in selectors) //traits that cost points
+                {
+                    if (selector == null || selector.Trait == null || selector.Cost <= 0)
+                        continue;
+
+                    if (category is { MaxTraitPoints: >= 0 } &&
+                        !selector.Preference && // Aurora's Song
+                        selector.Cost + selectionCount > category.MaxTraitPoints)
+                    {
+                        selector.SetUnavailable(true); // Aurora's Song
+                    }
+                    //disallow traits that have requirements that are not fulfilled by currently selected traits
+                    if (selector.Requires.Count > 0 && selector.Trait != null && !unlocked.Contains(selector.Trait))
+                    {
+                        selector.SetUnavailable(true);
+                    }
+
+                    //disallow players from selecting blocked traits (overrides unlocked)
+                    if (!selector.Preference && selector.Trait != null && locked.Contains(selector.Trait))
+                    {
+                        selector.SetUnavailable(true);
+                    }
+                    traitGrid.AddChild(selector); // Aurora's Song
+                }
+                //end imp edit
             }
         }
 
