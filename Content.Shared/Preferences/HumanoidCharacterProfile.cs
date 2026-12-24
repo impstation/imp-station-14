@@ -745,6 +745,7 @@ namespace Content.Shared.Preferences
                 var existing = groups.GetOrNew(category.ID);
                 existing += traitProto.Cost;
 
+                //imp edit - comment out the upstream trait cost validation
                 //// Too expensive.
                 //if (existing > category.MaxTraitPoints)
                 //    continue;
