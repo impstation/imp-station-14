@@ -107,3 +107,25 @@
   - type: StaticPrice
     price: 20
   - type: Engraveable
+
+- type: entity
+  id: CartridgeSmolzookaExp
+  name: Threader explosive rocket
+  parent: [BaseItem, Tier3Contraband]
+  description: Guaranteed to slightly ruin someone's day.
+  components:
+  - type: Tag
+    tags:
+      - CartridgeSmolzooka
+  - type: Item
+    size: Tiny
+  - type: CartridgeAmmo
+    proto: BulletSmolzookaExp
+    deleteOnSpawn: true
+  - type: Sprite
+    sprite: _Impstation/Objects/Weapons/Guns/Projectiles/smolzooka.rsi
+    layers:
+    - state: explosive
+  - type: StaticPrice
+    price: 20
+  - type: Engraveable

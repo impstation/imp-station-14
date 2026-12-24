@@ -64,3 +64,112 @@
       autoRefillRate: 4s
       affectedByEmp: true
     - type: AmmoCounter
+
+- type: entity
+  name: Defier of Eden
+  id: WeaponLightMachineGunEden
+  parent: WeaponLightMachineGunL6
+  description: A state-of-the-art prototype snuck out of the Cybersun labs for field testing. Full of super good advice. Uses .20 assault ammo.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Weapons/Guns/MachineGuns/defier_of_eden.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: pai-on-overlay
+      shader: unshaded
+      map: ["screen"]
+    - state: mag-3
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Gun
+    minAngle: 24
+    maxAngle: 38
+    fireRate: 7.5
+  - type: GunDamage
+    damage:
+      types:
+        Piercing: 10 #20 pierce
+    damageSpecific:
+      DamageVariable:
+        types:
+          Piercing: 0
+  - type: GhostTakeoverAvailable
+  - type: GhostRole
+    allowMovement: false
+    allowSpeech: true
+    makeSentient: true
+    name: Defier of Eden onboard AI
+    description: Be the mastermind inside a deadly implement of violence!
+    rules: ghost-role-information-familiar-rules
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+    - MindRoleGhostRoleFamiliar
+  - type: Examiner
+  - type: IntrinsicRadioTransmitter
+    channels:
+    - Syndicate
+  - type: ActiveRadio
+    channels:
+    - Syndicate
+  - type: DoAfter
+  - type: Actions
+  - type: ActionGrant
+    actions:
+    - ActionPAIOpenShop
+  - type: Store
+    categories:
+    - PAIAbilities
+    currencyWhitelist:
+    - SiliconMemory
+    balance:
+      SiliconMemory: 30
+  - type: RadarConsole
+    maxRange: 256
+    followEntity: true
+  - type: TypingIndicator
+    proto: robot
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: Pai
+  - type: Input
+    context: "human"
+  - type: PAI
+  - type: BlockMovement
+  - type: Instrument
+    allowPercussion: false
+    handheld: false
+    bank: 110 #imp
+    program: 4 #imp
+  - type: UserInterface
+    interfaces:
+      enum.StoreUiKey.Key:
+        type: StoreBoundUserInterface
+        requireInputValidation: false
+      # available in pai shop
+      enum.RadarConsoleUiKey.Key:
+        type: RadarConsoleBoundUserInterface
+        requireInputValidation: false
+      enum.InstrumentUiKey.Key:
+        type: InstrumentBoundUserInterface
+        requireInputValidation: false
+      enum.StationMapUiKey.Key:
+        type: StationMapBoundUserInterface
+        requireInputValidation: false
+  - type: Vocal
+    sounds:
+      Unsexed: UnisexSiliconSyndicate
+  - type: MobState
+    allowedStates:
+      - Alive
+  - type: StationMap
+  - type: ChangeVoiceInContainer
+    whitelist:
+      components:
+        - SecretStash
+        - WrappedParcel
+  - type: Tag
+    tags:
+    - SiliconEmotes
+  - type: Appearance
+  - type: StaticPrice
+    price: 20000

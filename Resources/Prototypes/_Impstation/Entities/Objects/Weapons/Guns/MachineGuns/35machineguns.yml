@@ -298,3 +298,49 @@
   - type: Appearance
   - type: StaticPrice
     price: 5000
+
+- type: entity
+  name: C-2000R Neo-Gorgon
+  parent: WeaponSubMachineGunC20r
+  id: WeaponSubMachineGunC2000r
+  description: The serial number printed on this gun would imply it was made in the distant future. Automatically ejects empty magazines. Feeds from SMG magazines (.35 Auto).
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Weapons/Guns/MachineGuns/c2000r.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _Impstation/Objects/Weapons/Guns/MachineGuns/c2000r.rsi
+  - type: Gun
+    fireRate: 7
+    minAngle: 21
+    maxAngle: 24
+    shotsPerBurst: 2
+    burstCooldown: 0.15
+    burstFireRate: 20
+    availableModes:
+    - Burst
+    - FullAuto
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/c-20r.ogg
+  - type: GunDamage
+    damage:
+      types:
+        Piercing: 8 #18 pierce
+    damageSpecific:
+      DamageVariable:
+        types:
+          Piercing: 0
+  - type: ChamberMagazineAmmoProvider
+    autoEject: true
+    soundAutoEject:
+      path: /Audio/_Impstation/Weapons/Guns/Empty/crisisreload.ogg
+      params:
+        volume: 2
+  - type: Appearance
+  - type: StaticPrice
+    price: 10000

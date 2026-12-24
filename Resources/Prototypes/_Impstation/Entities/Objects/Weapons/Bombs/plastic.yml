@@ -1,0 +1,67 @@
+- type: entity
+  name: composition C-5
+  description: Advancements in plastic explosive technology have included a concussive trigger.
+  parent: [BasePlasticExplosive, Tier2Contraband]
+  id: C5
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Weapons/Bombs/c5.rsi
+    state: icon
+    layers:
+    - state: icon
+      map: ["enum.TriggerVisualLayers.Base"]
+    - state: primed-unshaded
+      shader: unshaded
+      visible: false
+      map: ["triggerlight"]
+  - type: GenericVisualizer
+    visuals:
+      enum.Trigger.TriggerVisuals.VisualState:
+        enum.ConstructionVisuals.Layer:
+          Primed: { state: primed }
+          Unprimed: { state: icon }
+        triggerlight: # imp
+          Primed: { visible: true }
+          Unprimed: { visible: false }
+  - type: Clothing
+    sprite: _Impstation/Objects/Weapons/Bombs/c5.rsi
+    slots:
+    - HEAD
+    quickEquip: false
+    equipDelay: 3
+    unequipDelay: 6
+  - type: TriggerOnLand
+    keyOut: trigger
+  - type: TriggerOnActivate
+  - type: TriggerOnSignal
+  - type: TriggerOnStuck
+    keyOut: stuck
+  - type: ToggleTriggerCondition # for toggling the start on stuck ability
+    keys:
+    - stuck
+    toggleVerb: toggle-trigger-condition-stick-verb
+    toggleOn: toggle-trigger-condition-stick-on
+    toggleOff: toggle-trigger-condition-stick-off
+  - type: TimerTrigger
+    keysIn:
+    - trigger
+    - stuck
+    delay: 10
+    delayOptions: [1, 10, 30, 60, 120, 300]
+    initialBeepDelay: 0
+    beepSound: /Audio/Machines/Nuke/general_beep.ogg
+  - type: DeviceLinkSink
+    ports:
+    - Trigger
+  - type: Explosive # Powerful explosion in a very small radius. Doesn't break underplating.
+    explosionType: DemolitionCharge
+    totalIntensity: 100
+    intensitySlope: 5
+    maxIntensity: 30
+    canCreateVacuum: false
+  - type: ExplodeOnTrigger
+    keysIn:
+    - timer
+  - type: Engraveable # imp
+  - type: StaticPrice
+    price: 1200
