@@ -329,12 +329,12 @@
   components:
   - type: RadiationSource
     intensity: 0.1
-  - type: ExplosionOnTrigger
+  - type: ExplodeOnTrigger
   - type: Explosive
     explosionType: Radioactive
     maxIntensity: 2
-    intensitySlope: 2
-    totalIntensity: 20
+    intensitySlope: 0.5
+    totalIntensity: 4
     canCreateVacuum: false
   - type: TriggerOnMobstateChange
     mobState:
@@ -419,6 +419,8 @@
       path: /Audio/Effects/plant_rustle.ogg
     actions:
     - ActionSummonBees # dw about it
+  - type: TypingIndicator
+    proto: dionabee
   cost: 5
 
 - type: trait
@@ -604,7 +606,7 @@
     - Vox
   components:
   - type: JumpAbility
-    action: ActionVulpkaninGravityJump
+    action: ActionTraitFly
     canCollide: true
     collideKnockdown: 3
     jumpDistance: 3
@@ -635,9 +637,9 @@
       path: /Audio/Effects/bite.ogg
     damage:
       types:
-        Piercing: 5
+        Piercing: 3
         Poison: 2
-  cost: 5
+  cost: 4
 
 # thaven
 
@@ -668,7 +670,7 @@
       path: /Audio/Effects/bite.ogg
     damage:
       types:
-        Piercing: 4
+        Piercing: 1
   cost: 1
 
 # moth + gray + diona
@@ -748,7 +750,7 @@
   components:
   - type: HatedByDogs
     faction: Spider
-  cost: 6
+  cost: 8
 
 
 # test/example traits, uncomment for debug use

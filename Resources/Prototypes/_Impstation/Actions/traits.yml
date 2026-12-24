@@ -12,3 +12,17 @@
   - type: InstantAction
     event: !type:FabricateCandyActionEvent
       item: MobFriendBee
+
+- type: entity
+  parent: BaseAction
+  id: ActionTraitFly
+  name: Leap
+  description: Flap your powerful wings to leap forward, but watch where you land!
+  components:
+  - type: Action
+    useDelay: 30
+    icon:
+      sprite: Interface/Actions/jump.rsi
+      state: icon
+  - type: InstantAction
+    event: !type:GravityJumpEvent {}
