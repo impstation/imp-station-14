@@ -1,13 +1,14 @@
 - type: job
   id: MaintTech
   name: job-name-maint-tech
+  description: job-description-maint-tech
+  supervisors: job-supervisors-ce
   playTimeTracker: JobMaintTech
   icon: JobIconMaintTech
   startingGear: MaintTechGear
   access:
-  - Service
-  - Janitor
   - Maintenance
+  - Janitor
   - Engineering
 
 - type: startingGear
@@ -21,3 +22,15 @@
     ears: ClothingHeadsetMaintTech
     belt: ClothingBeltUtilityFilled
     pocket1: CigPackNewport
+
+- type: chameleonOutfit
+  id: MaintTechChameleonOutfit
+  job: MaintTech
+  hasMindShield: true
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMaintTech
+    shoes: ClothingShoesBootsWork
+    id: MaintTechPDA
+    back: ClothingBackpackDuffleMaintTech
+    head: ClothingHeadHatMaintTechSoft
+    ears: ClothingHeadsetMaintTech
