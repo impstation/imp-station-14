@@ -376,8 +376,8 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         if (!PrototypeManager.Resolve(ent.Comp.PreferredDelamination, out var delam))
             return;
 
-        AdminLogger.Add(LogType.Unknown, LogImpact.Medium, $"{ToPrettyString(ent):uid} delamination started with type {ent.Comp.PreferredDelamination}");
-        _chatManager.SendAdminAlert($"{ToPrettyString(ent):uid} delamination started with type {ent.Comp.PreferredDelamination}");
+        AdminLogger.Add(LogType.Unknown, LogImpact.Medium, $"{ToPrettyString(ent):uid} delamination started with type {delam}");
+        _chatManager.SendAdminAlert($"{ToPrettyString(ent):uid} delamination started with type {delam}");
 
         var sb = new StringBuilder();
         sb.AppendLine(Loc.GetString(delam.Message ?? "supermatter-delam-generic",

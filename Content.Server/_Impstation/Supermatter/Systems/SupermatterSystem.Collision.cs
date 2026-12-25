@@ -1,4 +1,5 @@
 using Content.Server.Popups;
+using Content.Server.Singularity.Components;
 using Content.Shared._Impstation.Projectiles;
 using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared.Damage.Components;
@@ -17,47 +18,19 @@ namespace Content.Server._Impstation.Supermatter.Systems;
 public sealed partial class SupermatterSystem
 {
     [Dependency] private readonly PopupSystem _popup = default!;
-
-    /// <summary>
-    /// This is used to get the energy value of items tagged as supermatter food.
-    /// </summary>
-    private EntityQuery<SupermatterFoodComponent> _foodQuery;
-
-    /// <summary>
-    /// This is used to avoid consuming entities with godmode.
-    /// </summary>
+    private EntityQuery<SinguloFoodComponent> _foodQuery;
     private EntityQuery<GodmodeComponent> _godmodeQuery;
-
-    /// <summary>
-    /// This is used to determine if an entity is immune to being consumed by the supermatter.
-    /// </summary>
     private EntityQuery<SupermatterImmuneComponent> _immuneQuery;
-
-    /// <summary>
-    /// This is used for consuming mobs bumping into the supermatter
-    /// </summary>
     private EntityQuery<MobStateComponent> _mobStateQuery;
-
-    /// <summary>
-    /// This is used to get the mass of items touching the supermatter.
-    /// </summary>
     private EntityQuery<PhysicsComponent> _physicsQuery;
-
-    /// <summary>
-    /// This is used to convert projectile damage into supermatter power.
-    /// </summary>
     private EntityQuery<ProjectileComponent> _projectileQuery;
-
-    /// <summary>
-    /// This is used to consume both the entity and the item if an otherwise undroppable item is used on the supermatter.
-    /// </summary>
     private EntityQuery<UnremoveableComponent> _unremoveableQuery;
 
     private void InitializeCollision()
     {
         Log.Debug("Calling InitializeCollision");
 
-        _foodQuery = GetEntityQuery<SupermatterFoodComponent>();
+        _foodQuery = GetEntityQuery<SinguloFoodComponent>();
         _godmodeQuery = GetEntityQuery<GodmodeComponent>();
         _immuneQuery = GetEntityQuery<SupermatterImmuneComponent>();
         _mobStateQuery = GetEntityQuery<MobStateComponent>();
@@ -218,7 +191,7 @@ public sealed partial class SupermatterSystem
         QueueDel(target);
 
         if (_foodQuery.TryComp(target, out var food))
-            ent.Comp.Power += food.Energy;
+            ent.Comp.MatterPower += MathF.Pow(food.Energy, 3) / 2f;
         else if (_projectileQuery.TryComp(target, out var projectile))
             ent.Comp.Power += (float) projectile.Damage.GetTotal();
         else

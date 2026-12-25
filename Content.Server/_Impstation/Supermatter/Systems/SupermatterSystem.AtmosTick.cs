@@ -25,7 +25,7 @@ public sealed partial class SupermatterSystem
 
     private void OnAtmosDeviceUpdate(Entity<SupermatterComponent> ent, ref AtmosDeviceUpdateEvent args)
     {
-        var mix = _atmosphere.GetContainingMixture(ent.Owner, true, true);
+        var mix = _atmosphere.GetContainingMixture(ent.Owner, excite: true);
 
         ProcessAtmos(ent, mix, args.dt);
 
@@ -75,20 +75,19 @@ public sealed partial class SupermatterSystem
         if (absorbedMoles < Atmospherics.GasMinMoles)
             return;
 
-        var gasComposition = GetGasRatio(ent.Comp.GasStorage);
-
         // No less then zero, and no greater then one, we use this to do explosions and heat to power transfer.
-        var powerRatio = Math.Clamp(SupermatterGasData.GetPowerMixRatios(gasComposition), 0.0f, 1.0f);
+        var powerRatio = Math.Clamp(GetMixtureModifier(ent.Comp.GasStorage, absorbedMoles, data => data.PowerMixRatio), 0.0f, 1.0f);
 
-        if (ent.Comp.GasStorage.GetMoles(Gas.Ammonia) >= Atmospherics.GasMinMoles)
+        var ammoniaMoles = ent.Comp.GasStorage.GetMoles(Gas.Ammonia);
+        if (ammoniaMoles >= Atmospherics.GasMinMoles)
         {
             // Miasma is really just microscopic particulate. It gets consumed like anything else that touches the crystal.
-            var matterPower = ConvertMiasmaToMatterPower(ent.Comp.GasStorage, gasComposition, powerRatio, absorbedMoles);
+            var matterPower = ConvertMiasmaToMatterPower(ent.Comp.GasStorage, ammoniaMoles / absorbedMoles, powerRatio, absorbedMoles);
             ent.Comp.MatterPower += matterPower;
         }
 
         // Affects the damage heat does to the crystal
-        var heatResistance = SupermatterGasData.GetHeatResistances(gasComposition);
+        var heatResistance = GetMixtureModifier(ent.Comp.GasStorage, absorbedMoles, data => data.HeatResistance);
         ent.Comp.DynamicHeatResistance = Math.Max(heatResistance, 1);
 
         // More moles of gases are harder to heat than fewer, so let's scale heat damage around them
@@ -97,7 +96,7 @@ public sealed partial class SupermatterSystem
         // Ramps up or down in increments of 0.02 up to the proportion of CO2
         // Given infinite time, powerloss_dynamic_scaling = co2comp
         // Some value from 0-1
-        var co2powerloss = Math.Clamp(gasComposition[Gas.CarbonDioxide] - ent.Comp.PowerlossDynamicScaling, -0.02f, 0.02f);
+        var co2powerloss = Math.Clamp(ent.Comp.GasStorage.GetMoles(Gas.CarbonDioxide) / absorbedMoles - ent.Comp.PowerlossDynamicScaling, -0.02f, 0.02f);
         ent.Comp.PowerlossDynamicScaling = Math.Clamp(ent.Comp.PowerlossDynamicScaling + co2powerloss, 0f, 1f);
 
         var powerlossMoleScaling = ent.Comp.GasStorage.TotalMoles * (1f / 20f);
@@ -123,15 +122,14 @@ public sealed partial class SupermatterSystem
         // If there is more frezon and N2 than anything else, we receive no power increase from heat
         ent.Comp.Power += ent.Comp.GasStorage.Temperature * tempFactor / Atmospherics.T0C * powerRatio;
 
-        ProcessRadiation(ent, gasComposition);
+        ProcessRadiation(ent, GetMixtureModifier(ent.Comp.GasStorage, absorbedMoles, data => data.TransmitModifier), ent.Comp.GasStorage.GetMoles(Gas.WaterVapor) / absorbedMoles);
 
         // Affects plasma, o2 and heat output.
-        var wastePenalty = SupermatterGasData.GetMixWastePenalty(gasComposition);
-        ent.Comp.GasWasteModifier = wastePenalty * ent.Comp.GasWasteSurgeModifier;
+        ent.Comp.GasWasteModifier = GetMixtureModifier(ent.Comp.GasStorage, absorbedMoles, data => data.WasteModifier);
 
         ProcessWaste(ent.Owner, ent.Comp, atmosDeviceTime, mix);
 
-        var powerReduction = (float) Math.Pow(ent.Comp.Power / 500, 3);
+        var powerReduction = (float)Math.Pow(ent.Comp.Power / 500, 3);
 
         // After this point power is lowered
         // This wraps around to the begining of the function
@@ -152,6 +150,16 @@ public sealed partial class SupermatterSystem
             LogFirstPower(ent.Owner, ent.Comp, mix);
     }
 
+    private static float GetMixtureModifier(GasMixture gasStorage, float totalMoles, Func<SupermatterGasData, float> getModifier)
+    {
+        var modifier = 0f;
+
+        foreach (var (gas, data) in SupermatterConstants.GasData)
+            modifier += gasStorage.GetMoles(gas) / totalMoles * getModifier(data);
+
+        return modifier;
+    }
+
     private void ProcessWaste(EntityUid uid, SupermatterComponent sm, float deltaTime, GasMixture mix)
     {
         if (sm.GasStorage is null)
@@ -167,7 +175,6 @@ public sealed partial class SupermatterSystem
 
         // This has to be differentiated with respect to time, since its going to be interacting with systems
         // that also differentiate. Basically, if we don't multiply by deltaTime, the supermatter will explode faster if your server's tickrate is higher.
-        // Note: deltaTime comes from the atmos device update event, so it doesn't need any additional scaling.
         var energy = sm.Power * SupermatterConstants.ReactionPowerModifier * soothingFactor * deltaTime;
 
         if (gasReleased.Temperature < maxWasteTemperature)
@@ -190,14 +197,12 @@ public sealed partial class SupermatterSystem
         _atmosphere.Merge(mix, gasReleased);
     }
 
-    private void ProcessRadiation(Entity<SupermatterComponent> ent, Dictionary<Gas, float> gasRatios)
+    private void ProcessRadiation(Entity<SupermatterComponent> ent, float transmissionBonus, float waterVaporProportion)
     {
         if (!_radiationSourceQuery.TryComp(ent.Owner, out var rad))
             return;
 
-        var transmissionBonus = SupermatterGasData.GetTransmitModifiers(gasRatios);
-
-        var h2OBonus = 1 - gasRatios[Gas.WaterVapor] * 0.25f;
+        var h2OBonus = 1 - waterVaporProportion * 0.25f;
         transmissionBonus *= h2OBonus;
 
         // Irradiate stuff
@@ -209,9 +214,8 @@ public sealed partial class SupermatterSystem
         rad.Slope = Math.Clamp(rad.Intensity / 15, 0.2f, 1f);
     }
 
-    private float ConvertMiasmaToMatterPower(GasMixture gasStorage, Dictionary<Gas, float> gasRatios, float powerRatio, float totalMoles)
+    private static float ConvertMiasmaToMatterPower(GasMixture gasStorage, float ammoniaProportion, float powerRatio, float totalMoles)
     {
-        var ammoniaProportion = gasRatios[Gas.Ammonia];
         var ammoniaPartialPressure = gasStorage.Pressure * ammoniaProportion;
 
         var consumedMiasma = Math.Clamp((ammoniaPartialPressure - SupermatterConstants.AmmoniaConsumptionPressure) /

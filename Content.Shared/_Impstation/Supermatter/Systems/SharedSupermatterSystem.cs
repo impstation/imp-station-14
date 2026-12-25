@@ -200,7 +200,7 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
         };
     }
 
-    protected bool CheckDelaminationRequirements(Entity<SupermatterComponent> ent, SupermatterDelaminationRequirements req) 
+    protected static bool CheckDelaminationRequirements(Entity<SupermatterComponent> ent, SupermatterDelaminationRequirements req)
     {
         if (req.MinPower is { } minPower && ent.Comp.Power < minPower)
             return false;
@@ -218,32 +218,19 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
 
         if (req.GasRatio is { Count: > 0 })
         {
-            if (ent.Comp.GasStorage is null)
+            if (ent.Comp.GasStorage is not { } gasStorage)
                 return false;
-
-            var ratio = GetGasRatio(ent.Comp.GasStorage);
 
             foreach (var (gas, minRatio) in req.GasRatio)
             {
-                if (ratio[gas] < minRatio)
-                    return false;
+                if (gasStorage.GetMoles(gas) / absorbedMoles >= minRatio)
+                    continue;
+
+                return false;
             }
         }
 
         return true;
-    }
-
-    protected Dictionary<Gas, float> GetGasRatio(GasMixture? mix)
-    {
-        if (mix is null)
-            return new();
-
-        var totalMoles = mix.TotalMoles;
-
-        return mix.ToDictionary(
-            pair => pair.gas,
-            pair => Math.Clamp(pair.moles / totalMoles, 0f, 1f)
-        );
     }
 
     private void OnExamine(EntityUid uid, SupermatterComponent sm, ref ExaminedEvent args)
