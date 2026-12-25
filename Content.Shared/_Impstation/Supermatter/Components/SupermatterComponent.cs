@@ -13,7 +13,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Impstation.Supermatter.Components;
 
-[RegisterComponent, AutoGenerateComponentPause, NetworkedComponent, AutoGenerateComponentState(true, true)]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
 public sealed partial class SupermatterComponent : Component
 {
     #region Base
@@ -39,7 +39,7 @@ public sealed partial class SupermatterComponent : Component
     /// <summary>
     /// The supermatter's internal gas storage
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
+    [DataField, ViewVariables(VVAccess.ReadOnly)]
     public GasMixture? GasStorage;
 
     [DataField]
@@ -62,7 +62,7 @@ public sealed partial class SupermatterComponent : Component
     public List<ProtoId<SupermatterDelaminationPrototype>> EnabledDelaminations = new();
 
     [DataField]
-    public ProtoId<SupermatterDelaminationPrototype> DefaultDelamination = "SupermatterDelaminationExplosion";
+    public ProtoId<SupermatterDelaminationPrototype> DefaultDelamination = "ExplosionSupermatterDelamination";
 
     [DataField]
     public EntProtoId CollisionResultPrototype = "Ash";
@@ -220,13 +220,13 @@ public sealed partial class SupermatterComponent : Component
     /// <summary>
     /// The multiplier used to scale the bonus waste and heat produced by the SM during a surge.
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
+    [DataField, ViewVariables(VVAccess.ReadOnly)]
     public float GasWasteSurgeModifier = 1f;
 
     /// <summary>
     /// The waste modifier without the <see cref="GasWasteModifierMinimum"/> applied.
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
+    [DataField, ViewVariables(VVAccess.ReadOnly)]
     public float GasWasteModifier;
 
     /// <summary>
@@ -345,28 +345,10 @@ public sealed partial class SupermatterComponent : Component
     public bool IsDelaminating;
 
     /// <summary>
-    /// This field only exists to facilitate networking the delamination prototype to clients.
+    /// The preferred delamination
     /// </summary>
     [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadOnly)]
-    public ProtoId<SupermatterDelaminationPrototype>? PreferredDelaminationProtoId;
-
-    /// <summary>
-    /// The selected delamination type to occur.
-    /// </summary>
-    /// <remarks>
-    /// Changing this after the SM has started delaminating will cause mispredictions in clients, as the chosen prototype ID is only sent to clients when the delamination process starts.
-    /// </remarks>
-    [DataField]
-    public SupermatterDelaminationPrototype? PreferredDelamination;
-
-    /// <summary>
-    /// If this is true, the SM will not change the preferred delamination type once it is set. This exists only to be used for admemes.
-    /// </summary>
-    /// <remarks>
-    /// The naming of this property is intentional to keep it adjacent to <see cref="PreferredDelamination"/> in VV.
-    /// </remarks>
-    [DataField]
-    public bool PreferredDelaminationIsForced;
+    public ProtoId<SupermatterDelaminationPrototype> PreferredDelamination;
 
     #endregion
 
@@ -425,13 +407,13 @@ public sealed partial class SupermatterComponent : Component
     /// <summary>
     /// The power decay of the supermatter, to be displayed on the monitoring console
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
+    [DataField, ViewVariables(VVAccess.ReadOnly)]
     public float PowerLoss;
 
     /// <summary>
     /// The low temperature healing of the supermatter, to be displayed on the monitoring console
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
+    [DataField, ViewVariables(VVAccess.ReadOnly)]
     public float HeatHealing;
 
     #endregion
@@ -542,9 +524,6 @@ public enum SupermatterVisuals : byte
     Crystal,
     Psy
 }
-
-[Serializable, NetSerializable]
-public sealed partial class SupermatterDoAfterEvent : SimpleDoAfterEvent;
 
 // IMP TODO: will get changed to use staged threshold sys in future
 /// <summary>

@@ -2,11 +2,15 @@ using System.Linq;
 using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared._Impstation.Supermatter.Prototypes;
 using Content.Shared._Impstation.Vision.Components;
+using Content.Shared.Administration.Logs;
 using Content.Shared.Atmos;
+using Content.Shared.Database;
 using Content.Shared.DeviceLinking;
 using Content.Shared.EntityEffects;
 using Content.Shared.Examine;
 using Content.Shared.Ghost;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Storage.Components;
 using JetBrains.Annotations;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
@@ -28,26 +32,13 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
     [Dependency] protected readonly IRobustRandom Random = default!;
     [Dependency] protected readonly IGameTiming Timing = default!;
     [Dependency] protected readonly IPrototypeManager PrototypeManager = default!;
+    [Dependency] protected readonly ISharedAdminLogManager AdminLogger = default!;
 
-    /// <summary>
-    /// This is used to let ghosts see the integrity of the supermatter and to make sure we don't consume any items held by ghosts.
-    /// </summary>
     protected EntityQuery<GhostComponent> GhostQuery;
-
-    /// <summary>
-    /// This is used for device linking and signals.
-    /// </summary>
     protected EntityQuery<DeviceLinkSourceComponent> LinkQuery;
-
-    /// <summary>
-    /// Psychological soothing is used to increase the maximum temperature at which the supermatter can operate without overheating, as well as decreasing waste production.
-    /// </summary>
     protected EntityQuery<PsychologicalSoothingReceiverComponent> PsyReceiversQuery;
-
-    /// <summary>
-    /// This is used for this system's API.
-    /// </summary>
     protected EntityQuery<SupermatterComponent> SupermatterQuery;
+    protected EntityQuery<InsideEntityStorageComponent> InsideEntityStorageQuery;
 
     protected override string SawmillName => "supermatter";
 
@@ -106,6 +97,7 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
         LinkQuery = GetEntityQuery<DeviceLinkSourceComponent>();
         PsyReceiversQuery = GetEntityQuery<PsychologicalSoothingReceiverComponent>();
         SupermatterQuery = GetEntityQuery<SupermatterComponent>();
+        InsideEntityStorageQuery = GetEntityQuery<InsideEntityStorageComponent>();
 
         SubscribeLocalEvent<SupermatterComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<SupermatterComponent, ExaminedEvent>(OnExamine);
@@ -136,9 +128,77 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
         base.Update(frameTime);
     }
 
-    protected abstract void OnSupermatterDelamination(EntityUid uid, SupermatterComponent sm, SupermatterDelaminationEvent args);
+    private void OnSupermatterDelamination(Entity<SupermatterComponent> ent, ref SupermatterDelaminationEvent args)
+    {
+        if (!PrototypeManager.Resolve(ent.Comp.PreferredDelamination, out var delam))
+        {
+            AdminLogger.Add(LogType.Unknown, LogImpact.Extreme, $"{ToPrettyString(ent):uid} failed to choose a delamination type and was deleted at {Transform(ent).Coordinates:coordinates}");
 
-    protected abstract void UpdateSupermatter(Entity<SupermatterComponent> ent, float frameTime);
+            PredictedQueueDel(ent);
+            return;
+        }
+
+        AdminLogger.Add(LogType.Unknown, LogImpact.Medium, $"{ToPrettyString(ent):uid} delaminated with type {ent.Comp.PreferredDelamination} at {Transform(ent).Coordinates:coordinates}");
+        OnDelamination(ent, delam);
+
+        var query = EntityQueryEnumerator<MobStateComponent>();
+        while (query.MoveNext(out var uid, out _))
+        {
+            if (InsideEntityStorageQuery.HasComp(uid))
+                continue;
+
+            Effects.ApplyEffects(uid, delam.MobEffects);
+        }
+
+        Effects.ApplyEffects(ent, delam.SupermatterEffects);
+
+        // Not every delamination will automatically destroy the supermatter.
+        // So we're going to queue it for deletion just to be sure.
+        PredictedQueueDel(ent);
+    }
+
+    // TODO: move to shared once upstream shared gamerule system is here
+    protected virtual void OnDelamination(Entity<SupermatterComponent> ent, SupermatterDelaminationPrototype delam) { }
+
+    private void UpdateSupermatter(Entity<SupermatterComponent> ent, float frameTime)
+    {
+        // IMP TODO: this probably should get reworked after staged thresholds
+        if (ent.Comp.AnnounceNext is { } next && Timing.CurTime >= next)
+        {
+            SetNextAnnouncementTime(ent.AsNullable());
+
+            var ev = new SupermatterAnnouncementEvent();
+            RaiseLocalEvent(ent, ref ev, true);
+        }
+    }
+
+    protected void SetNextAnnouncementTime(Entity<SupermatterComponent?> ent)
+    {
+        if (!SupermatterQuery.Resolve(ent, ref ent.Comp))
+            return;
+
+        ent.Comp.AnnounceNext = Timing.CurTime + GetAnnouncementDelay(ent);
+        Dirty(ent);
+    }
+
+    private TimeSpan GetAnnouncementDelay(Entity<SupermatterComponent?> ent)
+    {
+        if (!SupermatterQuery.Resolve(ent, ref ent.Comp))
+            return TimeSpan.Zero;
+
+        if (ent.Comp.DelaminationTime is not { } delamTime)
+            return ent.Comp.AnnounceInterval;
+
+        var secondsRemaining = delamTime.TotalSeconds - Timing.CurTime.TotalSeconds;
+
+        return secondsRemaining switch
+        {
+            > 30 => TimeSpan.FromSeconds(10),
+            > 5 => TimeSpan.FromSeconds(5),
+            <= 5 => TimeSpan.FromSeconds(1),
+            _ => ent.Comp.AnnounceInterval
+        };
+    }
 
     protected bool CheckDelaminationRequirements(Entity<SupermatterComponent> ent, SupermatterDelaminationRequirements req) 
     {

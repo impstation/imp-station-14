@@ -29,17 +29,22 @@ public sealed partial class SupermatterSystem
 
         ProcessAtmos(ent, mix, args.dt);
 
+        if (!ent.Comp.IsDelaminating
+            && TryChooseDelaminationPrototype(ent, out var delam))
+            ent.Comp.PreferredDelamination = delam.ID;
+
         HandleDamage(ent, mix);
-        DirtyFields(ent, ent.Comp, MetaData(ent), nameof(SupermatterComponent.Damage), nameof(SupermatterComponent.DamageArchived));
 
         UpdateSupermatterStatus(ent);
 
         if (_lightQuery.TryComp(ent, out var light))
             UpdateLight(ent, light);
 
-        UpdateAccent(ent);
-
         GenerateAnomalies(ent, ent.Comp); // port todo extract to new system
+
+        UpdateAccent(ent);
+        UpdateAmbient(ent);
+        Dirty(ent);
     }
 
     /// <summary>
@@ -50,7 +55,6 @@ public sealed partial class SupermatterSystem
         if (mix is null)
         {
             ent.Comp.GasStorage = null;
-            DirtyField(ent.Owner, ent.Comp, nameof(SupermatterComponent.GasStorage));
             return;
         }
 
@@ -82,9 +86,6 @@ public sealed partial class SupermatterSystem
             var matterPower = ConvertMiasmaToMatterPower(ent.Comp.GasStorage, gasComposition, powerRatio, absorbedMoles);
             ent.Comp.MatterPower += matterPower;
         }
-
-        // We're done processing the gas storage now.
-        DirtyField(ent.Owner, ent.Comp, nameof(SupermatterComponent.GasStorage));
 
         // Affects the damage heat does to the crystal
         var heatResistance = SupermatterGasData.GetHeatResistances(gasComposition);
@@ -127,7 +128,6 @@ public sealed partial class SupermatterSystem
         // Affects plasma, o2 and heat output.
         var wastePenalty = SupermatterGasData.GetMixWastePenalty(gasComposition);
         ent.Comp.GasWasteModifier = wastePenalty * ent.Comp.GasWasteSurgeModifier;
-        DirtyField(ent.Owner, ent.Comp, nameof(SupermatterComponent.GasWasteModifier));
 
         ProcessWaste(ent.Owner, ent.Comp, atmosDeviceTime, mix);
 
@@ -137,7 +137,6 @@ public sealed partial class SupermatterSystem
         // This wraps around to the begining of the function
         ent.Comp.PowerLoss = Math.Min(powerReduction * ent.Comp.PowerlossInhibitor, ent.Comp.Power * 0.83f * ent.Comp.PowerlossInhibitor);
         ent.Comp.Power = Math.Max(ent.Comp.Power - ent.Comp.PowerLoss, 0f);
-        DirtyFields(ent.Owner, ent.Comp, MetaData(ent.Owner), nameof(SupermatterComponent.Power), nameof(SupermatterComponent.PowerLoss));
 
         // Adjust the gravity pull range and acceleration based on absorbed moles
         if (_gravityWellQuery.TryComp(ent.Owner, out var gravityWell))
@@ -289,8 +288,6 @@ public sealed partial class SupermatterSystem
         else
             // IMP TODO: will get changed to use staged threshold sys in future
             ent.Comp.HeatHealing = 0f;
-
-        DirtyField(ent, ent.Comp, nameof(SupermatterComponent.HeatHealing));
 
         // remove this mabye, shard is movable
         // Check for space tiles next to SM

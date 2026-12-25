@@ -105,7 +105,7 @@ public sealed partial class SupermatterSystem
         AddComp<SupermatterImmuneComponent>(target);
 
         _chatManager.SendAdminAlert($"{ToPrettyString(ent.Owner):uid} has consumed {ToPrettyString(target):target}");
-        _adminLog.Add(LogType.EntityDelete, LogImpact.High, $"{ToPrettyString(target):target} touched {ToPrettyString(ent.Owner):uid} and was destroyed at {Transform(ent.Owner).Coordinates:coordinates}");
+        AdminLogger.Add(LogType.EntityDelete, LogImpact.High, $"{ToPrettyString(target):target} touched {ToPrettyString(ent.Owner):uid} and was destroyed at {Transform(ent.Owner).Coordinates:coordinates}");
         Spawn(ent.Comp.CollisionResultPrototype, Transform(target).Coordinates);
         QueueDel(target);
 
@@ -149,7 +149,7 @@ public sealed partial class SupermatterSystem
             AddComp<SupermatterImmuneComponent>(target);
             AddComp<SupermatterImmuneComponent>(item);
 
-            _adminLog.Add(LogType.EntityDelete, LogImpact.High, $"{ToPrettyString(target):target} touched {ToPrettyString(ent.Owner):uid} with {ToPrettyString(item):item} and both were destroyed at {Transform(ent.Owner).Coordinates:coordinates}");
+            AdminLogger.Add(LogType.EntityDelete, LogImpact.High, $"{ToPrettyString(target):target} touched {ToPrettyString(ent.Owner):uid} with {ToPrettyString(item):item} and both were destroyed at {Transform(ent.Owner).Coordinates:coordinates}");
             Spawn(ent.Comp.CollisionResultPrototype, Transform(target).Coordinates);
             QueueDel(target);
             QueueDel(item);
@@ -169,7 +169,7 @@ public sealed partial class SupermatterSystem
             // Prevent spam or excess power production
             AddComp<SupermatterImmuneComponent>(item);
 
-            _adminLog.Add(LogType.EntityDelete, LogImpact.High, $"{ToPrettyString(target):target} touched {ToPrettyString(ent.Owner):uid} with {ToPrettyString(item):item} and destroyed it at {Transform(ent.Owner).Coordinates:coordinates}");
+            AdminLogger.Add(LogType.EntityDelete, LogImpact.High, $"{ToPrettyString(target):target} touched {ToPrettyString(ent.Owner):uid} with {ToPrettyString(item):item} and destroyed it at {Transform(ent.Owner).Coordinates:coordinates}");
             QueueDel(item);
         }
 
@@ -209,7 +209,7 @@ public sealed partial class SupermatterSystem
             }
 
             ent.Comp.MatterPower += targetPhysics.Mass;
-            _adminLog.Add(LogType.EntityDelete, LogImpact.High, $"{ToPrettyString(target):target} collided with {ToPrettyString(ent.Owner):uid} at {Transform(ent.Owner).Coordinates:coordinates}");
+            AdminLogger.Add(LogType.EntityDelete, LogImpact.High, $"{ToPrettyString(target):target} collided with {ToPrettyString(ent.Owner):uid} at {Transform(ent.Owner).Coordinates:coordinates}");
         }
 
         // Prevent spam or excess power production
@@ -226,6 +226,6 @@ public sealed partial class SupermatterSystem
 
         ent.Comp.MatterPower += _mobStateQuery.HasComp(target) ? 200 : 0;
 
-        DirtyField(ent, ent.Comp, nameof(SupermatterComponent.Power));
+        Dirty(ent); // look at this again when moving this all to shared
     }
 }

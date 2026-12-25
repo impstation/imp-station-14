@@ -2,7 +2,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
 using System.Text;
-using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
@@ -17,9 +16,7 @@ using Content.Shared._Impstation.Supermatter.Systems;
 using Content.Shared.Atmos;
 using Content.Shared.Chat;
 using Content.Shared.Database;
-using Content.Shared.Mobs.Components;
 using Content.Shared.Physics;
-using Content.Shared.Storage.Components;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Map;
@@ -27,14 +24,12 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Server._Impstation.Supermatter.Systems;
 
 public sealed partial class SupermatterSystem : SharedSupermatterSystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
     [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly IChatManager _chatManager = default!;
@@ -63,7 +58,6 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         _gravityWellQuery = GetEntityQuery<GravityWellComponent>();
         _lightQuery = GetEntityQuery<PointLightComponent>();
 
-        SubscribeLocalEvent<SupermatterComponent, SupermatterDoAfterEvent>(OnGetSliver);
         SubscribeLocalEvent<SupermatterComponent, GravPulseEvent>(OnGravPulse);
 
         SubscribeLocalEvent<SupermatterComponent, SupermatterStatusChangedEvent>(OnSupermatterStatusChanged);
@@ -73,105 +67,62 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         SubscribeLocalEvent<SupermatterComponent, SupermatterAnnouncementEvent>(OnSupermatterAnnouncement);
     }
 
-    protected override void OnSupermatterDelamination(EntityUid uid, SupermatterComponent sm, SupermatterDelaminationEvent args)
+    protected override void OnDelamination(Entity<SupermatterComponent> ent, SupermatterDelaminationPrototype delam)
     {
-        if (sm.PreferredDelamination is null)
-        {
-            _adminLog.Add(LogType.Unknown, LogImpact.Extreme, $"{ToPrettyString(uid):uid} failed to choose a delamination type and was deleted at {Transform(uid).Coordinates:coordinates}");
-            _chatManager.SendAdminAlert($"{ToPrettyString(uid):uid} failed to choose a delamination type and was deleted");
+        _chatManager.SendAdminAlert($"{ToPrettyString(ent):uid} delaminated with type {ent.Comp.PreferredDelamination} at {Transform(ent).Coordinates:coordinates}");
 
-            // No delamination type was chosen, and no default was specified. Just delete the supermatter.
-            PredictedQueueDel(uid);
-            return;
-        }
-
-        _adminLog.Add(LogType.Unknown, LogImpact.Medium, $"{ToPrettyString(uid):uid} delaminated with type {sm.PreferredDelamination} at {Transform(uid).Coordinates:coordinates}");
-        _chatManager.SendAdminAlert($"{ToPrettyString(uid):uid} delaminated with type {sm.PreferredDelamination} at {Transform(uid).Coordinates:coordinates}");
-
-        var xform = Transform(uid);
+        var xform = Transform(ent);
         var mapId = xform.MapID;
         var mapFilter = Filter.BroadcastMap(mapId);
         var message = Loc.GetString("supermatter-delam-player");
         var wrappedMessage = Loc.GetString("chat-manager-server-wrap-message", ("message", message));
 
+        // see if this can be put in shared
         // Send the reality distortion message to every player on the map
         _chatManager.ChatMessageToManyFiltered(mapFilter,
             ChatChannel.Server,
             message,
             wrappedMessage,
-            uid,
+            ent,
             false,
             true,
             Color.Red);
 
         // Play the reality distortion sound for every player on the map
-        Audio.PlayGlobal(sm.DistortSound, mapFilter, true);
+        Audio.PlayGlobal(ent.Comp.DistortSound, mapFilter, true);
 
         // now we run the gamerules
-        foreach (var gameRule in sm.PreferredDelamination.GameRules)
+        foreach (var gameRule in delam.GameRules)
         {
             // delamination game rules
             var gameRuleEnt = _gameTicker.AddGameRule(gameRule);
             _gameTicker.StartGameRule(gameRuleEnt);
-        }
-
-        // Give effects to every mob on the map, except those in EntityStorage (lockers, etc)
-        var mobLookup = new HashSet<Entity<MobStateComponent>>();
-        EntityLookup.GetEntitiesOnMap(mapId, mobLookup);
-        var insideEntityStorageQuery = GetEntityQuery<InsideEntityStorageComponent>();
-
-        foreach (var mob in mobLookup)
-        {
-            if (insideEntityStorageQuery.HasComp(mob)) continue;
-
-            Effects.ApplyEffects(mob, sm.PreferredDelamination.MobEffects);
-        }
-
-        Effects.ApplyEffects(uid, sm.PreferredDelamination.SupermatterEffects);
-
-        // Not every delamination will automatically destroy the supermatter.
-        // So we're going to queue it for deletion just to be sure.
-        PredictedQueueDel(uid);
-    }
-
-    protected override void UpdateSupermatter(Entity<SupermatterComponent> ent, float frameTime)
-    {
-        // IMP TODO: this probably should get reworked after staged thresholds
-        if (ent.Comp.AnnounceNext is {} next && Timing.CurTime >= next)
-        {
-            SetNextAnnouncementTime(ent.AsNullable());
-
-            var ev = new SupermatterAnnouncementEvent();
-            RaiseLocalEvent(ent, ref ev, true);
         }
     }
 
     /// <summary>
     /// Decide on how to delaminate.
     /// </summary>
-    private bool TryChooseDelaminationPrototype(EntityUid uid, SupermatterComponent sm, [NotNullWhen(true)] out ProtoId<SupermatterDelaminationPrototype>? protoId, [NotNullWhen(true)] out SupermatterDelaminationPrototype? proto)
+    private bool TryChooseDelaminationPrototype(Entity<SupermatterComponent> ent, [NotNullWhen(true)] out SupermatterDelaminationPrototype? proto)
     {
-        foreach (var id in sm.EnabledDelaminations)
+        foreach (var id in ent.Comp.EnabledDelaminations)
         {
             if (!PrototypeManager.Resolve(id, out var delam))
                 continue;
 
-            if (CheckDelaminationRequirements((uid, sm), delam.Requirements))
+            if (CheckDelaminationRequirements(ent, delam.Requirements))
             {
-                protoId = id;
                 proto = delam;
                 return true;
             }
         }
 
-        if (PrototypeManager.Resolve(sm.DefaultDelamination, out var defaultDelam))
+        if (PrototypeManager.Resolve(ent.Comp.DefaultDelamination, out var defaultDelam))
         {
-            protoId = sm.DefaultDelamination;
             proto = defaultDelam;
             return true;
         }
 
-        protoId = null;
         proto = null;
         return false;
     }
@@ -283,34 +234,16 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
 
     private void LogFirstPower(EntityUid uid, SupermatterComponent sm, EntityUid target)
     {
-        _adminLog.Add(LogType.Unknown, LogImpact.Extreme, $"{ToPrettyString(uid):uid} was powered for the first time by {ToPrettyString(target):target} at {Transform(uid).Coordinates:coordinates}");
+        AdminLogger.Add(LogType.Unknown, LogImpact.Extreme, $"{ToPrettyString(uid):uid} was powered for the first time by {ToPrettyString(target):target} at {Transform(uid).Coordinates:coordinates}");
         _chatManager.SendAdminAlert($"{ToPrettyString(uid):uid} was powered for the first time by {ToPrettyString(target):target}");
         sm.HasBeenPowered = true;
     }
 
     private void LogFirstPower(EntityUid uid, SupermatterComponent sm, GasMixture gas)
     {
-        _adminLog.Add(LogType.Unknown, LogImpact.Extreme, $"{ToPrettyString(uid):uid} was powered for the first time by gas mixture at {Transform(uid).Coordinates:coordinates}");
+        AdminLogger.Add(LogType.Unknown, LogImpact.Extreme, $"{ToPrettyString(uid):uid} was powered for the first time by gas mixture at {Transform(uid).Coordinates:coordinates}");
         _chatManager.SendAdminAlert($"{ToPrettyString(uid):uid} was powered for the first time by gas mixture");
         sm.HasBeenPowered = true;
-    }
-
-    private void OnGetSliver(EntityUid uid, SupermatterComponent sm, ref SupermatterDoAfterEvent args)
-    {
-        if (args.Cancelled)
-            return;
-
-        // Your criminal actions will not go unnoticed
-        sm.Damage += sm.DamageDelaminationThreshold / 10.0f;
-
-        var integrity = GetIntegrity((uid, sm)).ToString("0.00");
-        SendSupermatterAnnouncement(uid, sm, Loc.GetString("supermatter-announcement-cc-tamper", ("integrity", integrity)));
-
-        Spawn(sm.SliverPrototype, Transform(args.User).Coordinates);
-        _popup.PopupClient(Loc.GetString("supermatter-tamper-end"), uid, args.User);
-
-        sm.DelaminationDelay /= 2;
-        DirtyField(uid, sm, nameof(SupermatterComponent.DelaminationDelay));
     }
 
     private void OnGravPulse(Entity<SupermatterComponent> ent, ref GravPulseEvent args)
@@ -331,71 +264,71 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         Audio.PlayPvs(ent.Comp.PullSound, ent, audioParams);
     }
 
-    private void OnSupermatterAnnouncement(EntityUid uid, SupermatterComponent sm, SupermatterAnnouncementEvent args)
+    private void OnSupermatterAnnouncement(Entity<SupermatterComponent> ent, ref SupermatterAnnouncementEvent args)
     {
-        if (sm.SuppressAnnouncements)
+        if (ent.Comp.SuppressAnnouncements)
             return;
 
         // We do not need to send any announcements if the supermatter is not damaged.
-        if (MathHelper.CloseTo(sm.Damage, 0.0f, 0.05f))
+        if (MathHelper.CloseTo(ent.Comp.Damage, 0.0f, 0.05f))
             return;
 
-        var integrity = GetIntegrity((uid, sm)).ToString("0.00");
-        var isHealing = sm.Damage < sm.DamageArchived;
-        var isTakingDamage = sm.Damage > sm.DamageArchived;
+        var integrity = GetIntegrity(ent.AsNullable()).ToString("0.00");
+        var isHealing = ent.Comp.Damage < ent.Comp.DamageArchived;
+        var isTakingDamage = ent.Comp.Damage > ent.Comp.DamageArchived;
 
-        switch (sm.Status)
+        switch (ent.Comp.Status)
         {
-            case SupermatterStatusType.Delaminating when sm.IsDelaminationAnnounced && sm.DelaminationTime.HasValue:
+            case SupermatterStatusType.Delaminating when ent.Comp.IsDelaminationAnnounced && ent.Comp.DelaminationTime.HasValue:
                 {
-                    var seconds = Math.Ceiling(sm.DelaminationTime.Value.TotalSeconds - Timing.CurTime.TotalSeconds);
+                    var seconds = Math.Ceiling(ent.Comp.DelaminationTime.Value.TotalSeconds - Timing.CurTime.TotalSeconds);
 
                     var message = seconds switch
                     {
-                        > 60 => Loc.GetString("supermatter-time-before-delam", ("time", sm.DelaminationTime.Value)),
+                        > 60 => Loc.GetString("supermatter-time-before-delam", ("time", ent.Comp.DelaminationTime.Value)),
                         < 5 => Loc.GetString("supermatter-seconds-before-delam-imminent", ("seconds", seconds)),
                         _ => Loc.GetString("supermatter-seconds-before-delam-countdown", ("seconds", seconds)),
                     };
 
-                    if (seconds < 5 && SpeechQuery.TryComp(uid, out var speech))
+                    if (seconds < 5 && SpeechQuery.TryComp(ent, out var speech))
                         speech.SoundCooldownTime = 4.5f;
 
-                    SendSupermatterAnnouncement(uid, sm, message, true);
+                    SendSupermatterAnnouncement(ent, message, true);
                     break;
                 }
 
             case >= SupermatterStatusType.Warning when isHealing:
                 {
                     var message = Loc.GetString("supermatter-healing", ("integrity", integrity));
-                    var global = sm.Status >= SupermatterStatusType.Emergency;
+                    var global = ent.Comp.Status >= SupermatterStatusType.Emergency;
 
-                    if (SpeechQuery.TryComp(uid, out var speech))
+                    if (SpeechQuery.TryComp(ent, out var speech))
                         // Reset speech cooldown after healing is started
                         speech.SoundCooldownTime = 0.5f;
 
-                    SendSupermatterAnnouncement(uid, sm, message, global);
+                    SendSupermatterAnnouncement(ent, message, global);
                     break;
                 }
 
-            case >= SupermatterStatusType.Warning when isTakingDamage && !sm.IsDelaminating:
+            case >= SupermatterStatusType.Warning when isTakingDamage && !ent.Comp.IsDelaminating:
                 {
                     // We don't want to send the 0% integrity message, and we only want to emit the warning if the supermatter is taking damage. 
-                    var isEmergency = sm.Damage >= sm.DamageEmergencyThreshold;
+                    var isEmergency = ent.Comp.Damage >= ent.Comp.DamageEmergencyThreshold;
                     var message = Loc.GetString(isEmergency ? "supermatter-emergency" : "supermatter-warning",
                         ("integrity", integrity),
-                        ("typeUpper", sm.IsShard ? "SHARD" : "CRYSTAL"),
-                        ("type", sm.IsShard ? "shard" : "crystal"));
-                    SendSupermatterAnnouncement(uid, sm, message, isEmergency);
+                        ("typeUpper", ent.Comp.IsShard ? "SHARD" : "CRYSTAL"),
+                        ("type", ent.Comp.IsShard ? "shard" : "crystal"));
+                    SendSupermatterAnnouncement(ent, message, isEmergency);
 
-                    if (sm.Power >= SupermatterConstants.PowerPenaltyThreshold)
+                    if (ent.Comp.Power >= SupermatterConstants.PowerPenaltyThreshold)
                     {
-                        SendSupermatterAnnouncement(uid, sm, Loc.GetString(sm.PowerlossInhibitor >= 0.5 ? "supermatter-threshold-power" : "supermatter-threshold-powerloss"));
+                        SendSupermatterAnnouncement(ent, Loc.GetString(ent.Comp.PowerlossInhibitor >= 0.5 ? "supermatter-threshold-power" : "supermatter-threshold-powerloss"));
                     }
 
-                    if (sm.GasStorage != null && sm.GasStorage.TotalMoles >= SupermatterConstants.MolePenaltyThreshold)
+                    if (ent.Comp.GasStorage != null && ent.Comp.GasStorage.TotalMoles >= SupermatterConstants.MolePenaltyThreshold)
                     {
                         message = Loc.GetString("supermatter-threshold-mole");
-                        SendSupermatterAnnouncement(uid, sm, message);
+                        SendSupermatterAnnouncement(ent, message);
                     }
 
                     break;
@@ -404,75 +337,58 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
     }
 
     // IMP TODO: will get changed to use staged threshold sys in future
-    private void OnSupermatterDamaged(EntityUid uid, SupermatterComponent sm, SupermatterDamagedEvent args)
+    private void OnSupermatterDamaged(Entity<SupermatterComponent> ent, ref SupermatterDamagedEvent args)
     {
-        if (sm.Damage >= sm.DamageDelaminationThreshold && !sm.IsDelaminating)
+        UpdateAppearanceFromState(ent);
+
+        if (ent.Comp.Damage >= ent.Comp.DamageDelaminationThreshold && !ent.Comp.IsDelaminating)
         {
             // Start the delamination process
-            sm.IsDelaminating = true;
-            sm.DelaminationTime = Timing.CurTime + sm.DelaminationDelay;
-            DirtyFields(uid, sm, MetaData(uid), nameof(SupermatterComponent.IsDelaminating), nameof(SupermatterComponent.DelaminationTime));
+            ent.Comp.IsDelaminating = true;
+            ent.Comp.DelaminationTime = Timing.CurTime + ent.Comp.DelaminationDelay;
 
             var ev = new SupermatterDelaminationStartedEvent();
-            RaiseLocalEvent(uid, ref ev);
+            RaiseLocalEvent(ent, ref ev);
         }
-        else if (sm.Damage < sm.DamageDelaminationThreshold && sm.IsDelaminating)
+        else if (ent.Comp.Damage < ent.Comp.DamageDelaminationThreshold && ent.Comp.IsDelaminating)
         {
             // Cancel the delamination process
-            sm.IsDelaminating = false;
-            sm.DelaminationTime = null;
-            DirtyFields(uid, sm, MetaData(uid), nameof(SupermatterComponent.IsDelaminating), nameof(SupermatterComponent.DelaminationTime));
+            ent.Comp.IsDelaminating = false;
+            ent.Comp.DelaminationTime = null;
 
             var ev = new SupermatterDelaminationCancelledEvent();
-            RaiseLocalEvent(uid, ref ev);
+            RaiseLocalEvent(ent, ref ev);
         }
     }
 
-    private void OnSupermatterDelaminationCancelled(EntityUid uid, SupermatterComponent sm, SupermatterDelaminationCancelledEvent args)
+    private void OnSupermatterDelaminationCancelled(Entity<SupermatterComponent> ent, ref SupermatterDelaminationCancelledEvent args)
     {
-        _adminLog.Add(LogType.Unknown, LogImpact.Medium, $"{ToPrettyString(uid):uid} delamination cancelled");
+        AdminLogger.Add(LogType.Unknown, LogImpact.Medium, $"{ToPrettyString(ent):uid} delamination cancelled");
 
-        sm.IsDelaminationAnnounced = false;
+        ent.Comp.IsDelaminationAnnounced = false;
 
-        if (!sm.PreferredDelaminationIsForced)
-        {
-            // An admin or curator has not ticked the "Force Preferred Delamination" checkbox in VV.
-            // So we should reset the preferred delamination so a new one can be chosen the next time
-            // engineers neglect the crystal.
-
-            sm.PreferredDelamination = null;
-            sm.PreferredDelaminationProtoId = null;
-            DirtyField(uid, sm, nameof(SupermatterComponent.PreferredDelaminationProtoId));
-        }
-
-        var integrity = GetIntegrity((uid, sm)).ToString("0.00");
-        SendSupermatterAnnouncement(uid, sm, Loc.GetString("supermatter-delam-cancel", ("integrity", integrity)), true);
+        var integrity = GetIntegrity(ent.AsNullable()).ToString("0.00");
+        SendSupermatterAnnouncement(ent, Loc.GetString("supermatter-delam-cancel", ("integrity", integrity)), true);
     }
 
-    private void OnSupermatterDelaminationStarted(EntityUid uid, SupermatterComponent sm, SupermatterDelaminationStartedEvent args)
+    private void OnSupermatterDelaminationStarted(Entity<SupermatterComponent> ent, ref SupermatterDelaminationStartedEvent args)
     {
+        if (!PrototypeManager.Resolve(ent.Comp.PreferredDelamination, out var delam))
+            return;
 
-        if (sm.PreferredDelamination == null && TryChooseDelaminationPrototype(uid, sm, out var delamId, out var delam))
-        {
-            // Set the preferred delamination.
-            sm.PreferredDelamination = delam;
-            sm.PreferredDelaminationProtoId = delamId;
-            DirtyField(uid, sm, nameof(SupermatterComponent.PreferredDelaminationProtoId));
-        }
-
-        _adminLog.Add(LogType.Unknown, LogImpact.Medium, $"{ToPrettyString(uid):uid} delamination started with type {sm.PreferredDelaminationProtoId}");
-        _chatManager.SendAdminAlert($"{ToPrettyString(uid):uid} delamination started with type {sm.PreferredDelaminationProtoId}");
+        AdminLogger.Add(LogType.Unknown, LogImpact.Medium, $"{ToPrettyString(ent):uid} delamination started with type {ent.Comp.PreferredDelamination}");
+        _chatManager.SendAdminAlert($"{ToPrettyString(ent):uid} delamination started with type {ent.Comp.PreferredDelamination}");
 
         var sb = new StringBuilder();
-        sb.AppendLine(Loc.GetString(sm.PreferredDelamination?.Message ?? "supermatter-delam-generic",
-            ("typeUpper", sm.IsShard ? "SHARD" : "CRYSTAL"),
-            ("type", sm.IsShard ? "shard" : "crystal")));
-        sb.Append(Loc.GetString("supermatter-time-before-delam", ("time", sm.DelaminationDelay.TotalSeconds)));
+        sb.AppendLine(Loc.GetString(delam.Message ?? "supermatter-delam-generic",
+            ("typeUpper", ent.Comp.IsShard ? "SHARD" : "CRYSTAL"),
+            ("type", ent.Comp.IsShard ? "shard" : "crystal")));
+        sb.Append(Loc.GetString("supermatter-time-before-delam", ("time", ent.Comp.DelaminationDelay.TotalSeconds)));
 
-        sm.IsDelaminationAnnounced = true;
-        SendSupermatterAnnouncement(uid, sm, sb.ToString(), true);
+        ent.Comp.IsDelaminationAnnounced = true;
+        SendSupermatterAnnouncement(ent, sb.ToString(), true);
 
-        SetNextAnnouncementTime((uid, sm));
+        SetNextAnnouncementTime(ent.AsNullable());
     }
 
     // IMP TODO: will get changed to use staged threshold sys in future
@@ -480,8 +396,6 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
     {
         UpdateAppearanceFromState(ent);
         UpdateLinkedPorts(ent);
-        UpdateSpeech(ent);
-        UpdateAmbient(ent);
 
         // We should have the supermatter announce itself after its status changes
         // Only do this for less than delaminating status so we don't clobber the ominous countdown.
@@ -493,55 +407,28 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
     /// Sends the given message to local chat and a radio channel
     /// </summary>
     /// <param name="global">If true, sends the message to the common radio</param>
-    private void SendSupermatterAnnouncement(EntityUid uid, SupermatterComponent sm, string message, bool global = false)
+    private void SendSupermatterAnnouncement(Entity<SupermatterComponent> ent, string message, bool global = false)
     {
-        if (sm.SuppressAnnouncements)
+        if (ent.Comp.SuppressAnnouncements)
             return;
 
         if (string.IsNullOrEmpty(message))
             return;
 
-        var channel = global ? sm.ChannelGlobal : sm.Channel;
+        UpdateSpeech(ent);
 
-        _chat.TrySendInGameICMessage(uid, message, InGameICChatType.Speak, hideChat: false, checkRadioPrefix: true);
-        _radio.SendRadioMessage(uid, message, channel, uid);
+        var channel = global ? ent.Comp.ChannelGlobal : ent.Comp.Channel;
+
+        _chat.TrySendInGameICMessage(ent, message, InGameICChatType.Speak, hideChat: false, checkRadioPrefix: true);
+        _radio.SendRadioMessage(ent, message, channel, ent);
     }
 
-    private void SetNextAnnouncementTime(Entity<SupermatterComponent?> entity, TimeSpan delay)
+    private void SetNextAnnouncementTime(Entity<SupermatterComponent?> ent, TimeSpan delay)
     {
-        if (!SupermatterQuery.Resolve(entity, ref entity.Comp))
+        if (!SupermatterQuery.Resolve(ent, ref ent.Comp))
             return;
 
-        entity.Comp.AnnounceNext = Timing.CurTime + delay ;
-        DirtyField(entity, entity.Comp, nameof(SupermatterComponent.AnnounceNext));
-    }
-
-    private void SetNextAnnouncementTime(Entity<SupermatterComponent?> entity)
-    {
-        if (!SupermatterQuery.Resolve(entity, ref entity.Comp))
-            return;
-
-        entity.Comp.AnnounceNext = Timing.CurTime + GetAnnouncementDelay(entity);
-        DirtyField(entity, entity.Comp, nameof(SupermatterComponent.AnnounceNext));
-    }
-
-    private TimeSpan GetAnnouncementDelay(Entity<SupermatterComponent?> entity)
-    {
-        if (!SupermatterQuery.Resolve(entity, ref entity.Comp))
-            return TimeSpan.Zero;
-
-        if (entity.Comp.DelaminationTime is not { } delamTime)
-            return entity.Comp.AnnounceInterval;
-
-        var secondsRemaining = delamTime.TotalSeconds - Timing.CurTime.TotalSeconds;
-
-        return secondsRemaining switch
-        {
-            > 30 => TimeSpan.FromSeconds(10),
-            > 5 => TimeSpan.FromSeconds(5),
-            <= 5 => TimeSpan.FromSeconds(1),
-            _ => entity.Comp.AnnounceInterval
-        };
+        ent.Comp.AnnounceNext = Timing.CurTime + delay;
     }
 
     // IMP TODO: will get changed to use staged threshold sys in future
