@@ -1,4 +1,5 @@
-﻿using Content.Shared._Impstation.Supermatter;
+﻿using System;
+using Content.Shared._Impstation.Supermatter;
 using Content.Shared.Atmos;
 using NUnit.Framework;
 
@@ -16,12 +17,6 @@ public sealed class GasDataTest
     {
         var gasData = SupermatterConstants.GasData.Keys;
 
-        var expectedList = new Gas[Atmospherics.TotalNumberOfGases];
-        for (var i = 0; i < Atmospherics.TotalNumberOfGases; i++)
-        {
-            expectedList[i] = (Gas)i;
-        }
-
-        Assert.That(gasData, Is.EquivalentTo(expectedList));
+        Assert.That(gasData, Is.EquivalentTo(Enum.GetValues<Gas>()));
     }
 }
