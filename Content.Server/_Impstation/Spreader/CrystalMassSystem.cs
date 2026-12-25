@@ -33,15 +33,7 @@ public sealed class CrystalMassSystem : SharedCrystalMassSystem
         Direction.East,
         Direction.West,
     };
-
-    /// <summary>
-    /// A list of grids to be reused to avoid allocating for each call.
-    /// </summary>
     private List<Entity<MapGridComponent>> _grids = new();
-
-    /// <summary>
-    /// A list of tiles to be reused to avoid allocating for each call.
-    /// </summary>
     private List<(Vector2i, Tile)> _tiles = new();
 
     /// <inheritdoc/>
@@ -91,7 +83,7 @@ public sealed class CrystalMassSystem : SharedCrystalMassSystem
         if (_robustRandom.Prob(ent.Comp.SpreadChance))
             return;
 
-        var prototype = _robustRandom.Prob(ent.Comp.SecondaryChance) ? ent.Comp.SecondarySpawnPrototype.Id : MetaData(ent).EntityPrototype?.ID;
+        var prototype = _robustRandom.Prob(ent.Comp.SecondaryChance) ? ent.Comp.SecondarySpawnPrototype.Id : Prototype(ent)?.ID;
         if (prototype == null)
         {
             RemCompDeferred<ActiveEdgeSpreaderComponent>(ent);
@@ -107,8 +99,7 @@ public sealed class CrystalMassSystem : SharedCrystalMassSystem
 
         var dir = _robustRandom.Pick(OffsetDirections);
         var neighborCoords = xform.Coordinates.Offset(dir);
-        var mapCoords = _transform.ToMapCoordinates(neighborCoords);
-        var bounds = GetBounds((gridUid, mapGrid), mapCoords.Position);
+        var bounds = GetBounds((gridUid, mapGrid), _transform.ToWorldPosition(neighborCoords));
 
         HandleTiles((gridUid, mapGrid), xform.MapID, bounds, neighborCoords, ent.Comp.MassPlating);
 

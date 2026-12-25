@@ -37,18 +37,17 @@ public abstract partial class SharedSupermatterSystem
 
     private void OnItemInteract(Entity<SupermatterComponent> ent, ref InteractUsingEvent args)
     {
-        if (args.Handled || EntityManager.IsQueuedForDeletion(args.Used))
+        if (args.Handled)
             return;
 
-        if (_whitelist.IsWhitelistPass(ent.Comp.CollisionBlacklist, args.Used))
+        if (EntityManager.IsQueuedForDeletion(args.Used)
+            || _whitelist.IsWhitelistPass(ent.Comp.CollisionBlacklist, args.Used))
             return;
 
         if (_unremoveableQuery.HasComp(args.Used))
         {
-            if (EntityManager.IsQueuedForDeletion(args.User))
-                return;
-
-            if (_whitelist.IsWhitelistPass(ent.Comp.CollisionBlacklist, args.User))
+            if (EntityManager.IsQueuedForDeletion(args.User)
+                || _whitelist.IsWhitelistPass(ent.Comp.CollisionBlacklist, args.User))
                 return;
 
             _popup.PopupPredicted(Loc.GetString("supermatter-collide-insert-unremoveable-user", ("sm", ent), ("item", args.Used)),
@@ -98,10 +97,8 @@ public abstract partial class SharedSupermatterSystem
 
     private bool TryCollision(Entity<SupermatterComponent> ent, EntityUid target)
     {
-        if (EntityManager.IsQueuedForDeletion(target))
-            return false;
-
-        if (_whitelist.IsWhitelistPass(ent.Comp.CollisionBlacklist, target))
+        if (EntityManager.IsQueuedForDeletion(target)
+            || _whitelist.IsWhitelistPass(ent.Comp.CollisionBlacklist, target))
             return false;
 
         if (!_projectileQuery.HasComp(target))

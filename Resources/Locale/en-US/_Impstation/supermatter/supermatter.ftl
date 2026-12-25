@@ -2,22 +2,16 @@ supermatter-examine-integrity =
     Its integrity is [color=yellow]{$integrity}%[/color].
 supermatter-healing =
     Crystalline hyperstructure returning to safe operating parameters. Integrity: {$integrity}%.
-# Imp, added type for shard
 supermatter-warning =
     Warning! {$typeUpper} hyperstructure integrity faltering! Integrity: {$integrity}%.
-# Imp, added type for shard
 supermatter-emergency =
     DANGER! {$typeUpper} hyperstructure integrity reaching critical levels! Integrity: {$integrity}%.
-# Imp, added type for shard
 supermatter-delam-explosion =
     {$typeUpper} DELAMINATION IMMINENT! The {$type} has reached critical integrity failure! Emergency causality destabilization field has been engaged.
-# Imp, added type for shard
 supermatter-delam-overmass =
     {$typeUpper} DELAMINATION IMMINENT! {$typeUpper} hyperstructure integrity has reached critical mass failure! Singularity formation imminent!
-# Imp, added type for shard
 supermatter-delam-tesla =
     {$typeUpper} DELAMINATION IMMINENT! {$typeUpper} hyperstructure integrity has reached critical power surge failure! Energy ball formation imminent!
-# Imp, added type for shard
 supermatter-delam-cascade =
     {$typeUpper} DELAMINATION IMMINENT! Harmonic frequency limits exceeded, causality destabilization field could not be engaged!
 supermatter-delam-cancel =
