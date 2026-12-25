@@ -104,6 +104,12 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
     /// </summary>
     private bool TryChooseDelaminationPrototype(Entity<SupermatterComponent> ent, [NotNullWhen(true)] out SupermatterDelaminationPrototype? proto)
     {
+        if (PrototypeManager.Resolve(ent.Comp.ForcedDelamination, out var forcedDelam))
+        {
+            proto = forcedDelam;
+            return true;
+        }
+
         foreach (var id in ent.Comp.EnabledDelaminations)
         {
             if (!PrototypeManager.Resolve(id, out var delam))

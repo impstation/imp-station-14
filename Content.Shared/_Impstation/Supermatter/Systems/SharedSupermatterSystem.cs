@@ -39,8 +39,6 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
     protected EntityQuery<SupermatterComponent> SupermatterQuery;
     protected EntityQuery<InsideEntityStorageComponent> InsideEntityStorageQuery;
 
-    protected override string SawmillName => "supermatter";
-
     // IMP TODO: will get changed to use staged threshold sys in future
     [PublicAPI]
     public SupermatterStatusType CalculateSupermatterStatus(Entity<SupermatterComponent?> ent)

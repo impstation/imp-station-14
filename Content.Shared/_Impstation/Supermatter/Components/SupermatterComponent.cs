@@ -332,6 +332,9 @@ public sealed partial class SupermatterComponent : Component
     [DataField, AutoNetworkedField]
     public bool IsDelaminating;
 
+    [DataField, AutoNetworkedField]
+    public ProtoId<SupermatterDelaminationPrototype>? ForcedDelamination;
+
     /// <summary>
     /// The preferred delamination
     /// </summary>

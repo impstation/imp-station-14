@@ -38,31 +38,15 @@
     - id: MobSupermatterSpider
       prob: 0.05
 
-# IMP TODO: set the timer up on this to mirror old imple
-- type: entity
-  id: CascadeRule
-  parent: BaseDelaminationRule
-  components:
-  - type: CascadeRule
-
-# IMP TODO: mirror cascaderuletimer
-- type: entity
-  id: CascadeDisruptEvacuationRule
-  parent: BaseDelaminationRule
-  components:
-  - type: DisruptEvacuationRule
-    evacRecallAnnouncement: emergancy-shuttle-cascade-enroute
-    evacRecallAnnouncementSender: emergancy-shuttle-announcement-sender
-    consoleCancelMessage: emergancy-shuttle-cascade-call-unavailable
-
 - type: entity
   parent: BaseStationEvent
   id: BaseDelaminationRule
 
 - type: entity
   parent: BaseDelaminationRule
-  id: DelaminationNewSharedThavenMood
+  id: DelaminationStrangeMoodUpset
   components:
+  - type: StationEvent
   - type: StrangeMoodsUpsetRule
     newSharedMoods: true
 
@@ -79,9 +63,29 @@
   parent: BaseDelaminationRule
   id: DelaminationHallucinations
   components:
+  - type: StationEvent
   - type: MassHallucinationsRule
     minTimeBetweenIncidents: 0.1
     maxTimeBetweenIncidents: 300
     maxSoundDistance: 7
     sounds:
       collection: Paracusia
+
+- type: entity
+  parent: BaseDelaminationRule
+  id: CascadeRule
+  components:
+  - type: StationEvent
+    duration: 5m
+  - type: CascadeRule
+
+- type: entity
+  parent: BaseDelaminationRule
+  id: CascadeDisruptEvacuationRule
+  components:
+  - type: StationEvent
+    duration: 10m
+  - type: DisruptEvacuationRule
+    evacRecallAnnouncement: emergancy-shuttle-cascade-enroute
+    evacRecallAnnouncementSender: emergancy-shuttle-announcement-sender
+    consoleCancelMessage: emergancy-shuttle-cascade-call-unavailable

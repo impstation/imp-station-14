@@ -4,6 +4,8 @@ using Content.Server.Announcements.Systems;
 using Content.Server.RoundEnd;
 using Content.Server.StationEvents.Components;
 using Content.Server.StationEvents.Events;
+using Content.Shared._Impstation.Supermatter.Components;
+using Content.Shared._Impstation.Supermatter.Prototypes;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Maps;
 using Robust.Shared.Map;
@@ -23,9 +25,9 @@ public sealed class CascadeRule : StationEventSystem<CascadeRuleComponent>
     [Dependency] private readonly AnnouncerSystem _announcer = default!;
     [Dependency] private readonly RoundEndSystem _roundEndSystem = default!;
     private static readonly ProtoId<ContentTileDefinition> CrystalMassPlating = "PlatingCrystalMass";
+    private static readonly ProtoId<SupermatterDelaminationPrototype> CascadeDelamination = "CascadeSupermatterDelamination";
     private static readonly EntProtoId CrystalBulb = "CrystalBulbSpreader";
     private static readonly EntProtoId Singularity = "Singularity";
-    private static readonly string CommandAnnouncementId = "commandReport";
 
     protected override void Added(EntityUid uid, CascadeRuleComponent comp, GameRuleComponent gameRule, GameRuleAddedEvent args)
     {
@@ -38,36 +40,25 @@ public sealed class CascadeRule : StationEventSystem<CascadeRuleComponent>
 
         var tile = new Tile(PrototypeManager.Index(CrystalMassPlating).TileId);
 
-        // IMP TODO: rework this to work with ported sys
-        // var query = EntityQueryEnumerator<SupermatterComponent>();
-        // while (query.MoveNext(out var supermatterUid, out var sm))
-        // {
-        //     if (sm.PreferredDelaminationProtoId == CascadeDelamPrototypeId && sm.DelaminationTime <= Timing.CurTime)
-        //     {
-        //         SpawnSupermatterCrystalMass(supermatterUid, comp, tile);
-        //         break;
-        //     }
-        // }
+        var query = EntityQueryEnumerator<SupermatterComponent, TransformComponent>();
+        while (query.MoveNext(out _, out var sm, out var xform))
+        {
+            if (sm.PreferredDelamination != CascadeDelamination || sm.DelaminationTime > Timing.CurTime)
+                continue;
+
+            if (xform.GridUid is not { } grid)
+                continue;
+
+            if (!TryComp<MapGridComponent>(grid, out var mapGrid))
+                continue;
+
+            _map.SetTile(grid, mapGrid, xform.Coordinates, tile);
+            Spawn(CrystalBulb, xform.Coordinates);
+            break;
+        }
 
         // Even if a supermatter is not found, will spawn crystal mass
         // Admins surely won't accidently add this gamerule right...
-        SpawnRandomCrystalMass(comp, tile);
-    }
-
-    // private void SpawnSupermatterCrystalMass(EntityUid supermatterUid, CascadeRuleComponent comp, Tile tile)
-    // {
-    //     var xform = Transform(supermatterUid);
-    //     var gridUid = xform.GridUid;
-
-    //     if (!TryComp<MapGridComponent>(gridUid, out var supermatterMapGrid))
-    //         return;
-
-    //     _map.SetTile(gridUid.Value, supermatterMapGrid, xform.Coordinates, tile);
-    //     Spawn(comp.CrystalBulbPrototype, xform.Coordinates);
-    // }
-
-    private void SpawnRandomCrystalMass(CascadeRuleComponent comp, Tile tile)
-    {
         var count = comp.MinMaxCrystalMassSpawn.Next(RobustRandom);
         for (var i = 0; i < count; i++)
         {
@@ -87,7 +78,7 @@ public sealed class CascadeRule : StationEventSystem<CascadeRuleComponent>
         base.Started(uid, comp, gameRule, args);
 
         _announcer.SendAnnouncement(
-            _announcer.GetAnnouncementId(CommandAnnouncementId),
+            _announcer.GetAnnouncementId("commandReport"),
             Filter.Broadcast(),
             "resonance-cascade-announcement-begin",
             "resonance-cascade-announcement-sender",
@@ -109,7 +100,7 @@ public sealed class CascadeRule : StationEventSystem<CascadeRuleComponent>
         {
             comp.MidRuleAnnouncementCompleted = true;
             _announcer.SendAnnouncement(
-                _announcer.GetAnnouncementId(CommandAnnouncementId),
+                _announcer.GetAnnouncementId("commandReport"),
                 Filter.Broadcast(),
                 "resonance-cascade-announcement-middle",
                 "resonance-cascade-announcement-sender",
