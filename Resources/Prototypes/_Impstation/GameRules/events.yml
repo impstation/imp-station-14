@@ -350,3 +350,20 @@
         - Syndicate
       mindRoles:
       - MindRoleSyndicateInstigator
+
+- type: entity
+  id: ExplosiveMineResurfacing
+  parent: BaseStationEventShortDelay
+  components:
+  - type: StationEvent
+    weight: 3
+    startAnnouncement: true
+    earliestStart: 20
+    reoccurrenceDelay: 30
+    minimumPlayers: 20
+  - type: RandomSpawnRule
+    prototype: ExplosiveMineResurgenceSpawner
+    minMaxEntities:
+      min: 8
+      max: 10
+    emptyTilesOnly: true

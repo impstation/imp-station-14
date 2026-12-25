@@ -286,6 +286,7 @@ namespace Content.Shared.Preferences
                 Gender = gender,
                 Species = species,
                 Appearance = HumanoidCharacterAppearance.Random(species, sex),
+                CDCharacterRecords = PlayerProvidedCharacterRecords.DefaultRecords(), // imp, add cdcharacterrecords to random characters
             };
         }
 
@@ -455,16 +456,36 @@ namespace Content.Shared.Preferences
                     continue;
                 }
 
-                // Begin Imp addition: If trait is one of the excluded traits for this, dump it
-                if (traitProto != otherProto && traitProto.Subcategories.Overlaps(otherProto.Subcategories))
+                // Begin Imp addition: If trait is one of the excluded traits for this species, dump it
+                if(otherProto != null)
                 {
-                    return new(this);
-                }
-                // End Imp addition
+                    if (traitProto != otherProto && traitProto.Disallows.Contains(otherProto))
+                    {
+                        return new(this);
+                    }
 
-                count += otherProto.Cost;
+                    //if trait has requirements and they are fulfilled, allow it. 
+                    if (traitProto.Requires.Count > 0 && _traitPreferences.Overlaps(traitProto.Requires))
+                    {
+
+                    }
+                    //if trait has no reqs, allow it
+                    else if (traitProto.Requires.Count == 0)
+                    {
+
+                    }
+                    //otherwise, dump it
+                    else
+                    {
+                        return new(this);
+                    }
+                    // End Imp addition
+
+                    count += otherProto.Cost;
+                }
             }
 
+            //if trait has point cost and you don't have enough points left, dump it
             if (count > traitCategory.MaxTraitPoints && traitProto.Cost != 0)
             {
                 return new(this);
@@ -724,13 +745,44 @@ namespace Content.Shared.Preferences
                 var existing = groups.GetOrNew(category.ID);
                 existing += traitProto.Cost;
 
-                // Too expensive.
-                if (existing > category.MaxTraitPoints)
-                    continue;
+                //imp edit - comment out the upstream trait cost validation
+                //// Too expensive.
+                //if (existing > category.MaxTraitPoints)
+                //    continue;
 
                 groups[category.ID] = existing;
                 result.Add(trait);
             }
+
+            //imp edit - fix loss of traits on initial load
+            foreach (var trait in traits)
+            {
+                //if the trait's group has a max trait point limit,
+                //and the current selection exceeds that limit,
+                //and the trait is a positive trait,
+                //remove the trait.
+                if (!protoManager.TryIndex(trait, out var traitProto))
+                    continue;
+
+                // Always valid.
+                if (traitProto.Category == null)
+                {
+                    result.Add(trait);
+                    continue;
+                }
+
+                // No category so dump it.
+                if (!protoManager.Resolve(traitProto.Category, out var category))
+                    continue;
+
+                var existing = groups.GetOrNew(category.ID);
+                if(existing > category.MaxTraitPoints && traitProto.Cost > 0)
+                {
+                    existing -= traitProto.Cost;
+                    result.Remove(trait);
+                }
+            }
+            //end imp edit
 
             return result;
         }

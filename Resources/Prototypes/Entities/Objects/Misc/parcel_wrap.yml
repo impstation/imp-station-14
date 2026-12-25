@@ -132,7 +132,7 @@
       map: ["enum.PaperLabelVisuals.Layer"]
 
 - type: entity
-  parent: BaseWrappedParcel
+  parent: [BaseWrappedParcel, BasePaperLabelableVisualized] # imp edit, add BasePaperLabelableVisualized
   id: WrappedParcelHumanoid
   description: Something wrapped up in paper. It's suspiciously human-shaped.
   components:
@@ -143,6 +143,14 @@
     state: human
     noRot: true
     drawdepth: Mobs
+    # imp addition start
+    layers:
+    - state: human
+    - state: paper
+      visible: false
+      sprite: Structures/Storage/closet_labels.rsi
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    # imp addition end
   - type: Fixtures
     fixtures:
       fix1:
