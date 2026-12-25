@@ -1,15 +1,4 @@
 ﻿Entries:
-- author: eviltori
-  changes:
-  - message: the medsec hud is no longer craftable.
-    type: Remove
-  - message: the medsec hud can no longer see wanted statuses.
-    type: Remove
-  - message: brigmedic now starts with the medsec hud in their loadout.
-    type: Tweak
-  id: 2610
-  time: '2026-02-08T21:36:44.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4070
 - author: BubbaBean
   changes:
   - message: New SOS sound effect to alert nearby people when you're being stabbed
@@ -4032,3 +4021,19 @@
   id: 3109
   time: '2026-12-24T23:42:27.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4879
+- author: starlighthowls
+  changes:
+  - message: Added 24 new traits, many of which are species specific.
+    type: Add
+  - message: Changes the point cost of most traits.
+    type: Tweak
+  - message: You now start with 0 trait points in the main category.
+    type: Tweak
+  - message: Added a new special trait category which allows Kodepiia to change their
+      speech sounds, verbs and typing indicator to those of another species
+    type: Add
+  - message: Gives Apids their own typing indicator.
+    type: Add
+  id: 3110
+  time: '2026-12-25T23:28:03.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4868
