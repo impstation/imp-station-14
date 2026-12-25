@@ -114,14 +114,6 @@ trait-unadapted-to-space-desc = Your body hasn't adapted to space, making you ta
 trait-vowelrotation-name = Vowel rotation
 trait-vowelrotation-desc = Yua'ri frum en udd curnir uf speci whiri iviry vuwil os shoftid uvir by uni. AEIOU -> EIOUA
 
-trait-hefty-name = Hefty
-trait-hefty-desc = You're heavier than average.
-                       Incompatible with Slight.
-
-trait-slight-name = Slight
-trait-slight-desc = You're lighter than average.
-                       Incompatible with Hefty.
-
 trait-soft-hands-name = Soft hands
 trait-soft-hands-desc = You're too weak to wield anything.
                        Incompatible with Allulalo.
@@ -141,3 +133,97 @@ trait-lumbago-desc = You have lower back pain that makes pulling slower. Occasio
 
 trait-no-vomit-name = No Vomiting
 trait-no-vomit-desc = For some reason, you are incapable of vomiting.
+
+trait-clumsy-name = Clumsy
+trait-clumsy-desc =
+    You have a severe deficiency in hand-eye-coordination resulting in frequent injuries.
+
+trait-rads-name = Radioactive
+trait-rads-desc =
+    Your radioactive blood is more potent than most grays, causing you to glow green, emit a very small amount of rads and cause a radioactive explosion on death.
+
+trait-insuls-name = Insulated
+trait-insuls-desc = Your carapace is fully resistant to electric shocks.
+
+trait-magnet-name = Magnetic Core
+trait-magnet-desc = Magboots? Who needs 'em.
+
+trait-flower-name = Flowering
+trait-flower-desc = You must be in full bloom! Even the angriest of bees love you.
+
+trait-grow-name = Overgrowth
+trait-grow-desc = You grow Kudzu as a last ditch self preservation attempt upon reaching Critical health.
+
+trait-garden-name = Garden
+trait-garden-desc = You can use seeds to grow plants in your body! Splash water on and push produce into your branches to keep your garden healthy.
+
+trait-charge-name = Berserker
+trait-charge-desc = You hit slightly harder than the average Ungu but are stunned longer if you crash while in combat.
+
+trait-chirp-name = Bird Song
+trait-chirp-desc = You love to chirp and sing!
+
+trait-duck-name = Duck
+trait-duck-desc = Your shiny feathers keep you dry, causing water to slip right off.
+
+trait-fly-name = Flight
+trait-fly-desc = You can flap your powerful wings to leap forward, but watch where you land!
+
+trait-toxic-name = Venomous
+trait-toxic-desc = Your bite poisons enemies, as such you prefer to fight with your teeth.
+
+trait-hollow-name = Roomy
+trait-hollow-desc = Your internal slime storage has a little bit of extra space.
+
+trait-slimefriend-name = Slime Friend
+trait-slimefriend-desc = Vent Slimes aren't bothered by you and generally wont cause you any harm.
+
+trait-spiderfriend-name = Spider Friend
+trait-spiderfriend-desc = Spiders aren't bothered by you and generally wont cause you any harm.
+
+trait-dark-name = Dark Vision
+trait-dark-desc = You are able to see in the dark.
+
+trait-nimble-name = Nimble
+trait-nimble-desc = Your small form allows you to move between the gaps in Kudzu.
+
+trait-mimic-name = Natural Camouflage
+trait-mimic-desc = If you stay still for a while your body will shift colors to better blend in with your environment.
+
+trait-pets-name = Good Petter
+trait-pets-desc = A well known human skill.
+
+trait-carp-name = Cosmically Aquatic
+trait-carp-desc = You are Able to 'swim' through the void of space.
+
+trait-nomouth-name = Evanescent
+trait-nomouth-desc = You have no mouth and must find alternative ways to eat.
+
+trait-waddle-name = Waddle
+trait-waddle-desc = You walk with a joyous skip.
+
+trait-glowb-name = Bioluminescent
+trait-glowb-desc = You naturally glow a deep blue colour.
+
+trait-shark-name = Shark
+trait-shark-desc = You tend to be a little more.. aggressive than other Thaven in unarmed combat.
+
+# imp species raised by traits
+
+trait-raisedbyungu-name = Ungu Voice
+trait-raisedbyungu-desc = You sound like an Ungu. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbyallulalo-name = Allulalo Voice
+trait-raisedbyallulalo-desc = You sound like an Allulalo. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbyanomalocarid-name = Anomalocarid Voice
+trait-raisedbyanomalocarid-desc = You sound like an Anomalocarid. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbydecapoid-name = Decapoid Voice
+trait-raisedbydecapoid-desc = You sound like a Decapoid. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbygastropoid-name = Gastropoid Voice
+trait-raisedbygastropoid-desc = You sound like a Gastropoid. (Replace speech sounds, verbs and typing indicator.)
+
+trait-raisedbythaven-name = Thaven Voice
+trait-raisedbythaven-desc = You sound like a Thaven. (Replace speech sounds, verbs and typing indicator.)

@@ -39,6 +39,7 @@
   name: trait-illiterate-name
   description: trait-illiterate-desc
   category: Traits
+  cost: -1
   components:
     - type: Illiterate
 
@@ -121,7 +122,8 @@
     learnChance: 0.1
   disallows:
     - Muted
-  cost: -1
+    - Evanescent
+  cost: 0
 
 - type: trait
   id: UnadaptedToSpace
@@ -130,7 +132,7 @@
   category: Traits
   components:
   - type: UnadaptedToSpace
-  cost: -4
+  cost: -2
 
 - type: trait
   id: HeavyweightDrunk
@@ -149,7 +151,7 @@
     - Allulalo
   components:
   - type: UnableToWield
-  cost: -3
+  cost: -1
 
 - type: trait
   id: HatedByDogs
@@ -158,7 +160,7 @@
   category: Traits
   components:
   - type: HatedByDogs
-  cost: -1
+  cost: 0
 
 - type: trait
   id: Hemorrhage
@@ -169,7 +171,7 @@
   - !type:ApplyStatusEffectSpecial
     statusEffects:
     - StatusEffectHemorrhageTrait
-  cost: -6
+  cost: -2
 
 - type: trait
   id: Hungry
@@ -180,7 +182,7 @@
     - Kodepiia
   components:
   - type: HungryTrait
-  cost: -1
+  cost: 0
 
 - type: trait
   id: Lumbago
@@ -191,8 +193,7 @@
   - !type:ApplyStatusEffectSpecial
     statusEffects:
     - StatusEffectLumbago
-  cost: -4
-    
+  cost: -2
 
 - type: trait
   id: NoVomit
@@ -203,13 +204,553 @@
   - !type:ApplyStatusEffectSpecial
     statusEffects:
     - NoVomitingStatusEffect
+  disallows:
+    - Evanescent
+
+- type: trait
+  id: Clumsy
+  name: trait-clumsy-name
+  description: trait-clumsy-desc
+  category: Traits
+  components:
+  - type: Clumsy
+  cost: -2
+
+- type: trait
+  id: Waddle
+  name: trait-waddle-name
+  description: trait-waddle-desc
+  excludedSpecies:
+    - Gastropoid
+    - Diona
+  category: Traits
+  components:
+  - type: WaddleAnimation
+  - type: AnimationPlayer
+  cost: 0
+
+# species specific
+
+- type: trait
+  id: DarkVision
+  name: trait-dark-name
+  description: trait-dark-desc
+  category: Traits
+  excludedSpecies:
+    - Anomalocarid
+    - Decapoid
+    - Gastropoid
+    - Thaven
+    - Ungu
+    - Diona
+    - Human
+    - Moth
+    - Vox
+  disallows:
+    - Blindness
+  components:
+  - type: NightVision # EE edit
+    isActive: false
+    toggleAction: ToggleNightVision
+    color: "#50595C"
+    activateSound: null
+    deactivateSound: null
+  cost: 3
+
+- type: trait
+  id: Bioluminescent
+  name: trait-glowb-name
+  description: trait-glowb-desc
+  category: Traits
+  excludedSpecies:
+    - Allulalo
+    - Gray
+    - Ungu
+    - Arachnid
+    - Diona
+    - Human
+    - Moth
+    - Reptilian
+    - Vox
+  components:
+  - type: PointLight
+    radius: 1.5
+    falloff: 3
+    softness: 5
+    color: "#00b3ff"
+    energy: 4
+    castShadows: true
+  cost: 0
+
+# dwarf
+
+- type: trait
+  id: Magnet
+  name: trait-magnet-name
+  description: trait-magnet-desc
+  category: Traits
+  allowedSpecies:
+    - Dwarf
+  components:
+  - type: Magboots
+  cost: 3
+
+# small - gray + allu + dwarf
+
+- type: trait
+  id: Nimble
+  name: trait-nimble-name
+  description: trait-nimble-desc
+  category: Traits
+  allowedSpecies:
+    - Allulalo
+    - Dwarf
+    - Gray
+  components:
+  - type: IgnoreKudzu
+  cost: 1
+
+# gray
+
+- type: trait
+  id: Radioactive
+  name: trait-rads-name
+  description: trait-rads-desc
+  category: Traits
+  allowedSpecies:
+    - Gray
+  components:
+  - type: RadiationSource
+    intensity: 0.1
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: Radioactive
+    maxIntensity: 2
+    intensitySlope: 0.5
+    totalIntensity: 4
+    canCreateVacuum: false
+  - type: TriggerOnMobstateChange
+    mobState:
+    - Dead
+  - type: PointLight
+    radius: 1.7
+    falloff: 3
+    softness: 5
+    color: "#39FF14"
+    castShadows: true
+  cost: 2
+
+# kodepiia + reptilian + gastropoid + allulalo
+
+- type: trait
+  id: Mimic
+  name: trait-mimic-name
+  description: trait-mimic-desc
+  category: Traits
+  allowedSpecies:
+    - Allulalo
+    - Gastropoid
+    - Kodepiia
+    - Reptilian
+  components:
+  - type: Stealth
+    enabled: true
+    enabledOnDeath: false
+    hadOutline: true
+    lastVisibility: 1
+    minVisibility: 0.4
+    maxVisibility: 1
+    useAltShader: false
+  - type: StealthOnMove
+    passiveVisibilityRate: -0.05
+    movementVisibilityRate: 0.40
+  cost: 3
+
+# decapoid
+
+- type: trait
+  id: Insulated
+  name: trait-insuls-name
+  description: trait-insuls-desc
+  category: Traits
+  allowedSpecies:
+    - Decapoid
+  components:
+  - type: Insulated
+  cost: 3
+
+# human
+
+- type: trait
+  id: Pets
+  name: trait-pets-name
+  description: trait-pets-desc
+  replaceComponents: true
+  category: Traits
+  allowedSpecies:
+    - Human
+  components:
+  - type: PettingChanceModifier
+    modifier: 1.2
+  cost: 0
+
+# diona
+
+- type: trait
+  id: Flowering
+  name: trait-flower-name
+  description: trait-flower-desc
+  replaceComponents: true
+  category: Traits
+  allowedSpecies:
+    - Diona
+  components:
+  - type: HatedByDogs
+    faction: Bee
+  - type: FabricateCandy # Borg Candy - DeltaV
+    fabricationSound: !type:SoundPathSpecifier
+      path: /Audio/Effects/plant_rustle.ogg
+    actions:
+    - ActionSummonBees # dw about it
+  - type: TypingIndicator
+    proto: dionabee
+  cost: 2
+
+- type: trait
+  id: Overgrowth
+  name: trait-grow-name
+  description: trait-grow-desc
+  category: Traits
+  allowedSpecies:
+    - Diona
+  components:
+  - type: SpawnOnTrigger
+    proto: KudzuSlow
+  - type: TriggerOnMobstateChange
+    mobState:
+    - Critical
+  cost: 1
+
+- type: trait
+  id: Garden
+  name: trait-garden-name
+  description: trait-garden-desc
+  category: Traits
+  replaceComponents: true
+  allowedSpecies:
+    - Diona
+  cost: 1
+  traitGear: HydroponicsToolMiniHoe
+  components:
+  - type: PlantHolder
+  - type: RefillableSolution
+    solution: soil
+    maxRefill: 50
+  - type: Reactive
+    groups:
+      Flammable: [ Touch ]
+      Extinguish: [ Touch ]
+      Acidic: [Touch, Ingestion]
+    reactions:
+    - reagents: [Water, SpaceCleaner]
+      methods: [Touch]
+      effects:
+      - !type:WashCreamPie
+    - reagents: [Water]
+      methods: [Touch]
+      effects:
+      - !type:AddReagentToSolution
+        reagent: Water
+        solution: soil
+    - reagents: [ PlantBGone ]
+      methods: [ Touch ]
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Blunt: 0.05
+            Slash: 0.05
+            Piercing: 0.075
+      - !type:PopupMessage
+        type: Local
+        visualType: Large
+        messages: [ "diona-hurt-by-herbicide-popup" ]
+        probability: 0.66
+    - reagents: [ WeedKiller ]
+      methods: [ Touch ]
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.125
+      - !type:PopupMessage
+        type: Local
+        visualType: Large
+        messages: [ "diona-hurt-by-herbicide-popup" ]
+        probability: 0.66
+  - type: SolutionContainerManager
+    solutions:
+      soil:
+        maxVol: 200
+
+# ungu
+
+- type: trait
+  id: Charge
+  name: trait-charge-name
+  description: trait-charge-desc
+  category: Traits
+  replaceComponents: true
+  allowedSpecies:
+    - Ungu
+  components:
+  - type: MeleeWeapon
+    attackRate: 0.6
+    soundHit:
+      collection: Punch
+    angle: 30
+    animation: WeaponArcPunch
+    damage:
+      types:
+        Blunt: 10
+        Structural: 12
+  - type: CombatModeSprint
+    stunSeconds: 3
+    doImpactDamage: true
+    beginCombatMessage: "ungu-begin-combat-popup"
+  cost: 0
+
+# birds - vox, allu
+
+- type: trait
+  id: Chirp
+  name: trait-chirp-name
+  description: trait-chirp-desc
+  category: Traits
+  replaceComponents: true
+  disallows:
+    - Muted
+    - Evanescent
+  allowedSpecies:
+    - Allulalo
+    - Vox
+  components:
+  - type: HarpySinger
+  - type: SwappableInstrument
+    instrumentList:
+      "Bird Song": { 123: 0 }
+      "Flute": { 73: 0 }
+  - type: UserInterface
+    interfaces:
+      enum.InstrumentUiKey.Key:
+        type: InstrumentBoundUserInterface
+      enum.HumanoidMarkingModifierKey.Key:
+        type: HumanoidMarkingModifierBoundUserInterface
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface
+      enum.StoreUiKey.Key:
+        type: StoreBoundUserInterface
+  - type: InstrumentVisuals
+  - type: GenericVisualizer
+    visuals:
+      enum.InstrumentVisuals.Playing:
+        enum.InstrumentVisuals.Layer:
+          False: { visible: false }
+          True: { visible: true }
+  - type: Instrument
+    allowPercussion: false
+    program: 123
+  cost: 1
+
+- type: trait
+  id: Duck
+  name: trait-duck-name
+  description: trait-duck-desc
+  category: Traits
+  replaceComponents: true
+  allowedSpecies:
+    - Allulalo
+    - Vox
+  components:
+  - type: Reactive
+    reactions:
+    - reagents: [Water]
+      methods: [Touch]
+      effects:
+      - !type:SpawnEntityInInventory
+        slot: head
+        entity: WaterDropletHat
+    - reagents: [ Water, SpaceCleaner, SoapReagent ]
+      methods: [ Touch ]
+      effects:
+      - !type:WashCreamPie
+  cost: 0
+
+# wings - moth, allu, vox
+
+- type: trait
+  id: Fly
+  name: trait-fly-name
+  description: trait-fly-desc
+  category: Traits
+  allowedSpecies:
+    - Allulalo
+    - Moth
+    - Vox
+  components:
+  - type: JumpAbility
+    action: ActionTraitFly
+    canCollide: true
+    collideKnockdown: 3
+    jumpDistance: 3
+    jumpSound:
+      path: /Audio/Weapons/punchmiss.ogg
+      params:
+        pitch: 1.33
+        volume: -5
+        variation: 0.05
+  cost: 3
+
+# arachnid + reptilian + kodepiia
+
+- type: trait
+  id: Toxic
+  name: trait-toxic-name
+  description: trait-toxic-desc
+  replaceComponents: true
+  category: Traits
+  allowedSpecies:
+    - Arachnid
+    - Kodepiia
+    - Reptilian
+  components:
+  - type: MeleeWeapon
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    damage:
+      types:
+        Piercing: 3
+        Poison: 2
+  cost: 2
+
+# thaven
+
+- type: trait
+  id: CosmicallyAquatic
+  name: trait-carp-name
+  description: trait-carp-desc
+  category: Traits
+  replaceComponents: true
+  allowedSpecies:
+    - Thaven
+  components:
+  - type: MovementAlwaysTouching
+  cost: 3
+
+- type: trait
+  id: Shark
+  name: trait-shark-name
+  description: trait-shark-desc
+  category: Traits
+  replaceComponents: true
+  allowedSpecies:
+    - Thaven
+  components:
+  - type: MeleeWeapon
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    damage:
+      types:
+        Piercing: 1
+  cost: 1
+
+# moth + gray + diona
+
+- type: trait
+  id: Evanescent
+  name: trait-nomouth-name
+  description: trait-nomouth-desc
+  category: Traits
+  replaceComponents: true
+  disallows:
+    - Muted
+    - Echolalia
+    - NoVomit
+    - Chirp
+  allowedSpecies:
+    - Diona
+    - Gray
+    - Moth
+  traitGear: Syringe
+  components:
+    - type: IngestionBlocker
+    - type: Muted
+      mutedEmotes: true
+      mutedScream: true
+      mutedSpeech: true
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - NoVomitingStatusEffect
+  cost: -3
+
+# slime
+
+- type: trait
+  id: Hollow
+  name: trait-hollow-name
+  description: trait-hollow-desc
+  category: Traits
+  replaceComponents: true
+  allowedSpecies:
+    - SlimePerson
+  components:
+  - type: Storage
+    clickInsert: false
+    grid:
+    - 0,0,2,2
+    maxItemSize: Large
+    storageInsertSound:
+      path: /Audio/Voice/Slime/slime_squish.ogg
+    openOnActivate: true
+  cost: 2
+
+- type: trait
+  id: SlimeFriend
+  name: trait-slimefriend-name
+  description: trait-slimefriend-desc
+  category: Traits
+  replaceComponents: true
+  allowedSpecies:
+    - SlimePerson
+  components:
+  - type: HatedByDogs
+    faction: Slime
+  cost: 2
+
+# arachnid
+
+- type: trait
+  id: SpiderFriend
+  name: trait-spiderfriend-name
+  description: trait-spiderfriend-desc
+  category: Traits
+  replaceComponents: true
+  allowedSpecies:
+    - Arachnid
+  components:
+  - type: HatedByDogs
+    faction: Spider
+  cost: 3
 
 
 # test/example traits, uncomment for debug use
 #- type: trait
 #  id: TestPointCost
 #  name: TestPointCost
-#  description: does nothing. 
+#  description: does nothing.
 #  category: Traits
 #  cost: 4
 

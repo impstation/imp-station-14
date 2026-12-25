@@ -17,7 +17,8 @@
     - Monochromacy
     - UltraVision
     - DogVision
-  cost: -16
+    - DarkVision
+  cost: -3
   # imp addition end
 
 - type: trait
@@ -50,7 +51,7 @@
       maxDurationOfIncident: 30
       minDurationOfIncident: 10
   # imp addition starts
-  cost: -8
+  cost: -2
   # imp addition ends
 
 - type: trait
@@ -78,7 +79,7 @@
   disallows:
     - UltraVision
     - DogVision
-  cost: -1
+  cost: 0
   # imp addition ends
 
 - type: trait
@@ -98,7 +99,8 @@
   disallows:
     - SGDrequired
     - Echolalia
-  cost: -6
+    - Evanescent
+  cost: -2
   # imp addition ends
 
 - type: trait
@@ -124,7 +126,7 @@
     statusEffects:
     - PainNumbnessTraitStatusEffect
   # imp addition starts
-  cost: -4
+  cost: -2
   # imp addition ends
 
 - type: trait
@@ -137,7 +139,7 @@
     statusEffects:
     - StatusEffectHemophiliaTrait
   # imp addition starts
-  cost: -6
+  cost: -2
   # imp addition ends
 
 - type: trait
