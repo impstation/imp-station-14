@@ -140,9 +140,9 @@ public sealed partial class SupermatterEntryContainer : BoxContainer
         SupermatterSprite.TexturePath = entry.IsShard ? SupermatterShard : Supermatter;
 
         // Load values and set base labels
-        _radiationBase = SupermatterConstants.RadsBase;
+        _radiationBase = 4f; // guess its gonna be done here to LOOK AT THIS LATER
         _temperatureLimitBase = Atmospherics.T0C + SupermatterConstants.HeatPenaltyThreshold;
-        _wasteBase = 1f;
+        _wasteBase = 1f; // what
 
         RadiationBaseInfoLabel.Text = Loc.GetString("supermatter-console-window-label-radiation-bar", ("radiation", _radiationBase.ToString("0.00")));
         TemperatureLimitBaseInfoLabel.Text = Loc.GetString("supermatter-console-window-label-temperature-bar", ("temperature", _temperatureLimitBase.ToString("0.00")));

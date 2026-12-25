@@ -86,6 +86,7 @@ public sealed partial class SupermatterLightningComponent : Component
     public SortedDictionary<float, SupermatterLightningPowerThreshold> PowerThresholds;
 }
 
+// IMP TODO this should be defined in const as a frozen list
 [DataDefinition, Serializable]
 public partial record struct SupermatterLightningPowerThreshold
 {

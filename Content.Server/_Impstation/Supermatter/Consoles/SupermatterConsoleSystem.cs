@@ -183,7 +183,7 @@ public sealed class SupermatterConsoleSystem : SharedSupermatterConsoleSystem
             radiationComp.Intensity,
             tempThreshold * sm.DynamicHeatResistance,
             Math.Max(sm.GasWasteModifier, sm.GasWasteModifierMinimum),
-            sm.GasWasteSurgeModifier,
+            sm.GasWasteModifier, // sm.GasWasteSurgeModifier, DOUBLE CHECK THIS VAL
             sm.GasEfficiency * 100);
     }
 

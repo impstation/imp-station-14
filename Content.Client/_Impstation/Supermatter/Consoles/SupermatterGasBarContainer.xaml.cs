@@ -28,8 +28,8 @@ public sealed partial class SupermatterGasBarContainer : BoxContainer
     private readonly Color _colorGreen = StyleNano.GoodGreenFore;
 
     // Arrow icons
-    private readonly string _arrowUp = "/Textures/_EE/Interface/Supermatter/arrow_up.png";
-    private readonly string _arrowDown = "/Textures/_EE/Interface/Supermatter/arrow_down.png";
+    private readonly string _arrowUp = "/Textures/_Impstation/Interface/Supermatter/arrow_up.png";
+    private readonly string _arrowDown = "/Textures/_Impstation/Interface/Supermatter/arrow_down.png";
 
     public SupermatterGasBarContainer(Gas gas)
     {
@@ -93,7 +93,7 @@ public sealed partial class SupermatterGasBarContainer : BoxContainer
         borderOverride.BackgroundColor = color;
 
         // Set labels
-        var gasData = SupermatterGasData.GasData[gas];
+        var gasData = SupermatterConstants.GasData[gas];
 
         GasLabel.Text = Loc.GetString(gasProto.Name) + ":";
 
@@ -101,7 +101,7 @@ public sealed partial class SupermatterGasBarContainer : BoxContainer
         TransmitInfoLabel.Text = Loc.GetString("supermatter-console-window-label-gas-transmit-bar", ("transmit", transmitModifier.ToString("+0.0;-0.0")));
         TransmitInfoLabel.FontColorOverride = GetDetailColor(transmitModifier);
 
-        var heatPenalty = (gasData.WasteModifier - 1) * 100;
+        var heatPenalty = (gasData.WasteModifier - 1) * 100; // check this later, think correct
         WasteInfoLabel.Text = Loc.GetString("supermatter-console-window-label-gas-waste-bar", ("waste", heatPenalty.ToString("+0;-0")));
         WasteInfoLabel.FontColorOverride = GetDetailColor(heatPenalty, true);
 

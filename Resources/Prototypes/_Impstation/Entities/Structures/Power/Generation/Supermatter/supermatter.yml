@@ -263,7 +263,8 @@
   - type: Supermatter
     isShard: true
     gasEfficiency: 0.1
-    radiationMultiplier: 0.25
+    radsBase: 1
+    radsModifier: 0.25
   - type: AtmosDevice
     requireAnchored: false
     joinSystem: true
