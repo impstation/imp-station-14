@@ -10,8 +10,8 @@ using Content.Server.GameTicking;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.Singularity.Components;
 using Content.Server.Singularity.EntitySystems;
+using Content.Shared._Impstation.Supermatter;
 using Content.Shared._Impstation.Supermatter.Components;
-using Content.Shared._Impstation.CCVar;
 using Content.Shared._Impstation.Supermatter.Prototypes;
 using Content.Shared._Impstation.Supermatter.Systems;
 using Content.Shared.Atmos;
@@ -22,7 +22,6 @@ using Content.Shared.Physics;
 using Content.Shared.Storage.Components;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
-using Robust.Shared.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
@@ -30,7 +29,6 @@ using Robust.Shared.Physics.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Robust.Shared.Spawners;
 
 namespace Content.Server._Impstation.Supermatter.Systems;
 
@@ -138,6 +136,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
 
     protected override void UpdateSupermatter(Entity<SupermatterComponent> ent, float frameTime)
     {
+        // IMP TODO: this probably should get reworked after staged thresholds
         if (ent.Comp.AnnounceNext is {} next && Timing.CurTime >= next)
         {
             SetNextAnnouncementTime(ent.AsNullable());
@@ -199,10 +198,10 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         if (sm.Damage > sm.DamagePenaltyPoint && Random.Prob(1 / sm.AnomalyDamagePenaltyChance))
             anomalies++;
         // Random anomaly chances: ~1/500 if power penalty
-        if (sm.Power > Config.GetCVar(ImpCCVars.SupermatterPowerPenaltyThreshold) && Random.Prob(1 / sm.AnomalyPenaltyChance))
+        if (sm.Power > SupermatterConstants.PowerPenaltyThreshold && Random.Prob(1 / sm.AnomalyPenaltyChance))
             anomalies++;
         // Random anomaly chances: ~1/150 if severe power penalty
-        if (sm.Power > Config.GetCVar(ImpCCVars.SupermatterSeverePowerPenaltyThreshold) && Random.Prob(1 / sm.AnomalySeverePenaltyChance))
+        if (sm.Power > SupermatterConstants.SeverePowerPenaltyThreshold && Random.Prob(1 / sm.AnomalySeverePenaltyChance))
             anomalies++;
 
         if (anomalies == 0)
@@ -388,12 +387,12 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
                         ("type", sm.IsShard ? "shard" : "crystal"));
                     SendSupermatterAnnouncement(uid, sm, message, isEmergency);
 
-                    if (sm.Power >= Config.GetCVar(ImpCCVars.SupermatterPowerPenaltyThreshold))
+                    if (sm.Power >= SupermatterConstants.PowerPenaltyThreshold)
                     {
                         SendSupermatterAnnouncement(uid, sm, Loc.GetString(sm.PowerlossInhibitor >= 0.5 ? "supermatter-threshold-power" : "supermatter-threshold-powerloss"));
                     }
 
-                    if (sm.GasStorage != null && sm.GasStorage.TotalMoles >= Config.GetCVar(ImpCCVars.SupermatterMolePenaltyThreshold))
+                    if (sm.GasStorage != null && sm.GasStorage.TotalMoles >= SupermatterConstants.MolePenaltyThreshold)
                     {
                         message = Loc.GetString("supermatter-threshold-mole");
                         SendSupermatterAnnouncement(uid, sm, message);
@@ -404,6 +403,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         }
     }
 
+    // IMP TODO: will get changed to use staged threshold sys in future
     private void OnSupermatterDamaged(EntityUid uid, SupermatterComponent sm, SupermatterDamagedEvent args)
     {
         if (sm.Damage >= sm.DamageDelaminationThreshold && !sm.IsDelaminating)
@@ -475,6 +475,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         SetNextAnnouncementTime((uid, sm));
     }
 
+    // IMP TODO: will get changed to use staged threshold sys in future
     private void OnSupermatterStatusChanged(Entity<SupermatterComponent> ent, ref SupermatterStatusChangedEvent args)
     {
         UpdateAppearanceFromState(ent);
@@ -543,6 +544,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         };
     }
 
+    // IMP TODO: will get changed to use staged threshold sys in future
     /// <summary>
     /// Checks the supermatter's status and updates it accordingly, then raises a status changed event if it has changed.
     /// </summary>
@@ -554,6 +556,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
             return;
 
         ent.Comp.Status = currentStatus;
+        // IMP TODO: will get changed to use staged threshold sys in future
         var ev = new SupermatterStatusChangedEvent();
         RaiseLocalEvent(ent, ref ev);
     }

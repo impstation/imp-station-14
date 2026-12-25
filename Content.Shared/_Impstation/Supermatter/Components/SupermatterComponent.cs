@@ -271,6 +271,7 @@ public sealed partial class SupermatterComponent : Component
 
     #endregion
 
+    // IMP TODO: will get changed to use staged threshold sys in future
     #region Damage
 
     /// <summary>
@@ -545,6 +546,7 @@ public enum SupermatterVisuals : byte
 [Serializable, NetSerializable]
 public sealed partial class SupermatterDoAfterEvent : SimpleDoAfterEvent;
 
+// IMP TODO: will get changed to use staged threshold sys in future
 /// <summary>
 /// Raised when the supermatter takes damage, with the amount of damage taken.
 /// </summary>

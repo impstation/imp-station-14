@@ -1,5 +1,5 @@
 using Content.Client.Stylesheets;
-using Content.Shared._Impstation.CCVar;
+using Content.Shared._Impstation.Supermatter;
 using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Prototypes;
@@ -107,11 +107,12 @@ public sealed partial class SupermatterGasBarContainer : BoxContainer
 
         var powerMix = gasData.PowerMixRatio;
         var tempFactor = powerMix > 0.8 ? 50f : 30f;
+        // why is this doing this look closer later
         powerMix = 1f * tempFactor / Atmospherics.T0C * powerMix * _config.GetCVar(CCVars.AtmosTickRate);
         PowerInfoLabel.Text = Loc.GetString("supermatter-console-window-label-gas-power-bar", ("power", powerMix.ToString("+0.00;-0.00")));
         PowerInfoLabel.FontColorOverride = GetDetailColor(powerMix);
 
-        var heatResistance = (gasData.HeatResistance - 1) * (Atmospherics.T0C + _config.GetCVar(ImpCCVars.SupermatterHeatPenaltyThreshold));
+        var heatResistance = (gasData.HeatResistance - 1) * (Atmospherics.T0C + SupermatterConstants.HeatPenaltyThreshold);
         HeatInfoLabel.Text = Loc.GetString("supermatter-console-window-label-gas-heat-bar", ("heat", heatResistance.ToString("+0.00;-0.00")));
         HeatInfoLabel.FontColorOverride = GetDetailColor(heatResistance);
 

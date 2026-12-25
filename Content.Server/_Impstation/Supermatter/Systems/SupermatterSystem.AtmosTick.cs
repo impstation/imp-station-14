@@ -1,8 +1,8 @@
 using System.Linq;
 using System.Numerics;
 using Content.Server.Atmos.Piping.Components;
+using Content.Shared._Impstation.Supermatter;
 using Content.Shared._Impstation.Supermatter.Components;
-using Content.Shared._Impstation.CCVar;
 using Content.Shared.Atmos;
 using Content.Shared.Radiation.Components;
 using Robust.Shared.Map.Components;
@@ -91,7 +91,7 @@ public sealed partial class SupermatterSystem
         ent.Comp.DynamicHeatResistance = Math.Max(heatResistance, 1);
 
         // More moles of gases are harder to heat than fewer, so let's scale heat damage around them
-        ent.Comp.MoleHeatPenaltyThreshold = (float)Math.Max(absorbedMoles / Config.GetCVar(ImpCCVars.SupermatterMoleHeatPenalty), 0.25);
+        ent.Comp.MoleHeatPenaltyThreshold = (float)Math.Max(absorbedMoles / SupermatterConstants.MoleHeatPenalty, 0.25);
 
         // Ramps up or down in increments of 0.02 up to the proportion of CO2
         // Given infinite time, powerloss_dynamic_scaling = co2comp
@@ -109,7 +109,7 @@ public sealed partial class SupermatterSystem
         if (ent.Comp.MatterPower != 0)
         {
             // We base our removed power off 1/10 the matter_power.
-            var removedMatter = Math.Max(ent.Comp.MatterPower / Config.GetCVar(ImpCCVars.SupermatterMatterPowerConversion), 40);
+            var removedMatter = Math.Max(ent.Comp.MatterPower / SupermatterConstants.MatterPowerConversion, 40);
             // Adds at least 40 power
             ent.Comp.Power += removedMatter;
             // Removes at least 40 matter power
@@ -169,23 +169,23 @@ public sealed partial class SupermatterSystem
         // This has to be differentiated with respect to time, since its going to be interacting with systems
         // that also differentiate. Basically, if we don't multiply by deltaTime, the supermatter will explode faster if your server's tickrate is higher.
         // Note: deltaTime comes from the atmos device update event, so it doesn't need any additional scaling.
-        var energy = sm.Power * Config.GetCVar(ImpCCVars.SupermatterReactionPowerModifier) * soothingFactor * deltaTime;
+        var energy = sm.Power * SupermatterConstants.ReactionPowerModifier * soothingFactor * deltaTime;
 
         if (gasReleased.Temperature < maxWasteTemperature)
         {
             // Keep in mind we are only adding this temperature to (efficiency)% of the one tile the rock is on.
             // An increase of 4°C at 25% efficiency here results in an increase of 1°C / (#tilesincore) overall.
             // Power * 0.55 * 1.5~23 / 5
-            gasReleased.Temperature += energy * wasteModifier / Config.GetCVar(ImpCCVars.SupermatterThermalReleaseModifier);
+            gasReleased.Temperature += energy * wasteModifier / SupermatterConstants.ThermalReleaseModifier;
             gasReleased.Temperature = Math.Min(gasReleased.Temperature, maxWasteTemperature);
         }
 
         gasReleased.AdjustMoles(
             Gas.Plasma,
-            Math.Max(energy * wasteModifier / Config.GetCVar(ImpCCVars.SupermatterPlasmaReleaseModifier), 0f));
+            Math.Max(energy * wasteModifier / SupermatterConstants.PlasmaReleaseModifier, 0f));
         gasReleased.AdjustMoles(
             Gas.Oxygen,
-            Math.Max((energy + gasReleased.Temperature * wasteModifier - Atmospherics.T0C) / Config.GetCVar(ImpCCVars.SupermatterOxygenReleaseModifier), 0f));
+            Math.Max((energy + gasReleased.Temperature * wasteModifier - Atmospherics.T0C) / SupermatterConstants.OxygenReleaseModifier, 0f));
 
         // Release the waste
         _atmosphere.Merge(mix, gasReleased);
@@ -215,9 +215,9 @@ public sealed partial class SupermatterSystem
         var ammoniaProportion = gasRatios[Gas.Ammonia];
         var ammoniaPartialPressure = gasStorage.Pressure * ammoniaProportion;
 
-        var consumedMiasma = Math.Clamp((ammoniaPartialPressure - Config.GetCVar(ImpCCVars.SupermatterAmmoniaConsumptionPressure)) /
-                                        (ammoniaPartialPressure + Config.GetCVar(ImpCCVars.SupermatterAmmoniaPressureScaling)) *
-                                        (1 + powerRatio * Config.GetCVar(ImpCCVars.SupermatterAmmoniaGasMixScaling)),
+        var consumedMiasma = Math.Clamp((ammoniaPartialPressure - SupermatterConstants.AmmoniaConsumptionPressure) /
+                                        (ammoniaPartialPressure + SupermatterConstants.AmmoniaPressureScaling) *
+                                        (1 + powerRatio * SupermatterConstants.AmmoniaGasMixScaling),
             0f, 1f);
 
         consumedMiasma *= ammoniaProportion * totalMoles;
@@ -226,7 +226,7 @@ public sealed partial class SupermatterSystem
             return 0f;
 
         gasStorage.AdjustMoles(Gas.Ammonia, -consumedMiasma);
-        return consumedMiasma * Config.GetCVar(ImpCCVars.SupermatterAmmoniaPowerGain);
+        return consumedMiasma * SupermatterConstants.AmmoniaPowerGain;
     }
 
     /// <summary>
@@ -244,8 +244,10 @@ public sealed partial class SupermatterSystem
         {
             var voidDamage = Math.Max(ent.Comp.Power / 1000 * ent.Comp.DamageMultiplier, 0.1f);
 
+            // IMP TODO: will get changed to use staged threshold sys in future
             ent.Comp.Damage += voidDamage;
 
+            // IMP TODO: will get changed to use staged threshold sys in future
             var spacingVoidDamageEv = new SupermatterDamagedEvent();
             RaiseLocalEvent(ent, ref spacingVoidDamageEv);
             return;
@@ -256,7 +258,7 @@ public sealed partial class SupermatterSystem
 
         var totalDamage = 0f;
 
-        var tempThreshold = Atmospherics.T0C + Config.GetCVar(ImpCCVars.SupermatterHeatPenaltyThreshold);
+        var tempThreshold = Atmospherics.T0C + SupermatterConstants.HeatPenaltyThreshold;
 
         // Temperature start to have a positive effect on damage after 350
         var tempDamage = Math.Max(Math.Clamp(moles / 200f, .5f, 1f) * mix.Temperature - tempThreshold * ent.Comp.DynamicHeatResistance, 0f) *
@@ -264,15 +266,15 @@ public sealed partial class SupermatterSystem
         totalDamage += tempDamage;
 
         // Power only starts affecting damage when it is above 5000
-        var powerDamage = Math.Max(ent.Comp.Power - Config.GetCVar(ImpCCVars.SupermatterPowerPenaltyThreshold), 0f) / 500f * ent.Comp.DamageMultiplier;
+        var powerDamage = Math.Max(ent.Comp.Power - SupermatterConstants.PowerPenaltyThreshold, 0f) / 500f * ent.Comp.DamageMultiplier;
         totalDamage += powerDamage;
 
         // Mol count only starts affecting damage when it is above 600
-        var moleDamage = Math.Max(moles - Config.GetCVar(ImpCCVars.SupermatterMolePenaltyThreshold), 0f) / 50f * ent.Comp.DamageMultiplier;
+        var moleDamage = Math.Max(moles - SupermatterConstants.MolePenaltyThreshold, 0f) / 50f * ent.Comp.DamageMultiplier;
         totalDamage += moleDamage;
 
         // Healing damage
-        if (moles < Config.GetCVar(ImpCCVars.SupermatterMolePenaltyThreshold))
+        if (moles < SupermatterConstants.MolePenaltyThreshold)
         {
             // Only has a net positive effect when the temp is below 313.15, heals up to 2 damage.
             // Psychologists increase this temp min by up to 45 
@@ -285,10 +287,12 @@ public sealed partial class SupermatterSystem
             totalDamage += ent.Comp.HeatHealing;
         }
         else
+            // IMP TODO: will get changed to use staged threshold sys in future
             ent.Comp.HeatHealing = 0f;
 
         DirtyField(ent, ent.Comp, nameof(SupermatterComponent.HeatHealing));
 
+        // remove this mabye, shard is movable
         // Check for space tiles next to SM
         if (TryComp<MapGridComponent>(gridId, out var grid))
         {
@@ -317,6 +321,7 @@ public sealed partial class SupermatterSystem
         var damage = Math.Min(ent.Comp.DamageArchived + ent.Comp.MaximumDamagePerCycle * ent.Comp.DamageDelaminationThreshold, ent.Comp.Damage + totalDamage);
 
         // Prevent it from going negative
+        // IMP TODO: will get changed to use staged threshold sys in future
         ent.Comp.Damage = Math.Clamp(damage, 0, float.PositiveInfinity);
 
         var actualDamage = ent.Comp.Damage - ent.Comp.DamageArchived;

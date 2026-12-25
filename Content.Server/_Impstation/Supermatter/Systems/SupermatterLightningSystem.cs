@@ -33,6 +33,7 @@ public sealed class SupermatterLightningSystem : EntitySystem
             if (lightningComp.NextZapTime is { } next && _timing.CurTime < next)
                 continue;
 
+            // IMP TODO: switched to reading staged threshold probably
             var isDamageValid = lightningComp.EnableDamageThreshold && lightningComp.DamageThresholds.Any(kvp => kvp.Key <= supermatter.Damage);
             var isPowerValid = lightningComp.EnablePowerThresholds && lightningComp.PowerThresholds.Any(kvp => kvp.Key <= supermatter.Power);
 
@@ -51,6 +52,7 @@ public sealed class SupermatterLightningSystem : EntitySystem
     private void ShootLightning(EntityUid uid, SupermatterLightningComponent comp, SupermatterComponent sm)
     {
         var zapCount = 0;
+        // IMP TODO: switched to reading staged threshold probably
         var zapRange = Math.Clamp(sm.Power / comp.LightningRangePowerScaling, comp.LightningRangeMin, comp.LightningRangeMax);
 
         var lightningPrototype = comp.LightningPrototype;

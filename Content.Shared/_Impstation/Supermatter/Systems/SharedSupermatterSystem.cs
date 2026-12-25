@@ -1,5 +1,4 @@
 using System.Linq;
-using Content.Shared._Impstation.CCVar;
 using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared._Impstation.Supermatter.Prototypes;
 using Content.Shared._Impstation.Vision.Components;
@@ -9,7 +8,6 @@ using Content.Shared.EntityEffects;
 using Content.Shared.Examine;
 using Content.Shared.Ghost;
 using JetBrains.Annotations;
-using Robust.Shared.Configuration;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -22,7 +20,6 @@ namespace Content.Shared._Impstation.Supermatter.Systems;
 /// </summary>
 public abstract partial class SharedSupermatterSystem : EntitySystem
 {
-    [Dependency] protected readonly IConfigurationManager Config = default!;
     [Dependency] protected readonly SharedContainerSystem Container = default!;
     [Dependency] protected readonly SharedEntityEffectsSystem Effects = default!;
     [Dependency] protected readonly EntityLookupSystem EntityLookup = default!;
@@ -54,6 +51,7 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
 
     protected override string SawmillName => "supermatter";
 
+    // IMP TODO: will get changed to use staged threshold sys in future
     [PublicAPI]
     public SupermatterStatusType CalculateSupermatterStatus(Entity<SupermatterComponent?> ent)
     {
@@ -72,7 +70,7 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
         if (ent.Comp.Damage >= ent.Comp.DamageWarningThreshold)
             return SupermatterStatusType.Warning;
 
-        if (ent.Comp.GasStorage.Temperature > Atmospherics.T0C + Config.GetCVar(ImpCCVars.SupermatterHeatPenaltyThreshold) * 0.8)
+        if (ent.Comp.GasStorage.Temperature > Atmospherics.T0C + SupermatterConstants.HeatPenaltyThreshold * 0.8)
             return SupermatterStatusType.Caution;
 
         if (ent.Comp.Power > 5)
@@ -81,6 +79,7 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
         return SupermatterStatusType.Inactive;
     }
 
+    // IMP TODO: switched to reading staged threshold or make a method in staged threshold probably
     /// <summary>
     /// Returns the integrity rounded to hundreds, e.g. 100.00%
     /// </summary>

@@ -48,7 +48,7 @@ public sealed partial class PsychologicalSoothingReceiverComponent : Component
     /// <summary>
     /// The next game time at which the receiver will process soothing.
     /// </summary>
-    [DataField(customTypeSerializer:typeof(TimeOffsetSerializer))][AutoPausedField][AutoNetworkedField]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField, AutoNetworkedField]
     public TimeSpan? NextPulse;
 
     /// <summary>

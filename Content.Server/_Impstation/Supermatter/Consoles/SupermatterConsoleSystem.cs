@@ -1,10 +1,9 @@
-using Content.Shared._Impstation.CCVar;
+using Content.Shared._Impstation.Supermatter;
 using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared._Impstation.Supermatter.Consoles;
 using Content.Shared.Atmos;
 using Content.Shared.Radiation.Components;
 using Robust.Server.GameObjects;
-using Robust.Shared.Configuration;
 using System.Linq;
 
 namespace Content.Server._Impstation.Supermatter.Console.Systems;
@@ -13,7 +12,6 @@ public sealed class SupermatterConsoleSystem : SharedSupermatterConsoleSystem
 {
     [Dependency] private readonly UserInterfaceSystem _userInterfaceSystem = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
 
     public override void Initialize()
     {
@@ -173,7 +171,7 @@ public sealed class SupermatterConsoleSystem : SharedSupermatterConsoleSystem
         if (sm.GasStorage != null)
             gases = sm.GasStorage;
 
-        var tempThreshold = Atmospherics.T0C + _config.GetCVar(ImpCCVars.SupermatterHeatPenaltyThreshold);
+        var tempThreshold = Atmospherics.T0C + SupermatterConstants.HeatPenaltyThreshold;
 
         return new SupermatterFocusData(
             GetNetEntity(focusSupermatter.Value),
