@@ -31,11 +31,6 @@ public static class SupermatterConstants
     public const float PowerPenaltyThreshold = 5000f;
 
     /// <summary>
-    /// Above this, the supermatter spawns anomalies at an increased rate, and gains +1 bolt of electricity.
-    /// </summary>
-    public const float SeverePowerPenaltyThreshold = 7000f;
-
-    /// <summary>
     /// The minimum pressure for a pure ammonia atmosphere to begin being consumed.
     /// </summary>
     public const float AmmoniaConsumptionPressure = Atmospherics.OneAtmosphere * 0.01f;
@@ -96,6 +91,8 @@ public static class SupermatterConstants
     /// Divisor on the amount that atmospheric reactions increase the supermatter's temperature.
     /// </summary>
     public const float ThermalReleaseModifier = 5f;
+
+    public const float BaseMobMatterPower = 200f;
 }
 
 public readonly record struct SupermatterGasData(float TransmitModifier, float WasteModifier, float PowerMixRatio, float HeatResistance)

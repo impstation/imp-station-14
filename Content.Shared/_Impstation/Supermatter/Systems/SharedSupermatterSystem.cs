@@ -1,4 +1,3 @@
-using System.Linq;
 using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared._Impstation.Supermatter.Prototypes;
 using Content.Shared._Impstation.Vision.Components;
@@ -91,6 +90,7 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
     {
         base.Initialize();
 
+        InitializeCollision();
         InitializeCosmetic();
 
         GhostQuery = GetEntityQuery<GhostComponent>();
@@ -231,6 +231,17 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
         }
 
         return true;
+    }
+
+    protected void LogFirstPower(Entity<SupermatterComponent> ent, EntityUid? target = null)
+    {
+        if (target != null)
+            AdminLogger.Add(LogType.Unknown, LogImpact.Extreme, $"{ToPrettyString(ent):uid} was powered for the first time by {ToPrettyString(target):target} at {Transform(ent).Coordinates:coordinates}");
+        else
+            AdminLogger.Add(LogType.Unknown, LogImpact.Extreme, $"{ToPrettyString(ent):uid} was powered for the first time by gas mixture at {Transform(ent).Coordinates:coordinates}");
+
+        ent.Comp.HasBeenPowered = true;
+        Dirty(ent);
     }
 
     private void OnExamine(EntityUid uid, SupermatterComponent sm, ref ExaminedEvent args)

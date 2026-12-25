@@ -5,6 +5,7 @@ using Content.Shared.DeviceLinking;
 using Content.Shared.DoAfter;
 using Content.Shared.Radio;
 using Content.Shared.Speech;
+using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -24,6 +25,9 @@ public sealed partial class SupermatterComponent : Component
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadOnly)]
     public bool IsShard;
+
+    [DataField]
+    public EntityWhitelist? CollisionBlacklist;
 
     /// <summary>
     /// The current status of the supermatter, used for alert sounds and the monitoring console
@@ -107,13 +111,13 @@ public sealed partial class SupermatterComponent : Component
     /// <summary>
     /// The internal energy of the supermatter
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField]
     public float Power;
 
     /// <summary>
     /// Takes the energy that supermatter collision generates and slowly turns it into actual power
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField]
     public float MatterPower;
 
     /// <summary>
@@ -365,7 +369,7 @@ public sealed partial class SupermatterComponent : Component
     /// <summary>
     /// Used for logging if the supermatter has been powered
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public bool HasBeenPowered;
 
     #endregion

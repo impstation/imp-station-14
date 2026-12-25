@@ -114,6 +114,11 @@
     enabledDelaminations:
     - SingularitySupermatterDelamination
     - TeslaSupermatterDelamination
+    collisionBlacklist:
+      components:
+      - SupermatterImmune
+      - Godmode
+      - Ghost
   - type: SupermatterLightning
     lightningPrototype: SupermatterLightning
     damageThresholds:
@@ -265,6 +270,11 @@
     gasEfficiency: 0.1
     radsBase: 1
     radsModifier: 0.25
+    collisionBlacklist:
+      components:
+      - SupermatterImmune
+      - Godmode
+      - Ghost
   - type: AtmosDevice
     requireAnchored: false
     joinSystem: true

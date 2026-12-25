@@ -40,7 +40,7 @@ public sealed partial class SupermatterSystem
         if (_lightQuery.TryComp(ent, out var light))
             UpdateLight(ent, light);
 
-        GenerateAnomalies(ent, ent.Comp); // port todo extract to new system
+        // GenerateAnomalies(ent, ent.Comp); // port todo extract to new system
 
         UpdateAccent(ent);
         UpdateAmbient(ent);
@@ -147,7 +147,7 @@ public sealed partial class SupermatterSystem
 
         // Log the first powering of the supermatter
         if (ent.Comp.Power > 0 && !ent.Comp.HasBeenPowered)
-            LogFirstPower(ent.Owner, ent.Comp, mix);
+            LogFirstPower(ent);
     }
 
     private static float GetMixtureModifier(GasMixture gasStorage, float totalMoles, Func<SupermatterGasData, float> getModifier)
