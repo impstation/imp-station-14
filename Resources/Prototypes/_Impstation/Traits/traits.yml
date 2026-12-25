@@ -7,7 +7,7 @@
     - type: RandomUnrevivable
   disallows:
     - Unrevivable
-  cost: -7
+  cost: -2
 
 - type: trait
   id: SGDrequired
@@ -23,7 +23,7 @@
       failMessage: sgdrequired-cant-speak
   disallows:
     - Muted
-  cost: -6
+  cost: -1
 
 - type: trait
   id: Unborgable
@@ -39,7 +39,7 @@
   name: trait-illiterate-name
   description: trait-illiterate-desc
   category: Traits
-  cost: -6
+  cost: -1
   components:
     - type: Illiterate
 
@@ -132,7 +132,7 @@
   category: Traits
   components:
   - type: UnadaptedToSpace
-  cost: -7
+  cost: -2
 
 - type: trait
   id: HeavyweightDrunk
@@ -151,7 +151,7 @@
     - Allulalo
   components:
   - type: UnableToWield
-  cost: -6
+  cost: -1
 
 - type: trait
   id: HatedByDogs
@@ -171,7 +171,7 @@
   - !type:ApplyStatusEffectSpecial
     statusEffects:
     - StatusEffectHemorrhageTrait
-  cost: -7
+  cost: -2
 
 - type: trait
   id: Hungry
@@ -193,7 +193,7 @@
   - !type:ApplyStatusEffectSpecial
     statusEffects:
     - StatusEffectLumbago
-  cost: -7
+  cost: -2
 
 - type: trait
   id: NoVomit
@@ -214,7 +214,7 @@
   category: Traits
   components:
   - type: Clumsy
-  cost: -7
+  cost: -2
 
 - type: trait
   id: Waddle
@@ -700,7 +700,7 @@
   - !type:ApplyStatusEffectSpecial
     statusEffects:
     - NoVomitingStatusEffect
-  cost: -8
+  cost: -3
 
 # slime
 

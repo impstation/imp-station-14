@@ -18,7 +18,7 @@
     - UltraVision
     - DogVision
     - DarkVision
-  cost: -8
+  cost: -3
   # imp addition end
 
 - type: trait
@@ -36,7 +36,7 @@
   # imp addition starts
   disallows: # imp
     - Blindness
-  cost: -6
+  cost: -1
   # imp addition end
 
 - type: trait
@@ -51,7 +51,7 @@
       maxDurationOfIncident: 30
       minDurationOfIncident: 10
   # imp addition starts
-  cost: -7
+  cost: -2
   # imp addition ends
 
 - type: trait
@@ -65,7 +65,7 @@
   # imp addition starts
   disallows:
     - RandomUnrevivable
-  cost: -8
+  cost: -3
   # imp addition ends
 
 - type: trait
@@ -100,7 +100,7 @@
     - SGDrequired
     - Echolalia
     - Evanescent
-  cost: -7
+  cost: -2
   # imp addition ends
 
 - type: trait
@@ -126,7 +126,7 @@
     statusEffects:
     - PainNumbnessTraitStatusEffect
   # imp addition starts
-  cost: -7
+  cost: -2
   # imp addition ends
 
 - type: trait
@@ -139,7 +139,7 @@
     statusEffects:
     - StatusEffectHemophiliaTrait
   # imp addition starts
-  cost: -7
+  cost: -2
   # imp addition ends
 
 - type: trait
@@ -151,5 +151,5 @@
   components:
     - type: ImpairedMobility
   # imp addition starts
-  cost: -8
+  cost: -3
   # imp addition ends
