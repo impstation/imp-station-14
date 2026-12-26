@@ -25,6 +25,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Robust.Shared.Timing;
 // end ee throwing
+using Content.Shared._Impstation.Projectiles; // imp
 
 namespace Content.Shared.Projectiles;
 
@@ -177,10 +178,12 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         var ev = new EmbedEvent(user, target);
         RaiseLocalEvent(uid, ref ev);
 
-        // ee add embedded shit
+        // imp add embedded shit
         var embeddedEv = new EmbeddedEvent(user, uid);
         RaiseLocalEvent(target, ref embeddedEv);
+        // imp end
 
+        // ee start
         if (component.AutoRemoveDuration != 0)
             component.AutoRemoveTime = _timing.CurTime + TimeSpan.FromSeconds(component.AutoRemoveDuration);
 

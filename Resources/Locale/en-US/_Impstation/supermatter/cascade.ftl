@@ -7,7 +7,8 @@ resonance-cascade-announcement-sender =
 
 emergancy-shuttle-cascade-enroute =
     Fatal error occurred in emergency shuttle uplink during transit. Unable to re-establish connection.
-emergancy-shuttle-cascade-call-unavailable =
-    Evacuation shuttle uplink cannot be located.
 emergancy-shuttle-announcement-sender =
     Emergency Shuttle Uplink Alert
+
+emergancy-shuttle-cascade-call-unavailable =
+    Evacuation shuttle uplink cannot be located.
