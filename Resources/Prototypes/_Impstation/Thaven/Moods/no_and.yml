@@ -95,11 +95,11 @@
   conflicts:
     - DinnerEtiquette
 
-# Hugging someone is a grave insult.
+# Patting someone is a grave insult.
 - type: strangeMood
   id: HugBad
-  moodName: thaven-mood-hug-bad-name
-  moodDesc: thaven-mood-hug-bad-desc
+  moodName: thaven-mood-pat-bad-name
+  moodDesc: thaven-mood-pat-bad-desc
   conflicts:
     - HugGood
 

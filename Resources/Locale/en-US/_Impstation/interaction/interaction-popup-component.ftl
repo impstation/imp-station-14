@@ -1,5 +1,11 @@
 ### Interaction Popup component
 
+## patting players
+
+pat-generic = You pat {THE($target)} on the back.
+pat-generic-others = { CAPITALIZE(THE($user)) } pats {THE($target)} on the back.
+pat-generic-target = { CAPITALIZE(THE($user)) } pats you on the back.
+
 ## Petting animals
 
 petting-success-nicecarp = You pet {THE($target)} on {POSS-ADJ($target)} friendly wet head.
