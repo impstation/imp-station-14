@@ -82,7 +82,7 @@ public sealed class LumbagoStatusEffectSystem : EntitySystem
             //if we have reached the time for the next flare up, trigger it. If dead then don't.
             if (!_mobState.IsDead(statusOwner) && _timing.CurTime >= lumbagoComp.LumbagoFlareUpDelay)
             {
-                var duration = TimeSpan.FromSeconds(lumbagoComp.LumbagoFlareUpDelayMinMax.Next(rand));
+                var duration = TimeSpan.FromSeconds(lumbagoComp.FlareUpDurationMinMax.Next(rand));
                 _movementMod.TryAddMovementSpeedModDuration(statusOwner,
                     FlareUpStatusEffect,
                     duration,
