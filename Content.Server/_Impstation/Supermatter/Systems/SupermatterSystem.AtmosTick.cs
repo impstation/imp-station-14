@@ -40,8 +40,6 @@ public sealed partial class SupermatterSystem
         if (_lightQuery.TryComp(ent, out var light))
             UpdateLight(ent, light);
 
-        // GenerateAnomalies(ent, ent.Comp); // port todo extract to new system
-
         UpdateAccent(ent);
         UpdateAmbient(ent);
         Dirty(ent);

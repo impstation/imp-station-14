@@ -336,7 +336,10 @@ public sealed partial class SupermatterComponent : Component
     /// The preferred delamination
     /// </summary>
     [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadOnly)]
-    public ProtoId<SupermatterDelaminationPrototype> PreferredDelamination = "ExplosionSupermatterDelamination";
+    public ProtoId<SupermatterDelaminationPrototype>? PreferredDelamination;
+
+    [DataField]
+    public ProtoId<SupermatterDelaminationPrototype> DefaultDelamination = "ExplosionSupermatterDelamination";
 
     #endregion
 

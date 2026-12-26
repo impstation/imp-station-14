@@ -121,121 +121,15 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
             }
         }
 
-        if (PrototypeManager.Resolve(ent.Comp.PreferredDelamination, out var currentDelam))
+        if (PrototypeManager.Resolve(ent.Comp.DefaultDelamination, out var defaultDelam))
         {
-            proto = currentDelam;
+            proto = defaultDelam;
             return true;
         }
 
         proto = null;
         return false;
     }
-
-    // /// <summary>
-    // /// Generate temporary anomalies depending on accumulated power.
-    // /// </summary>
-    // private void GenerateAnomalies(EntityUid uid, SupermatterComponent sm)
-    // {
-    //     if (sm.Status == SupermatterStatusType.Inactive)
-    //         return;
-
-    //     var xform = Transform(uid);
-    //     var anomalies = 0;
-
-    //     if (!TryComp<MapGridComponent>(xform.GridUid, out var grid))
-    //         return;
-
-    //     // Note that this is run every atmos device update which is around 0.57 seconds
-    //     // Random anomaly chances: ~1/6000 when active
-    //     if (Random.Prob(1 / sm.AnomalyNaturalChance))
-    //         anomalies++;
-    //     // Random anomaly chances: ~1/150 if damage penalty
-    //     if (sm.Damage > sm.DamagePenaltyPoint && Random.Prob(1 / sm.AnomalyDamagePenaltyChance))
-    //         anomalies++;
-    //     // Random anomaly chances: ~1/500 if power penalty
-    //     if (sm.Power > SupermatterConstants.PowerPenaltyThreshold && Random.Prob(1 / sm.AnomalyPenaltyChance))
-    //         anomalies++;
-    //     // Random anomaly chances: ~1/150 if severe power penalty
-    //     if (sm.Power > SupermatterConstants.SeverePowerPenaltyThreshold && Random.Prob(1 / sm.AnomalySeverePenaltyChance))
-    //         anomalies++;
-
-    //     if (anomalies == 0)
-    //         return;
-
-    //     var tiles = GetSpawningPoints(uid, sm, anomalies);
-    //     if (tiles == null)
-    //         return;
-
-    //     foreach (var tileref in tiles)
-    //         Spawn(sm.AnomalyPrototype, Map.ToCenterCoordinates(tileref, grid));
-    // }
-
-    // /// <summary>
-    // /// Gets random points around the supermatter.
-    // /// Most of this is from GetSpawningPoints() in SharedAnomalySystem
-    // /// </summary>
-    // private List<TileRef>? GetSpawningPoints(EntityUid uid, SupermatterComponent sm, int amount)
-    // {
-    //     var xform = Transform(uid);
-
-    //     if (!TryComp<MapGridComponent>(xform.GridUid, out var grid))
-    //         return null;
-
-    //     var localpos = xform.Coordinates.Position;
-    //     var tilerefs = Map.GetLocalTilesIntersecting(
-    //         xform.GridUid.Value,
-    //         grid,
-    //         new Box2(localpos + new Vector2(-sm.AnomalySpawnMaxRange, -sm.AnomalySpawnMaxRange), localpos + new Vector2(sm.AnomalySpawnMaxRange, sm.AnomalySpawnMaxRange)))
-    //         .ToList();
-
-    //     if (tilerefs.Count == 0)
-    //         return null;
-
-    //     var physQuery = GetEntityQuery<PhysicsComponent>();
-    //     var resultList = new List<TileRef>();
-    //     while (resultList.Count < amount)
-    //     {
-    //         if (tilerefs.Count == 0)
-    //             break;
-
-    //         var tileref = Random.Pick(tilerefs);
-    //         var distance = MathF.Sqrt(MathF.Pow(tileref.X - xform.LocalPosition.X, 2) + MathF.Pow(tileref.Y - xform.LocalPosition.Y, 2));
-
-    //         // Cut outer & inner circle
-    //         if (distance > sm.AnomalySpawnMaxRange || distance < sm.AnomalySpawnMinRange)
-    //         {
-    //             tilerefs.Remove(tileref);
-    //             continue;
-    //         }
-
-    //         var valid = true;
-
-    //         foreach (var ent in Map.GetAnchoredEntities(xform.GridUid.Value, grid, tileref.GridIndices))
-    //         {
-    //             if (!physQuery.TryGetComponent(ent, out var body))
-    //                 continue;
-
-    //             if (body.BodyType != BodyType.Static ||
-    //                 !body.Hard ||
-    //                 (body.CollisionLayer & (int)CollisionGroup.Impassable) == 0)
-    //                 continue;
-
-    //             valid = false;
-    //             break;
-    //         }
-
-    //         if (!valid)
-    //         {
-    //             tilerefs.Remove(tileref);
-    //             continue;
-    //         }
-
-    //         resultList.Add(tileref);
-    //     }
-
-    //     return resultList;
-    // }
-
     private void OnGravPulse(Entity<SupermatterComponent> ent, ref GravPulseEvent args)
     {
         if (!_gravityWellQuery.TryComp(ent, out var gravityWell))
@@ -275,7 +169,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
 
                     var message = seconds switch
                     {
-                        > 60 => Loc.GetString("supermatter-time-before-delam", ("time", ent.Comp.DelaminationTime.Value)),
+                        > 60 => Loc.GetString("supermatter-time-before-delam", ("time", ent.Comp.DelaminationTime.Value - Timing.CurTime)),
                         < 5 => Loc.GetString("supermatter-seconds-before-delam-imminent", ("seconds", seconds)),
                         _ => Loc.GetString("supermatter-seconds-before-delam-countdown", ("seconds", seconds)),
                     };
@@ -366,8 +260,8 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         if (!PrototypeManager.Resolve(ent.Comp.PreferredDelamination, out var delam))
             return;
 
-        AdminLogger.Add(LogType.Unknown, LogImpact.Medium, $"{ToPrettyString(ent):uid} delamination started with type {delam}");
-        _chatManager.SendAdminAlert($"{ToPrettyString(ent):uid} delamination started with type {delam}");
+        AdminLogger.Add(LogType.Unknown, LogImpact.Medium, $"{ToPrettyString(ent):uid} delamination started with type {delam.ID}");
+        _chatManager.SendAdminAlert($"{ToPrettyString(ent):uid} delamination started with type {delam.ID}");
 
         var sb = new StringBuilder();
         sb.AppendLine(Loc.GetString(delam.Message ?? "supermatter-delam-generic",
