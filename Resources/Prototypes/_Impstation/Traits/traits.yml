@@ -161,6 +161,10 @@
   components:
   - type: HatedByDogs
   cost: 0
+  disallows:
+  - Flowering
+  - SlimeFriend
+  - SpiderFriend
 
 - type: trait
   id: Hemorrhage
@@ -553,6 +557,10 @@
   - type: TypingIndicator
     proto: dionabee
   cost: 2
+  disallows:
+  - HatedByDogs
+  - SlimeFriend
+  - SpiderFriend
 
 - type: trait
   id: Overgrowth
@@ -847,8 +855,12 @@
     - SlimePerson
   components:
   - type: HatedByDogs
-    faction: Slime
+    faction: SlimeFriend
   cost: 2
+  disallows:
+  - HatedByDogs
+  - Flowering
+  - SpiderFriend
 
 # arachnid
 
@@ -862,9 +874,12 @@
     - Arachnid
   components:
   - type: HatedByDogs
-    faction: Spider
+    faction: SpiderFriend
   cost: 3
-
+  disallows:
+  - HatedByDogs
+  - Flowering
+  - SlimeFriend
 
 # test/example traits, uncomment for debug use
 #- type: trait
