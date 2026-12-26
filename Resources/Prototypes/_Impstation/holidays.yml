@@ -3,3 +3,9 @@
   name: holiday-name-impstation-anniversary
   beginDay: 16
   beginMonth: June
+
+- type: holiday
+  id: FullMoon
+  name: holiday-name-full-moon
+  shouldCelebrate:
+    !type:FullMoon {}

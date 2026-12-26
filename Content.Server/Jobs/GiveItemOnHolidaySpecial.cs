@@ -1,4 +1,5 @@
 using Content.Server.Holiday;
+using Content.Shared.Holiday;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Roles;
 using JetBrains.Annotations;
@@ -9,7 +10,7 @@ namespace Content.Server.Jobs
 {
     [UsedImplicitly]
     [DataDefinition]
-    public sealed partial class GiveItemOnHolidaySpecial : JobSpecial
+    public sealed partial class GiveItemOnHolidaySpecial : JobSpecial // imp earlymerge #47039
     {
         [DataField("holiday", customTypeSerializer:typeof(PrototypeIdSerializer<HolidayPrototype>))]
         public string Holiday { get; private set; } = string.Empty;

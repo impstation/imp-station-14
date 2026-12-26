@@ -1,14 +1,14 @@
 using System.IO;
 using JetBrains.Annotations;
 
-namespace Content.Server.Holiday.ShouldCelebrate
+namespace Content.Shared.Holiday.ShouldCelebrate
 {
     /// <summary>
     ///     Computus for easter calculation.
     /// </summary>
     [UsedImplicitly]
     [DataDefinition]
-    public sealed partial class Computus : DefaultHolidayShouldCelebrate
+    public sealed partial class Computus : DefaultHolidayShouldCelebrate // imp earlymerge #47039
     {
         [DataField("daysEarly")]
         private byte _daysEarly = 1;
