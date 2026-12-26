@@ -12,9 +12,13 @@
   components:
     - type: PermanentBlindness
   # imp addition starts
-  subcategories:
-    - Visual
-  cost: -16
+  disallows:
+    - PoorVision
+    - Monochromacy
+    - UltraVision
+    - DogVision
+    - DarkVision
+  cost: -3
   # imp addition end
 
 - type: trait
@@ -30,8 +34,8 @@
       blindness: 4
     - type: StartWithLenses # imp addition
   # imp addition starts
-  subcategories: # imp
-    - Visual
+  disallows: # imp
+    - Blindness
   cost: -1
   # imp addition end
 
@@ -47,7 +51,7 @@
       maxDurationOfIncident: 30
       minDurationOfIncident: 10
   # imp addition starts
-  cost: -8
+  cost: -2
   # imp addition ends
 
 - type: trait
@@ -59,8 +63,8 @@
     - type: Unrevivable
       cloneable: true
   # imp addition starts
-  subcategories:
-    - Unrevivability
+  disallows:
+    - RandomUnrevivable
   cost: -3
   # imp addition ends
 
@@ -72,9 +76,10 @@
   components:
   - type: BlackAndWhiteOverlay
   # imp addition starts
-  subcategories:
-    - Visual
-  cost: -1
+  disallows:
+    - UltraVision
+    - DogVision
+  cost: 0
   # imp addition ends
 
 - type: trait
@@ -91,10 +96,11 @@
       mutedScream: false # IMP
       mutedSpeech: true # IMP
   # imp addition starts
-  subcategories:
-    - Speech
+  disallows:
+    - SGDrequired
     - Echolalia
-  cost: -6
+    - Evanescent
+  cost: -2
   # imp addition ends
 
 - type: trait
@@ -120,7 +126,7 @@
     statusEffects:
     - PainNumbnessTraitStatusEffect
   # imp addition starts
-  cost: -4
+  cost: -2
   # imp addition ends
 
 - type: trait
@@ -133,7 +139,7 @@
     statusEffects:
     - StatusEffectHemophiliaTrait
   # imp addition starts
-  cost: -6
+  cost: -2
   # imp addition ends
 
 - type: trait

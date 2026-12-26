@@ -286,6 +286,15 @@
       Unsexed: UnisexArachnid
   - type: TypingIndicator
     proto: spider
+# imp add start
+  - type: NpcFactionMember
+    factions:
+    - Spider
+    - SimpleHostile
+  - type: NPCRetaliation
+    anyInteraction: true
+  - type: FactionException
+# imp add end
 
 - type: entity
   id: MobSpiderSpaceSalvage

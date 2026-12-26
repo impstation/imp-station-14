@@ -156,6 +156,18 @@
     - !type:TileNotBlocked
 
 - type: construction
+  id: Incubator
+  graph: incubatorGraph
+  startNode: start
+  targetNode: IncubatorNode
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
   id: WindowCardboard
   graph: CardboardStructures
   startNode: start
@@ -191,6 +203,69 @@
   placementMode: SnapgridCenter
   canRotate: true
   canBuildInImpassable: true
+
+- type: construction
+  id: RailingWood
+  graph: RailingWood
+  startNode: start
+  targetNode: railing
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RailingWoodCorner
+  name: construction-recipe-railing-wood-corner
+  graph: RailingWood
+  startNode: start
+  targetNode: railingCorner
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RailingWoodCornerSmall
+  name: construction-recipe-railing-wood-corner-small
+  graph: RailingWood
+  startNode: start
+  targetNode: railingCornerSmall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RailingBoxingRing
+  graph: RailingBoxingRing
+  startNode: start
+  targetNode: railing
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RailingBoxingRingCorner
+  name: construction-recipe-railing-boxing-corner
+  graph: RailingBoxingRing
+  startNode: start
+  targetNode: railingCorner
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
 
 # velvet rope railings
 - type: construction

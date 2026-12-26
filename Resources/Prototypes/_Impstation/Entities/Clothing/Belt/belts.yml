@@ -289,7 +289,7 @@
   parent: ClothingBeltStorageBase
   id: ClothingBeltDart
   name: dart belt
-  description: A belt with slots designed to fit darts for tranquilizer guns.
+  description: A belt with slots designed to fit darts for tranquilizer guns and a clip to hook a dart gun on.
   components:
   - type: Sprite
     sprite: _Impstation/Clothing/Belt/dart_belt.rsi
@@ -301,3 +301,22 @@
     whitelist:
       tags:
         - Dart
+  - type: ItemSlots
+    slots:
+      dartbelt_muldoon:
+        name: "Muldoon"
+        whitelist:
+          tags:
+            - DartGun
+  - type: ItemMapper
+    mapLayers:
+      dartbelt_muldoon:
+        whitelist:
+          tags:
+            - DartGun
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+      dartbelt_muldoon: !type:ContainerSlot {}
+  - type: Appearance
