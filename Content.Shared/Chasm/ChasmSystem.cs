@@ -42,7 +42,17 @@ public sealed class ChasmSystem : EntitySystem
             if (_timing.CurTime < chasm.NextDeletionTime)
                 continue;
 
+            // Imp start
+            var ev = new ChasmFallEvent(uid);
+            RaiseLocalEvent(chasm.Chasm, ref ev);
+
+            _blocker.UpdateCanMove(uid);
+            RemCompDeferred(uid, chasm);
+            // Imp end
+
+            /* Imp removal
             QueueDel(uid);
+            */
         }
     }
 
@@ -59,6 +69,7 @@ public sealed class ChasmSystem : EntitySystem
     {
         var falling = AddComp<ChasmFallingComponent>(tripper);
 
+        falling.Chasm = chasm; // Imp
         falling.NextDeletionTime = _timing.CurTime + falling.DeletionTime;
         _blocker.UpdateCanMove(tripper);
 
@@ -79,6 +90,12 @@ public sealed class ChasmSystem : EntitySystem
 
     private void OnUpdateCanMove(EntityUid uid, ChasmFallingComponent component, UpdateCanMoveEvent args)
     {
+        if (_timing.CurTime >= component.NextDeletionTime) // imp
+            return;
+
         args.Cancel();
     }
 }
+
+[ByRefEvent] // imp
+public record struct ChasmFallEvent(EntityUid Target); // imp
