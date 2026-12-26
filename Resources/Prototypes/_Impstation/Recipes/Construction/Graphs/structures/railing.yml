@@ -1,0 +1,126 @@
+- type: constructionGraph
+  id: RailingRopeVelvet
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: railing
+          completed:
+            - !type:SnapToGrid { }
+          steps: 
+            - material: MetalRod
+              amount: 1
+              doAfter: 2
+            - material: Gold
+              amount: 1
+            - material: FloorCarpetRed
+              amount: 1
+        - to: railingCorner
+          completed:
+            - !type:SnapToGrid { }
+          steps:
+            - material: MetalRod
+              amount: 2
+              doAfter: 2.5
+            - material: Gold
+              amount: 1
+            - material: FloorCarpetRed
+              amount: 1
+        - to: railingCornerSmall
+          completed:
+            - !type:SnapToGrid { }
+          steps:
+            - material: MetalRod
+              amount: 1
+              doAfter: 2
+            - material: Gold
+              amount: 1
+            - material: FloorCarpetRed
+              amount: 1
+        - to: railingRound
+          completed:
+            - !type:SnapToGrid { }
+          steps:
+            - material: MetalRod
+              amount: 2
+              doAfter: 2
+            - material: Gold
+              amount: 1
+            - material: FloorCarpetRed
+              amount: 1
+
+    - node: railing
+      entity: RailingRopeVelvet
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: PartRodMetal1
+              amount: 1
+            - !type:SpawnPrototype
+              prototype: IngotGold1
+              amount: 1
+            - !type:SpawnPrototype
+              prototype: FloorCarpetItemRed
+              amount: 1
+            - !type:DeleteEntity
+          steps:
+            - tool: Screwing
+              doAfter: 1
+
+    - node: railingCorner
+      entity: RailingRopeVelvetCorner
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: PartRodMetal1
+              amount: 2
+            - !type:SpawnPrototype
+              prototype: IngotGold1
+              amount: 1
+            - !type:SpawnPrototype
+              prototype: FloorCarpetItemRed
+              amount: 1
+            - !type:DeleteEntity
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: railingCornerSmall
+      entity: RailingRopeVelvetCornerSmall
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: PartRodMetal1
+              amount: 1
+            - !type:SpawnPrototype
+              prototype: IngotGold1
+              amount: 1
+            - !type:SpawnPrototype
+              prototype: FloorCarpetItemRed
+              amount: 1
+            - !type:DeleteEntity
+          steps:
+            - tool: Screwing
+              doAfter: 1
+
+    - node: railingRound
+      entity: RailingRopeVelvetRound
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: PartRodMetal1
+              amount: 2
+            - !type:SpawnPrototype
+              prototype: IngotGold1
+              amount: 1
+            - !type:SpawnPrototype
+              prototype: FloorCarpetItemRed
+              amount: 1
+            - !type:DeleteEntity
+          steps:
+            - tool: Screwing
+              doAfter: 2
