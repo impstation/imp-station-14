@@ -38,3 +38,14 @@
   components:
   - type: Sprite
     sprite: _Impstation/Clothing/Back/Duffels/courierduffle.rsi
+
+- type: entity
+  parent: [ClothingBackpackDuffel]
+  id: ClothingBackpackDuffleMaintTech
+  name: maintenance technician duffle bag
+  description: A duffle bag for maintenance technicians. Smells like stale air and dark hallways.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Clothing/Back/Duffels/maint_tech.rsi
+
+

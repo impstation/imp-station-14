@@ -16,6 +16,14 @@
 
 - type: jobIcon
   parent: JobIcon
+  id: JobIconMaintTech
+  icon:
+    sprite: *icon-rsi
+    state: MaintTech
+  jobName: job-name-maint-tech
+
+- type: jobIcon
+  parent: JobIcon
   id: JobIconAssistant
   icon:
     sprite: *icon-rsi

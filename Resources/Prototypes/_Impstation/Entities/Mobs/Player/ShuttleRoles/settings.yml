@@ -51,6 +51,18 @@
       roleLoadout: [ RoleSurvivalStandard ]
 
 - type: randomHumanoidSettings
+  id: VisitorMaintTech
+  parent: VisitorEngineering
+  components:
+    - type: GhostRole
+      name: job-name-maint-tech
+      job: MaintTech
+      description: ghost-role-information-maint-tech-description
+    - type: Loadout
+      prototypes: [ MaintTechGear ]
+      roleLoadout: [ RoleSurvivalExtended ]
+
+- type: randomHumanoidSettings
   id: VisitorLibrarianCryptid
   parent: VisitorCivilian
   components:
