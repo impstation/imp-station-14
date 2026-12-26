@@ -4,6 +4,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Physics;
 using Robust.Shared.Utility;
+using Content.Shared._Impstation.DoAfterModifier;
 
 namespace Content.Shared.DoAfter;
 
@@ -77,7 +78,11 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
                 continue;
             }
 
-            if (time - doAfter.StartTime >= doAfter.Args.Delay)
+            var multiplier = 1f; // begin imp - doafter modifier component
+            if (TryComp<DoAfterModifierComponent>(uid, out var modifier))
+                multiplier = modifier.DoAfterMultiplier; //end imp
+
+            if (time - doAfter.StartTime >= doAfter.Args.Delay*multiplier) //imp (adds *multiplier)
             {
                 TryComplete(doAfter, comp);
                 dirty = true;
