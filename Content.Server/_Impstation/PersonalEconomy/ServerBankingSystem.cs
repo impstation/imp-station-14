@@ -26,6 +26,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Player;
 
 namespace Content.Server._Impstation.PersonalEconomy;
 
@@ -68,6 +69,7 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
 
         // after StationRecordsSystem so the record key is already stamped onto the PDA
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete, after: [typeof(StationRecordsSystem)]);
+        SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerConnected);
 
         SubscribeLocalEvent<ATMComponent, WithdrawMessage>(OnWithdraw);
         SubscribeLocalEvent<ATMComponent, DepositMessage>(OnDeposit);
@@ -85,6 +87,21 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         PopulateSalaries();
     }
 
+    private void OnPlayerConnected(PlayerAttachedEvent ev)
+    {
+        if (!TryGetOwnedAccount(ev.Entity, out var account))
+            return;
+        // TryGetOwnAccount gets the account from the bank card currently on the player's PDA slot.
+        // Make sure the bank card is owned by the player.
+        if (account.Value.Comp.OwnerUserId == ev.Player.UserId)
+        {
+            RaiseNetworkEvent(
+                new BankPinResponseEvent(account.Value.Comp.AccountNumber.Number, account.Value.Comp.Pin.Number),
+                ev.Player);
+        }
+    }
+
+    // command can cash the stations scrip reserves into spesos cargos bank acc
     /// <summary>
     ///     Command can cash the stations scrip reserves into spesos cargos bank acc.
     /// </summary>
