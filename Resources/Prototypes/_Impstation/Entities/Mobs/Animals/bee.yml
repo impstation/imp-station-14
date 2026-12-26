@@ -1,0 +1,40 @@
+- type: entity
+  name: friend bee
+  parent: MobBee
+  id: MobFriendBee
+  components:
+  - type: HTN
+    rootTask:
+      task: KisserTomatoCompound
+    blackboard:
+      IdleRange: !type:Single
+        3.5
+      FollowCloseRange: !type:Single
+        2.0
+      FollowRange: !type:Single
+        3.0
+  - type: NPCImprintingOnSpawnBehaviour
+    spawnFriendsSearchRadius: 1
+    whitelist:
+      components:
+      - HumanoidAppearance
+  - type: GhostRole
+    prob: 0.2
+    makeSentient: true
+    allowSpeech: true
+    name: ghost-role-information-friendbee-name
+    description: ghost-role-information-friendbee-description
+    rules: ghost-role-information-familiar-rules
+    raffle:
+      settings: short
+    mindRoles:
+    - MindRoleGhostRoleFamiliar
+  - type: GhostTakeoverAvailable
+  - type: CanEscapeInventory
+    baseResistTime: 3
+  - type: MothAccent
+  - type: TypingIndicator
+    proto: moth
+  - type: Speech
+    speechVerb: Moth
+    allowedEmotes: ['Chitter', 'Squeak']

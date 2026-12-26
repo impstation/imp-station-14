@@ -31,8 +31,8 @@
 - type: cargoProduct
   id: LivestockChicken
   icon:
-    sprite: Mobs/Animals/chicken.rsi
-    state: icon-1
+    sprite: _Impstation/Mobs/Animals/Livestock/Chickens/hen-white.rsi # Impstation: Chicken Resprite
+    state: icon # Impstation: Chicken Resprite
   product: CrateNPCHen # Imp
   cost: 4000
   category: cargoproduct-category-name-livestock

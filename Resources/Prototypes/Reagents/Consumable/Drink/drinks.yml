@@ -459,6 +459,21 @@
       effects:
       - !type:SatiateThirst
         factor: 4
+      - !type:HealthChange # imp edit start
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Slime ]
+        damage:
+          types:
+            Caustic: 0.25 # owww my tummy
+      - !type:PopupMessage
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Slime ]
+        type: Local
+        visualType: Large
+        messages: [ "slime-hurt-by-water-popup" ]
+        probability: 0.25 # imp edit end
     Gas:
       effects:
       - !type:HealthChange
