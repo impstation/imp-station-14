@@ -16,10 +16,10 @@ public sealed class GrayspeakMetadataSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<GrayspeakMetadataComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<GrayspeakMetadataComponent, MapInitEvent>(OnMapInit);
     }
 
-    private void OnStartup(EntityUid uid, GrayspeakMetadataComponent component, ref ComponentStartup args)
+    private void OnMapInit(EntityUid uid, GrayspeakMetadataComponent component, ref MapInitEvent args)
     {
         if (!_random.Prob(component.Chance))
             return;
