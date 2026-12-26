@@ -1,12 +1,4 @@
 ﻿Entries:
-- author: BubbaBean
-  changes:
-  - message: New SOS sound effect to alert nearby people when you're being stabbed
-      in the maints.
-    type: Add
-  id: 2611
-  time: '2026-02-08T21:38:57.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4078
 - author: lobsterpaw
   changes:
   - message: Lowered DAGD odds by half.
@@ -4037,3 +4029,10 @@
   id: 3110
   time: '2026-12-25T23:28:03.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4868
+- author: sev7ves
+  changes:
+  - message: Lumbago flare ups will no longer be able to last up to 5 minutes
+    type: Fix
+  id: 3111
+  time: '2026-12-26T03:42:47.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4881
