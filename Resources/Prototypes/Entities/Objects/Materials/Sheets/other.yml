@@ -5,9 +5,9 @@
   description: A sheet of material, used often on the station in various applications.
   components:
   - type: Sprite
-    sprite: Objects/Materials/Sheets/other.rsi
+    sprite: _Impstation/Objects/Materials/Sheets/other.rsi # Impstation: Materials Resprite
   - type: Item
-    sprite: Objects/Materials/Sheets/other.rsi
+    sprite: _Impstation/Objects/Materials/Sheets/other.rsi # Impstation: Materials Resprite
     size: Normal
   - type: Tag
     tags:
@@ -102,9 +102,19 @@
     state: plasma_3
     layers:
     - state: plasma_3
+      shader: Plasma # Impstation: Materials Resprite
       map: ["base"]
   - type: Item
     heldPrefix: plasma
+    # Impstation: Materials Resprite
+    inhandVisuals:
+      left:
+      - state: plasma-inhand-left
+        shader: Plasma
+      right:
+      - state: plasma-inhand-right
+        shader: Plasma
+    # End Impstation: Materials Resprite
   - type: Appearance
   - type: Extractable
     grindableSolutionName: plasma
@@ -228,10 +238,20 @@
     state: uranium_3
     layers:
     - state: uranium_3
+      shader: Uranium # Impstation: Materials Resprite
       map: ["base"]
   - type: Appearance
   - type: Item
     heldPrefix: uranium
+    # Impstation: Materials Resprite
+    inhandVisuals:
+      left:
+      - state: uranium-inhand-left
+        shader: Uranium
+      right:
+      - state: uranium-inhand-right
+        shader: Uranium
+    # End Impstation: Materials Resprite
   - type: Extractable
     grindableSolutionName: food
   - type: SolutionContainerManager

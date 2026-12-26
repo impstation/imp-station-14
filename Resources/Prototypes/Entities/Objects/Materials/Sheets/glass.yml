@@ -6,9 +6,9 @@
   description: You'd know it if you couldn't see it. # imp
   components:
   - type: Sprite
-    sprite: Objects/Materials/Sheets/glass.rsi
+    sprite: _Impstation/Objects/Materials/Sheets/glass.rsi # Impstation: Materials Resprite
   - type: Item
-    sprite: Objects/Materials/Sheets/glass.rsi
+    sprite: _Impstation/Objects/Materials/Sheets/glass.rsi # Impstation: Materials Resprite
     size: Normal
   - type: StaticPrice
     price: 0

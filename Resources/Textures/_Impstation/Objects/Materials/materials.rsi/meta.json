@@ -1,15 +1,20 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "cardboard sprites made by MisterMecky, modified by DinnerCalzone",
+  "copyright": "cardboard sprites made by MisterMecky, modified by DinnerCalzone. Durathread design by KipDotNet. Rest by FancyPlanks.",
   "size": {
     "x": 32,
     "y": 32
   },
   "states": [
-    
     {
       "name": "cardboard"
+    },
+    {
+      "name": "cardboard_2"
+    },
+    {
+      "name": "cardboard_3"
     },
     {
       "name": "cardboard-inhand-left",
@@ -20,10 +25,72 @@
       "directions": 4
     },
     {
-      "name": "cardboard_2"
+      "name": "cloth"
     },
     {
-      "name": "cardboard_3"
+      "name": "cloth_2"
+    },
+    {
+      "name": "cloth_3"
+    },
+    {
+      "name": "cloth-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cloth-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "diamond"
+    },
+    {
+      "name": "diamond_2"
+    },
+    {
+      "name": "diamond_3"
+    },
+    {
+      "name": "diamond-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "diamond-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "durathread"
+    },
+    {
+      "name": "durathread_2"
+    },
+    {
+      "name": "durathread_3"
+    },
+    {
+      "name": "durathread-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "durathread-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "wood"
+    },
+    {
+      "name": "wood_2"
+    },
+    {
+      "name": "wood_3"
+    },
+    {
+      "name": "wood-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "wood-inhand-right",
+      "directions": 4
     }
   ]
 }
