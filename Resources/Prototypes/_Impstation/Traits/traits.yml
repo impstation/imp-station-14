@@ -460,7 +460,8 @@
   components:
   - type: RadiationSource
     intensity: 0.1
-  - type: ExplodeOnTrigger
+  - type: ExplosionOnTrigger
+    explosionType: Radioactive
   - type: Explosive
     explosionType: Radioactive
     maxIntensity: 2
