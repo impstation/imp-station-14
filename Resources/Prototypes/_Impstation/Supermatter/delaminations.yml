@@ -49,4 +49,7 @@
       Frezon: 0.40
   gameRules:
   - CascadeRule
+  - CascadeBeginDeltaAlertRule
+  - CascadeBeginAnnouncementRule
   - CascadeDisruptEvacuationRule
+  - CascadeMiddleAnnouncementRule

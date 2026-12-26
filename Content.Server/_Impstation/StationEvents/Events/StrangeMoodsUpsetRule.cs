@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Server._Impstation.StationEvents.Components;
 using Content.Server._Impstation.StrangeMoods;
 using Content.Server.StationEvents.Events;
@@ -18,7 +19,7 @@ public sealed class StrangeMoodsUpsetRule : StationEventSystem<StrangeMoodsUpset
         if (component.NewSharedMoods)
         {
             // for anything with StrangeMoods to get hit with a shared mood rotate.
-            var sharedMoods = _moodsSystem.GetSharedMoods();
+            var sharedMoods = _moodsSystem.GetSharedMoods().ToList();
             foreach (var mood in sharedMoods)
                 _moodsSystem.NewSharedMoods(mood, clearOldMoods: true);
         }

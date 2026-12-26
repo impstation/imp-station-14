@@ -39,11 +39,7 @@
       prob: 0.05
 
 - type: entity
-  parent: BaseStationEvent
-  id: BaseDelaminationRule
-
-- type: entity
-  parent: BaseDelaminationRule
+  parent: BaseGameRule
   id: DelaminationStrangeMoodUpset
   components:
   - type: StationEvent
@@ -51,7 +47,7 @@
     newSharedMoods: true
 
 - type: entity
-  parent: BaseDelaminationRule
+  parent: BaseGameRule
   id: DelaminationFlickeringLights
   components:
   - type: StationEvent
@@ -60,7 +56,7 @@
   - type: FlickeringLightsRule
 
 - type: entity
-  parent: BaseDelaminationRule
+  parent: BaseGameRule
   id: DelaminationHallucinations
   components:
   - type: StationEvent
@@ -72,20 +68,93 @@
       collection: Paracusia
 
 - type: entity
-  parent: BaseDelaminationRule
+  parent: BaseGameRule
   id: CascadeRule
   components:
   - type: StationEvent
-    duration: 5m
+    duration: 300
   - type: CascadeRule
 
 - type: entity
-  parent: BaseDelaminationRule
+  abstract: true
+  parent: BaseGameRule
+  id: BaseCascadeDeltaAlertRule
+  components:
+  - type: StationEvent
+  - type: AlertLevelChangeRule
+    alertLevel: delta
+    force: true
+
+- type: entity
+  parent: BaseCascadeDeltaAlertRule
+  id: CascadeDestabilizerDeltaAlertRule
+
+- type: entity
+  parent: BaseCascadeDeltaAlertRule
+  id: CascadeBeginDeltaAlertRule
+  components:
+  - type: GameRule
+    delay:
+      min: 5
+      max: 5
+  - type: AlertLevelChangeRule
+    locked: true
+
+- type: entity
+  parent: BaseGameRule
   id: CascadeDisruptEvacuationRule
   components:
+  - type: GameRule
+    delay:
+      min: 15
+      max: 15
   - type: StationEvent
     duration: 10m
   - type: DisruptEvacuationRule
-    evacRecallAnnouncement: emergancy-shuttle-cascade-enroute
-    evacRecallAnnouncementSender: emergancy-shuttle-announcement-sender
+    recallMessage: emergancy-shuttle-cascade-enroute
+    recallSender: emergancy-shuttle-announcement-sender
     consoleCancelMessage: emergancy-shuttle-cascade-call-unavailable
+
+- type: entity
+  abstract: true
+  parent: BaseGameRule
+  id: BaseCascadeAnnouncementRule
+  components:
+  - type: StationEvent
+  - type: AnnouncementRule
+    id: commandReport
+    sender: resonance-cascade-announcement-sender
+    color: cyan
+
+- type: entity
+  parent: BaseCascadeAnnouncementRule
+  id: CascadeDestabilizerAnnouncementRule
+  components:
+  - type: GameRule
+    delay:
+      min: 5
+      max: 5
+  - type: AnnouncementRule
+    message: supermatter-event-cascade-forced-announcement
+
+- type: entity
+  parent: BaseCascadeAnnouncementRule
+  id: CascadeBeginAnnouncementRule
+  components:
+  - type: GameRule
+    delay:
+      min: 10
+      max: 10
+  - type: AnnouncementRule
+    message: resonance-cascade-announcement-begin
+
+- type: entity
+  parent: BaseCascadeAnnouncementRule
+  id: CascadeMiddleAnnouncementRule
+  components:
+  - type: GameRule
+    delay:
+      min: 150
+      max: 150
+  - type: AnnouncementRule
+    message: resonance-cascade-announcement-middle

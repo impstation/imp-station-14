@@ -37,6 +37,7 @@
       - SupermatterImmune
       - Godmode
       - Ghost
+      - NukeDisk
   - type: DeleteOnTrigger
     targetUser: true
   - type: EmitSoundOnTrigger
@@ -52,6 +53,7 @@
       - SupermatterImmune
       - Godmode
       - Ghost
+      - NukeDisk
     deletionSoundWhitelist:
       components:
       - MobState

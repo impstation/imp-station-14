@@ -5,7 +5,7 @@ namespace Content.Shared._Impstation.CCVar;
 
 // ReSharper disable once InconsistentNaming
 [CVarDefs]
-public sealed partial class ImpCCVars : CVars
+public sealed class ImpCCVars : CVars
 {
     /// <summary>
     /// Toggles the proximity warping effect on the singularity.

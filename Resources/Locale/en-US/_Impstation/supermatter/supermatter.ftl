@@ -36,23 +36,6 @@ supermatter-threshold-mole =
 supermatter-threshold-cascade =
     DANGER: Hyperstucture oscillation frequency out of bounds.
 
-supermatter-tamper-begin =
-    You begin carefully cutting a piece off the supermatter crystal...
-supermatter-tamper-end =
-    You feel the power of a thousand suns laying on your palms. Or is it all the radiation?
-supermatter-announcement-cc-tamper =
-    Our automatic casualty system has detected that the supermatter crystal structural integrity was compromised by an external force.
-    Engineering department, report to the supermatter engine immediately.
-
-supermatter-destabalize-start =
-    You begin carefully holding the crystal onto the supermatter...
-supermatter-destabalize-end =
-    You feel the supermatter begin to pulsate, with the world shaking to its rhythm.
-supermatter-destabalize-integrity-low =
-    The supermatter rejects the crystal, unable to absorb it due to its failing integrity.
-supermatter-announcement-cascade-destabalize =
-    Attention: Long range anomaly scans indicate abnormal quantities of harmonic flux originating from a subject within the station, a resonance collapse may occur.
-
 supermatter-collide =
     {CAPITALIZE(THE($target))} slams into {THE($sm)}!
 supermatter-collide-mob =

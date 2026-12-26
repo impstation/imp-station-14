@@ -30,9 +30,9 @@ public sealed class DisruptEvacuationRule : StationEventSystem<DisruptEvacuation
         _roundEndSystem.CancelRoundEndCountdown(uid, true);
         _announcer.SendAnnouncementMessage(
             _announcer.GetAnnouncementId(ShuttleAnnouncementId),
-            component.EvacRecallAnnouncement,
-            component.EvacRecallAnnouncementSender,
-            component.EvacRecallAnnouncementColor
+            component.RecallMessage,
+            component.RecallSender,
+            component.RecallColor
         );
     }
 

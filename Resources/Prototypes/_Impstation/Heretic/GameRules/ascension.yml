@@ -1,9 +1,19 @@
 - type: entity
-  id: HereticAscensionRule
+  id: HereticAscensionCobaltAlertRule
   parent: BaseGameRule
   components:
-  - type: AscensionRule
   - type: GameRule
     delay:
-      min:  10
-      max:  15
+      min: 10
+      max: 15
+  - type: StationEvent
+  - type: AlertLevelChangeRule
+    alertLevel: cobalt
+    force: true
+
+- type: entity
+  id: HereticAscensionLightFlickerRule
+  parent: BaseGameRule
+  components:
+  - type: StationEvent
+  - type: FlickeringLightsRule

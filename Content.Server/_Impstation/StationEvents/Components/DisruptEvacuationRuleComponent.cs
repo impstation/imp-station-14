@@ -6,13 +6,13 @@ namespace Content.Server._Impstation.StationEvents.Components;
 public sealed partial class DisruptEvacuationRuleComponent : Component
 {
     [DataField(required: true)]
-    public LocId EvacRecallAnnouncement;
+    public LocId RecallMessage;
 
     [DataField(required: true)]
-    public LocId EvacRecallAnnouncementSender;
+    public LocId RecallSender;
 
     [DataField]
-    public Color EvacRecallAnnouncementColor = Color.Yellow;
+    public Color RecallColor = Color.Yellow;
 
     [DataField(required: true)]
     public LocId ConsoleCancelMessage;
