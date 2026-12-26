@@ -163,8 +163,17 @@ trait-charge-desc = You hit slightly harder than the average Ungu but are stunne
 trait-chirp-name = Bird Song
 trait-chirp-desc = You love to chirp and sing!
 
-trait-duck-name = Duck
-trait-duck-desc = Your shiny feathers keep you dry, causing water to slip right off.
+trait-penguin-name = Penguin
+trait-penguin-desc = Your smooth feathers keep you dry and let you slide along the floor on your belly.
+
+trait-trash-name = Raccoon
+trait-trash-desc = You can sometimes find things when rooting around in the trash.
+
+trait-weak-name = Bad Knees
+trait-weak-desc = You have a hard time standing up after falling over.
+
+trait-chem-name = Juice Master
+trait-chem-desc = You know your liquids.
 
 trait-fly-name = Flight
 trait-fly-desc = You can flap your powerful wings to leap forward, but watch where you land!
