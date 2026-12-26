@@ -5,6 +5,6 @@ pleebnar-telepathy-novision = No vision selected!
 pleebnar-telepathy-struck = [head=3]You are struck by a vision of...[/head]
 pleebnar-telepathy-curvis = current vision:
 pleebnar-telepathy-curvistext= vision text:
-pleebnar-focus = The pleebnar puts a finger to its temple!
+pleebnar-focus = The {$user} puts a finger to {SUBJECT($target)} temple!
 ghost-role-information-pleebnar-name = Pleebnar
 ghost-role-information-pleebnar-description = An awful little green pest.

@@ -186,7 +186,7 @@
     - Kodepiia
   components:
   - type: HungryTrait
-  cost: 0
+  cost: -1
 
 - type: trait
   id: Lumbago
@@ -371,6 +371,43 @@
     - ClawHit
     - SlapHit
 
+- type: trait
+  id: Chem
+  name: trait-chem-name
+  description: trait-chem-desc
+  category: Traits
+  cost: 2
+  allowedSpecies:
+    - Diona
+    - SlimePerson
+  components:
+  - type: SolutionScanner
+
+- type: trait
+  id: WeakKnees
+  name: trait-weak-name
+  description: trait-weak-desc
+  category: Traits
+  replaceComponents: true
+  cost: -2
+  disallows:
+  - Penguin
+  components:
+  - type: Crawler
+    standTime: 4
+
+- type: trait
+  id: Trash
+  name: trait-trash-name
+  description: trait-trash-desc
+  category: Traits
+  cost: 2
+  components:
+  - type: Rummager
+    rummageLoot: !type:NestedSelector
+      tableId: MaintenanceLockerLoot
+      prob: 0.3
+
 # species specific
 
 - type: trait
@@ -386,10 +423,10 @@
     - Ungu
     - Diona
     - Human
-    - Moth
     - Vox
   disallows:
     - Blindness
+    - PoorVision
   components:
   - type: NightVision # EE edit
     isActive: false
@@ -483,6 +520,16 @@
     castShadows: true
   cost: 2
 
+- type: trait
+  id: Gib
+  name: trait-gib-name
+  description: trait-gib-desc
+  category: Traits
+  allowedSpecies:
+    - Gray
+  components:
+  - type: PleebnarGibAction
+
 # kodepiia + reptilian + gastropoid + allulalo
 
 - type: trait
@@ -501,11 +548,12 @@
     enabledOnDeath: false
     hadOutline: true
     lastVisibility: 1
-    minVisibility: 0.4
+    minVisibility: 0.45
     maxVisibility: 1
     useAltShader: false
+    examineThreshold: 0.5
   - type: StealthOnMove
-    passiveVisibilityRate: -0.05
+    passiveVisibilityRate: -0.03
     movementVisibilityRate: 0.40
   cost: 3
 
@@ -555,8 +603,6 @@
       path: /Audio/Effects/plant_rustle.ogg
     actions:
     - ActionSummonBees # dw about it
-  - type: TypingIndicator
-    proto: dionabee
   cost: 2
   disallows:
   - HatedByDogs
@@ -710,10 +756,12 @@
   cost: 1
 
 - type: trait
-  id: Duck
-  name: trait-duck-name
-  description: trait-duck-desc
+  id: Penguin
+  name: trait-penguin-name
+  description: trait-penguin-desc
   category: Traits
+  disallows:
+  - WeakKnees
   replaceComponents: true
   allowedSpecies:
     - Allulalo
@@ -731,7 +779,10 @@
       methods: [ Touch ]
       effects:
       - !type:WashCreamPie
-  cost: 0
+  - type: Crawler
+    speedModifier: -4
+    frictionModifier: -0.01
+  cost: 2
 
 # wings - moth, allu, vox
 
@@ -812,6 +863,7 @@
     - Diona
     - Gray
     - Moth
+    - SlimePerson
   traitGear: Syringe
   components:
     - type: IngestionBlocker
