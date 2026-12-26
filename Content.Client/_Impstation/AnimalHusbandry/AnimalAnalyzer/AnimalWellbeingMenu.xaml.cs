@@ -9,7 +9,15 @@ namespace Content.Client._Impstation.AnimalHusbandry.AnimalAnalyzer;
 [GenerateTypedNameReferences]
 public sealed partial class AnimalWellbeingMenu : Control
 {
-    public void ShowMenu(SharedAnimalHusbandrySystem animalHusbandrySystem, IPrototypeManager protoMan, EntityUid? scanned)
+    public void ShowMenu(SharedAnimalHusbandrySystem animalHusbandrySystem, IPrototypeManager protoMan, EntityUid? scanned, TimeSpan curTime)
+    {
+        Update(animalHusbandrySystem, protoMan, scanned, curTime);
+    }
+
+    public void Update(SharedAnimalHusbandrySystem animalHusbandrySystem,
+        IPrototypeManager protoMan,
+        EntityUid? scanned,
+        TimeSpan curTime)
     {
         if (scanned == null)
             return;
@@ -34,6 +42,10 @@ public sealed partial class AnimalWellbeingMenu : Control
         if (animalHusbandrySystem.TryGetInfantStatus(animal, out var infant))
         {
             LabelAge.Text = Loc.GetString("animal-age", ("age", "Infant"));
+            var growthTimeText = new Label();
+            growthTimeText.Text = Loc.GetString("analyzer-tab-wellbeing-infant-growth-time",
+                ("growth", infant.Value.Comp.NextGrowthTime - curTime));
+            AgeStats.AddChild(growthTimeText);
         }
         else
         {
@@ -44,7 +56,7 @@ public sealed partial class AnimalWellbeingMenu : Control
         {
             OffspringSprite.SetPrototype(gestation.Value.Comp.EntityToSpawn);
             LabelTimeRemaining.Text = Loc.GetString("analyzer-tab-pregnancy-duration-left",
-                ("time", gestation.Value.Comp.GestationTime - gestation.Value.Comp.CurrentGestationTime));
+                ("time", gestation.Value.Comp.FinishGestationTime - curTime));
         }
     }
 }

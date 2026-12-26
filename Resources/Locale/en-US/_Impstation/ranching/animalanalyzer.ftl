@@ -11,3 +11,5 @@ analyzer-tab-pregnancy-duration-left = Time remaining: {$time}
 
 analyzer-tab-compatible-breeds = Compatible Species:
 analyzer-tab-compatible-breeds-entry = - {$species}
+
+analyzer-tab-wellbeing-infant-growth-time = Time until Grown: {$growth}

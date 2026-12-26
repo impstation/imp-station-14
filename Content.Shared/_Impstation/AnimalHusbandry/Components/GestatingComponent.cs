@@ -44,6 +44,13 @@ public sealed partial class GestatingComponent : Component
     ///     The mob that impregnated this one.
     /// </summary>
     public EntityUid OtherParent;
+
+    /// <summary>
+    ///     The time we will finish gestating at. <br/>
+    ///     Primarily used for UI.
+    /// </summary>
+    [AutoNetworkedField]
+    public TimeSpan FinishGestationTime = TimeSpan.Zero;
 }
 
 /// <summary>

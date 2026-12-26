@@ -67,6 +67,12 @@ public sealed partial class AnimalInfantSystem : EntitySystem
 
             infant.CurrentGrowthTime += growthTime;
 
+            if (infant.NextGrowthTime <= TimeSpan.Zero)
+            {
+                infant.NextGrowthTime = infant.GrowthTime + _time.CurTime;
+                Dirty(uid, infant);
+            }
+
             // Advance if the infant is done growing.
             if (infant.CurrentGrowthTime >= infant.GrowthTime)
                 AdvanceStage((uid, infant));

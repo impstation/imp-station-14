@@ -79,7 +79,15 @@ public sealed partial class AnimalGestationSystem : EntitySystem
 
             // Otherwise, if this entity is capable of gestation, then we add progress to the gestation timer.
             if (IsGestating(gestatingEntity))
+            {
                 gestating.CurrentGestationTime += growthTime;
+
+                if (gestating.FinishGestationTime <= TimeSpan.Zero)
+                {
+                    gestating.FinishGestationTime = gestating.GestationTime + _time.CurTime;
+                    Dirty(uid, gestating);
+                }
+            }
 
             // If the gestation progress timer surpasses the gestation time, complete gestation.
             if (gestating.CurrentGestationTime > gestating.GestationTime)
