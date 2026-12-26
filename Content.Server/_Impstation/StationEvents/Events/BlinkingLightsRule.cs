@@ -37,10 +37,8 @@ public sealed class BlinkingLightsRule : StationEventSystem<BlinkingLightsRuleCo
             if (!RobustRandom.Prob(component.LightBlinkChance))
                 continue;
 
-            component.AffectedLights.Add(light, lightComp.IgnoreGhostsBoo);
+            component.AffectedLights.Add(light);
             _poweredLight.ToggleBlinkingLight(light, lightComp, true);
-            // Prevent ghosts from playing with the lights during this time.
-            _poweredLight.ToggleIgnoreGhostBoo(light, lightComp, true);
         }
     }
 
@@ -48,13 +46,12 @@ public sealed class BlinkingLightsRule : StationEventSystem<BlinkingLightsRuleCo
     {
         base.Ended(uid, component, gameRule, args);
 
-        foreach (var (light, previouslyIgnoredGhostBoo) in component.AffectedLights)
+        foreach (var light in component.AffectedLights)
         {
             if (!_lightQuery.TryComp(light, out var lightComp))
                 continue;
 
             _poweredLight.ToggleBlinkingLight(light, lightComp, false);
-            _poweredLight.ToggleIgnoreGhostBoo(light, lightComp, previouslyIgnoredGhostBoo);
         }
 
         component.AffectedLights.Clear();

@@ -10,5 +10,5 @@ public sealed partial class BlinkingLightsRuleComponent : Component
     public float LightBlinkChance = 0.33f;
 
     [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public Dictionary<EntityUid, bool> AffectedLights = new();
+    public List<EntityUid> AffectedLights = new();
 }
