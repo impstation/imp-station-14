@@ -32,6 +32,7 @@ using Robust.Shared.Random;
 using Content.Server.Audio; // imp
 using Content.Shared.Audio; // imp
 using Robust.Shared.Physics; // imp
+using Content.Shared.Polymorph; // imp
 
 namespace Content.Server.Atmos.EntitySystems
 {
@@ -88,6 +89,9 @@ namespace Content.Server.Atmos.EntitySystems
             SubscribeLocalEvent<ExtinguishOnInteractComponent, ActivateInWorldEvent>(OnExtinguishActivateInWorld);
 
             SubscribeLocalEvent<IgniteOnHeatDamageComponent, DamageChangedEvent>(OnDamageChanged);
+
+            // imp
+            SubscribeLocalEvent<FlammableComponent, PolymorphedEvent>(OnPolymorph);
         }
 
         private void OnExtinguishEvent(Entity<FlammableComponent> ent, ref ExtinguishEvent args)
@@ -421,6 +425,13 @@ namespace Content.Server.Atmos.EntitySystems
                 flammable.FireStacks -= 1f;
                 UpdateAppearance(uid, flammable);
             });
+        }
+
+        // imp
+        private void OnPolymorph(Entity<FlammableComponent> ent, ref PolymorphedEvent args)
+        {
+            //If there is firestacks transfer them
+            SetFireStacks(args.NewEntity, ent.Comp.FireStacks, ignite: ent.Comp.OnFire);
         }
 
         public override void Update(float frameTime)

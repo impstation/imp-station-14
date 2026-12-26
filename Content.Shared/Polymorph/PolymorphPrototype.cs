@@ -1,3 +1,4 @@
+using Content.Shared.Cloning; // imp
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
@@ -164,6 +165,13 @@ public sealed partial record PolymorphConfiguration
     /// </summary>
     [DataField]
     public LocId? ExitPolymorphPopup = "polymorph-revert-popup-generic";
+
+    /// <summary>
+    ///     Imp. Gets an optional cloning setting prototype and checks against the old body to transfer comps. 
+    ///     Useful in cases of Changeling or Pacifist where a component needs to be copied over.
+    /// </summary>
+    [DataField]
+    public ProtoId<CloningSettingsPrototype>? PolymorphCloningSettings;
 }
 
 public enum PolymorphInventoryChange : byte

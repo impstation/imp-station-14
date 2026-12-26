@@ -218,6 +218,10 @@ public sealed class CloningPodSystem : EntitySystem
         AddComp<ActiveCloningPodComponent>(uid);
         _material.TryChangeMaterialAmount(uid, clonePod.RequiredMaterial, -cloningCost);
         clonePod.UsedBiomass = cloningCost;
+
+        // imp
+        var cloningPodEv = new CloningPodEvent(clone);
+        RaiseLocalEvent(clone, ref cloningPodEv);
         return true;
     }
 

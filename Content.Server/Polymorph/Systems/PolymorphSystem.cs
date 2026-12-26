@@ -1,9 +1,13 @@
 using Content.Server.Actions;
+using Content.Server.Body.Systems; // imp
+using Content.Server.Cloning; // imp
 using Content.Server.Humanoid;
 using Content.Server.Inventory;
 using Content.Server.Polymorph.Components;
+using Content.Shared.Body.Components; // imp
 using Content.Shared.Buckle;
 using Content.Shared.Coordinates;
+using Content.Shared.Chemistry.EntitySystems; // imp
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Destructible;
@@ -33,6 +37,9 @@ public sealed partial class PolymorphSystem : EntitySystem
     [Dependency] private readonly ActionsSystem _actions = default!;
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly SharedBuckleSystem _buckle = default!;
+    [Dependency] private readonly BloodstreamSystem _bloodstream = default!; // imp
+    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!; // imp
+    [Dependency] private readonly CloningSystem _cloning = default!; // imp
     [Dependency] private readonly ContainerSystem _container = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly HumanoidAppearanceSystem _humanoid = default!;
@@ -282,6 +289,24 @@ public sealed partial class PolymorphSystem : EntitySystem
         var ev = new PolymorphedEvent(uid, child, false);
         RaiseLocalEvent(uid, ref ev);
 
+        /// Imp. Gets an optional cloning setting prototype and checks against the old body to transfer them. 
+        /// Useful in cases of Changeling or Pacifist where a component needs to be copied over.
+        if (_proto.Resolve(configuration.PolymorphCloningSettings, out var settings)
+            && settings != null)
+        {
+            _cloning.CloneComponents(uid, child, settings);
+
+            // for geras :)
+            if (settings.CopyInternalStorage)
+                _cloning.CopyStorage(uid, child);
+
+            if (settings.CopyImplants)
+                _cloning.CopyImplants(uid, child);
+
+            if (settings.CopyStatusEffects)
+                _cloning.CopyStatusEffects(uid, child);
+        }
+
         // visual effect spawn
         if (configuration.EffectProto != null)
             SpawnAttachedTo(configuration.EffectProto, child.ToCoordinates());
@@ -365,6 +390,24 @@ public sealed partial class PolymorphSystem : EntitySystem
 
         // if an item polymorph was picked up, put it back down after reverting
         _transform.AttachToGridOrMap(parent, parentXform);
+
+        /// Imp. Gets an optional cloning setting prototype and checks against the old body to transfer them. 
+        /// Useful in cases of Changeling or Pacifist where a component needs to be copied over.
+        if (_proto.Resolve(component.Configuration.PolymorphCloningSettings, out var settings)
+            && settings != null)
+        {
+            _cloning.CloneComponents(uid, parent, settings);
+
+            // for geras :)
+            if (settings.CopyInternalStorage)
+                _cloning.CopyStorage(uid, parent);
+
+            if (settings.CopyImplants)
+                _cloning.CopyImplants(uid, parent);
+
+            if (settings.CopyStatusEffects)
+                _cloning.CopyStatusEffects(uid, parent);
+        }
 
         // Raise an event to inform anything that wants to know about the entity swap
         var ev = new PolymorphedEvent(uid, parent, true);

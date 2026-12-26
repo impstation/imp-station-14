@@ -4,6 +4,7 @@ using Content.Shared.Atmos;
 using Content.Shared.Inventory;
 using Content.Shared.Rejuvenate;
 using Content.Shared.Temperature;
+using Content.Shared.Polymorph; // imp
 using Content.Shared.Projectiles;
 using Content.Shared.Temperature.Components;
 using Content.Shared.Temperature.Systems;
@@ -25,6 +26,9 @@ public sealed partial class TemperatureSystem : SharedTemperatureSystem
         SubscribeLocalEvent<InternalTemperatureComponent, MapInitEvent>(OnInit);
 
         SubscribeLocalEvent<ChangeTemperatureOnCollideComponent, ProjectileHitEvent>(ChangeTemperatureOnCollide);
+
+        // imp
+        SubscribeLocalEvent<TemperatureComponent, PolymorphedEvent>(OnPolymorph);
 
         InitializeDamage();
     }
@@ -133,5 +137,11 @@ public sealed partial class TemperatureSystem : SharedTemperatureSystem
     private void ChangeTemperatureOnCollide(Entity<ChangeTemperatureOnCollideComponent> ent, ref ProjectileHitEvent args)
     {
         ChangeHeat(args.Target, ent.Comp.Heat, ent.Comp.IgnoreHeatResistance);// adjust the temperature
+    }
+
+    // imp
+    private void OnPolymorph(Entity<TemperatureComponent> ent, ref PolymorphedEvent args)
+    {
+        ForceChangeTemperature(args.NewEntity, ent.Comp.CurrentTemperature);
     }
 }

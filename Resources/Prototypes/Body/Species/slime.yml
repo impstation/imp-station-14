@@ -136,6 +136,11 @@
   # imp edit start
   - type: BodyEmotes
     soundsId: SlimeBodyEmotes
+  - type: ActionGrant
+    actions: 
+    - ActionMorphGeras
+  - type: Geras # we can handle her
+  - type: SlimeStorage 
   # imp edit end
 
 - type: entity

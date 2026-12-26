@@ -1,0 +1,74 @@
+- type: entity
+  name: geras
+  description: A geras of a slime - the name is ironic, isn't it?
+  id: MobSlimesGeras
+  parent: BaseMobAdultSlimes
+  categories: [ HideSpawnMenu ]
+  components:
+  # they portable...
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 5 # +.5 from normal movement speed
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      80: Dead # weak af tho
+  - type: NpcFactionMember
+    factions:
+    - NanoTrasen
+  - type: MultiHandedItem
+  - type: Item
+    size: Huge
+  - type: Sprite
+    sprite: _Impstation/Mobs/Aliens/slimes.rsi
+    layers:
+    - map: [ "colorMap" ]
+      state: white_adult_slime
+    - map: [ "faceMap" ]
+      state: aslime_mischievous
+      shader: unshaded
+    - map: [ "eyesMap" ]
+      state: slime_geras_eyes
+      shader: unshaded
+  - type: RandomSprite
+    selected:
+      colorMap:
+        white_adult_slime: "#0000FF"
+      eyesMap:
+        slime_geras_eyes: "#0000FF"
+  - type: MeleeWeapon
+    attackRate: 2
+    damage:
+      types:
+        Blunt: 4
+  - type: PassiveDamage # copied from slime person scaled
+    allowedStates:
+    - Alive
+    damageCap: 32
+    damage:
+      types:
+        Heat: -0.07
+      groups:
+        Brute: -0.07
+  - type: Storage # from slimes
+    clickInsert: false
+    grid:
+    - 0,0,1,2
+    maxItemSize: Large
+    storageInsertSound:
+      path: /Audio/Voice/Slime/slime_squish.ogg
+    openOnActivate: true # imp - surely it isnt this easy
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: SlimeStorage
+  # imp edits
+  - type: SSDIndicator #this is broken. idk why
+  - type: MindContainer
+    showExamineInfo: true
+  - type: StatusIcon

@@ -5,6 +5,7 @@ using Content.Server.GameTicking;
 using Content.Server.Heretic.Components;
 using Content.Server.Objectives.Components;
 using Content.Server.Store.Systems;
+using Content.Shared.Cloning.Events; // imp
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.GameTicking.Components;
@@ -42,6 +43,10 @@ public sealed partial class HereticSystem : EntitySystem
         SubscribeLocalEvent<HereticComponent, BeforeDamageChangedEvent>(OnBeforeDamage);
         SubscribeLocalEvent<HereticComponent, DamageModifyEvent>(OnDamage);
 
+        // imp
+        SubscribeLocalEvent<HereticComponent, GetVisMaskEvent>(OnHereticVis);
+        SubscribeLocalEvent<HereticComponent, CloningEvent>(OnCloning);
+        SubscribeLocalEvent<HereticComponent, ComponentShutdown>(OnShutdown);
     }
 
     public override void Update(float frameTime)
@@ -80,13 +85,29 @@ public sealed partial class HereticSystem : EntitySystem
 
     private void OnCompInit(Entity<HereticComponent> ent, ref ComponentInit args)
     {
-        // add influence layer
-        if (TryComp<EyeComponent>(ent, out var eye))
-            _eye.SetVisibilityMask(ent, eye.VisibilityMask | EldritchInfluenceComponent.LayerMask);
-
+        _eye.RefreshVisibilityMask(ent.Owner); // imp. replace old vismask checks
         foreach (var knowledge in ent.Comp.BaseKnowledge)
         {
             _knowledge.AddKnowledge(ent, ent.Comp, knowledge);
+        }
+    }
+
+    // imp. add shutdown for cloning and polymorph purposes
+    private void OnShutdown(Entity<HereticComponent> ent, ref ComponentShutdown args)
+    {
+        _eye.RefreshVisibilityMask(ent.Owner);
+        foreach (var knowledge in ent.Comp.BaseKnowledge)
+        {
+            _knowledge.RemoveKnowledge(ent, ent.Comp, knowledge);
+        }
+    }
+
+    // imp. replace old vismask checks
+    private void OnHereticVis(Entity<HereticComponent> ent, ref GetVisMaskEvent args)
+    {
+        if (ent.Comp.LifeStage <= ComponentLifeStage.Running)
+        {
+            args.VisibilityMask |= EldritchInfluenceComponent.LayerMask;
         }
     }
 
@@ -154,6 +175,18 @@ public sealed partial class HereticSystem : EntitySystem
                 args.Damage.DamageDict["Heat"] = 0;
                 break;
         }
+    }
+
+    // imp. 
+    private void OnCloning(Entity<HereticComponent> ent, ref CloningEvent args)
+    {
+        var cloneComp = EnsureComp<HereticComponent>(args.CloneUid);
+
+        cloneComp.ChosenRitual = ent.Comp.ChosenRitual;
+        cloneComp.MainPath = ent.Comp.MainPath;
+        cloneComp.Power = ent.Comp.Power;
+        cloneComp.SidePaths = ent.Comp.SidePaths;
+        Dirty(args.CloneUid, cloneComp);
     }
 
     #endregion
