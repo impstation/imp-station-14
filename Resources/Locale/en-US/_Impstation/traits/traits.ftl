@@ -149,7 +149,10 @@ trait-magnet-name = Magnetic Core
 trait-magnet-desc = Magboots? Who needs 'em.
 
 trait-flower-name = Flowering
-trait-flower-desc = You must be in full bloom! Even the angriest of bees love you.
+trait-flower-desc = You must be in full bloom! Even the angriest of bees love you and you can call on them to keep you company.
+
+trait-gib-name = Power overwhelming
+trait-gib-desc = You can explode small animals with your mind.
 
 trait-grow-name = Overgrowth
 trait-grow-desc = You grow Kudzu as a last ditch self preservation attempt upon reaching Critical health.
@@ -163,8 +166,17 @@ trait-charge-desc = You hit slightly harder than the average Ungu but are stunne
 trait-chirp-name = Bird Song
 trait-chirp-desc = You love to chirp and sing!
 
-trait-duck-name = Duck
-trait-duck-desc = Your shiny feathers keep you dry, causing water to slip right off.
+trait-penguin-name = Penguin
+trait-duck-desc = Your smooth feathers keep you dry and let you slide along the floor on your belly.
+
+trait-trash-name = Raccoon
+trait-trash-desc = You can sometimes find things when rooting around in the trash.
+
+trait-weak-name = Bad Knees
+trait-weak-desc = You have a hard time standing up after falling over.
+
+trait-chem-name = Juice Master
+trait-chem-desc = You know your liquids.
 
 trait-fly-name = Flight
 trait-fly-desc = You can flap your powerful wings to leap forward, but watch where you land!
@@ -197,7 +209,7 @@ trait-carp-name = Cosmically Aquatic
 trait-carp-desc = You are Able to 'swim' through the void of space.
 
 trait-nomouth-name = Evanescent
-trait-nomouth-desc = You have no mouth and must find alternative ways to eat.
+trait-nomouth-desc = You have no mouth so must find alternative ways to eat and communicate.
 
 trait-waddle-name = Waddle
 trait-waddle-desc = You walk with a joyous skip.
