@@ -380,7 +380,7 @@ public abstract class SharedPoweredLightSystem : EntitySystem
     {
         if (light.IgnoreGhostsBoo == isNowIgnoringGhostBoo)
             return;
-        
+
         light.IgnoreGhostsBoo = isNowIgnoringGhostBoo;
         Dirty(uid, light);
     }

@@ -16,4 +16,6 @@
   parent: BaseGameRule
   components:
   - type: StationEvent
-  - type: FlickeringLightsRule
+    duration: 5
+    maxDuration: 10
+  - type: BlinkingLightsRule

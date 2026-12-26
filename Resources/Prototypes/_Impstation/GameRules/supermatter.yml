@@ -48,12 +48,12 @@
 
 - type: entity
   parent: BaseGameRule
-  id: DelaminationFlickeringLights
+  id: DelaminationBlinkingLights
   components:
   - type: StationEvent
     duration: 5
     maxDuration: 10
-  - type: FlickeringLightsRule
+  - type: BlinkingLightsRule
 
 - type: entity
   parent: BaseGameRule
