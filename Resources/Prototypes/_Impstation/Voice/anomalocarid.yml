@@ -15,11 +15,11 @@
     Scream:
       path: /Audio/_Impstation/Voice/Anomalocarid/anomalocarid_scream.ogg
     Laugh:
-      path: /Audio/_Impstation/Voice/Decapoid/decapoid_laugh.ogg
+      path: /Audio/_Impstation/Voice/Anomalocarid/anomalocarid_laugh.ogg
     Sneeze:
       collection: UnisexSneezes
     Cough:
-      path: /Audio/_Impstation/Voice/Decapoid/decapoid_cough.ogg
+      path: /Audio/_Impstation/Voice/Anomalocarid/anomalocarid_cough.ogg
     CatMeow:
       collection: CatMeows
     CatHisses:
@@ -29,7 +29,7 @@
     RobotBeep:
       collection: RobotBeeps
     Yawn:
-      path: /Audio/_Impstation/Voice/Decapoid/decapoid_yawn.ogg
+      path: /Audio/_Impstation/Voice/Anomalocarid/anomalocarid_yawn.ogg
     Snore:
       collection: Snores
     Sigh:
@@ -60,3 +60,10 @@
       path: /Audio/_Impstation/Voice/Anomalocarid/anomalocarid_bubbles.ogg
     Pop:
       collection: Pops
+
+- type: emoteSounds
+  parent: UnisexAnomalocarid
+  id: UnisexWeirdShrimp
+  params:
+    variation: 0.125
+    pitch: 1.5

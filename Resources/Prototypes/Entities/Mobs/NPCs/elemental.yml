@@ -336,7 +336,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#75b1f0"
   - type: PointLight
@@ -398,6 +398,13 @@
     color: "#50595C"
     activateSound: null
     deactivateSound: null
+  - type: SpriteMovement # imp add, slime resprite.
+    movementLayers:
+      movement:
+        state: alive
+    noMovementLayers:
+      movement:
+        state: alive
 
 - type: entity
   parent: MarkerBase
@@ -463,7 +470,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#cfa85f"
 
@@ -483,7 +490,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#AAAAAA"
   - type: MeleeChemicalInjector
@@ -506,7 +513,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#128e80"
   - type: MeleeChemicalInjector
@@ -529,7 +536,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#50595C" #imp edit
 
@@ -549,7 +556,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#ffaa00"
 
@@ -569,7 +576,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#cf3600"
 
@@ -589,7 +596,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#FA00AF"
 
@@ -609,7 +616,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#fcf7f9"
 
@@ -629,7 +636,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#0f0f0f"
 
@@ -649,7 +656,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#96a8b5"
 
@@ -669,7 +676,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#D2FFFA"
 
@@ -689,6 +696,6 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#3e901c"

@@ -14,7 +14,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#267ef0"
 
@@ -34,7 +34,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "pink"
 
@@ -54,7 +54,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#7e916e"
 
@@ -74,7 +74,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#D4872A"
 
@@ -94,7 +94,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#FDD023"
 
@@ -114,7 +114,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#77b58e"
 
@@ -134,7 +134,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#FAFAFA"
 
@@ -154,7 +154,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#B5A642"
 
@@ -174,7 +174,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#6b0007"
 
@@ -194,7 +194,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#7BD18C"
 
@@ -214,7 +214,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#422912"
 
@@ -234,7 +234,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#F2E9D2"
 
@@ -254,7 +254,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#FFC8C8"
 
@@ -274,7 +274,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#59b23a"
 
@@ -294,7 +294,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#47181A"
 
@@ -314,7 +314,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#102000"
 
@@ -334,7 +334,7 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#8F3134"
 
@@ -354,6 +354,6 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/elemental.rsi
     layers:
-      - map: [ "enum.DamageStateVisualLayers.Base" ]
+      - map: [ "enum.DamageStateVisualLayers.Base", "movement" ] # Imp, Slime Resprite
         state: alive
         color: "#664300"

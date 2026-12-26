@@ -632,14 +632,14 @@
       sprite: _Impstation/Mobs/Aliens/weirdshrimp.rsi
       state: weirdshrimp
   - type: Speech
-    speechSounds: Squeak
+    speechSounds: Anomalocarid
     speechVerb: BabyAnom
     allowedEmotes: ['Squeak']
   - type: Vocal
     sounds:
-      Male: Mouse
-      Female: Mouse
-      Unsexed: Mouse
+      Male: UnisexWeirdShrimp
+      Female: UnisexWeirdShrimp
+      Unsexed: UnisexWeirdShrimp
     wilhelmProbability: 0 #Enough.
   - type: Fixtures #do somthing
     fixtures:
@@ -662,7 +662,7 @@
         Base: weirdshrimp-dead
   - type: Butcherable
     spawned:
-    - id: FoodMeatFish #replace with anomalocarid meat
+    - id: OrganAnomalocaridLiver #shrip -> different shrip
       amount: 1
   - type: GoobAbsorbable # imp edit - a good meal
     biomassRestored: 0.2
@@ -672,7 +672,10 @@
     interactFailureString: petting-success-babyanom
     interactSuccessSpawn: EffectHearts
     interactSuccessSound:
-      path: /Audio/Animals/fox_squeak.ogg
+      path: /Audio/_Impstation/Voice/Anomalocarid/anomalocarid_laugh.ogg
+  - type: ActionGun
+    action: ActionAnomalocaridSpit
+    gunProto: AnomalocaridSpitGun
   - type: SentienceTarget
     flavorKind: station-event-random-sentience-flavor-organic
   - type: Bloodstream
@@ -807,3 +810,11 @@
     - type: ComplexInteraction
     - type: CombatMode
       canDisarm: true
+    - type: ReplacementAccent
+      accent: killeveryon
+    - type: CombatModeVisuals
+      sprite:
+        sprite: _Impstation/Mobs/Aliens/weirdshrimp.rsi
+        state: killeveryon #kill everyon
+        #this doesnt work
+        #shader: unshaded
