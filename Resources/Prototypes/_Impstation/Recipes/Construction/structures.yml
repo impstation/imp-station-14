@@ -266,3 +266,56 @@
   canBuildInImpassable: false
   conditions:
   - !type:TileNotBlocked
+
+# velvet rope railings
+- type: construction
+  id: RailingRopeVelvet
+  name: construction-recipe-railing-rope-velvet
+  graph: RailingRopeVelvet
+  startNode: start
+  targetNode: railing
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RailingRopeVelvetCorner
+  name: construction-recipe-railing-rope-velvet-corner
+  graph: RailingRopeVelvet
+  startNode: start
+  targetNode: railingCorner
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RailingRopeVelvetCornerSmall
+  name: construction-recipe-railing-rope-velvet-corner-small
+  graph: RailingRopeVelvet
+  startNode: start
+  targetNode: railingCornerSmall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RailingRopeVelvetRound
+  name: construction-recipe-railing-rope-velvet-round
+  graph: RailingRopeVelvet
+  startNode: start
+  targetNode: railingRound
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
