@@ -108,3 +108,6 @@
       - SemiAuto
     soundGunshot: /Audio/_Impstation/Animals/slurglebounce.ogg
   - type: CombatMode
+  - type: SentienceTarget
+    flavorKind: station-event-random-sentience-flavor-organic
+    weight: 0.8
