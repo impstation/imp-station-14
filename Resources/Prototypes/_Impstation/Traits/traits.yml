@@ -229,6 +229,144 @@
   - type: AnimationPlayer
   cost: 0
 
+- type: trait
+  id: SlapHit
+  name: trait-slap-name
+  description: trait-slap-desc
+  replaceComponents: true
+  category: Traits
+  excludedSpecies:
+  - Kodepiia
+  - Allulalo # No hands to slap with...
+  components:
+  - type: MeleeWeapon
+    angle: 0
+    animation: WeaponArcPunch
+    soundHit:
+      collection: BoxingHit
+    damage:
+      types:
+        Blunt: 5
+  cost: 0
+  disallows:
+    - PunchHit
+    - BiteHit
+    - ClawHit
+    - PeckHit
+
+- type: trait
+  id: PunchHit
+  name: trait-punch-name
+  description: trait-punch-desc
+  replaceComponents: true
+  category: Traits
+  excludedSpecies:
+  - Human
+  - SlimePerson
+  - Anomalocarid
+  - Diona
+  - Ungu
+  - Skeleton
+  - Moth
+  - Gray
+  - Gingerbread
+  - Dwarf
+  - Gastropoid
+  - Decapoid
+  - Ant
+  - Allulalo
+  components:
+  - type: MeleeWeapon
+    soundHit:
+      collection: Punch
+    angle: 30
+    animation: WeaponArcFist
+    attackRate: 1
+    damage:
+      types:
+        Blunt: 5
+  cost: 0
+  disallows:
+    - SlapHit
+    - BiteHit
+    - ClawHit
+    - PeckHit
+
+- type: trait
+  id: BiteHit
+  name: trait-bite-name
+  description: trait-bite-desc
+  replaceComponents: true
+  category: Traits
+  excludedSpecies:
+  - Arachnid
+  components:
+  - type: MeleeWeapon
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    damage:
+      types:
+        Piercing: 5
+  cost: 0
+  disallows:
+    - PunchHit
+    - SlapHit
+    - ClawHit
+    - PeckHit
+    - Evanescent
+
+- type: trait
+  id: ClawHit
+  name: trait-claw-name
+  description: trait-claw-desc
+  replaceComponents: true
+  category: Traits
+  excludedSpecies:
+  - Vox
+  - Reptilian
+  - Vulpkanin
+  - Goblin
+  components:
+  - type: MeleeWeapon
+    soundHit:
+      collection: AlienClaw
+    angle: 30
+    animation: WeaponArcClaw
+    damage:
+      types:
+        Slash: 5
+  cost: 0
+  disallows:
+    - PunchHit
+    - BiteHit
+    - SlapHit
+    - PeckHit
+
+- type: trait
+  id: PeckHit
+  name: trait-peck-name
+  description: trait-peck-desc
+  replaceComponents: true
+  category: Traits
+  allowedSpecies:
+  - Vox
+  components:
+  - type: MeleeWeapon
+    soundHit:
+      collection: AlienClaw
+    angle: 30
+    animation: WeaponArcAllulaloBite
+    damage:
+      types:
+        Piercing: 5
+  cost: 0
+  disallows:
+    - PunchHit
+    - BiteHit
+    - ClawHit
+    - SlapHit
+
 # species specific
 
 - type: trait
@@ -647,24 +785,6 @@
   components:
   - type: MovementAlwaysTouching
   cost: 3
-
-- type: trait
-  id: Shark
-  name: trait-shark-name
-  description: trait-shark-desc
-  category: Traits
-  replaceComponents: true
-  allowedSpecies:
-    - Thaven
-  components:
-  - type: MeleeWeapon
-    animation: WeaponArcBite
-    soundHit:
-      path: /Audio/Effects/bite.ogg
-    damage:
-      types:
-        Piercing: 1
-  cost: 1
 
 # moth + gray + diona
 

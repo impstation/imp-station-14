@@ -208,6 +208,26 @@ trait-glowb-desc = You naturally glow a deep blue colour.
 trait-shark-name = Shark
 trait-shark-desc = You tend to be a little more.. aggressive than other Thaven in unarmed combat.
 
+trait-slap-name = Combat Slap
+trait-slap-desc = You prefer to slap in combat.
+                    Incompatible with similar traits.
+
+trait-punch-name = Combat Punch
+trait-punch-desc = You prefer to punch in combat.
+                    Incompatible with similar traits.
+
+trait-bite-name = Combat Bite
+trait-bite-desc = You prefer to bite in combat.
+                    Incompatible with similar traits, and Evanescent.
+
+trait-claw-name = Combat Claw
+trait-claw-desc = You prefer to slash with your claws in combat.
+                    Incompatible with similar traits.
+
+trait-peck-name = Combat Peck
+trait-peck-desc = You prefer to peck with your beak in combat.
+                    Incompatible with similar traits.
+
 # imp species raised by traits
 
 trait-raisedbyungu-name = Ungu Voice
