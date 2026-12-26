@@ -373,6 +373,9 @@
   description: trait-chem-desc
   category: Traits
   cost: 2
+  allowedSpecies:
+    - Diona
+    - SlimePerson
   components:
   - type: SolutionScanner
 
