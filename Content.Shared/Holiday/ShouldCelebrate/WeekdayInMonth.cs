@@ -1,13 +1,13 @@
 using System.Globalization;
 using JetBrains.Annotations;
 
-namespace Content.Server.Holiday.ShouldCelebrate
+namespace Content.Shared.Holiday.ShouldCelebrate
 {
     /// <summary>
     ///     For a holiday that happens the first instance of a weekday on a month.
     /// </summary>
     [UsedImplicitly]
-    public sealed partial class WeekdayInMonth : DefaultHolidayShouldCelebrate
+    public sealed partial class WeekdayInMonth : DefaultHolidayShouldCelebrate // imp earlymerge #47039
     {
         [DataField("weekday")] private DayOfWeek _weekday = DayOfWeek.Monday;
 
