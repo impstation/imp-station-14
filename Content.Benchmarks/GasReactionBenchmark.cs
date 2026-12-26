@@ -10,6 +10,7 @@ using Robust.Shared;
 using Robust.Shared.Analyzers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Maths;
+using Content.Server._Impstation.Atmos.Reactions; // imp
 
 namespace Content.Benchmarks;
 
@@ -37,6 +38,9 @@ public class GasReactionBenchmark
     private AmmoniaOxygenReaction _ammoniaOxygenReaction = default!;
     private N2ODecompositionReaction _n2oDecompositionReaction = default!;
     private WaterVaporReaction _waterVaporReaction = default!;
+    private ElectrovaeProductionReaction _electrovaeProductionReaction = default!; // imp
+    private ElectrovaeChargeReaction _electrovaeChargeReaction = default!; // imp
+    private ChargedElectrovaeDischargeReaction _chargedElectrovaeDischargeReaction = default!; // imp
     // Gas mixtures for each reaction type
     private GasMixture _plasmaFireMixture = default!;
     private GasMixture _tritiumFireMixture = default!;
@@ -45,6 +49,9 @@ public class GasReactionBenchmark
     private GasMixture _ammoniaOxygenMixture = default!;
     private GasMixture _n2oDecompositionMixture = default!;
     private GasMixture _waterVaporMixture = default!;
+    private GasMixture _electrovaeProductionMixture = default!; // imp
+    private GasMixture _electrovaeChargeMixture = default!; // imp
+    private GasMixture _chargedElectrovaeDischargeMixture = default!; // imp
 
     [GlobalSetup]
     public async Task SetupAsync()
@@ -70,6 +77,9 @@ public class GasReactionBenchmark
             _ammoniaOxygenReaction = new AmmoniaOxygenReaction();
             _n2oDecompositionReaction = new N2ODecompositionReaction();
             _waterVaporReaction = new WaterVaporReaction();
+            _electrovaeProductionReaction = new ElectrovaeProductionReaction(); // imp
+            _electrovaeChargeReaction = new ElectrovaeChargeReaction(); // imp
+            _chargedElectrovaeDischargeReaction = new ChargedElectrovaeDischargeReaction(); // imp
 
             SetupGasMixtures();
             SetupTile();
@@ -136,6 +146,35 @@ public class GasReactionBenchmark
             Temperature = Atmospherics.T20C
         };
         _waterVaporMixture.AdjustMoles(Gas.WaterVapor, 50f);
+
+        // imp start
+        // Electrovae Production: N2O + H2O -> Electrovae + O2
+        // Minimum temp: 373.15K (100°C), Full efficiency: 1370K (1097°C)
+        _electrovaeProductionMixture = new GasMixture(Atmospherics.CellVolume)
+        {
+            Temperature = 1370f // Full efficiency temperature
+        };
+        _electrovaeProductionMixture.AdjustMoles(Gas.WaterVapor, 50f);
+        _electrovaeProductionMixture.AdjustMoles(Gas.NitrousOxide, 50f);
+        _electrovaeProductionMixture.AdjustMoles(Gas.Nitrogen, 10f); // Catalyst
+
+        // Electrovae Charging: Electrovae + Heat -> ChargedElectrovae
+        // Minimum temp: 1508K (1235°C), Full efficiency: 1984K (1711°C)
+        _electrovaeChargeMixture = new GasMixture(Atmospherics.CellVolume)
+        {
+            Temperature = 1984f // Full efficiency temperature
+        };
+        _electrovaeChargeMixture.AdjustMoles(Gas.Electrovae, 100f);
+
+        // Charged Electrovae Discharge: ChargedElectrovae + O2 -> Electrovae (slow conversion)
+        // Provides power to nearby machines and batteries
+        _chargedElectrovaeDischargeMixture = new GasMixture(Atmospherics.CellVolume)
+        {
+            Temperature = Atmospherics.T20C
+        };
+        _chargedElectrovaeDischargeMixture.AdjustMoles(Gas.ChargedElectrovae, 100f);
+        _chargedElectrovaeDischargeMixture.AdjustMoles(Gas.Oxygen, 10f); // Needs oxygen to discharge
+        // imp end
     }
 
     private void SetupTile()
@@ -243,6 +282,47 @@ public class GasReactionBenchmark
             }
         });
     }
+
+    // imp start
+    [Benchmark]
+    public async Task ElectrovaeProductionReaction()
+    {
+        await _pair.Server.WaitPost(() =>
+        {
+            for (var i = 0; i < Iterations; i++)
+            {
+                var mixture = CloneMixture(_electrovaeProductionMixture);
+                _electrovaeProductionReaction.React(mixture, _testTile, _atmosphereSystem, 1f);
+            }
+        });
+    }
+
+    [Benchmark]
+    public async Task ElectrovaeChargeReaction()
+    {
+        await _pair.Server.WaitPost(() =>
+        {
+            for (var i = 0; i < Iterations; i++)
+            {
+                var mixture = CloneMixture(_electrovaeChargeMixture);
+                _electrovaeChargeReaction.React(mixture, _testTile, _atmosphereSystem, 1f);
+            }
+        });
+    }
+
+    [Benchmark]
+    public async Task ChargedElectrovaeDischargeReaction()
+    {
+        await _pair.Server.WaitPost(() =>
+        {
+            for (var i = 0; i < Iterations; i++)
+            {
+                var mixture = CloneMixture(_chargedElectrovaeDischargeMixture);
+                _chargedElectrovaeDischargeReaction.React(mixture, _testTile, _atmosphereSystem, 1f);
+            }
+        });
+    }
+    // imp end
 
     [GlobalCleanup]
     public async Task CleanupAsync()
