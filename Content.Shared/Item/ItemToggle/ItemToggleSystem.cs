@@ -11,7 +11,8 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Content.Shared._EE.Item.ItemToggle.Components; // ee
 using Content.Shared.Projectiles; // ee
-using Content.Shared.Throwing; // ee
+using Content.Shared.Throwing;
+using Content.Shared.Examine; // ee
 
 namespace Content.Shared.Item.ItemToggle;
 /// <summary>
@@ -49,6 +50,8 @@ public sealed class ItemToggleSystem : EntitySystem
         SubscribeLocalEvent<ItemToggleActiveSoundComponent, ItemToggledEvent>(UpdateActiveSound);
         SubscribeLocalEvent<ItemToggleThrowingAngleComponent, ItemToggledEvent>(UpdateThrowingAngle); // imp
         SubscribeLocalEvent<ItemToggleEmbeddableProjectileComponent, ItemToggledEvent>(UpdateEmbeddableProjectile); // imp
+
+        SubscribeLocalEvent<ItemToggleComponent, ExaminedEvent>(OnExamine); // imp
     }
 
     private void OnStartup(Entity<ItemToggleComponent> ent, ref ComponentStartup args)
@@ -321,6 +324,14 @@ public sealed class ItemToggleSystem : EntitySystem
     /// </summary>
     private void TurnOnOnWielded(Entity<ItemToggleComponent> ent, ref ItemWieldedEvent args)
     {
+        // IMP ADD: deactivate on wield
+        if (ent.Comp.DeactivateOnWield && IsActivated(ent.AsNullable()))
+            TryDeactivate((ent, ent.Comp), args.User);
+
+        // IMP ADD: give this a way to override holy fuck
+        if (!ent.Comp.OnWield)
+            return;
+
         // FIXME: for some reason both client and server play sound
         TryActivate((ent, ent.Comp));
     }
@@ -461,5 +472,15 @@ public sealed class ItemToggleSystem : EntitySystem
             if (component.DeactivatedSound is { } deactivatedSound)
                 embeddable.Sound = deactivatedSound;
         }
+    }
+
+    // IMP ADD
+    // Add some extra examine info to this item if applicable.
+    private void OnExamine(Entity<ItemToggleComponent> ent, ref ExaminedEvent args)
+    {
+        if (!ent.Comp.Activated || ent.Comp.ExamineText is not { } markup)
+            return;
+
+        args.PushMarkup(Loc.GetString(markup));
     }
 }

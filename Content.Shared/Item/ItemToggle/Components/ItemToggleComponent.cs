@@ -32,6 +32,19 @@ public sealed partial class ItemToggleComponent : Component
     [DataField]
     public bool OnUse = true;
 
+    // IMP ADD
+    /// <summary>
+    /// If this is set to false then the item can't be toggled by wielding.
+    /// </summary>
+    [DataField]
+    public bool OnWield = true;
+
+    // IMP ADD
+    /// <summary>
+    /// If this is set to true then when the item is wielded, it will deactivate.
+    [DataField]
+    public bool DeactivateOnWield;
+
     /// <summary>
     ///     The localized text to display in the verb to activate.
     /// </summary>
@@ -82,6 +95,13 @@ public sealed partial class ItemToggleComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public SoundSpecifier? SoundFailToActivate;
+
+    // IMP ADD
+    /// <summary>
+    ///     Additional examine text to show when the item is toggled.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public LocId? ExamineText;
 }
 
 /// <summary>
