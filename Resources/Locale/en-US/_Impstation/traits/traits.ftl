@@ -167,7 +167,7 @@ trait-chirp-name = Bird Song
 trait-chirp-desc = You love to chirp and sing!
 
 trait-penguin-name = Penguin
-trait-duck-desc = Your smooth feathers keep you dry and let you slide along the floor on your belly.
+trait-penguin-desc = Your smooth feathers keep you dry and let you slide along the floor on your belly.
 
 trait-trash-name = Raccoon
 trait-trash-desc = You can sometimes find things when rooting around in the trash.
