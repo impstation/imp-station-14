@@ -367,3 +367,25 @@
       min: 8
       max: 10
     emptyTilesOnly: true
+
+- type: entity
+  parent: BaseStationEventLongDelay
+  id: LocalizedRadiationStorm
+  components:
+  - type: StationEvent
+    weight: 4
+    earliestStart: 20
+    reoccurrenceDelay: 30
+    duration: 450 # 7.5 minutes
+    minimumPlayers: 20
+  - type: ContinuousSpawnRule
+    table:
+      id: SmallRadiationPulse
+    radius:
+      min: 10
+      max: 15
+    timeBetweenSpawn:
+      min: 0
+      max: 2
+    nearestNavBeaconAnnouncement: station-event-localized-radiation-storm-announcement
+    nearestNavBeaconEndAnnouncement: station-event-localized-radiation-storm-complete-announcement
