@@ -1,0 +1,75 @@
+{
+    "version": 1,
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Original artwork by MattFright",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "icon"
+        },
+        {
+            "name": "inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "active",
+            "delays": [
+                [
+                    0.05,
+                    0.05
+                ]
+            ]
+        },
+        {
+            "name": "active-inhand-left",
+            "directions": 4,
+            "delays": [
+                [
+                    0.03,
+                    0.03
+                ],
+                [
+                    0.03,
+                    0.03
+                ],
+                [
+                    0.03,
+                    0.03
+                ],
+                [
+                    0.03,
+                    0.03
+                ]
+            ]
+        },
+        {
+            "name": "active-inhand-right",
+            "directions": 4,
+            "delays": [
+                [
+                    0.03,
+                    0.03
+                ],
+                [
+                    0.03,
+                    0.03
+                ],
+                [
+                    0.03,
+                    0.03
+                ],
+                [
+                    0.03,
+                    0.03
+                ]
+            ]
+        }
+    ]
+}
