@@ -94,8 +94,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         foreach (var gameRule in delam.GameRules)
         {
             // delamination game rules
-            var gameRuleEnt = _gameTicker.AddGameRule(gameRule);
-            _gameTicker.StartGameRule(gameRuleEnt);
+            _gameTicker.StartGameRule(gameRule);
         }
     }
 
@@ -122,9 +121,9 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
             }
         }
 
-        if (PrototypeManager.Resolve(ent.Comp.DefaultDelamination, out var defaultDelam))
+        if (PrototypeManager.Resolve(ent.Comp.PreferredDelamination, out var currentDelam))
         {
-            proto = defaultDelam;
+            proto = currentDelam;
             return true;
         }
 

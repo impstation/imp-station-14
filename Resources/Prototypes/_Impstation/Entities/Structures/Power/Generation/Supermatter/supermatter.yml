@@ -110,7 +110,6 @@
     energy: 10000
   - type: Appearance
   - type: Supermatter
-    defaultDelamination: ExplosionSupermatterDelamination 
     enabledDelaminations:
     - SingularitySupermatterDelamination
     - TeslaSupermatterDelamination
@@ -207,7 +206,6 @@
     - type: Speech
       enabled: false
     - type: Supermatter
-      defaultDelamination: ExplosionSupermatterDelamination
       enabledDelaminations:
       - SingularitySupermatterDelamination
       - TeslaSupermatterDelamination

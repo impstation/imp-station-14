@@ -16,7 +16,7 @@ namespace Content.Shared._Impstation.Vision.EntitySystems;
 /// <summary>
 /// This handles granting components to mobs when they observe an entity with the <see cref="GrantComponentsOnObservationComponent"/>.
 /// </summary>
-public sealed class GrantComponentsOnObservationSystem : EntitySystem
+public sealed partial class GrantComponentsOnObservationSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _gameTiming = default!;
     [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
@@ -66,10 +66,10 @@ public sealed class GrantComponentsOnObservationSystem : EntitySystem
         _grantComponentsQuery = GetEntityQuery<GrantComponentsOnObservationComponent>();
         _mobStateQuery = GetEntityQuery<MobStateComponent>();
 
-        SubscribeLocalEvent<GrantComponentsOnObservationComponent, ComponentInit>(OnComponentInit);
+        SubscribeLocalEvent<GrantComponentsOnObservationComponent, MapInitEvent>(OnMapInit);
     }
 
-    private void OnComponentInit(Entity<GrantComponentsOnObservationComponent> ent, ref ComponentInit args)
+    private void OnMapInit(Entity<GrantComponentsOnObservationComponent> ent, ref MapInitEvent args)
     {
         ent.Comp.NextPulse = _gameTiming.CurTime + ent.Comp.Interval;
     }
@@ -89,7 +89,7 @@ public sealed class GrantComponentsOnObservationSystem : EntitySystem
             if (comp.Grant is not { Count: > 0 })
                 continue;
 
-            if (comp.NextPulse is not { } next || _gameTiming.CurTime < next)
+            if (_gameTiming.CurTime < comp.NextPulse)
                 continue;
 
             comp.NextPulse = _gameTiming.CurTime + comp.Interval;
