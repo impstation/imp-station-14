@@ -16,6 +16,8 @@
   name: trait-lightweight-name
   description: trait-lightweight-desc
   category: Traits # imp
+  disallows: # imp
+    - HeavyweightDrunk
   components:
   - type: LightweightDrunk
     boozeStrengthMultiplier: 2

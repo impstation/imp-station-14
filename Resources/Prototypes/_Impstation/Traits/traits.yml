@@ -138,6 +138,10 @@
   id: HeavyweightDrunk
   name: trait-heavyweightdrunk-name
   description: trait-heavyweightdrunk-desc
+  disallows:
+    - LightweightDrunk
+  excludedSpecies:
+    - Allulalo # the species just does this
   category: Traits
   components:
   - type: HeavyweightDrunk
@@ -371,43 +375,6 @@
     - ClawHit
     - SlapHit
 
-- type: trait
-  id: Chem
-  name: trait-chem-name
-  description: trait-chem-desc
-  category: Traits
-  cost: 2
-  allowedSpecies:
-    - Diona
-    - SlimePerson
-  components:
-  - type: SolutionScanner
-
-- type: trait
-  id: WeakKnees
-  name: trait-weak-name
-  description: trait-weak-desc
-  category: Traits
-  replaceComponents: true
-  cost: -2
-  disallows:
-  - Penguin
-  components:
-  - type: Crawler
-    standTime: 4
-
-- type: trait
-  id: Trash
-  name: trait-trash-name
-  description: trait-trash-desc
-  category: Traits
-  cost: 2
-  components:
-  - type: Rummager
-    rummageLoot: !type:NestedSelector
-      tableId: MaintenanceLockerLoot
-      prob: 0.3
-
 # species specific
 
 - type: trait
@@ -519,16 +486,6 @@
     color: "#39FF14"
     castShadows: true
   cost: 2
-
-- type: trait
-  id: Gib
-  name: trait-gib-name
-  description: trait-gib-desc
-  category: Traits
-  allowedSpecies:
-    - Gray
-  components:
-  - type: PleebnarGibAction
 
 # kodepiia + reptilian + gastropoid + allulalo
 
@@ -756,12 +713,10 @@
   cost: 1
 
 - type: trait
-  id: Penguin
-  name: trait-penguin-name
-  description: trait-penguin-desc
+  id: Duck
+  name: trait-duck-name
+  description: trait-duck-desc
   category: Traits
-  disallows:
-  - WeakKnees
   replaceComponents: true
   allowedSpecies:
     - Allulalo
@@ -779,10 +734,7 @@
       methods: [ Touch ]
       effects:
       - !type:WashCreamPie
-  - type: Crawler
-    speedModifier: -4
-    frictionModifier: -0.01
-  cost: 2
+  cost: 0
 
 # wings - moth, allu, vox
 
@@ -859,6 +811,7 @@
     - Echolalia
     - NoVomit
     - Chirp
+    - BiteHit
   allowedSpecies:
     - Diona
     - Gray
