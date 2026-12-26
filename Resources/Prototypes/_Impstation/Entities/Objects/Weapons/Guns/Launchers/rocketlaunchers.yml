@@ -197,3 +197,62 @@
       tags:
         - CartridgeRocket
     proto: MeteorUrist
+
+- type: entity
+  name: Threader
+  parent: [ BaseWeaponLauncher, Tier3Contraband ]
+  id: WeaponLauncherThreader
+  description: A symbol of fear and destruction made more compact and practical upon special request. Uses very small rockets.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Weapons/Guns/Launchers/threader.rsi
+    layers:
+      - state: base
+        map: ["enum.GunVisualLayers.Base"]
+      - state: mag-unshaded-1
+        map: ["enum.GunVisualLayers.MagUnshaded"]
+        shader: unshaded
+  - type: Clothing
+    sprite: _Impstation/Objects/Weapons/Guns/Launchers/threader.rsi
+  - type: Item
+    size: Tiny
+    storedSprite:
+      state: storage
+      sprite: _Impstation/Objects/Weapons/Guns/Launchers/threader.rsi
+  - type: Gun
+    fireRate: 0.5
+    soundGunshot:
+      path: /Audio/_Impstation/Weapons/Guns/Gunshots/leviathan.ogg
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+        - CartridgeSmolzooka
+    proto: CartridgeSmolzookaExp
+    capacity: 1
+    soundInsert:
+      path: /Audio/_Impstation/Weapons/Guns/Cock/beecharge.ogg
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: MeleeWeapon
+    range: 1
+    attackRate: 0.2
+    damage:
+      types:
+        Blunt: 5
+    soundHit:
+      path: /Audio/Effects/hit_kick.ogg
+    soundSwing:
+      path: /Audio/_Impstation/Weapons/Guns/Melee/shove_foley.ogg
+    resetOnHandSelected: false
+  - type: AltFireMelee
+    attackType: Heavy
+  - type: DamageOtherOnHit #for throwing
+    staminaCost: 1
+    damage:
+      types:
+        Blunt: 2
+  - type: StaminaDamageOnHit
+    damage: 1

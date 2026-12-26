@@ -1,0 +1,23 @@
+- type: entity
+  parent: BaseItem
+  id: MagazineBoxSmolzooka
+  name: ammunition box (very small rockets)
+  description: A box made for 50 very small rockets.
+  components:
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+        - CartridgeSmolzooka
+    proto: CartridgeSmolzookaExp
+    capacity: 50
+  - type: Item
+    size: Small
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: _Impstation/Objects/Weapons/Guns/Projectiles/smolzooka.rsi
+    layers:
+    - state: box
+  - type: Appearance

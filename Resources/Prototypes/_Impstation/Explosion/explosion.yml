@@ -21,3 +21,20 @@
   fireColor: Cyan
   texturePath: /Textures/Effects/fire_greyscale.rsi
   fireStates: 3
+
+- type: explosion
+  id: loudfunny
+  sound:
+    path: /Audio/_Impstation/Effects/CRTexplosion.ogg
+  damagePerIntensity:
+    types:
+      Heat: 6
+      Blunt: 6
+      Piercing: 6
+  tileBreakChance: [0, 0.5, 1]
+  tileBreakIntensity: [0, 10, 30]
+  tileBreakRerollReduction: 20
+  lightColor: Orange
+  texturePath: /Textures/_Impstation/Effects/hdfire.rsi
+  fireStates: 3
+  temperature: 800

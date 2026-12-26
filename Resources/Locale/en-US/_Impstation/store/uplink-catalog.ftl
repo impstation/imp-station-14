@@ -210,3 +210,9 @@ uplink-bee-suit-desc = Keeps you safe from stingers!
 
 uplink-murderscenebundle-name = Murder Scene Bundle
 uplink-murderscenebundle-desc = Everything you need to create a convincing murder scene, includes six dead crew balloons, convincing fake blood, and bullet casings!
+
+uplink-threader-name = Threader Bundle
+uplink-threader-desc = A rocket launcher made especially for ants
+
+uplink-sleeper-name = Sleeper Agent
+uplink-sleeper-desc = You traitors are gonna love this highly collectible bat that smacks baseballs at the security team, stunning the living crap outta anybody corporate enough to get in the way.

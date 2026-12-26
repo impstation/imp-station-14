@@ -135,3 +135,49 @@
   components:
   - type: TimerTrigger
     delay: 0.2
+
+- type: entity
+  name: syndicate trickybomb
+  description: A syndicate-manufactured explosive used to make an excellent distraction.
+  parent: [TimerGrenadeBase, BaseSyndicateContraband]
+  id: SyndieDeadlyTrickyBomb
+  suffix: regular normal
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Weapons/Grenades/syndgrenade.rsi
+  - type: TriggerOnUse
+  - type: TimerTrigger
+    delay: 5
+  - type: EmitSoundOnTrigger
+    keysIn:
+    - timer
+    sound:
+      path: /Audio/_Impstation/Effects/doublefakeout.ogg
+    positional: true
+  - type: SpawnOnTrigger
+    keysIn:
+    - timer
+    proto: GrenadeFlashEffect
+    predicted: true
+  - type: TwoStageTrigger
+    triggerDelay: 4
+    keysIn:
+    - timer
+    components:
+      - type: ExplodeOnTrigger
+        keysIn:
+        - stageTwo
+      - type: Explosive
+        explosionType: loudfunny
+        totalIntensity: 2500
+        intensitySlope: 15
+        maxIntensity: 70
+        canCreateVacuum: false
+  - type: TimerTriggerVisuals
+    primingSound:
+      path: /Audio/Effects/minibombcountdown.ogg
+      params:
+        volume: 12
+  - type: Appearance
+  - type: StaticPrice
+    price: 50

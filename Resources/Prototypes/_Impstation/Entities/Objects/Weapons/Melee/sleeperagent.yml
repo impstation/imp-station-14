@@ -1,0 +1,126 @@
+- type: entity
+  name: Sleeper Agent
+  parent: BaseBallBatHomeRun
+  id: BaseBallBatSleeper
+  description: Ready for the Big Leagues, baby!
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Weapons/Melee/sleeper_agent.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Blunt: 13
+    soundHit:
+      collection: MetalThud
+  - type: AmmoCounter
+  - type: UseDelayOnShoot
+  - type: UseDelay
+    delay: 1
+  - type: Gun
+    soundGunshot: /Audio/_Impstation/Weapons/baseballbatdeflect.ogg
+    fireRate: 1
+    projectileSpeed: 40
+    useKey: true
+  - type: GunRequiresWield
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - Baseball
+    capacity: 1
+    proto: BaseballBall
+    soundInsert:
+      path: /Audio/Weapons/punchmiss.ogg
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+        ents: []
+  - type: AltFireMelee
+    attackType: Heavy
+  - type: Wieldable
+  - type: MeleeThrowOnHit
+    speed: 20
+    distance: 50
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 5
+        Structural: 10
+  - type: PhysicalComposition
+    materialComposition:
+      Wood: 350
+  - type: DeflectThrownObjects
+  - type: Appearance
+  - type: DamageOtherOnHit
+    staminaCost: 10
+
+- type: entity
+  parent: [ BaseItem, BaseSportsBall ]
+  id: BaseballBall
+  name: baseball
+  description: I love my ball!
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Fun/baseball.rsi
+    state: icon
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.25
+        density: 20
+        mask:
+        - ItemMask
+        restitution: 0.3 # less bouncy
+        friction: 0.3
+  - type: Item
+    size: Small
+    sprite: _Impstation/Objects/Fun/baseball.rsi
+  - type: UseDelay
+  - type: CartridgeAmmo
+    deleteOnSpawn: true
+    proto: BulletBaseball
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 5
+  - type: StaminaDamageOnHit
+    damage: 5
+    sound: /Audio/_Impstation/Items/Coconut/bonk.ogg
+  - type: LandAtCursor
+  - type: Tag
+    tags:
+    - Baseball
+
+- type: entity
+  id: BulletBaseball
+  name: outta the park
+  parent: BaseBulletTrigger
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Fun/baseball.rsi
+    layers:
+      - state: projectile
+        shader: unshaded
+  - type: Projectile
+    soundHit:
+      path: /Audio/_Impstation/Items/Coconut/bonk.ogg
+    damage:
+      types:
+        Blunt: 20
+  - type: StaminaDamageOnCollide
+    damage: 100
+  - type: SpawnOnTrigger
+    proto: BaseballBall
+    predicted: true
+  - type: DeleteOnTrigger
