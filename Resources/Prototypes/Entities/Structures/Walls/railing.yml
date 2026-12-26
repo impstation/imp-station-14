@@ -30,6 +30,7 @@
 - type: entity
   parent: BaseRailing
   id: Railing
+  suffix: Side # Imp - why didn't it have these already
   components:
   - type: Sprite
     state: side
@@ -76,6 +77,7 @@
 - type: entity
   parent: BaseRailing
   id: RailingCorner
+  suffix: Corner # Imp - why didn't it have these already
   components:
   - type: Sprite
     state: corner
@@ -131,6 +133,7 @@
 - type: entity
   parent: BaseRailing
   id: RailingCornerSmall
+  suffix: Small Corner # Imp - why didn't it have these already
   components:
   - type: Sprite
     state: corner_small
@@ -177,6 +180,7 @@
 - type: entity
   parent: BaseRailing
   id: RailingRound
+  suffix: Round # Imp - why didn't it have these already
   components:
   - type: Sprite
     state: round
