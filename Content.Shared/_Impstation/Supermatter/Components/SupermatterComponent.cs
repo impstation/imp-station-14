@@ -1,6 +1,5 @@
 using Content.Shared._Impstation.Supermatter.Prototypes;
 using Content.Shared.Atmos;
-using Content.Shared.DeviceLinking;
 using Content.Shared.Radio;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
@@ -346,22 +345,6 @@ public sealed partial class SupermatterComponent : Component
     public bool HasBeenPowered;
 
     #endregion
-
-    /// <summary>
-    /// Mapping used with <see cref="Status"/> to determine which device linking port to invoke.
-    /// </summary>
-    [DataField]
-    public Dictionary<SupermatterStatusType, ProtoId<SourcePortPrototype>> SignalPorts = new()
-    {
-        { SupermatterStatusType.Error, "SupermatterInactive" },
-        { SupermatterStatusType.Inactive, "SupermatterInactive" },
-        { SupermatterStatusType.Normal, "SupermatterNormal" },
-        { SupermatterStatusType.Caution, "SupermatterCaution" },
-        { SupermatterStatusType.Warning, "SupermatterWarning" },
-        { SupermatterStatusType.Danger, "SupermatterDanger" },
-        { SupermatterStatusType.Emergency, "SupermatterEmergency" },
-        { SupermatterStatusType.Delaminating, "SupermatterDelaminating" }
-    };
 
     #region Console-Only Values
 

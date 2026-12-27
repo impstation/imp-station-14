@@ -1,6 +1,4 @@
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Numerics;
 using System.Text;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Chat.Managers;
@@ -13,16 +11,9 @@ using Content.Shared._Impstation.Supermatter;
 using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared._Impstation.Supermatter.Prototypes;
 using Content.Shared._Impstation.Supermatter.Systems;
-using Content.Shared.Atmos;
 using Content.Shared.Chat;
 using Content.Shared.Database;
-using Content.Shared.Physics;
-using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
-using Robust.Shared.Map;
-using Robust.Shared.Map.Components;
-using Robust.Shared.Physics;
-using Robust.Shared.Physics.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
 
@@ -36,16 +27,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
     [Dependency] private readonly GameTicker _gameTicker = default!;
     [Dependency] private readonly GravityWellSystem _gravityWell = default!;
     [Dependency] private readonly RadioSystem _radio = default!;
-
-    /// <summary>
-    /// This is used for the gravitational disturbances produced by the supermatter.
-    /// </summary>
     private EntityQuery<GravityWellComponent> _gravityWellQuery;
-
-    /// <summary>
-    /// This is used to update the supermatter's glow.
-    /// </summary>
-    private EntityQuery<PointLightComponent> _lightQuery;
 
     /// <inheritdoc />
     public override void Initialize()
@@ -55,7 +37,6 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         InitializeAtmosTick();
 
         _gravityWellQuery = GetEntityQuery<GravityWellComponent>();
-        _lightQuery = GetEntityQuery<PointLightComponent>();
 
         SubscribeLocalEvent<SupermatterComponent, GravPulseEvent>(OnGravPulse);
 
@@ -276,8 +257,6 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
     // IMP TODO: will get changed to use staged threshold sys in future
     private void OnSupermatterStatusChanged(Entity<SupermatterComponent> ent, ref SupermatterStatusChangedEvent args)
     {
-        UpdateLinkedPorts(ent);
-
         // We should have the supermatter announce itself after its status changes
         // Only do this for less than delaminating status so we don't clobber the ominous countdown.
         if (ent.Comp.Status < SupermatterStatusType.Delaminating)
@@ -350,20 +329,5 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
 
         ent.Comp.AccentLastTime = Timing.CurTime;
         Audio.PlayPvs(sound, Transform(ent).Coordinates);
-    }
-
-    /// <summary>
-    /// Trigger the linked port for the current status.
-    /// </summary>
-    /// <param name="ent"></param>
-    private void UpdateLinkedPorts(Entity<SupermatterComponent> ent)
-    {
-        if (!LinkQuery.HasComp(ent))
-            return;
-
-        if (!ent.Comp.SignalPorts.TryGetValue(ent.Comp.Status, out var port))
-            return;
-
-        Link.InvokePort(ent, port);
     }
 }

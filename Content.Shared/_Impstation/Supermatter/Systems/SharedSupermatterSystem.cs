@@ -4,14 +4,12 @@ using Content.Shared._Impstation.Vision.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Atmos;
 using Content.Shared.Database;
-using Content.Shared.DeviceLinking;
 using Content.Shared.EntityEffects;
 using Content.Shared.Examine;
 using Content.Shared.Ghost;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Storage.Components;
 using JetBrains.Annotations;
-using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -23,10 +21,7 @@ namespace Content.Shared._Impstation.Supermatter.Systems;
 /// </summary>
 public abstract partial class SharedSupermatterSystem : EntitySystem
 {
-    [Dependency] protected readonly SharedContainerSystem Container = default!;
     [Dependency] protected readonly SharedEntityEffectsSystem Effects = default!;
-    [Dependency] protected readonly EntityLookupSystem EntityLookup = default!;
-    [Dependency] protected readonly SharedDeviceLinkSystem Link = default!;
     [Dependency] protected readonly SharedMapSystem Map = default!;
     [Dependency] protected readonly IRobustRandom Random = default!;
     [Dependency] protected readonly IGameTiming Timing = default!;
@@ -34,7 +29,6 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
     [Dependency] protected readonly ISharedAdminLogManager AdminLogger = default!;
 
     protected EntityQuery<GhostComponent> GhostQuery;
-    protected EntityQuery<DeviceLinkSourceComponent> LinkQuery;
     protected EntityQuery<PsychologicalSoothingReceiverComponent> PsyReceiversQuery;
     protected EntityQuery<SupermatterComponent> SupermatterQuery;
     protected EntityQuery<InsideEntityStorageComponent> InsideEntityStorageQuery;
@@ -92,12 +86,10 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
         InitializeCosmetic();
 
         GhostQuery = GetEntityQuery<GhostComponent>();
-        LinkQuery = GetEntityQuery<DeviceLinkSourceComponent>();
         PsyReceiversQuery = GetEntityQuery<PsychologicalSoothingReceiverComponent>();
         SupermatterQuery = GetEntityQuery<SupermatterComponent>();
         InsideEntityStorageQuery = GetEntityQuery<InsideEntityStorageComponent>();
 
-        SubscribeLocalEvent<SupermatterComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<SupermatterComponent, ExaminedEvent>(OnExamine);
 
         SubscribeLocalEvent<SupermatterComponent, SupermatterDelaminationEvent>(OnSupermatterDelamination);
@@ -247,13 +239,6 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
         // This is for ghosts only, because alive players should just use the console.
         if (GhostQuery.HasComp(args.Examiner) && args.IsInDetailsRange)
             args.PushMarkup(Loc.GetString("supermatter-examine-integrity", ("integrity", GetIntegrity((uid, sm)).ToString("0.00"))));
-    }
-
-    private void OnMapInit(EntityUid uid, SupermatterComponent sm, MapInitEvent args)
-    {
-        // Invoke the inactive port on map init for any pre-mapped setups.
-        if (LinkQuery.HasComp(uid) && sm.SignalPorts.TryGetValue(SupermatterStatusType.Inactive, out var port))
-            Link.InvokePort(uid, port);
     }
 
     /// <summary>
