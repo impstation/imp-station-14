@@ -229,6 +229,182 @@
   - type: AnimationPlayer
   cost: 0
 
+# Blood swapping
+
+- type: trait
+  id: BloodSwapRed
+  name: trait-red-blood-name
+  description: trait-red-blood-desc
+  category: BloodSwapTraits
+  cost: 1
+  excludedSpecies:
+  - Human
+  - Dwarf
+  - Reptilian
+  - Vulpkanin
+  - Ungu
+  - Allulalo
+  - Skeleton
+  components:
+    - type: BloodSwap
+      bloodReagent: Blood
+
+- type: trait
+  id: BloodSwapInsect
+  name: trait-insect-blood-name
+  description: trait-insect-blood-desc
+  category: BloodSwapTraits
+  cost: 1
+  excludedSpecies:
+  - Moth
+  - Apid
+  - Ant
+  - Allulalo
+  - Skeleton
+  components:
+    - type: BloodSwap
+      bloodReagent: InsectBlood
+
+- type: trait
+  id: BloodSwapSlime
+  name: trait-slime-blood-name
+  description: trait-slime-blood-desc
+  category: BloodSwapTraits
+  cost: 1
+  excludedSpecies:
+  - SlimePerson
+  - Allulalo
+  - Skeleton
+  components:
+    - type: BloodSwap
+      bloodReagent: Slime
+
+- type: trait
+  id: BloodSwapAmmonia
+  name: trait-ammonia-blood-name
+  description: trait-ammonia-blood-desc
+  category: BloodSwapTraits
+  cost: 1
+  excludedSpecies:
+  - Vox
+  - Allulalo
+  - Skeleton
+  components:
+    - type: BloodSwap
+      bloodReagent: AmmoniaBlood
+
+- type: trait
+  id: BloodSwapSap
+  name: trait-sap-blood-name
+  description: trait-sap-blood-desc
+  category: BloodSwapTraits
+  cost: 1
+  excludedSpecies:
+  - Diona
+  - Allulalo
+  - Skeleton
+  components:
+    - type: BloodSwap
+      bloodReagent: Sap
+
+- type: trait
+  id: BloodSwapBlue
+  name: trait-blue-blood-name
+  description: trait-blue-blood-desc
+  category: BloodSwapTraits
+  cost: 1
+  excludedSpecies:
+  - Arachnid
+  - Decapoid
+  - Gastropoid
+  - Allulalo
+  - Skeleton
+  components:
+    - type: BloodSwap
+      bloodReagent: CopperBlood
+
+- type: trait
+  id: BloodSwapAcid
+  name: trait-acid-blood-name
+  description: trait-acid-blood-desc
+  category: BloodSwapTraits
+  cost: 1
+  excludedSpecies:
+  - Allulalo
+  - Skeleton
+  components:
+    - type: BloodSwap
+      bloodReagent: FluorosulfuricAcid
+
+- type: trait
+  id: BloodSwapShimmering
+  name: trait-shimmering-blood-name
+  description: trait-shimmering-blood-desc
+  category: BloodSwapTraits
+  cost: 1
+  excludedSpecies:
+  - Thaven
+  - Allulalo
+  - Skeleton
+  components:
+    - type: BloodSwap
+      bloodReagent: ShimmeringBlood
+
+- type: trait
+  id: BloodSwapMethylated
+  name: trait-methylated-blood-name
+  description: trait-methylated-blood-desc
+  category: BloodSwapTraits
+  cost: 1
+  excludedSpecies:
+  - Allulalo
+  - Skeleton
+  components:
+    - type: BloodSwap
+      bloodReagent: BloodAllulalo
+
+- type: trait
+  id: BloodSwapJoos
+  name: trait-joos-blood-name
+  description: trait-joos-blood-desc
+  category: BloodSwapTraits
+  cost: 1
+  excludedSpecies:
+  - Gray
+  - Allulalo
+  - Skeleton
+  components:
+    - type: BloodSwap
+      bloodReagent: GrayBlood
+
+- type: trait
+  id: BloodSwapAnomalo
+  name: trait-anomalo-blood-name
+  description: trait-anomalo-blood-desc
+  category: BloodSwapTraits
+  cost: 1
+  excludedSpecies:
+  - Anomalocarid
+  - Allulalo
+  - Skeleton
+  components:
+    - type: BloodSwap
+      bloodReagent: AnomalocaridCopperBlood
+
+- type: trait
+  id: BloodSwapKode
+  name: trait-kode-blood-name
+  description: trait-kode-blood-desc
+  category: BloodSwapTraits
+  cost: 1
+  excludedSpecies:
+  - Kodepiia
+  - Allulalo
+  - Skeleton
+  components:
+    - type: BloodSwap
+      bloodReagent: BloodKodepiia
+
 # species specific
 
 - type: trait

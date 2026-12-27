@@ -208,6 +208,44 @@ trait-glowb-desc = You naturally glow a deep blue colour.
 trait-shark-name = Shark
 trait-shark-desc = You tend to be a little more.. aggressive than other Thaven in unarmed combat.
 
+# Blood swapping traits
+
+trait-red-blood-name = Red blood
+trait-red-blood-desc = You have iron-based blood, as seen in Humans, Reptilians, and others.
+
+trait-insect-blood-name = Insect blood
+trait-insect-blood-desc = You have hemolymph for blood, as seen in Moths.
+
+trait-slime-blood-name = Slime blood
+trait-slime-blood-desc = You have slime for blood, as seen in Slimes.
+
+trait-ammonia-blood-name = Ammonia blood
+trait-ammonia-blood-desc = You have ammonia-based blood, as seen in Vox.
+
+trait-sap-blood-name = Sap blood
+trait-sap-blood-desc = You have sticky tree sap for blood, as seen in Diona.
+
+trait-blue-blood-name = Blue blood
+trait-blue-blood-desc = You have copper-based blood, as seen in Arachnids, Decapoids, and others.
+
+trait-acid-blood-name = Acid blood
+trait-acid-blood-desc = You have fluorosulfuric acid for blood, as seen in Xenomorphs.
+
+trait-methylated-blood-name = Methylated blood
+trait-methylated-blood-desc = You have ethanol-based blood, as seen in Allulalo.
+
+trait-joos-blood-name = Joos
+trait-joos-blood-desc = Mo beego radium-based blood, quz seen in Grays.
+
+trait-shimmering-blood-name = Shimmering blood
+trait-shimmering-blood-desc = You have nacreous, narcotic blood, as seen in Thaven.
+
+trait-anomalo-blood-name = Anomalocarid blood
+trait-anomalo-blood-desc = You have Discount Dan's™ Copper Blood, as seen in Anomalocarids.
+
+trait-kode-blood-name = Kodepiia ooze
+trait-kode-blood-desc = You have delicious iron-based ooze for blood, as seen in Kodepiia.
+
 # imp species raised by traits
 
 trait-raisedbyungu-name = Ungu Voice
