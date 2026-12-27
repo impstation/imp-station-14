@@ -405,6 +405,19 @@
     - type: BloodSwap
       bloodReagent: BloodKodepiia
 
+- type: trait
+  id: BloodSwapSynth
+  name: trait-synth-blood-name
+  description: trait-synth-blood-desc
+  category: BloodSwapTraits
+  cost: 1
+  excludedSpecies:
+  - Allulalo
+  - Skeleton
+  components:
+    - type: BloodSwap
+      bloodReagent: SynthBlood
+
 # species specific
 
 - type: trait

@@ -1,4 +1,6 @@
+using Content.Shared.Chemistry.Reagent;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._AS.Traits;
 
@@ -12,5 +14,5 @@ public sealed partial class BloodSwapComponent : Component
     /// What reagent you're trying to swap the bloodstream to.
     /// </summary>
     [DataField(required: true), AutoNetworkedField, ViewVariables(VVAccess.ReadOnly)]
-    public string? BloodReagent;
+    public ProtoId<ReagentPrototype>? BloodReagent; // Imp - string? -> ProtoId<ReagentPrototype>?
 }

@@ -20,6 +20,7 @@ public sealed partial class SynthComponent : Component
     /// VDS - The reagent that replaces the synth's blood
     /// </summary>
     // Imp Edit - Changed to ProtoId<ReagentPrototype>, made ReadOnly.
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public ProtoId<ReagentPrototype> SynthBloodReagent = "SynthBlood";
+    // Imp Edit - Commented out in favor of blood reagent swapping traits.
+    //[DataField, ViewVariables(VVAccess.ReadOnly)]
+    //public ProtoId<ReagentPrototype> SynthBloodReagent = "SynthBlood";
 }

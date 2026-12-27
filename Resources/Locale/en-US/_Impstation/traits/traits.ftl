@@ -246,6 +246,9 @@ trait-anomalo-blood-desc = You have Discount Dan's™ Copper Blood, as seen in A
 trait-kode-blood-name = Kodepiia ooze
 trait-kode-blood-desc = You have delicious iron-based ooze for blood, as seen in Kodepiia.
 
+trait-synth-blood-name = Synthetic blood
+trait-synth-blood-desc = You have synthetic blood.
+
 # imp species raised by traits
 
 trait-raisedbyungu-name = Ungu Voice
