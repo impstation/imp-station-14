@@ -21,7 +21,6 @@ public sealed class CascadeRule : StationEventSystem<CascadeRuleComponent>
     private static readonly ProtoId<ContentTileDefinition> CrystalMassPlating = "PlatingCrystalMass";
     private static readonly ProtoId<SupermatterDelaminationPrototype> CascadeDelamination = "CascadeSupermatterDelamination";
     private static readonly EntProtoId CrystalBulb = "CrystalBulbSpreader";
-    private static readonly EntProtoId Singularity = "Singularity";
 
     protected override void Started(EntityUid uid, CascadeRuleComponent comp, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
@@ -67,10 +66,5 @@ public sealed class CascadeRule : StationEventSystem<CascadeRuleComponent>
         base.Ended(uid, comp, gameRule, args);
 
         _roundEndSystem.EndRound();
-
-        var count = comp.MinMaxSingularity.Next(RobustRandom);
-        for (var i = 0; i < count; i++)
-            if (TryFindRandomTile(out _, out _, out _, out var coords))
-                Spawn(Singularity, coords);
     }
 }

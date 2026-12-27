@@ -10,12 +10,6 @@ namespace Content.Server._Impstation.StationEvents.Components;
 public sealed partial class CascadeRuleComponent : Component
 {
     /// <summary>
-    /// Amount of singularities to spawn once the round ends
-    /// </summary>
-    [DataField]
-    public MinMax MinMaxSingularity = new(2, 4);
-
-    /// <summary>
     /// Amount of crystal mass to spawn throughout the station
     /// </summary>
     [DataField]

@@ -76,6 +76,19 @@
   - type: CascadeRule
 
 - type: entity
+  parent: BaseGameRule
+  id: CascadeSingularitySpawnRule
+  components:
+  - type: GameRule
+    duration: 300
+  - type: StationEvent
+  - type: RandomSpawnRule
+    prototype: Singularity
+    minMaxEntities:
+      min: 3
+      max: 4
+
+- type: entity
   abstract: true
   parent: BaseGameRule
   id: BaseCascadeDeltaAlertRule
