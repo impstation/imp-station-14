@@ -1,61 +1,4 @@
 ﻿Entries:
-- author: BubbaBean
-  changes:
-  - message: New SOS sound effect to alert nearby people when you're being stabbed
-      in the maints.
-    type: Add
-  id: 2611
-  time: '2026-02-08T21:38:57.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4078
-- author: lobsterpaw
-  changes:
-  - message: Lowered DAGD odds by half.
-    type: Tweak
-  id: 2612
-  time: '2026-02-08T21:40:48.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4088
-- author: FancyPlanks
-  changes:
-  - message: Cryopods have a new look
-    type: Tweak
-  id: 2613
-  time: '2026-02-08T21:42:50.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4092
-- author: yesteryuri
-  changes:
-  - message: Mysterious gray puking disease has been cured
-    type: Fix
-  id: 2614
-  time: '2026-02-08T21:43:33.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4096
-- author: msTheowo
-  changes:
-  - message: Soap can clean decals again.
-    type: Fix
-  id: 2615
-  time: '2026-02-09T01:41:50.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4100
-- author: coyragon96
-  changes:
-  - message: Night Oppas are no longer extinct!
-    type: Fix
-  id: 2616
-  time: '2026-02-09T07:50:07.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4101
-- author: jkwookee
-  changes:
-  - message: Supermatter no longer improperly destroys the gas it absorbs.
-    type: Fix
-  - message: Supermatter damage & delamination calculation is no longer affected by
-      gas changes caused by the SM
-    type: Fix
-  - message: Supermatter gas absorption back to 15% alongside related values
-    type: Tweak
-  - message: Supermatter no longer has a grace period of lower gas absorption.
-    type: Tweak
-  id: 2617
-  time: '2026-02-10T01:31:17.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3902
 - author: sev7ves
   changes:
   - message: The aloha snackbar sign has been removed because it was a bad joke.
@@ -4037,3 +3980,57 @@
   id: 3110
   time: '2026-12-25T23:28:03.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4868
+- author: sev7ves
+  changes:
+  - message: Lumbago flare ups will no longer be able to last up to 5 minutes
+    type: Fix
+  id: 3111
+  time: '2026-12-26T03:42:47.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4881
+- author: salamanderskies
+  changes:
+  - message: Added new traits to let you choose what kind of melee attack you do.
+    type: Add
+  id: 3112
+  time: '2026-12-26T04:17:07.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4882
+- author: yesteryuri
+  changes:
+  - message: The traits Flowering, Slime Friend, Spider Friend, and Hated by Dogs
+      can no longer be selected together.
+    type: Fix
+  id: 3113
+  time: '2026-12-26T15:28:57.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4886
+- author: starlighthowls
+  changes:
+  - message: Grays with radioactive no longer get erased from existence when they
+      die.
+    type: Fix
+  id: 3114
+  time: '2026-12-26T15:42:19.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4888
+- author: Toasterblast
+  changes:
+  - message: Fancy schmancy velvet rope barriers.
+    type: Add
+  id: 3115
+  time: '2026-12-26T21:41:45.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4883
+- author: Toasterblast
+  changes:
+  - message: nerfed thaven for being too op (removed their stun damage if they take
+      a melee replacement trait)
+    type: Tweak
+  id: 3116
+  time: '2026-12-27T02:10:55.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4891
+- author: Yental
+  changes:
+  - message: Added an Engiedrobe to Omega cause I forgot about it.
+    type: Add
+  - message: Changed some minor stuff about the Omega SM and named Omega cameras.
+    type: Tweak
+  id: 3117
+  time: '2026-12-27T02:47:09.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4892
