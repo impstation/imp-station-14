@@ -72,7 +72,7 @@
   id: CascadeRule
   components:
   - type: StationEvent
-    duration: 300
+    duration: 6m
   - type: CascadeRule
 
 - type: entity
@@ -80,7 +80,9 @@
   id: CascadeSingularitySpawnRule
   components:
   - type: GameRule
-    duration: 300
+    delay:
+      min: 300
+      max: 300
   - type: StationEvent
   - type: RandomSpawnRule
     prototype: Singularity
