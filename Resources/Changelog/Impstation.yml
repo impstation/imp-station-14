@@ -1,25 +1,4 @@
 ﻿Entries:
-- author: coyragon96
-  changes:
-  - message: Night Oppas are no longer extinct!
-    type: Fix
-  id: 2616
-  time: '2026-02-09T07:50:07.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4101
-- author: jkwookee
-  changes:
-  - message: Supermatter no longer improperly destroys the gas it absorbs.
-    type: Fix
-  - message: Supermatter damage & delamination calculation is no longer affected by
-      gas changes caused by the SM
-    type: Fix
-  - message: Supermatter gas absorption back to 15% alongside related values
-    type: Tweak
-  - message: Supermatter no longer has a grace period of lower gas absorption.
-    type: Tweak
-  id: 2617
-  time: '2026-02-10T01:31:17.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3902
 - author: sev7ves
   changes:
   - message: The aloha snackbar sign has been removed because it was a bad joke.
@@ -4038,3 +4017,20 @@
   id: 3115
   time: '2026-12-26T21:41:45.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4883
+- author: Toasterblast
+  changes:
+  - message: nerfed thaven for being too op (removed their stun damage if they take
+      a melee replacement trait)
+    type: Tweak
+  id: 3116
+  time: '2026-12-27T02:10:55.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4891
+- author: Yental
+  changes:
+  - message: Added an Engiedrobe to Omega cause I forgot about it.
+    type: Add
+  - message: Changed some minor stuff about the Omega SM and named Omega cameras.
+    type: Tweak
+  id: 3117
+  time: '2026-12-27T02:47:09.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4892
