@@ -1,4 +1,5 @@
-﻿using Content.Shared._Impstation.AnimalHusbandry.Components;
+﻿using System.Diagnostics.CodeAnalysis;
+using Content.Shared._Impstation.AnimalHusbandry.Components;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
 
@@ -14,7 +15,7 @@ public abstract partial class SharedAnimalMoodSystem : EntitySystem
     }
 
     /// <summary>
-    ///     Called when examining an animal.
+    ///     Called when examining an animal. This puts a localized version of their mood in their examine box.
     /// </summary>
     /// <param name="entity">The animal being examined.</param>
     /// <param name="args">Our event.</param>
@@ -27,5 +28,24 @@ public abstract partial class SharedAnimalMoodSystem : EntitySystem
         var identity = Identity.Entity(entity, EntityManager);
 
         args.PushMarkup(Loc.GetString(moodState, ("entity", identity)));
+    }
+
+    /// <summary>
+    ///     Attempts to get the current mood of the animal.
+    /// </summary>
+    /// <param name="animal">The animal we're checking.</param>
+    /// <param name="mood">The output mood.</param>
+    /// <returns>True on success and returns the mood through <paramref name="mood"/><br/></returns>
+    /// <returns>False on failure and returns null through <paramref name="mood"/></returns>
+    public bool TryGetAnimalMood(EntityUid animal, [NotNullWhen(true)] out MoodState? mood)
+    {
+        mood = null;
+
+        if (!TryComp<AnimalMoodComponent>(animal, out var moodComp))
+            return false;
+
+        mood = moodComp.CurrentMood;
+
+        return true;
     }
 }

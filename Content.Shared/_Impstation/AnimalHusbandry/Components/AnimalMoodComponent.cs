@@ -62,6 +62,18 @@ public sealed partial class AnimalMoodComponent : Component
     /// </summary>
     [ViewVariables, AutoNetworkedField]
     public MoodState CurrentMood = MoodState.Neutral;
+
+    /// <summary>
+    ///     The amount of mood regained when successfully pet.
+    /// </summary>
+    [ViewVariables, DataField]
+    public float MoodGainOnPet = 3;
+
+    /// <summary>
+    ///     The amount of mood regained when breeding
+    /// </summary>
+    [ViewVariables, DataField]
+    public float MoodGainedOnBreed = 15;
 }
 
 [Serializable, NetSerializable]
