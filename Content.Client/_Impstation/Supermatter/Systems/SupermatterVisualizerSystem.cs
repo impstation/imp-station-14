@@ -10,11 +10,11 @@ public sealed class SupermatterVisualizerSystem : VisualizerSystem<SupermatterVi
     {
         if (args.Sprite is null)
             return;
-        
+
         Entity<SpriteComponent?> ent = (uid, args.Sprite);
         var crystalLayer = SpriteSystem.LayerMapGet(ent, SupermatterVisuals.Crystal);
         var psyLayer = SpriteSystem.LayerMapGet(ent, SupermatterVisuals.Psy);
-        
+
         if (AppearanceSystem.TryGetData(uid, SupermatterVisuals.Crystal, out SupermatterCrystalState crystalState, args.Component) &&
             component.CrystalVisuals.TryGetValue(crystalState, out var crystalData))
         {

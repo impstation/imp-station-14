@@ -3,7 +3,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Impstation.StagedThreshold;
 
-public abstract partial class StagedThresholdSystem<T> : EntitySystem where T : BaseStagedThresholdComponent
+public abstract partial class StagedThresholdSystem<T> : EntitySystem where T : BaseXThresholdComponent
 {
     private void CheckThresholds(Entity<T> ent)
     {
@@ -25,7 +25,7 @@ public abstract partial class StagedThresholdSystem<T> : EntitySystem where T : 
         var oldThreshold = ent.Comp.CurrentStagedThreshold;
         ent.Comp.CurrentStagedThreshold = newThreshold;
 
-        var ev = new StagedThresholdChangedEvent<T>(oldThreshold);
+        var ev = new StagedThresholdChangedEvent(newThreshold, oldThreshold, ent.Comp.KeyOut);
         RaiseLocalEvent(ent, ref ev);
         Dirty(ent);
     }

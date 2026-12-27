@@ -223,8 +223,6 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
     // IMP TODO: will get changed to use staged threshold sys in future
     private void OnSupermatterDamaged(Entity<SupermatterComponent> ent, ref SupermatterDamagedEvent args)
     {
-        UpdateAppearanceFromState(ent);
-
         if (ent.Comp.Damage >= ent.Comp.DamageDelaminationThreshold && !ent.Comp.IsDelaminating)
         {
             // Start the delamination process
@@ -278,7 +276,6 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
     // IMP TODO: will get changed to use staged threshold sys in future
     private void OnSupermatterStatusChanged(Entity<SupermatterComponent> ent, ref SupermatterStatusChangedEvent args)
     {
-        UpdateAppearanceFromState(ent);
         UpdateLinkedPorts(ent);
 
         // We should have the supermatter announce itself after its status changes
@@ -299,7 +296,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         if (string.IsNullOrEmpty(message))
             return;
 
-        UpdateSpeech(ent);
+        // UpdateSpeech(ent);
 
         var channel = global ? ent.Comp.ChannelGlobal : ent.Comp.Channel;
 

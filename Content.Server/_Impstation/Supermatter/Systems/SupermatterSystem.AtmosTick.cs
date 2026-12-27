@@ -37,11 +37,11 @@ public sealed partial class SupermatterSystem
 
         UpdateSupermatterStatus(ent);
 
-        if (_lightQuery.TryComp(ent, out var light))
-            UpdateLight(ent, light);
+        // if (_lightQuery.TryComp(ent, out var light))
+        //     UpdateLight(ent, light);
 
         UpdateAccent(ent);
-        UpdateAmbient(ent);
+        // UpdateAmbient(ent);
         Dirty(ent);
     }
 

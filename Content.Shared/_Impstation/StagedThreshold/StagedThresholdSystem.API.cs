@@ -1,44 +1,53 @@
-using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Impstation.StagedThreshold;
 
-public abstract partial class StagedThresholdSystem<T> : EntitySystem where T : BaseStagedThresholdComponent
+public abstract partial class StagedThresholdSystem<T> : EntitySystem where T : BaseXThresholdComponent
 {
+    [PublicAPI]
     public void ChangeCurrentValue(Entity<T?> ent, float value)
     {
         if (!Resolve(ent, ref ent.Comp))
             return;
 
         ent.Comp.CurrentValue += value;
+        var ev = new CurrentValueChangedEvent(ent.Comp.CurrentValue, ent.Comp.KeyOut);
+        RaiseLocalEvent(ent, ref ev);
+
         CheckThresholds((ent, ent.Comp)); // mabye have check threshold / that path null / resolved
         Dirty(ent);
     }
 
-    // TODO make all these comps nullable / resolved and rename prob
-    public bool TryGetPercentageForStagedThreshold(Entity<T> ent, ProtoId<StagedThresholdPrototype> threshold, float total, [NotNullWhen(true)] out float? percentage)
+    [PublicAPI]
+    public float GetHighestThresholdPercentage(Entity<T?> ent)
     {
-        percentage = null;
-        if (!TryGetThresholdForStagedThreshold(ent, threshold, out var value))
-            return false;
+        if (!Resolve(ent, ref ent.Comp))
+            return 0f;
 
-        percentage = total / value;
-        return true;
+        return ent.Comp.CurrentValue / ent.Comp.StagedThresholds.Keys.Last();
     }
 
-    public bool TryGetThresholdForStagedThreshold(Entity<T> ent, ProtoId<StagedThresholdPrototype> threshold, [NotNullWhen(true)] out float? value)
+    [PublicAPI]
+    public float GetThresholdPercentage(Entity<T?> ent, ProtoId<StagedThresholdPrototype> threshold)
     {
-        value = null;
+        if (!Resolve(ent, ref ent.Comp))
+            return 0f;
+
+        return ent.Comp.CurrentValue / GetThresholdValue(ent, threshold);
+    }
+
+    [PublicAPI]
+    public float GetThresholdValue(Entity<T?> ent, ProtoId<StagedThresholdPrototype> threshold)
+    {
+        if (!Resolve(ent, ref ent.Comp))
+            return 0f;
 
         foreach (var (compValue, compThreshold) in ent.Comp.StagedThresholds)
-        {
             if (compThreshold == threshold)
-            {
-                value = compValue;
-                return true;
-            }
-        }
+                return compValue;
 
-        return false;
+        return 0f;
     }
 }
