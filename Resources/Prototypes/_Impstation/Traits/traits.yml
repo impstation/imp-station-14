@@ -251,6 +251,8 @@
     damage:
       types:
         Blunt: 5
+  - type: StaminaDamageOnHit # overwrite thaven stunning
+    damage: 0
   cost: 0
   disallows:
     - PunchHit
@@ -289,6 +291,8 @@
     damage:
       types:
         Blunt: 5
+  - type: StaminaDamageOnHit # overwrite thaven stunning
+    damage: 0
   cost: 0
   disallows:
     - SlapHit
@@ -312,6 +316,8 @@
     damage:
       types:
         Piercing: 5
+  - type: StaminaDamageOnHit # overwrite thaven stunning
+    damage: 0
   cost: 0
   disallows:
     - PunchHit
@@ -340,6 +346,8 @@
     damage:
       types:
         Slash: 5
+  - type: StaminaDamageOnHit # overwrite thaven stunning
+    damage: 0
   cost: 0
   disallows:
     - PunchHit
