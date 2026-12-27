@@ -4,6 +4,8 @@ namespace Content.Shared._Impstation.StagedThreshold.Systems.Threshold;
 
 public abstract class BaseXOnThresholdSystem<T> : EntitySystem where T : BaseXOnStagedThresholdComponent
 {
+    [Dependency] protected readonly StagedThresholdSystem StagedThreshold = default!;
+
     /// <inheritdoc/>
     public override void Initialize()
     {
@@ -14,7 +16,7 @@ public abstract class BaseXOnThresholdSystem<T> : EntitySystem where T : BaseXOn
 
     private void OnStagedThresholdChanged(Entity<T> ent, ref StagedThresholdChangedEvent args)
     {
-        if (args.Key != null && !ent.Comp.KeysIn.Contains(args.Key))
+        if (!ent.Comp.KeysIn.Contains(args.Key))
             return;
 
         OnThresholdChanged(ent, ref args);

@@ -1,10 +1,7 @@
-using System.Collections.Frozen;
 using Content.Shared._Impstation.Supermatter.Prototypes;
 using Content.Shared.Atmos;
 using Content.Shared.DeviceLinking;
-using Content.Shared.DoAfter;
 using Content.Shared.Radio;
-using Content.Shared.Speech;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
@@ -41,12 +38,6 @@ public sealed partial class SupermatterComponent : Component
     [DataField, ViewVariables(VVAccess.ReadOnly)]
     public GasMixture? GasStorage; // refac this having so many null checks is goofy
 
-    [DataField]
-    public Color LightColorNormal = Color.FromHex("#ffe000");
-
-    [DataField]
-    public Color LightColorDelam = Color.FromHex("#ff5555");
-
     #endregion
 
     #region Prototypes
@@ -75,31 +66,10 @@ public sealed partial class SupermatterComponent : Component
     public SoundSpecifier PullSound = new SoundPathSpecifier("/Audio/_Impstation/Supermatter/marauder.ogg");
 
     [DataField]
-    public SoundSpecifier CalmLoopSound = new SoundPathSpecifier("/Audio/_Impstation/Supermatter/calm.ogg");
-
-    [DataField]
-    public SoundSpecifier DelamLoopSound = new SoundPathSpecifier("/Audio/_Impstation/Supermatter/delamming.ogg");
-
-    [DataField]
     public SoundSpecifier CalmAccent = new SoundCollectionSpecifier("SupermatterAccentNormal");
 
     [DataField]
     public SoundSpecifier DelamAccent = new SoundCollectionSpecifier("SupermatterAccentDelam");
-
-    [DataField]
-    public ProtoId<SpeechSoundsPrototype> StatusSilentSound = "SupermatterSilent";
-
-    [DataField]
-    public ProtoId<SpeechSoundsPrototype> StatusWarningSound = "SupermatterWarning";
-
-    [DataField]
-    public ProtoId<SpeechSoundsPrototype> StatusDangerSound = "SupermatterDanger";
-
-    [DataField]
-    public ProtoId<SpeechSoundsPrototype> StatusEmergencySound = "SupermatterEmergency";
-
-    [DataField]
-    public ProtoId<SpeechSoundsPrototype> StatusDelamSound = "SupermatterDelaminating";
 
     #endregion
 

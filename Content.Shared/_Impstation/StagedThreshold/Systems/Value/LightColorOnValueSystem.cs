@@ -1,0 +1,22 @@
+using System.Numerics;
+using Content.Shared._Impstation.StagedThreshold.Components.Value;
+
+namespace Content.Shared._Impstation.StagedThreshold.Systems.Value;
+
+public sealed partial class LightColorOnValueSystem : BaseXOnValueSystem<LightColorOnValueComponent>
+{
+    [Dependency] private readonly SharedPointLightSystem _light = default!;
+
+    protected override void OnValueChanged(Entity<LightColorOnValueComponent> ent, ref CurrentValueChangedEvent args)
+    {
+        if (!_light.TryGetLight(ent, out var light))
+            return;
+
+        var hsvStart = Color.ToHsv(ent.Comp.GradientStart);
+        var hsvEnd = Color.ToHsv(ent.Comp.GradientEnd);
+        var percentage = StagedThreshold.GetHighestThresholdPercentage(ent.Owner, args.Key);
+        var hsvFinal = Vector4.Lerp(hsvStart, hsvEnd, percentage);
+
+        _light.SetColor(ent, Color.FromHsv(hsvFinal), light);
+    }
+}

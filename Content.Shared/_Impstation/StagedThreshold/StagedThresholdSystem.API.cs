@@ -4,47 +4,57 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Impstation.StagedThreshold;
 
-public abstract partial class StagedThresholdSystem<T> : EntitySystem where T : BaseXThresholdComponent
+public sealed partial class StagedThresholdSystem : EntitySystem
 {
+    public const string DefaultThresholdKey = "threshold";
+
     [PublicAPI]
-    public void ChangeCurrentValue(Entity<T?> ent, float value)
+    public void ChangeCurrentValue(Entity<StagedThresholdComponent?> ent, float value, string key = DefaultThresholdKey)
     {
         if (!Resolve(ent, ref ent.Comp))
             return;
 
-        ent.Comp.CurrentValue += value;
-        var ev = new CurrentValueChangedEvent(ent.Comp.CurrentValue, ent.Comp.KeyOut);
+        var newVal = ent.Comp.CurrentValues.GetValueOrDefault(key) + value;
+        ent.Comp.CurrentValues[key] = newVal;
+
+        var ev = new CurrentValueChangedEvent(newVal, key);
         RaiseLocalEvent(ent, ref ev);
 
-        CheckThresholds((ent, ent.Comp)); // mabye have check threshold / that path null / resolved
+        CheckThresholds((ent, ent.Comp), key);
         Dirty(ent);
     }
 
     [PublicAPI]
-    public float GetHighestThresholdPercentage(Entity<T?> ent)
+    public float GetHighestThresholdPercentage(Entity<StagedThresholdComponent?> ent, string key = DefaultThresholdKey)
     {
         if (!Resolve(ent, ref ent.Comp))
             return 0f;
 
-        return ent.Comp.CurrentValue / ent.Comp.StagedThresholds.Keys.Last();
+        if (!ent.Comp.StagedThresholds.TryGetValue(key, out var thresholds))
+            return 0f;
+
+        return ent.Comp.CurrentValues.GetValueOrDefault(key) / thresholds.Keys.Last();
     }
 
     [PublicAPI]
-    public float GetThresholdPercentage(Entity<T?> ent, ProtoId<StagedThresholdPrototype> threshold)
+    public float GetThresholdPercentage(Entity<StagedThresholdComponent?> ent, ProtoId<StagedThresholdPrototype> threshold, string key = DefaultThresholdKey)
     {
         if (!Resolve(ent, ref ent.Comp))
             return 0f;
 
-        return ent.Comp.CurrentValue / GetThresholdValue(ent, threshold);
+        return ent.Comp.CurrentValues.GetValueOrDefault(key) / GetThresholdValue(ent, threshold, key);
     }
 
     [PublicAPI]
-    public float GetThresholdValue(Entity<T?> ent, ProtoId<StagedThresholdPrototype> threshold)
+    public float GetThresholdValue(Entity<StagedThresholdComponent?> ent, ProtoId<StagedThresholdPrototype> threshold, string key = DefaultThresholdKey)
     {
         if (!Resolve(ent, ref ent.Comp))
             return 0f;
 
-        foreach (var (compValue, compThreshold) in ent.Comp.StagedThresholds)
+        if (!ent.Comp.StagedThresholds.TryGetValue(key, out var thresholds))
+            return 0f;
+
+        foreach (var (compValue, compThreshold) in thresholds)
             if (compThreshold == threshold)
                 return compValue;
 

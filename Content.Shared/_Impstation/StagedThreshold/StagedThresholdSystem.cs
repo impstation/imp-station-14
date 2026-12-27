@@ -3,29 +3,38 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Impstation.StagedThreshold;
 
-public abstract partial class StagedThresholdSystem<T> : EntitySystem where T : BaseXThresholdComponent
+public sealed partial class StagedThresholdSystem : EntitySystem
 {
-    private void CheckThresholds(Entity<T> ent)
+    private void CheckThresholds(Entity<StagedThresholdComponent> ent, string key)
     {
-        foreach (var (value, threshold) in ent.Comp.StagedThresholds.Reverse())
+        if (!ent.Comp.StagedThresholds.TryGetValue(key, out var thresholds))
+            return;
+
+        if (!ent.Comp.CurrentValues.TryGetValue(key, out var currentValue))
+            return;
+
+        foreach (var (value, threshold) in thresholds.Reverse())
         {
-            if (ent.Comp.CurrentValue < value)
+            if (currentValue < value)
                 continue;
 
-            ChangeCurrentThreshold(ent, threshold);
+            ChangeCurrentThreshold(ent, threshold, key);
             break;
         }
     }
 
-    private void ChangeCurrentThreshold(Entity<T> ent, ProtoId<StagedThresholdPrototype> newThreshold)
+    private void ChangeCurrentThreshold(Entity<StagedThresholdComponent> ent, ProtoId<StagedThresholdPrototype> newThreshold, string key)
     {
-        if (ent.Comp.CurrentStagedThreshold == newThreshold)
+        if (!ent.Comp.CurrentStagedThresholds.TryGetValue(key, out var previousThreshold))
             return;
 
-        var oldThreshold = ent.Comp.CurrentStagedThreshold;
-        ent.Comp.CurrentStagedThreshold = newThreshold;
+        if (previousThreshold == newThreshold)
+            return;
 
-        var ev = new StagedThresholdChangedEvent(newThreshold, oldThreshold, ent.Comp.KeyOut);
+        var oldThreshold = previousThreshold;
+        ent.Comp.CurrentStagedThresholds[key] = newThreshold;
+
+        var ev = new StagedThresholdChangedEvent(newThreshold, oldThreshold, key);
         RaiseLocalEvent(ent, ref ev);
         Dirty(ent);
     }

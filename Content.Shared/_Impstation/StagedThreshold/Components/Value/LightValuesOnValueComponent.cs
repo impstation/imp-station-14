@@ -8,14 +8,14 @@ public sealed partial class LightValuesOnValueComponent : BaseXOnStagedThreshold
     [DataField]
     public float BaseValue;
 
+    [DataField]
+    public float Divisor = 1f;
+
     [DataField(required: true)]
     public float MinScalar;
 
     [DataField(required: true)]
     public float MaxScalar;
-
-    [DataField]
-    public float Divisor = 1f;
 
     [DataField]
     public float EnergyScalar = 1f;

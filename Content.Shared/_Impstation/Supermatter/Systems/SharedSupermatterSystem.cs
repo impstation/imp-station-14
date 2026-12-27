@@ -251,8 +251,6 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
 
     private void OnMapInit(EntityUid uid, SupermatterComponent sm, MapInitEvent args)
     {
-        Ambient.SetAmbience(uid, true);
-
         // Invoke the inactive port on map init for any pre-mapped setups.
         if (LinkQuery.HasComp(uid) && sm.SignalPorts.TryGetValue(SupermatterStatusType.Inactive, out var port))
             Link.InvokePort(uid, port);

@@ -1,5 +1,4 @@
-﻿using System.Numerics;
-using Content.Shared._Impstation.Supermatter.Components;
+﻿using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared._Impstation.Vision.Components;
 using Content.Shared.Audio;
 using Content.Shared.Speech;
@@ -9,10 +8,8 @@ namespace Content.Shared._Impstation.Supermatter.Systems;
 
 public abstract partial class SharedSupermatterSystem
 {
-    [Dependency] protected readonly SharedAmbientSoundSystem Ambient = default!;
     [Dependency] protected readonly SharedAppearanceSystem Appearance = default!;
     [Dependency] protected readonly SharedAudioSystem Audio = default!;
-    [Dependency] protected readonly SharedPointLightSystem Light = default!;
 
     /// <summary>
     /// This is used for setting ambient sounds and volume.
@@ -40,17 +37,6 @@ public abstract partial class SharedSupermatterSystem
 
         SubscribeLocalEvent<SupermatterComponent, PsychologicalSoothingChanged>(OnPsychologicalSoothingChanged);
     }
-
-    // protected void UpdateAmbient(Entity<SupermatterComponent> ent)
-    // {
-    //     // if (!AmbientQuery.TryComp(ent, out var ambient))
-    //     //     return;
-
-    //     // // imp move this to the threshold sys probably when power is changed
-    //     // var volume = (float)Math.Round(Math.Clamp(ent.Comp.Power / 50 - 5, -5, 5));
-
-    //     // Ambient.SetVolume(ent, volume);
-    // }
 
     protected void UpdateAppearanceFromState(Entity<SupermatterComponent, AppearanceComponent?> ent)
     {
@@ -81,44 +67,6 @@ public abstract partial class SharedSupermatterSystem
         else if (Appearance.TryGetData(ent, SupermatterVisuals.Psy, out _, ent.Comp2))
             Appearance.RemoveData(ent, SupermatterVisuals.Psy, ent.Comp2);
     }
-
-    // /// <summary>
-    // /// Scales the energy and radius of the supermatter's light based on its power,
-    // /// and gradients the color based on its integrity
-    // /// </summary>
-    // protected void UpdateLight(Entity<SupermatterComponent> ent, SharedPointLightComponent light)
-    // {
-    //     // Max light scaling reached at 2500 power
-    //     var scalar = Math.Clamp(ent.Comp.Power / 2500f + 1f, 1f, 2f);
-
-    //     // Blend colors between hsvNormal at 100% integrity, and hsvDelam at 0% integrity
-    //     var integrity = GetIntegrity(ent.AsNullable());
-    //     var hsvNormal = Color.ToHsv(ent.Comp.LightColorNormal);
-    //     var hsvDelam = Color.ToHsv(ent.Comp.LightColorDelam);
-    //     var hsvFinal = Vector4.Lerp(hsvDelam, hsvNormal, integrity / 100f);
-
-    //     Light.SetEnergy(ent, 2f * scalar, light);
-    //     Light.SetRadius(ent, 10f * scalar, light);
-    //     Light.SetColor(ent, Color.FromHsv(hsvFinal), light);
-    // }
-
-    // protected void UpdateSpeech(Entity<SupermatterComponent> ent)
-    // {
-    //     if (!SpeechQuery.TryComp(ent, out var speech))
-    //         return;
-
-    //     speech.SpeechSounds = ent.Comp.Status switch
-    //     {
-    //         < SupermatterStatusType.Delaminating when ent.Comp.Damage < ent.Comp.DamageArchived => ent.Comp.StatusSilentSound,
-
-    //         SupermatterStatusType.Warning => ent.Comp.StatusWarningSound,
-    //         SupermatterStatusType.Danger => ent.Comp.StatusDangerSound,
-    //         SupermatterStatusType.Emergency => ent.Comp.StatusEmergencySound,
-    //         SupermatterStatusType.Delaminating => ent.Comp.StatusDelamSound,
-
-    //         _ => ent.Comp.StatusSilentSound
-    //     };
-    // }
 
     private void OnPsychologicalSoothingChanged(Entity<SupermatterComponent> ent, ref PsychologicalSoothingChanged args)
     {

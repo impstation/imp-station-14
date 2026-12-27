@@ -172,6 +172,58 @@
   - type: HolidayRsiSwap
     sprite:
       festive: _Impstation/Structures/Power/Generation/Supermatter/supermattermariah.rsi
+  - type: StagedThreshold
+    stagedThresholds:
+      damage:
+        0: Normal
+        50: Warning
+        300: Danger
+        500: Emergency
+        900: Critical
+      power:
+        0: Normal
+        5000: Warning
+        7000: Danger
+        9000: Critical
+  - type: AmbientSoundOnThreshold
+    keysIn:
+    - damage
+    sounds:
+      Normal: /Audio/_Impstation/Supermatter/calm.ogg
+      Warning: /Audio/_Impstation/Supermatter/calm.ogg
+      Danger: /Audio/_Impstation/Supermatter/delamming.ogg
+      Emergency: /Audio/_Impstation/Supermatter/delamming.ogg
+      Critical: /Audio/_Impstation/Supermatter/delamming.ogg
+  - type: LightColorOnValue
+    keysIn:
+    - damage
+    gradientStart: "#ffe000"
+    gradientEnd: "#ff5555"
+  - type: SpeechSoundsOnThreshold
+    keysIn:
+    - damage
+    sounds:
+      Normal: SupermatterSilent
+      Warning: SupermatterWarning
+      Danger: SupermatterDanger
+      Emergency: SupermatterEmergency
+      Critical: SupermatterDelaminating
+  - type: AmbientVolumeOnValue
+    keysIn:
+    - power
+    minVolume: -5
+    maxVolume: 5
+    divisor: 50
+    subtractor: 5
+  - type: LightValuesOnValue
+    keysIn:
+    - power
+    baseValue: 1
+    divisor: 2500
+    minScalar: 1
+    maxScalar: 2
+    energyScalar: 2
+    radiusScalar: 10
 
 - type: entity
   parent: BaseSupermatter
