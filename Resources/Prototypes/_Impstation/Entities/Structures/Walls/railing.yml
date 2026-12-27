@@ -1,0 +1,51 @@
+- type: entity
+  parent: Railing
+  id: RailingRopeVelvet
+  name: &velvet_rope_name velvet rope
+  description: &velvet_rope_desc An elegant velvet rope, for situations where railings are insufficiently fancy.
+  components:
+  - type: Sprite
+    sprite: &velvet_rope_rsi _Impstation/Structures/Walls/railing_velvet_rope.rsi
+  - type: Icon
+    sprite: *velvet_rope_rsi
+  - type: Construction
+    graph: RailingRopeVelvet
+
+- type: entity
+  parent: RailingCorner
+  id: RailingRopeVelvetCorner
+  name: *velvet_rope_name
+  description: *velvet_rope_desc
+  components:
+  - type: Sprite
+    sprite: *velvet_rope_rsi 
+  - type: Icon
+    sprite: *velvet_rope_rsi
+  - type: Construction
+    graph: RailingRopeVelvet
+
+- type: entity
+  parent: RailingCornerSmall
+  id: RailingRopeVelvetCornerSmall
+  name: *velvet_rope_name
+  description: *velvet_rope_desc
+  components:
+  - type: Sprite
+    sprite: *velvet_rope_rsi 
+  - type: Icon
+    sprite: *velvet_rope_rsi
+  - type: Construction
+    graph: RailingRopeVelvet
+
+- type: entity
+  parent: RailingRound
+  id: RailingRopeVelvetRound
+  name: *velvet_rope_name
+  description: *velvet_rope_desc
+  components:
+  - type: Sprite
+    sprite: *velvet_rope_rsi 
+  - type: Icon
+    sprite: *velvet_rope_rsi
+  - type: Construction
+    graph: RailingRopeVelvet

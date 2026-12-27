@@ -161,6 +161,10 @@
   components:
   - type: HatedByDogs
   cost: 0
+  disallows:
+  - Flowering
+  - SlimeFriend
+  - SpiderFriend
 
 - type: trait
   id: Hemorrhage
@@ -247,6 +251,8 @@
     damage:
       types:
         Blunt: 5
+  - type: StaminaDamageOnHit # overwrite thaven stunning
+    damage: 0
   cost: 0
   disallows:
     - PunchHit
@@ -285,6 +291,8 @@
     damage:
       types:
         Blunt: 5
+  - type: StaminaDamageOnHit # overwrite thaven stunning
+    damage: 0
   cost: 0
   disallows:
     - SlapHit
@@ -308,6 +316,8 @@
     damage:
       types:
         Piercing: 5
+  - type: StaminaDamageOnHit # overwrite thaven stunning
+    damage: 0
   cost: 0
   disallows:
     - PunchHit
@@ -336,6 +346,8 @@
     damage:
       types:
         Slash: 5
+  - type: StaminaDamageOnHit # overwrite thaven stunning
+    damage: 0
   cost: 0
   disallows:
     - PunchHit
@@ -460,7 +472,8 @@
   components:
   - type: RadiationSource
     intensity: 0.1
-  - type: ExplodeOnTrigger
+  - type: ExplosionOnTrigger
+    explosionType: Radioactive
   - type: Explosive
     explosionType: Radioactive
     maxIntensity: 2
@@ -553,6 +566,10 @@
   - type: TypingIndicator
     proto: dionabee
   cost: 2
+  disallows:
+  - HatedByDogs
+  - SlimeFriend
+  - SpiderFriend
 
 - type: trait
   id: Overgrowth
@@ -860,8 +877,12 @@
     - SlimePerson
   components:
   - type: HatedByDogs
-    faction: Slime
+    faction: SlimeFriend
   cost: 2
+  disallows:
+  - HatedByDogs
+  - Flowering
+  - SpiderFriend
 
 # arachnid
 
@@ -875,9 +896,12 @@
     - Arachnid
   components:
   - type: HatedByDogs
-    faction: Spider
+    faction: SpiderFriend
   cost: 3
-
+  disallows:
+  - HatedByDogs
+  - Flowering
+  - SlimeFriend
 
 # test/example traits, uncomment for debug use
 #- type: trait
