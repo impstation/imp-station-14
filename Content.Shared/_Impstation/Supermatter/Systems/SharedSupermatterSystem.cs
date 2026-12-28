@@ -21,7 +21,6 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
     [Dependency] protected readonly ISharedAdminLogManager AdminLogger = default!;
     [Dependency] protected readonly SharedAudioSystem Audio = default!;
     [Dependency] protected readonly StagedThresholdSystem StagedThreshold = default!;
-    private EntityQuery<StagedThresholdComponent> _stagedThresholdQuery;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -31,8 +30,6 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
         InitializeAnnouncements();
         InitializeCollision();
         InitializeDelamination();
-
-        _stagedThresholdQuery = GetEntityQuery<StagedThresholdComponent>();
 
         SubscribeLocalEvent<SupermatterComponent, StagedThresholdChangedEvent>(OnStagedThresholdChanged);
         SubscribeLocalEvent<SupermatterComponent, ExaminedEvent>(OnExamine);
@@ -68,10 +65,7 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
 
     protected SupermatterStatusType CalculateSupermatterStatus(Entity<SupermatterComponent> ent)
     {
-        if (!_stagedThresholdQuery.TryComp(ent, out var stagedThreshold))
-            return SupermatterStatusType.Error;
-
-        if (!stagedThreshold.CurrentStagedThresholds.TryGetValue(SupermatterConstants.DamageKey, out var threshold))
+        if (!StagedThreshold.TryGetCurrentThreshold(ent.Owner, out var threshold, SupermatterConstants.DamageKey))
             return SupermatterStatusType.Error;
 
         if (SupermatterConstants.DamagedThresholds.TryGetValue(threshold, out var status))

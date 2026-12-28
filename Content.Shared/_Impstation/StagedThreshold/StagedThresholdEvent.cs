@@ -6,4 +6,4 @@ namespace Content.Shared._Impstation.StagedThreshold;
 public readonly record struct CurrentValueChangedEvent(float Value, string Key);
 
 [ByRefEvent]
-public readonly record struct StagedThresholdChangedEvent(ProtoId<StagedThresholdPrototype> NewThreshold, ProtoId<StagedThresholdPrototype> OldThreshold, string Key);
+public readonly record struct StagedThresholdChangedEvent(ProtoId<StagedThresholdPrototype> NewThreshold, ProtoId<StagedThresholdPrototype>? OldThreshold, string Key);

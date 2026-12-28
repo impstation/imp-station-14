@@ -5,7 +5,6 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Impstation.Supermatter.Components;
@@ -53,12 +52,6 @@ public sealed partial class SupermatterComponent : Component
 
     [DataField]
     public SoundSpecifier PullSound = new SoundPathSpecifier("/Audio/_Impstation/Supermatter/marauder.ogg");
-
-    [DataField]
-    public SoundSpecifier CalmAccent = new SoundCollectionSpecifier("SupermatterAccentNormal");
-
-    [DataField]
-    public SoundSpecifier DelamAccent = new SoundCollectionSpecifier("SupermatterAccentDelam");
 
     #endregion
 
@@ -141,18 +134,6 @@ public sealed partial class SupermatterComponent : Component
     /// </summary>
     [DataField]
     public TimeSpan DelaminationDelay = TimeSpan.FromSeconds(30);
-
-    /// <summary>
-    /// Last time a supermatter accent sound was triggered
-    /// </summary>
-    [DataField]
-    public TimeSpan AccentLastTime;
-
-    /// <summary>
-    /// Minimum time in seconds between supermatter accent sounds
-    /// </summary>
-    [DataField]
-    public TimeSpan AccentMinCooldown = TimeSpan.FromSeconds(2);
 
     #endregion
 

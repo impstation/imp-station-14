@@ -1,4 +1,5 @@
 using Content.Shared._Impstation.StagedThreshold.Systems.Threshold;
+using Content.Shared._Impstation.StagedThreshold.Systems.Value;
 using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared.Speech;
 
@@ -9,6 +10,7 @@ public abstract partial class SharedSupermatterSystem
     private void InitializeAnnouncements()
     {
         SubscribeLocalEvent<SupermatterComponent, PeriodicStagedThresholdEvent>(OnPeriodicStagedThreshold);
+        SubscribeLocalEvent<SupermatterComponent, BeforeSpamEmitIntervalOnValueEvent>(OnBeforeSpamEmitIntervalOnValue);
     }
 
     /// <summary>
@@ -104,5 +106,14 @@ public abstract partial class SharedSupermatterSystem
             <= 5 => TimeSpan.FromSeconds(1),
             _ => TimeSpan.FromSeconds(60) // edit all this to be simpler or mabye even use a const list
         };
+    }
+
+    private void OnBeforeSpamEmitIntervalOnValue(Entity<SupermatterComponent> ent, ref BeforeSpamEmitIntervalOnValueEvent args)
+    {
+        if (args.Key != SupermatterConstants.PowerKey)
+            return;
+
+        var damage = StagedThreshold.GetCurrentValue(ent.Owner, SupermatterConstants.DamageKey);
+        args.Scalar *= damage / SupermatterConstants.AccentSoundDamageDivisor;
     }
 }

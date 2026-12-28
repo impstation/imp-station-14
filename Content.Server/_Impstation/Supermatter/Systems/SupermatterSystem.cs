@@ -1,4 +1,5 @@
 using Content.Server.Atmos.EntitySystems;
+using Content.Server.Atmos.Piping.Components;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
@@ -36,7 +37,22 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
 
         _gravityWellQuery = GetEntityQuery<GravityWellComponent>();
 
+        SubscribeLocalEvent<SupermatterComponent, AtmosDeviceUpdateEvent>(OnAtmosDeviceUpdate);
         SubscribeLocalEvent<SupermatterComponent, GravPulseEvent>(OnGravPulse);
+    }
+
+    private void OnAtmosDeviceUpdate(Entity<SupermatterComponent> ent, ref AtmosDeviceUpdateEvent args)
+    {
+        var mix = _atmosphere.GetContainingMixture(ent.Owner, excite: true);
+
+        ProcessAtmos(ent, mix, args.dt);
+        if (ent.Comp.Status != SupermatterStatusType.Delaminating
+            && TryChooseDelaminationPrototype(ent, out var delam))
+            ent.Comp.PreferredDelamination = delam.ID;
+
+        HandleDamage(ent, mix);
+        ent.Comp.Status = CalculateSupermatterStatus(ent);
+        Dirty(ent);
     }
 
     private void OnGravPulse(Entity<SupermatterComponent> ent, ref GravPulseEvent args)
@@ -44,41 +60,23 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         if (!_gravityWellQuery.TryComp(ent, out var gravityWell))
             return;
 
+        if (ent.Comp.GasStorage is not { } storage)
+            return;
+
+        var absorbedMoles = storage.TotalMoles;
+        gravityWell.MaxRange = Math.Clamp(absorbedMoles / 50f, 0.5f, 10f);
+        gravityWell.BaseRadialAcceleration = Math.Clamp(absorbedMoles / 5f, 1f, 100f);
+        gravityWell.BaseTangentialAcceleration = Math.Clamp(absorbedMoles / 10f, 0.1f, 50f);
+
         var randomPulse = 0.5f * _random.NextFloat(1f, 30f);
-        var nextPulse = randomPulse;
 
         // Weights nextPulse to be closer to 0.5 depending on amount of moles, otherwise randomPulse
-        if (ent.Comp.GasStorage is { })
-            nextPulse = Math.Clamp(randomPulse / (ent.Comp.GasStorage.TotalMoles / 150f), 0.5f, randomPulse);
+        var nextPulse = Math.Clamp(randomPulse / (absorbedMoles / 150f), 0.5f, randomPulse);
 
         _gravityWell.SetPulsePeriod(ent, TimeSpan.FromSeconds(nextPulse), gravityWell);
 
         var audioParams = AudioParams.Default.WithMaxDistance(gravityWell.MaxRange);
         Audio.PlayPvs(ent.Comp.PullSound, ent, audioParams);
-    }
-
-    // this one probably could be easily made into a threshold sys
-    /// <summary>
-    /// Plays normal/delam sounds at a rate determined by power and damage
-    /// </summary>
-    private void UpdateAccent(Entity<SupermatterComponent> ent)
-    {
-        if (ent.Comp.AccentLastTime >= Timing.CurTime || !_random.Prob(0.05f))
-            return;
-
-        var aggression = Math.Min((ent.Comp.Damage / 800) * (ent.Comp.Power / 2500), 1) * 100;
-        var nextSound = Math.Max(Math.Round((100 - aggression) * 5), ent.Comp.AccentMinCooldown.TotalSeconds);
-
-        var sound = ent.Comp.CalmAccent;
-
-        if (ent.Comp.AccentLastTime + TimeSpan.FromSeconds(nextSound) > Timing.CurTime)
-            return;
-
-        if (ent.Comp.Status >= SupermatterStatusType.Danger)
-            sound = ent.Comp.DelamAccent;
-
-        ent.Comp.AccentLastTime = Timing.CurTime;
-        Audio.PlayPvs(sound, Transform(ent).Coordinates);
     }
 
     /// <summary>

@@ -288,4 +288,4 @@ public sealed class GravityWellSystem : SharedGravityWellSystem
 /// Raised after each gravity pulse, imp edit
 /// </summary>
 [ByRefEvent]
-public readonly record struct GravPulseEvent();
+public readonly record struct GravPulseEvent;

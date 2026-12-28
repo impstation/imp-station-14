@@ -3,7 +3,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Impstation.StagedThreshold;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, Access(typeof(StagedThresholdSystem))]
 public sealed partial class StagedThresholdComponent : Component
 {
     [DataField(required: true)]

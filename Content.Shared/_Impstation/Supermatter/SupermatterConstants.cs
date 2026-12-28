@@ -118,6 +118,8 @@ public static class SupermatterConstants
     public const float ThermalReleaseModifier = 5f;
 
     public const float BaseMobMatterPower = 200f;
+
+    public const float AccentSoundDamageDivisor = 800f;
 }
 
 public readonly record struct SupermatterGasData(float TransmitModifier, float WasteModifier, float PowerMixRatio, float HeatResistance)

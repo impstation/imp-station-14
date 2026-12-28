@@ -105,9 +105,6 @@
     intensitySlope: 5
     maxIntensity: 100
   - type: GravityWell
-    baseRadialAcceleration: 1
-    maxRange: 0.5
-    gravPulsePeriod: 15
   - type: SinguloFood
     energy: 10000
   - type: Appearance
@@ -143,6 +140,9 @@
     requireAnchored: false
     joinSystem: true
   - type: RadiationSource
+  - type: SpamEmitSound
+    sound:
+      collection: SupermatterAccentNormal
   - type: HolidayVisuals
     holidays:
       festive:
@@ -187,6 +187,20 @@
   - type: PeriodicTimerOnThreshold
     keysIn:
     - damage
+  - type: SpamEmitSoundOnThreshold
+    keysIn:
+    - damage
+    sounds:
+      Normal:
+        collection: SupermatterAccentNormal
+      Warning:
+        collection: SupermatterAccentNormal
+      Danger:
+        collection: SupermatterAccentDelam
+      Emergency:
+        collection: SupermatterAccentDelam
+      Critical:
+        collection: SupermatterAccentDelam
   - type: SpeechSoundsOnThreshold
     keysIn:
     - damage
@@ -201,17 +215,23 @@
     - power
     minVolume: -5
     maxVolume: 5
-    divisor: 50
-    subtractor: 5
+    divisor: 500
   - type: LightValuesOnValue
     keysIn:
     - power
-    baseValue: 1
-    divisor: 2500
     minScalar: 1
     maxScalar: 2
-    energyScalar: 2
-    radiusScalar: 10
+    divisor: 2500
+    baseEnergy: 2
+    baseRadius: 10
+  - type: SpamEmitIntervalOnValue
+    keysIn:
+    - power
+    minScalar: 0.005
+    maxScalar: 1
+    divisor: 2500
+    baseMin: 500
+    baseMax: 600
 
 - type: entity
   parent: BaseSupermatter

@@ -33,12 +33,40 @@ public sealed partial class StagedThresholdSystem
     }
 
     [PublicAPI]
+    public float GetCurrentValue(Entity<StagedThresholdComponent?> ent, string key = DefaultThresholdKey)
+    {
+        if (!Resolve(ent, ref ent.Comp))
+            return 0f;
+
+        return ent.Comp.CurrentValues.GetValueOrDefault(key);
+    }
+
+    [PublicAPI]
+    public bool TryGetCurrentThreshold(Entity<StagedThresholdComponent?> ent, out ProtoId<StagedThresholdPrototype> threshold, string key = DefaultThresholdKey)
+    {
+        threshold = default;
+        if (!Resolve(ent, ref ent.Comp))
+            return false;
+
+        return ent.Comp.CurrentStagedThresholds.TryGetValue(key, out threshold);
+    }
+
+    [PublicAPI]
     public bool IsLowestThresholdReached(Entity<StagedThresholdComponent?> ent, string key = DefaultThresholdKey)
     {
         if (!Resolve(ent, ref ent.Comp))
             return false;
 
         return ent.Comp.CurrentValues.GetValueOrDefault(key) >= GetLowestThresholdValue(ent, key);
+    }
+
+    [PublicAPI]
+    public bool IsHighestThresholdReached(Entity<StagedThresholdComponent?> ent, string key = DefaultThresholdKey)
+    {
+        if (!Resolve(ent, ref ent.Comp))
+            return false;
+
+        return ent.Comp.CurrentValues.GetValueOrDefault(key) >= GetHighestThresholdValue(ent, key);
     }
 
     [PublicAPI]
@@ -56,31 +84,7 @@ public sealed partial class StagedThresholdSystem
         if (!Resolve(ent, ref ent.Comp))
             return 0f;
 
-        if (!ent.Comp.StagedThresholds.TryGetValue(key, out var data))
-            return 0f;
-
-        return ent.Comp.CurrentValues.GetValueOrDefault(key) / data.Thresholds.Keys.Last();
-    }
-
-    [PublicAPI]
-    public float GetThresholdPercentage(Entity<StagedThresholdComponent?> ent, ProtoId<StagedThresholdPrototype> threshold, string key = DefaultThresholdKey)
-    {
-        if (!Resolve(ent, ref ent.Comp))
-            return 0f;
-
-        return ent.Comp.CurrentValues.GetValueOrDefault(key) / GetThresholdValue(ent, threshold, key);
-    }
-
-    [PublicAPI]
-    public float GetHighestThresholdValue(Entity<StagedThresholdComponent?> ent, string key = DefaultThresholdKey)
-    {
-        if (!Resolve(ent, ref ent.Comp))
-            return 0f;
-
-        if (!ent.Comp.StagedThresholds.TryGetValue(key, out var data))
-            return 0f;
-
-        return data.Thresholds.Keys.Last();
+        return ent.Comp.CurrentValues.GetValueOrDefault(key) / GetHighestThresholdValue(ent, key);
     }
 
     [PublicAPI]
@@ -93,6 +97,18 @@ public sealed partial class StagedThresholdSystem
             return 0f;
 
         return data.Thresholds.Keys.First();
+    }
+
+    [PublicAPI]
+    public float GetHighestThresholdValue(Entity<StagedThresholdComponent?> ent, string key = DefaultThresholdKey)
+    {
+        if (!Resolve(ent, ref ent.Comp))
+            return 0f;
+
+        if (!ent.Comp.StagedThresholds.TryGetValue(key, out var data))
+            return 0f;
+
+        return data.Thresholds.Keys.Last();
     }
 
     [PublicAPI]

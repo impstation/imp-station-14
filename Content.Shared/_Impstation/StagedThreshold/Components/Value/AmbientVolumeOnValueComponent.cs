@@ -13,7 +13,4 @@ public sealed partial class AmbientVolumeOnValueComponent : BaseXOnStagedThresho
 
     [DataField, AutoNetworkedField]
     public float Divisor = 1f;
-
-    [DataField, AutoNetworkedField]
-    public float Subtractor;
 }

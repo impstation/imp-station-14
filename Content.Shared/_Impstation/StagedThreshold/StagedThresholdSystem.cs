@@ -1,10 +1,22 @@
-using System.Linq;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Impstation.StagedThreshold;
 
 public sealed partial class StagedThresholdSystem : EntitySystem
 {
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<StagedThresholdComponent, MapInitEvent>(OnMapInit);
+    }
+
+    private void OnMapInit(Entity<StagedThresholdComponent> ent, ref MapInitEvent args)
+    {
+        foreach (var key in ent.Comp.StagedThresholds.Keys)
+            ChangeCurrentValue(ent.AsNullable(), 0f, key);
+    }
+
     private void CheckThresholds(Entity<StagedThresholdComponent> ent, string key)
     {
         if (!ent.Comp.StagedThresholds.TryGetValue(key, out var data))
@@ -13,27 +25,31 @@ public sealed partial class StagedThresholdSystem : EntitySystem
         if (!ent.Comp.CurrentValues.TryGetValue(key, out var currentValue))
             return;
 
-        foreach (var (value, threshold) in data.Thresholds.Reverse())
+        ProtoId<StagedThresholdPrototype>? highestThreshold = null;
+        foreach (var (value, threshold) in data.Thresholds)
         {
             if (currentValue < value)
-                continue;
+                break;
 
-            ChangeCurrentThreshold(ent, threshold, key);
-            break;
+            highestThreshold = threshold;
         }
+
+        if (highestThreshold is not { } currentThreshold)
+            return;
+
+        ChangeCurrentThreshold(ent, currentThreshold, key);
     }
 
     private void ChangeCurrentThreshold(Entity<StagedThresholdComponent> ent, ProtoId<StagedThresholdPrototype> newThreshold, string key)
     {
-        if (!ent.Comp.CurrentStagedThresholds.TryGetValue(key, out var previousThreshold))
+        ProtoId<StagedThresholdPrototype>? oldThreshold = null;
+        if (ent.Comp.CurrentStagedThresholds.TryGetValue(key, out var previousThreshold))
+            oldThreshold = previousThreshold;
+
+        if (oldThreshold == newThreshold)
             return;
 
-        if (previousThreshold == newThreshold)
-            return;
-
-        var oldThreshold = previousThreshold;
         ent.Comp.CurrentStagedThresholds[key] = newThreshold;
-
         var ev = new StagedThresholdChangedEvent(newThreshold, oldThreshold, key);
         RaiseLocalEvent(ent, ref ev);
         Dirty(ent);
