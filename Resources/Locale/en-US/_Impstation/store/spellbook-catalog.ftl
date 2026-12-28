@@ -126,6 +126,3 @@ spellbook-item-summonglass-description = Conjure a full stack of glass.
 
 spellbook-gun-name = Gun
 spellbook-gun-description = THE MOST POWERFUL SPELL OF ALL!
-
-spellbook-magic-rock-name = Magic rock
-spellbook-magic-rock-desc = Protect yourself by turning into an unbreakable rock!
