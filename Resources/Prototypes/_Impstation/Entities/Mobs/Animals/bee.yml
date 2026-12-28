@@ -18,23 +18,3 @@
     whitelist:
       components:
       - HumanoidAppearance
-  - type: GhostRole
-    prob: 0.2
-    makeSentient: true
-    allowSpeech: true
-    name: ghost-role-information-friendbee-name
-    description: ghost-role-information-friendbee-description
-    rules: ghost-role-information-familiar-rules
-    raffle:
-      settings: short
-    mindRoles:
-    - MindRoleGhostRoleFamiliar
-  - type: GhostTakeoverAvailable
-  - type: CanEscapeInventory
-    baseResistTime: 3
-  - type: MothAccent
-  - type: TypingIndicator
-    proto: moth
-  - type: Speech
-    speechVerb: Moth
-    allowedEmotes: ['Chitter', 'Squeak']

@@ -149,7 +149,7 @@ trait-magnet-name = Magnetic Core
 trait-magnet-desc = Magboots? Who needs 'em.
 
 trait-flower-name = Flowering
-trait-flower-desc = You must be in full bloom! Even the angriest of bees love you.
+trait-flower-desc = You must be in full bloom! Even the angriest of bees love you and you can call on them to keep you company.
 
 trait-grow-name = Overgrowth
 trait-grow-desc = You grow Kudzu as a last ditch self preservation attempt upon reaching Critical health.
@@ -197,7 +197,7 @@ trait-carp-name = Cosmically Aquatic
 trait-carp-desc = You are Able to 'swim' through the void of space.
 
 trait-nomouth-name = Evanescent
-trait-nomouth-desc = You have no mouth and must find alternative ways to eat.
+trait-nomouth-desc = You have no mouth so must find alternative ways to eat and communicate.
 
 trait-waddle-name = Waddle
 trait-waddle-desc = You walk with a joyous skip.

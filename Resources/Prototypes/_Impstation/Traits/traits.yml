@@ -138,6 +138,10 @@
   id: HeavyweightDrunk
   name: trait-heavyweightdrunk-name
   description: trait-heavyweightdrunk-desc
+  disallows:
+    - LightweightDrunk
+  excludedSpecies:
+    - Allulalo # the species just does this
   category: Traits
   components:
   - type: HeavyweightDrunk
@@ -186,7 +190,7 @@
     - Kodepiia
   components:
   - type: HungryTrait
-  cost: 0
+  cost: -1
 
 - type: trait
   id: Lumbago
@@ -394,7 +398,6 @@
     - Ungu
     - Diona
     - Human
-    - Moth
     - Vox
   disallows:
     - Blindness
@@ -493,29 +496,32 @@
 
 # kodepiia + reptilian + gastropoid + allulalo
 
-- type: trait
-  id: Mimic
-  name: trait-mimic-name
-  description: trait-mimic-desc
-  category: Traits
-  allowedSpecies:
-    - Allulalo
-    - Gastropoid
-    - Kodepiia
-    - Reptilian
-  components:
-  - type: Stealth
-    enabled: true
-    enabledOnDeath: false
-    hadOutline: true
-    lastVisibility: 1
-    minVisibility: 0.4
-    maxVisibility: 1
-    useAltShader: false
-  - type: StealthOnMove
-    passiveVisibilityRate: -0.05
-    movementVisibilityRate: 0.40
-  cost: 3
+# disabled untill a better fix is real
+
+#- type: trait 
+#  id: Mimic
+#  name: trait-mimic-name
+#  description: trait-mimic-desc
+#  category: Traits
+#  allowedSpecies:
+#    - Allulalo
+#    - Gastropoid
+#    - Kodepiia
+#    - Reptilian
+#  components:
+#  - type: Stealth
+#    enabled: true
+#    enabledOnDeath: false
+#    hadOutline: true
+#    lastVisibility: 1
+#    minVisibility: 0.45
+#    maxVisibility: 1
+#    useAltShader: false
+#    examineThreshold: 0.5
+#  - type: StealthOnMove
+#    passiveVisibilityRate: -0.03
+#    movementVisibilityRate: 0.40
+#  cost: 3
 
 # decapoid
 
@@ -563,8 +569,6 @@
       path: /Audio/Effects/plant_rustle.ogg
     actions:
     - ActionSummonBees # dw about it
-  - type: TypingIndicator
-    proto: dionabee
   cost: 2
   disallows:
   - HatedByDogs
@@ -829,10 +833,12 @@
     - Echolalia
     - NoVomit
     - Chirp
+    - BiteHit
   allowedSpecies:
     - Diona
     - Gray
     - Moth
+    - SlimePerson
   traitGear: Syringe
   components:
     - type: IngestionBlocker
