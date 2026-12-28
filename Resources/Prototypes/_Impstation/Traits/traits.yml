@@ -580,6 +580,17 @@
     modifier: 1.2
   cost: 0
 
+- type: trait
+  id: Throw
+  name: trait-throw-name
+  description: trait-throw-desc
+  category: Traits
+  allowedSpecies:
+    - Human
+  components:
+  - type: PerfectThrower
+  cost: 1
+
 # diona
 
 - type: trait
