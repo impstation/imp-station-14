@@ -69,6 +69,20 @@
     - RandomHumanoidVisitorHospitalityDirector
 
 - type: entity
+  name: visiting maintenance technician spawner
+  id: VisitorMaintTechSpawner
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+      - state: red
+      - sprite: Structures/Decoration/banner.rsi
+        state: banner
+  - type: RandomSpawner
+    prototypes:
+    - RandomHumanoidVisitorMaintTech
+
+- type: entity
   name: visiting librarian spawner
   id: VisitorLibrarianSpawnerCryptid
   parent: MarkerBase
