@@ -238,6 +238,43 @@
   cost: 0
 
 - type: trait
+  id: Chem
+  name: trait-chem-name
+  description: trait-chem-desc
+  category: Traits
+  cost: 2
+  allowedSpecies:
+    - Diona
+    - SlimePerson
+  components:
+  - type: SolutionScanner
+
+- type: trait
+  id: WeakKnees
+  name: trait-weak-name
+  description: trait-weak-desc
+  category: Traits
+  replaceComponents: true
+  cost: -2
+  disallows:
+  - Penguin
+  components:
+  - type: Crawler
+    standTime: 4
+
+- type: trait
+  id: Trash
+  name: trait-trash-name
+  description: trait-trash-desc
+  category: Traits
+  cost: 2
+  components:
+  - type: Rummager
+    rummageLoot: !type:NestedSelector
+      tableId: MaintenanceLockerLoot
+      prob: 0.3
+
+- type: trait
   id: SlapHit
   name: trait-slap-name
   description: trait-slap-desc
@@ -494,6 +531,17 @@
     castShadows: true
   cost: 2
 
+- type: trait
+  id: Gib
+  name: trait-gib-name
+  description: trait-gib-desc
+  category: Traits
+  allowedSpecies:
+    - Gray
+  cost: 2
+  components:
+  - type: PleebnarGibAction
+
 # kodepiia + reptilian + gastropoid + allulalo
 
 # disabled untill a better fix is real
@@ -550,6 +598,17 @@
   - type: PettingChanceModifier
     modifier: 1.2
   cost: 0
+
+- type: trait
+  id: Throw
+  name: trait-throw-name
+  description: trait-throw-desc
+  category: Traits
+  allowedSpecies:
+    - Human
+  components:
+  - type: PerfectThrower
+  cost: 1
 
 # diona
 
@@ -735,10 +794,12 @@
   cost: 1
 
 - type: trait
-  id: Duck
-  name: trait-duck-name
-  description: trait-duck-desc
+  id: Penguin
+  name: trait-penguin-name
+  description: trait-penguin-desc
   category: Traits
+  disallows:
+  - WeakKnees
   replaceComponents: true
   allowedSpecies:
     - Allulalo
@@ -756,7 +817,10 @@
       methods: [ Touch ]
       effects:
       - !type:WashCreamPie
-  cost: 0
+  - type: Crawler
+    speedModifier: -4
+    frictionModifier: -0.01
+  cost: 2
 
 # wings - moth, allu, vox
 
