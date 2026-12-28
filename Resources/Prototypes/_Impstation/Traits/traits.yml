@@ -546,7 +546,7 @@
 
 # disabled untill a better fix is real
 
-#- type: trait 
+#- type: trait
 #  id: Mimic
 #  name: trait-mimic-name
 #  description: trait-mimic-desc
@@ -609,6 +609,24 @@
   components:
   - type: PerfectThrower
   cost: 1
+
+- type: trait
+  id: Baseball
+  name: trait-baseball-name
+  description: trait-baseball-desc
+  category: Traits
+  allowedSpecies:
+  - Human
+  specials:
+  - !type:ReplaceClothingSpecial
+    slots:
+      head: !type:GroupSelector
+        children:
+        - id: ClothingHeadHatNanoballsoft
+          weight: 10
+        - id: ClothingHeadHatSyndieballsoft # rooting for the wrong team
+          weight: 1
+  cost: 0
 
 # diona
 

@@ -208,6 +208,9 @@ trait-pets-desc = A well known human skill.
 trait-throw-name = Pitcher
 trait-throw-desc = Ah yes, Baseball, a notable human recreational activity. You never miss when throwing items into disposals.
 
+trait-baseball-name = Baseball Fan
+trait-baseball-desc = Like all humans, you love baseball. You start the shift wearing a baseball cap and holding a baseball.
+
 trait-carp-name = Cosmically Aquatic
 trait-carp-desc = You are Able to 'swim' through the void of space.
 
