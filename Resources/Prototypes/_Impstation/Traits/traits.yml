@@ -647,6 +647,19 @@
     solutions:
       soil:
         maxVol: 200
+  - type: Bloodstream
+    bloodlossDamage:
+      types:
+        Bloodloss: 0.5
+    bloodlossHealDamage:
+      types:
+        Bloodloss: -1
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Sap
+        Quantity: 300
+  - type: InjectableSolution
+    solution: bloodstream
 
 # ungu
 
