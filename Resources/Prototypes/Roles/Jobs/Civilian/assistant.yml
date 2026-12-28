@@ -11,7 +11,10 @@
   special: # imp add
   - !type:GiveItemOnHolidaySpecial
     holiday: BigfootDay
-    prototype: [ ClothingOuterSuitMonkey, SlightlySmallerRock ]
+    prototype: ClothingOuterSuitMonkey
+  - !type:GiveItemOnHolidaySpecial
+    holiday: BigfootDay
+    prototype: SlightlySmallerRock
   - !type:GiveItemOnHolidaySpecial
     holiday: CrabDay
     prototype: CrabCube
