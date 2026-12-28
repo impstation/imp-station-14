@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: FlippenPage
-  changes:
-  - message: A toggle for weather effects has been added.
-    type: Add
-  id: 2619
-  time: '2026-02-11T19:59:01.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4077
 - author: hivehum
   changes:
   - message: In anticipation for the biggest holiday of the year, the NanoTrasen logistics
@@ -4035,3 +4028,22 @@
   id: 3118
   time: '2026-12-28T01:33:22.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4890
+- author: starlighthowls
+  changes:
+  - message: Mimic trait has been removed for now.
+    type: Remove
+  - message: The Hungry trait is now -1 points.
+    type: Tweak
+  - message: Slimes can now have the trait Evanescent.
+    type: Tweak
+  - message: Moths can now have the trait Dark Vision.
+    type: Tweak
+  - message: Diona bee friends are no longer ghost roles.
+    type: Tweak
+  - message: You can no longer be both a heavyweight and lightweight drunk.
+    type: Tweak
+  - message: Clarified some of the trait descriptions.
+    type: Fix
+  id: 3119
+  time: '2026-12-28T07:46:25.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4887
