@@ -178,9 +178,6 @@ trait-weak-desc = You have a hard time standing up after falling over.
 trait-chem-name = Juice Master
 trait-chem-desc = You know your liquids.
 
-trait-throw-name = Pitcher
-trait-throw-desc = Ah yes baseball, notable human recreational activity.
-
 trait-fly-name = Flight
 trait-fly-desc = You can flap your powerful wings to leap forward, but watch where you land!
 
