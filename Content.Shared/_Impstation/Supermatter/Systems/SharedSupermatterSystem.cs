@@ -5,6 +5,7 @@ using Content.Shared.Atmos;
 using Content.Shared.Database;
 using Content.Shared.Examine;
 using Content.Shared.Ghost;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -18,6 +19,7 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
     [Dependency] protected readonly IGameTiming Timing = default!;
     [Dependency] protected readonly IPrototypeManager PrototypeManager = default!;
     [Dependency] protected readonly ISharedAdminLogManager AdminLogger = default!;
+    [Dependency] protected readonly SharedAudioSystem Audio = default!;
     [Dependency] protected readonly StagedThresholdSystem StagedThreshold = default!;
     private EntityQuery<StagedThresholdComponent> _stagedThresholdQuery;
 
@@ -28,7 +30,6 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
 
         InitializeAnnouncements();
         InitializeCollision();
-        InitializeCosmetic();
         InitializeDelamination();
 
         _stagedThresholdQuery = GetEntityQuery<StagedThresholdComponent>();

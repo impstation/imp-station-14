@@ -1,3 +1,5 @@
+# imp look at this
+
 - type: entity
   parent: BaseMob
   id: MobSupermatterSpider
@@ -35,7 +37,7 @@
         - MobMask
         layer:
         - MobLayer
-  - type: AshOnMeleeHit
+  - type: AshOnMeleeHit # trigger sys?
     popup: ash-on-melee-smspider
   - type: Damageable
     damageContainer: StructuralInorganic

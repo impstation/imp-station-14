@@ -46,6 +46,16 @@ public static class SupermatterConstants
     public const string PowerKey = "power";
 
     /// <summary>
+    /// The maximum amount of damage the supermatter can take in a single cycle, proportional to <see cref="StagedThresholdComponent"/>
+    /// </summary>
+    public const float MaximumDamagePerCycle = 0.002f;
+
+    /// <summary>
+    /// The minimum functional value of <see cref="GasWasteModifier"/>.
+    /// </summary>
+    public const float GasWasteModifierMinimum = 0.5f;
+
+    /// <summary>
     /// The minimum pressure for a pure ammonia atmosphere to begin being consumed.
     /// </summary>
     public const float AmmoniaConsumptionPressure = Atmospherics.OneAtmosphere * 0.01f;

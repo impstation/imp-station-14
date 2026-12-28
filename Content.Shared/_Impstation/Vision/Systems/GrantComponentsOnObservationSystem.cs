@@ -11,7 +11,7 @@ using JetBrains.Annotations;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
 
-namespace Content.Shared._Impstation.Vision.EntitySystems;
+namespace Content.Shared._Impstation.Vision.Systems;
 
 /// <summary>
 /// This handles granting components to mobs when they observe an entity with the <see cref="GrantComponentsOnObservationComponent"/>.

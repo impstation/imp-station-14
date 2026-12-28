@@ -6,7 +6,7 @@ namespace Content.Shared._Impstation.Vision.Components;
 /// <summary>
 /// This is used for receiving psychological soothing from providers.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(fieldDeltas: true), AutoGenerateComponentPause]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true, true), AutoGenerateComponentPause]
 public sealed partial class PsychologicalSoothingReceiverComponent : Component
 {
     /// <summary>
@@ -18,7 +18,7 @@ public sealed partial class PsychologicalSoothingReceiverComponent : Component
     /// <summary>
     /// The current amount of soothing this receiver has.
     /// </summary>
-    [DataField][AutoNetworkedField]
+    [DataField, AutoNetworkedField]
     public float SoothedCurrent;
 
     /// <summary>
@@ -57,6 +57,3 @@ public sealed partial class PsychologicalSoothingReceiverComponent : Component
     [DataField]
     public TimeSpan Interval = TimeSpan.FromSeconds(1);
 }
-
-[ByRefEvent]
-public readonly record struct PsychologicalSoothingChanged(float Current, float Previous);

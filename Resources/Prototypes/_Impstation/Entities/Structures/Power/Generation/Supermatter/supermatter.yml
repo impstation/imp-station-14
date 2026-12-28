@@ -87,16 +87,18 @@
     offset: -0.015,0.295
     layers:
       - state: supermatter
-        map: ["enum.SupermatterVisuals.Crystal"]
+        map: ["crystal"]
       - state: supermatter-psy
-        map: ["enum.SupermatterVisuals.Psy"]
-        color: "#ffffff00"
-  - type: SupermatterVisuals
-    crystal:
-      Normal: { state: supermatter }
-      Glow: { state: supermatter-glow }
-      GlowEmergency: { state: supermatter-glow-emergency }
-      GlowDelam: { state: supermatter-glow-delam }
+        map: ["enum.PsychologicalSoothingReceiverVisualLayers.Base"]
+  - type: GenericVisualizer
+    visuals:
+      enum.StagedThresholdVisuals.VisualState:
+        crystal:
+          Normal: { state: supermatter }
+          Warning: { state: supermatter-glow }
+          Danger: { state: supermatter-glow }
+          Emergency: { state: supermatter-glow-emergency }
+          Critical: { state: supermatter-glow-delam }
   - type: Explosive
     explosionType: Supermatter
     totalIntensity: 80000
@@ -174,6 +176,9 @@
       Danger: /Audio/_Impstation/Supermatter/delamming.ogg
       Emergency: /Audio/_Impstation/Supermatter/delamming.ogg
       Critical: /Audio/_Impstation/Supermatter/delamming.ogg
+  - type: AppearanceOnThreshold
+    keysIn:
+    - damage
   - type: LightColorOnValue
     keysIn:
     - damage

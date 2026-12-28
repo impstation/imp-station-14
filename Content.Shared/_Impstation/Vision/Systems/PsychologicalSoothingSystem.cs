@@ -4,7 +4,7 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Robust.Shared.Timing;
 
-namespace Content.Shared._Impstation.Vision.EntitySystems;
+namespace Content.Shared._Impstation.Vision.Systems;
 
 /// <summary>
 ///     This system allows entities to receive soothing from providers based on their proximity.
@@ -71,10 +71,7 @@ public sealed class PsychologicalSoothingSystem : EntitySystem
             if (MathHelper.CloseTo(receiver.SoothedCurrent, updatedSoothed, 0.00001f))
                 continue;
 
-            var ev = new PsychologicalSoothingChanged(updatedSoothed, receiver.SoothedCurrent); // Create the ev before updating the current value so the ev can have current and previous.
             receiver.SoothedCurrent = updatedSoothed;
-
-            RaiseLocalEvent(entReceiver, ref ev);
             DirtyField(entReceiver, receiver, nameof(PsychologicalSoothingReceiverComponent.SoothedCurrent));
         }
     }

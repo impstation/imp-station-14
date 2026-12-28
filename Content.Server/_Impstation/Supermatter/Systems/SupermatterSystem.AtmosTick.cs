@@ -1,6 +1,7 @@
 using Content.Server.Atmos.Piping.Components;
 using Content.Shared._Impstation.Supermatter;
 using Content.Shared._Impstation.Supermatter.Components;
+using Content.Shared._Impstation.Vision.Components;
 using Content.Shared.Atmos;
 using Content.Shared.Radiation.Components;
 
@@ -8,14 +9,13 @@ namespace Content.Server._Impstation.Supermatter.Systems;
 
 public sealed partial class SupermatterSystem
 {
-    /// <summary>
-    /// This is used for the radiation levels produced by the supermatter.
-    /// </summary>
     private EntityQuery<RadiationSourceComponent> _radiationSourceQuery;
+    private EntityQuery<PsychologicalSoothingReceiverComponent> _psychologicalSoothingReceiverQuery;
 
     private void InitializeAtmosTick()
     {
         _radiationSourceQuery = GetEntityQuery<RadiationSourceComponent>();
+        _psychologicalSoothingReceiverQuery = GetEntityQuery<PsychologicalSoothingReceiverComponent>();
 
         SubscribeLocalEvent<SupermatterComponent, AtmosDeviceUpdateEvent>(OnAtmosDeviceUpdate);
     }
@@ -30,7 +30,7 @@ public sealed partial class SupermatterSystem
             ent.Comp.PreferredDelamination = delam.ID;
 
         HandleDamage(ent, mix);
-        ent.Comp.Status = CalculateSupermatterStatus(ent);    
+        ent.Comp.Status = CalculateSupermatterStatus(ent);
         UpdateAccent(ent);
         Dirty(ent);
     }
@@ -50,15 +50,6 @@ public sealed partial class SupermatterSystem
 
         // TotalMoles actually does a horizontal add so we can just store that value instead of recalculating it 5+ times
         var absorbedMoles = ent.Comp.GasStorage.TotalMoles;
-
-        if (ent.Comp.GasVoidProportion > 0f)
-        {
-            // Get the number of moles to remove based on the absorbed moles, and remove it from the mix
-            // This is not removed from the gas storage intentionally.
-            // It was done this way to match the unintended feature/bug.
-
-            mix.Remove(ent.Comp.GasVoidProportion * absorbedMoles);
-        }
 
         if (absorbedMoles < Atmospherics.GasMinMoles)
             return;
@@ -153,12 +144,12 @@ public sealed partial class SupermatterSystem
         if (sm.GasStorage is null)
             return;
         var gasReleased = sm.GasStorage.Clone();
-        var wasteModifier = Math.Max(sm.GasWasteModifier, sm.GasWasteModifierMinimum);
+        var wasteModifier = Math.Max(sm.GasWasteModifier, SupermatterConstants.GasWasteModifierMinimum);
         var maxWasteTemperature = 2500f * wasteModifier;
 
         // Psychological soothing can reduce the energy used for waste gasses and temperatures by up to 20%.
         var soothingFactor = 1f;
-        if (PsyReceiversQuery.TryComp(uid, out var psyReceiver))
+        if (_psychologicalSoothingReceiverQuery.TryComp(uid, out var psyReceiver))
             soothingFactor -= psyReceiver.SoothedCurrent * 0.2f;
 
         // This has to be differentiated with respect to time, since its going to be interacting with systems
@@ -268,7 +259,7 @@ public sealed partial class SupermatterSystem
             // Psychologists increase this temp min by up to 45 
             var soothingValue = 0f;
 
-            if (PsyReceiversQuery.TryComp(ent, out var psyReceiver))
+            if (_psychologicalSoothingReceiverQuery.TryComp(ent, out var psyReceiver))
                 soothingValue = psyReceiver.SoothedCurrent;
 
             ent.Comp.HeatHealing = Math.Min(mix.Temperature - (tempThreshold + 45f * soothingValue), 0f) / 150f;
@@ -304,7 +295,7 @@ public sealed partial class SupermatterSystem
         //     }
         // }
 
-        var damage = Math.Min(ent.Comp.DamageArchived + ent.Comp.MaximumDamagePerCycle * StagedThreshold.GetHighestThresholdValue(ent.Owner, SupermatterConstants.DamageKey), ent.Comp.Damage + totalDamage);
+        var damage = Math.Min(ent.Comp.DamageArchived + SupermatterConstants.MaximumDamagePerCycle * StagedThreshold.GetHighestThresholdValue(ent.Owner, SupermatterConstants.DamageKey), ent.Comp.Damage + totalDamage);
 
         // Prevent it from going negative
         // IMP TODO: will get changed to use staged threshold sys in future

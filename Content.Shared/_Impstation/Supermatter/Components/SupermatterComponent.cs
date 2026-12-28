@@ -15,16 +15,6 @@ public sealed partial class SupermatterComponent : Component
 {
     #region Base
 
-    // this needs something better, metadata for after the first part of name? comp that allows setting name? mabye its fine??? 
-    /// <summary>
-    /// Used for knowing if the supermatter is a shard
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public bool IsShard;
-
-    [DataField]
-    public EntityWhitelist? CollisionBlacklist;
-
     /// <summary>
     /// The current status of the supermatter, used for alert sounds and the monitoring console
     /// </summary>
@@ -36,6 +26,9 @@ public sealed partial class SupermatterComponent : Component
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadOnly)]
     public GasMixture? GasStorage; // refac this having so many null checks is goofy
+
+    [DataField]
+    public EntityWhitelist? CollisionBlacklist;
 
     #endregion
 
@@ -91,17 +84,6 @@ public sealed partial class SupermatterComponent : Component
     public float GasEfficiency = 0.15f;
 
     /// <summary>
-    /// The proportion of the absorbed gas to void. The gas is voided from the tile mixture rather than the gas storage
-    /// to preserve the accuracy of the gas storage for other functions. 
-    /// </summary>
-    /// <remarks>
-    /// In EE and previously Impstation, the supermatter voids gas due to an undocumented feature or bug where the absorbed gas was
-    /// being removed a second time during the damage step, and was never re-added.
-    /// </remarks>
-    [DataField]
-    public float GasVoidProportion = 0f;
-
-    /// <summary>
     /// Uses <see cref="PowerlossDynamicScaling"/> and <see cref="GasStorage"/> to lessen the effects of our powerloss functions
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadOnly)]
@@ -111,20 +93,20 @@ public sealed partial class SupermatterComponent : Component
     /// Based on CO2 percentage, this slowly moves between 0 and 1.
     /// We use it to calculate <see cref="PowerlossInhibitor"/>.
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
+    [DataField, ViewVariables]
     public float PowerlossDynamicScaling;
 
     /// <summary>
     /// Affects the amount of damage and minimum point at which the SM takes heat damage
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
+    [DataField, ViewVariables]
     public float DynamicHeatResistance = 1;
 
     /// <summary>
     /// More moles of gases are harder to heat than fewer, so let's scale heat damage around them
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public float MoleHeatPenaltyThreshold;
+    [DataField, ViewVariables]
+    public float MoleHeatPenaltyThreshold; // this can be removed if atmos and damage communicate better
 
     /// <summary>
     /// The base number of rads produced by the crystal.
@@ -142,20 +124,11 @@ public sealed partial class SupermatterComponent : Component
     /// The waste modifier without the <see cref="GasWasteModifierMinimum"/> applied.
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public float GasWasteModifier;
-
-    /// <summary>
-    /// The minimum functional value of <see cref="GasWasteModifier"/>.
-    /// </summary>
-    [DataField]
-    public float GasWasteModifierMinimum = 0.5f;
+    public float GasWasteModifier; // moved down to console only value probably
 
     #endregion
 
     #region Timing
-
-    [DataField]
-    public TimeSpan AnnounceInterval = TimeSpan.FromSeconds(60);
 
     /// <summary>
     /// Time when the delamination will occur
@@ -200,22 +173,10 @@ public sealed partial class SupermatterComponent : Component
     public float DamageArchived;
 
     /// <summary>
-    /// The maximum amount of damage the supermatter can take in a single cycle, proportional to <see cref="DamageDelaminationThreshold"/>
-    /// </summary>
-    [DataField]
-    public float MaximumDamagePerCycle = 0.002f;
-
-    /// <summary>
     /// Supermatter Damage is multiplied by this value.
     /// </summary>
     [DataField]
     public float DamageMultiplier = 0.25f;
-
-    /// <summary>
-    /// Max space damage the SM will take per cycle
-    /// </summary>
-    [DataField]
-    public float MaxSpaceExposureDamage = 2;
 
     [DataField, AutoNetworkedField]
     public ProtoId<SupermatterDelaminationPrototype>? ForcedDelamination;
@@ -246,12 +207,6 @@ public sealed partial class SupermatterComponent : Component
     public ProtoId<RadioChannelPrototype> Channel = "Engineering";
 
     /// <summary>
-    /// The common radio channel for severe supermatter alerts
-    /// </summary>
-    [DataField]
-    public ProtoId<RadioChannelPrototype> ChannelGlobal = "Common";
-
-    /// <summary>
     /// Used for logging if the supermatter has been powered
     /// </summary>
     [DataField, AutoNetworkedField]
@@ -276,23 +231,6 @@ public sealed partial class SupermatterComponent : Component
     #endregion
 }
 
-[Serializable, NetSerializable]
-public enum SupermatterCrystalState : byte
-{
-    Normal,
-    Glow,
-    GlowEmergency,
-    GlowDelam
-}
-
-[Serializable, NetSerializable]
-public enum SupermatterVisuals : byte
-{
-    Crystal,
-    Psy
-}
-
-// IMP TODO: will get changed to use staged threshold sys in future
 /// <summary>
 /// Raised when the supermatter starts the delamination process.
 /// </summary>

@@ -93,7 +93,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         if (string.IsNullOrEmpty(message))
             return;
 
-        var channel = global ? ent.Comp.ChannelGlobal : ent.Comp.Channel;
+        var channel = global ? SharedChatSystem.CommonChannel : ent.Comp.Channel;
 
         _chat.TrySendInGameICMessage(ent, message, InGameICChatType.Speak, hideChat: false, checkRadioPrefix: true);
         _radio.SendRadioMessage(ent, message, channel, ent);

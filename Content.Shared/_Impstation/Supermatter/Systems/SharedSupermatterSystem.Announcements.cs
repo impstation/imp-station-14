@@ -102,7 +102,7 @@ public abstract partial class SharedSupermatterSystem
             > 30 => TimeSpan.FromSeconds(10),
             > 5 => TimeSpan.FromSeconds(5),
             <= 5 => TimeSpan.FromSeconds(1),
-            _ => ent.Comp.AnnounceInterval
+            _ => TimeSpan.FromSeconds(60) // edit all this to be simpler or mabye even use a const list
         };
     }
 }

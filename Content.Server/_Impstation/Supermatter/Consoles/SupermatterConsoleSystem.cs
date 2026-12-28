@@ -143,7 +143,8 @@ public sealed class SupermatterConsoleSystem : SharedSupermatterConsoleSystem
             // Create entry
             var netEnt = GetNetEntity(ent);
 
-            var entry = new SupermatterConsoleEntry(netEnt, MetaData(ent).EntityName, entSupermatter.Status, entSupermatter.IsShard); // Imp, passed supermatter shard component
+            // refac this to be based on sprite
+            var entry = new SupermatterConsoleEntry(netEnt, MetaData(ent).EntityName, entSupermatter.Status, false); // Imp, passed supermatter shard component
 
             supermatterStateData.Add(entry);
         }
@@ -185,7 +186,7 @@ public sealed class SupermatterConsoleSystem : SharedSupermatterConsoleSystem
             sm.PowerLoss,
             radiationComp.Intensity,
             tempThreshold * sm.DynamicHeatResistance,
-            Math.Max(sm.GasWasteModifier, sm.GasWasteModifierMinimum),
+            Math.Max(sm.GasWasteModifier, SupermatterConstants.GasWasteModifierMinimum), // this shouldnt be calculated here
             sm.GasWasteModifier, // sm.GasWasteSurgeModifier, DOUBLE CHECK THIS VAL
             sm.GasEfficiency * 100);
     }
