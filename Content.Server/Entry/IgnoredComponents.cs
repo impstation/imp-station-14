@@ -21,8 +21,7 @@ namespace Content.Server.Entry
             "HolidayRsiSwap",
             "OptionsVisualizer",
             "AnomalyScannerScreen",
-            "MultipartMachineGhost",
-            "SupermatterVisuals" // imp
+            "MultipartMachineGhost"
         };
     }
 }
