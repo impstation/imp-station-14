@@ -658,3 +658,14 @@
     sprite: _Impstation/Clothing/Uniforms/Jumpsuit/postmaster_suit.rsi
   - type: Clothing
     sprite: _Impstation/Clothing/Uniforms/Jumpsuit/postmaster_suit.rsi
+
+- type: entity
+  parent: [ClothingUniformBase, ClothingUniformFoldableBase]
+  id: ClothingUniformJumpsuitMaintTech
+  name: maintenance technician's jumpsuit
+  description: A sturdy jumpsuit designed to resist most forms of wear and tear. Smells like elbow grease.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/maint_tech.rsi
+  - type: Clothing
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/maint_tech.rsi

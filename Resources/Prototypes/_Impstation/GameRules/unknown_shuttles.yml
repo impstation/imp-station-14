@@ -26,3 +26,15 @@
     weight: 10
   - type: LoadMapRule
     preloadedGrid: Food4you
+
+- type: entity
+  id: UnknownShuttleSisyphus
+  parent: BaseUnknownShuttleRule
+  components:
+  - type: StationEvent
+    earliestStart: 30 # they're supposed to be showing up early for their job of cleaning up between shifts, so it makes sense for them to show up later in the shift
+    startAnnouncement: true #!!
+    maxOccurrences: 1
+    weight: 1 # relatively rare
+  - type: LoadMapRule
+    preloadedGrid: Sisyphus
