@@ -1,4 +1,3 @@
-using Content.Shared._Impstation.StagedThreshold.Components.Threshold;
 using Content.Shared._Impstation.StagedThreshold.Systems.Threshold;
 using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared.Speech;
@@ -16,9 +15,6 @@ public abstract partial class SharedSupermatterSystem
     /// Sends the given message to local chat and a radio channel
     /// </summary>
     /// <param name="global">If true, sends the message to the common radio</param>
-    /// <remarks>
-    /// Move to shared when/if chat and radio system get predicted
-    /// </remarks>
     protected virtual void SendSupermatterAnnouncement(Entity<SupermatterComponent> ent, string message, bool global = false) { }
 
     private void OnPeriodicStagedThreshold(Entity<SupermatterComponent> ent, ref PeriodicStagedThresholdEvent args)
