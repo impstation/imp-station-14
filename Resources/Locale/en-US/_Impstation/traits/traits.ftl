@@ -176,7 +176,7 @@ trait-weak-name = Bad Knees
 trait-weak-desc = You have a hard time standing up after falling over.
 
 trait-chem-name = Juice Master
-trait-chem-desc = You know your liquids.
+trait-chem-desc = You know your liquids and can identify reagents at a glance.
 
 trait-fly-name = Flight
 trait-fly-desc = You can flap your powerful wings to leap forward, but watch where you land!
