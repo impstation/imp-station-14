@@ -8,6 +8,31 @@
   supervisors: job-supervisors-everyone
   access:
   - Maintenance
+  special: # imp add
+  - !type:GiveItemOnHolidaySpecial
+    holiday: BigfootDay
+    prototype: [ ClothingOuterSuitMonkey, SlightlySmallerRock ]
+  - !type:GiveItemOnHolidaySpecial
+    holiday: CrabDay
+    prototype: CrabCube
+  - !type:GiveItemOnHolidaySpecial
+    holiday: MayDay
+    prototype: ClothingHeadFloatingFloraCrown
+  - !type:GiveItemOnHolidaySpecial
+    holiday: FlowersDay
+    prototype: ItemBouquet
+  - !type:GiveItemOnHolidaySpecial
+    holiday: TeddyBearPicnicDay
+    prototype: PlushieTeddyBearRecolorableRandom
+  - !type:GiveItemOnHolidaySpecial
+    holiday: Gray
+    prototype: CigPackNewport
+  - !type:GiveItemOnHolidaySpecial
+    holiday: ValentinesDay
+    prototype: BoxConversationHeart
+  - !type:GiveItemOnHolidaySpecial
+    holiday: PiDay
+    prototype: FoodPieBananaCream
 
 - type: startingGear
   id: PassengerGear

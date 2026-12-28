@@ -6,15 +6,15 @@
   endDay: 2
   endMonth: January
 
-- type: holiday
-  id: MisterLizard
-  name: holiday-name-mister-lizard
-  beginDay: 15
-  beginMonth: January
+#- type: holiday # imp removal
+#  id: MisterLizard
+#  name: holiday-name-mister-lizard
+#  beginDay: 15
+#  beginMonth: January
 
 - type: holiday
-  id: ChineseNewYear
-  name: holiday-name-chinese-new-year
+  id: LunarNewYear # imp edit
+  name: holiday-name-lunar-new-year
   shouldCelebrate:
     !type:ChineseNewYear {}
 
@@ -49,11 +49,11 @@
   beginDay: 29
   beginMonth: February
 
-- type: holiday
-  id: MikuDay
-  name: holiday-name-miku-day
-  beginDay: 9
-  beginMonth: March
+#- type: holiday # imp removal
+#  id: MikuDay
+#  name: holiday-name-miku-day
+#  beginDay: 9
+#  beginMonth: March
 
 - type: holiday
   id: PiDay
@@ -61,17 +61,17 @@
   beginDay: 14
   beginMonth: March
 
-- type: holiday
-  id: StPatricksDay
-  name: holiday-name-st-patricks-day
-  beginDay: 17
-  beginMonth: March
+#- type: holiday # imp remove
+#  id: StPatricksDay
+#  name: holiday-name-st-patricks-day
+#  beginDay: 17
+#  beginMonth: March
 
-- type: holiday
-  id: Easter
-  name: holiday-name-easter
-  shouldCelebrate:
-    !type:Computus { }
+#- type: holiday # imp remove
+#  id: Easter
+#  name: holiday-name-easter
+#  shouldCelebrate:
+#    !type:Computus { }
 
 - type: holiday
   id: AprilFoolDay
@@ -80,8 +80,8 @@
   beginMonth: April
 
 - type: holiday
-  id: AutismAwarenessDay
-  name: holiday-name-autism-awareness-day
+  id: AutismAcceptanceDay # imp edit from awareness
+  name: holiday-name-autism-acceptance-day
   beginDay: 2
   beginMonth: April
 
@@ -100,11 +100,11 @@
   beginDay: 20
   beginMonth: April
 
-- type: holiday
-  id: TeaDay
-  name: holiday-name-tea-day
-  beginDay: 21
-  beginMonth: April
+#- type: holiday # imp remove
+#  id: TeaDay
+#  name: holiday-name-tea-day
+#  beginDay: 21
+#  beginMonth: April
 
 - type: holiday
   id: EarthDay
@@ -112,11 +112,11 @@
   beginDay: 22
   beginMonth: April
 
-- type: holiday
-  id: AnzacDay
-  name: holiday-name-anzac-day
-  beginDay: 25
-  beginMonth: April
+#- type: holiday # imp removal
+#  id: AnzacDay
+#  name: holiday-name-anzac-day
+#  beginDay: 25
+#  beginMonth: April
 
 - type: holiday
   id: Birthday14
@@ -148,23 +148,23 @@
     !type:Custom
     text: holiday-custom-mothers-day
 
-- type: holiday
-  id: OwlAndPussycatDay
-  name: holiday-name-owl-and-pussycat-day
-  beginDay: 12
-  beginMonth: May
+#- type: holiday # imp remove
+#  id: OwlAndPussycatDay
+#  name: holiday-name-owl-and-pussycat-day
+#  beginDay: 12
+#  beginMonth: May
 
-- type: holiday
-  id: TowelDay
-  name: holiday-name-towel-day
-  beginDay: 25
-  beginMonth: May
+#- type: holiday # imp remove
+#  id: TowelDay
+#  name: holiday-name-towel-day
+#  beginDay: 25
+#  beginMonth: May
 
-- type: holiday
-  id: MoMMIDay
-  name: holiday-name-mommi-day
-  beginDay: 30
-  beginMonth: May
+#- type: holiday # imp remove
+#  id: MoMMIDay
+#  name: holiday-name-mommi-day
+#  beginDay: 30
+#  beginMonth: May
 
 - type: holiday
   id: GarbageDay
@@ -172,11 +172,11 @@
   beginDay: 17
   beginMonth: June
 
-- type: holiday
-  id: InternationalPicnicDay
-  name: holiday-name-international-picnic-day
-  beginDay: 18
-  beginMonth: June
+#- type: holiday # imp remove, replaced with similar event
+#  id: InternationalPicnicDay
+#  name: holiday-name-international-picnic-day
+#  beginDay: 18
+#  beginMonth: June
 
 - type: holiday
   id: FathersDay
@@ -187,11 +187,11 @@
     weekday: Sunday
     occurrence: 3
 
-- type: holiday
-  id: SummerSolstice
-  name: holiday-name-summer-solstice
-  beginDay: 21
-  beginMonth: June
+#- type: holiday # imp remove, it isnt a set day
+#  id: SummerSolstice
+#  name: holiday-name-summer-solstice
+#  beginDay: 21
+#  beginMonth: June
 
 - type: holiday
   id: StonewallRiotsAnniversary
@@ -271,11 +271,11 @@
   beginDay: 23
   beginMonth: September
 
-- type: holiday
-  id: StupidQuestionsDay
-  name: holiday-name-stupid-questions-day
-  beginDay: 28
-  beginMonth: September
+#- type: holiday # imp remove
+#  id: StupidQuestionsDay
+#  name: holiday-name-stupid-questions-day
+#  beginDay: 28
+#  beginMonth: September
 
 - type: holiday
   id: AnimalsDay
@@ -301,14 +301,14 @@
   beginDay: 11
   beginMonth: October
 
-- type: holiday
-  id: CanadianThanksgiving
-  name: holiday-name-canadian-thanksgiving
-  beginMonth: October
-  shouldCelebrate:
-    !type:WeekdayInMonth
-    occurrence: 2
-    weekday: Monday
+#- type: holiday
+#  id: CanadianThanksgiving
+#  name: holiday-name-canadian-thanksgiving
+#  beginMonth: October
+#  shouldCelebrate:
+#    !type:WeekdayInMonth
+#    occurrence: 2
+#    weekday: Monday
 
 - type: holiday
   id: SpiritDay
@@ -328,17 +328,17 @@
     !type:Custom
     text: holiday-custom-halloween
 
-- type: holiday
-  id: VeganDay
-  name: holiday-name-vegan-day
-  beginDay: 1
-  beginMonth: November
+#- type: holiday # imp remove
+#  id: VeganDay
+#  name: holiday-name-vegan-day
+#  beginDay: 1
+#  beginMonth: November
 
-- type: holiday
-  id: ArmisticeDay
-  name: holiday-name-armistice-day
-  beginDay: 11
-  beginMonth: November
+#- type: holiday # imp removal
+#  id: ArmisticeDay
+#  name: holiday-name-armistice-day
+#  beginDay: 11
+#  beginMonth: November
 
 - type: holiday
   id: KindnessDay
@@ -349,17 +349,17 @@
     !type:Custom
     text: holiday-custom-kindness-day
 
-- type: holiday
-  id: LifeDay
-  name: holiday-name-life-day
-  beginDay: 17
-  beginMonth: November
+#- type: holiday # imp removal
+#  id: LifeDay
+#  name: holiday-name-life-day
+#  beginDay: 17
+#  beginMonth: November
 
-- type: holiday
-  id: FlowersDay
-  name: holiday-name-flowers-day
-  beginDay: 19
-  beginMonth: November
+#- type: holiday # imp remove, i cant find anything for this holiday so its been replaced with a smiliar one in imp namespace
+#  id: FlowersDay
+#  name: holiday-name-flowers-day
+#  beginDay: 19
+#  beginMonth: November
 
 - type: holiday
   id: TransgenderRemembranceDay
@@ -367,20 +367,20 @@
   beginDay: 20
   beginMonth: November
 
-- type: holiday
-  id: SayingHelloDay
-  name: holiday-name-saying-hello-day
-  beginDay: 21
-  beginMonth: November
+#- type: holiday
+#  id: SayingHelloDay
+#  name: holiday-name-saying-hello-day
+#  beginDay: 21
+#  beginMonth: November
 
-- type: holiday
-  id: Thanksgiving
-  name: holiday-name-thanksgiving
-  beginMonth: November
-  shouldCelebrate:
-    !type:WeekdayInMonth
-    occurrence: 4
-    weekday: Thursday
+#- type: holiday
+#  id: Thanksgiving
+#  name: holiday-name-thanksgiving
+#  beginMonth: November
+#  shouldCelebrate:
+#    !type:WeekdayInMonth
+#    occurrence: 4
+#    weekday: Thursday
 
 - type: holiday
   id: Sinterklaas
@@ -400,11 +400,11 @@
   beginDay: 14
   beginMonth: December
 
-- type: holiday
-  id: MayanDoomsday
-  name: holiday-name-mayan-doomsday
-  beginDay: 21
-  beginMonth: December
+#- type: holiday # imp removal
+#  id: MayanDoomsday
+#  name: holiday-name-mayan-doomsday
+#  beginDay: 21
+#  beginMonth: December
 
 - type: holiday
   id: Christmas

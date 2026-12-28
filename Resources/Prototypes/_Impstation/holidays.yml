@@ -1,5 +1,197 @@
 - type: holiday
+  id: BurnsNight
+  name: holiday-name-burns
+  beginDay: 25
+  beginMonth: January
+
+- type: holiday
+  id: ThankMail
+  name: holiday-name-mail
+  beginDay: 4
+  beginMonth: February
+
+- type: holiday
+  id: Pancake
+  name: holiday-name-pancake
+  beginDay: 9
+  beginMonth: March
+
+- type: holiday
+  id: MimeDay
+  name: holiday-name-mime
+  beginDay: 22
+  beginMonth: March
+  greet:
+    !type:Custom
+    text: holiday-custom-mime
+
+- type: holiday
+  id: WorkPjs
+  name: holiday-name-pjs
+  beginDay: 16
+  beginMonth: April
+
+- type: holiday
+  id: Haiku
+  name: holiday-name-haiku
+  beginDay: 17
+  beginMonth: April
+
+- type: holiday
+  id: CrabDay
+  name: holiday-name-crab
+  beginDay: 26
+  beginMonth: April
+  greet:
+    !type:Custom
+    text: holiday-custom-crab
+
+- type: holiday
+  id: MayDay
+  name: holiday-name-may
+  beginDay: 1
+  beginMonth: May
+
+- type: holiday
+  id: GreenDay
+  name: holiday-name-green
+  beginDay: 4
+  beginMonth: May
+
+- type: holiday
+  id: CincoDeMayo
+  name: holiday-name-cdm
+  beginDay: 5
+  beginMonth: May
+
+- type: holiday
+  id: ChildrensDay
+  name: holiday-name-children
+  beginDay: 5
+  beginMonth: May
+
+- type: holiday
+  id: Hederlez
+  name: holiday-name-hederlez
+  beginDay: 6
+  beginMonth: May
+
+- type: holiday
+  id: MigratoryBirdDay
+  name: holiday-name-bird
+  beginDay: 8
+  beginMonth: May
+
+- type: holiday
+  id: FlowersDay
+  name: holiday-name-flowers
+  beginDay: 20
+  beginMonth: May
+
+- type: holiday
   id: ImpstationAnniversary
   name: holiday-name-impstation-anniversary
   beginDay: 16
   beginMonth: June
+
+- type: holiday
+  id: MeteorWatchDay
+  name: holiday-name-meteor
+  beginDay: 30
+  beginMonth: June
+
+- type: holiday
+  id: TeddyBearPicnicDay
+  name: holiday-name-teddy
+  beginDay: 10
+  beginMonth: July
+
+- type: holiday
+  id: Gray
+  name: holiday-name-gray
+  beginDay: 3
+  beginMonth: August
+  greet:
+    !type:Custom
+    text: holiday-custom-gray
+
+- type: holiday
+  id: FatBear
+  name: holiday-name-bear
+  beginDay: 22
+  endDay: 29
+  beginMonth: September
+
+- type: holiday
+  id: Gondal
+  name: holiday-name-gondal
+  beginDay: 1
+  beginMonth: October
+
+- type: holiday
+  id: HarvestFestival
+  name: holiday-name-harvest
+  beginDay: 3
+  beginMonth: October
+
+- type: holiday
+  id: BigfootDay
+  name: holiday-name-bigfoot
+  beginDay: 20
+  beginMonth: October
+
+- type: holiday
+  id: DevilsNight
+  name: holiday-name-devil
+  beginDay: 30
+  beginMonth: October
+
+- type: holiday
+  id: DiaDeMuertos
+  name: holiday-name-diademuertos
+  beginDay: 2
+  beginMonth: November
+  greet:
+    !type:Custom
+    text: holiday-custom-diademuertos
+
+- type: holiday
+  id: Bonfire
+  name: holiday-name-bonfire
+  beginDay: 5
+  beginMonth: November
+
+- type: holiday
+  id: SinglesDay
+  name: holiday-name-single
+  beginDay: 11
+  beginMonth: November
+
+- type: holiday
+  id: DinoWarsDay
+  name: holiday-name-dinowars-day
+  beginDay: 28
+  beginMonth: November
+  greet:
+    !type:Custom
+    text: holiday-custom-dinowars-day
+
+- type: holiday
+  id: Songkran
+  name: holiday-name-songkran
+  beginDay: 13
+  endDay: 15
+  beginMonth: April
+
+- type: holiday
+  id: ClownDay
+  name: holiday-name-clown
+  beginDay: 10
+  beginMonth: December
+
+- type: holiday
+  id: Kwanzaa
+  name: holiday-name-kwanzaa
+  beginDay: 26
+  beginMonth: December
+

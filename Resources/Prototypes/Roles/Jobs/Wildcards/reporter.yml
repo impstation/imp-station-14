@@ -10,6 +10,28 @@
   - Service
   - Maintenance
   - Reporter #Imp
+  special: # imp add
+  - !type:GiveItemOnHolidaySpecial
+    holiday: CrabDay
+    prototype: CrabCube
+  - !type:GiveItemOnHolidaySpecial
+    holiday: MayDay
+    prototype: ClothingHeadFloatingFloraCrown
+  - !type:GiveItemOnHolidaySpecial
+    holiday: FlowersDay
+    prototype: ItemBouquet
+  - !type:GiveItemOnHolidaySpecial
+    holiday: TeddyBearPicnicDay
+    prototype: PlushieTeddyBearRecolorableRandom
+  - !type:GiveItemOnHolidaySpecial
+    holiday: Gray
+    prototype: CigPackNewport
+  - !type:GiveItemOnHolidaySpecial
+    holiday: ValentinesDay
+    prototype: BoxConversationHeart
+  - !type:GiveItemOnHolidaySpecial
+    holiday: PiDay
+    prototype: FoodPieBananaCream
 
 - type: startingGear
   id: ReporterGear
