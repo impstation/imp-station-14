@@ -1,10 +1,12 @@
 ﻿using Content.Shared._Impstation.AnimalHusbandry.Components;
 using Content.Shared._Impstation.AnimalHusbandry.EntitySystems;
 using Content.Shared._Impstation.AnimalHusbandry.Events;
+using Content.Shared._Impstation.AnimalHusbandry.Prototypes.Moods;
 using Content.Shared._Impstation.CCVar;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Robust.Shared.Configuration;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Server._Impstation.AnimalHusbandry.EntitySystems;
@@ -72,7 +74,7 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
 
         foreach (var threshold in entity.Comp.MoodThresholds)
         {
-            if(entity.Comp.MoodScore < threshold.Value &&
+            if(entity.Comp.MoodScore <= threshold.Value &&
                threshold.Value < entity.Comp.MoodThresholds[currentThreshold])
                 currentThreshold = threshold.Key;
         }
@@ -124,5 +126,10 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
     private void OnFinishBreeding(Entity<AnimalMoodComponent> entity, ref AnimalBreedCompletionEvent args)
     {
         AdjustMood(entity, entity.Comp.MoodGainedOnBreed);
+    }
+
+    private void AddMoodModifier(Entity<AnimalMoodComponent> entity, ProtoId<MoodModifierPrototype> modifier)
+    {
+
     }
 }

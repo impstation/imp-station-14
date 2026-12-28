@@ -1,4 +1,5 @@
-﻿using Robust.Shared.GameStates;
+﻿using Content.Shared._Impstation.AnimalHusbandry.Prototypes.Moods;
+using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._Impstation.AnimalHusbandry.Components;
@@ -56,6 +57,12 @@ public sealed partial class AnimalMoodComponent : Component
         { MoodState.Happy, "animal-mood-happy" },
         { MoodState.Elated, "animal-mood-elated" },
     };
+
+    /// <summary>
+    ///     The current modifiers affecting the animals mood.
+    /// </summary>
+    [ViewVariables]
+    public Dictionary<string, MoodModifierPrototype> ActiveModifiers = new Dictionary<string, MoodModifierPrototype>();
 
     /// <summary>
     ///     The current mood the animal is feeling.

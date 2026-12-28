@@ -218,7 +218,7 @@
 
 - type: entity
   name: hen # Imp
-  parent: [ SimpleMobBase, BaseMobVegetarian ] # Impstation - Animal Husbandry Rewrite
+  parent: [ SimpleMobBase, BaseMobVegetarian, BaseMobFarm ] # Impstation - Added BaseMobVegetarian and BaseMobFarm
   id: MobChicken
   description: Comes before an egg, and IS a dinosaur!
   components:
@@ -316,9 +316,6 @@
   - type: Grammar
     attributes:
       gender: female    
-  - type: TrackFoodsEaten
-  - type: Animal
-  - type: AnimalMood
   # imp edit end
 
 - type: entity
@@ -983,7 +980,7 @@
 
 - type: entity
   name: cow
-  parent: [ SimpleMobBase, BaseMobRuminant ]
+  parent: [ SimpleMobBase, BaseMobRuminant, BaseMobFarm ] # Impstation: Added BaseMobFarm
   id: MobCow
   description: Moo.
   components:
@@ -1970,6 +1967,7 @@
   parent:
   - SimpleMobBase
   - BaseMobAnimal
+  - BaseMobFarm # Impstation: Ranching Part 1
   id: MobMouse
   description: Squeak!
   components:
@@ -4152,7 +4150,7 @@
 
 - type: entity
   name: pig
-  parent: [SimpleMobBase, StripableInventoryBase, BaseMobOmnivore ] # Impstation - Animal Husbandry Rewrite
+  parent: [SimpleMobBase, StripableInventoryBase, BaseMobOmnivore, BaseMobFarm ] # Impstation: Added BaseMobFarm & BaseMobOmnivore
   id: MobPig
   description: Oink.
   components:
