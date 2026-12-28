@@ -69,6 +69,7 @@ public sealed partial class GrantComponentsOnObservationSystem : EntitySystem
         SubscribeLocalEvent<GrantComponentsOnObservationComponent, MapInitEvent>(OnMapInit);
     }
 
+    // imp todo: add entity whitelists to simplify the checks
     private void OnMapInit(Entity<GrantComponentsOnObservationComponent> ent, ref MapInitEvent args)
     {
         ent.Comp.NextPulse = _gameTiming.CurTime + ent.Comp.Interval;

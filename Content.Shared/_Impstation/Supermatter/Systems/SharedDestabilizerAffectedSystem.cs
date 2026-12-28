@@ -1,4 +1,5 @@
-﻿using Content.Shared._Impstation.Supermatter.Components;
+﻿using Content.Shared._Impstation.StagedThreshold;
+using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Interaction;
@@ -12,6 +13,7 @@ public abstract partial class SharedDestabilizerAffectedSystem : EntitySystem
 {
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly StagedThresholdSystem _stagedThreshold = default!;
     public override void Initialize()
     {
         base.Initialize();
@@ -34,7 +36,7 @@ public abstract partial class SharedDestabilizerAffectedSystem : EntitySystem
         if (supermatter.ForcedDelamination != null)
             return;
 
-        if (supermatter.Damage > supermatter.DamageDelaminationThreshold * destabilizer.MaxPercentDamage)
+        if (_stagedThreshold.GetHighestThresholdPercentage(ent.Owner, SupermatterConstants.DamageKey) >= destabilizer.MaxPercentDamage)
         {
             _popup.PopupClient(Loc.GetString("destabilize-integrity-low"), ent, args.User);
             return;

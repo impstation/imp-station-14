@@ -7,13 +7,13 @@ public sealed partial class StagedThresholdSystem : EntitySystem
 {
     private void CheckThresholds(Entity<StagedThresholdComponent> ent, string key)
     {
-        if (!ent.Comp.StagedThresholds.TryGetValue(key, out var thresholds))
+        if (!ent.Comp.StagedThresholds.TryGetValue(key, out var data))
             return;
 
         if (!ent.Comp.CurrentValues.TryGetValue(key, out var currentValue))
             return;
 
-        foreach (var (value, threshold) in thresholds.Reverse())
+        foreach (var (value, threshold) in data.Thresholds.Reverse())
         {
             if (currentValue < value)
                 continue;

@@ -5,15 +5,15 @@ namespace Content.Shared._Impstation.StagedThreshold.Components.Value;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class AmbientVolumeOnValueComponent : BaseXOnStagedThresholdComponent
 {
-    [DataField(required: true)]
+    [DataField(required: true), AutoNetworkedField]
     public float MinVolume;
 
-    [DataField(required: true)]
+    [DataField(required: true), AutoNetworkedField]
     public float MaxVolume;
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public float Divisor = 1f;
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public float Subtractor;
 }

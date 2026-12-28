@@ -1,6 +1,7 @@
 using Content.Shared._Impstation.Supermatter;
 using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared._Impstation.Supermatter.Consoles;
+using Content.Shared._Impstation.Supermatter.Systems;
 using Content.Shared.Atmos;
 using Content.Shared.Radiation.Components;
 using Robust.Server.GameObjects;
@@ -12,6 +13,7 @@ public sealed class SupermatterConsoleSystem : SharedSupermatterConsoleSystem
 {
     [Dependency] private readonly UserInterfaceSystem _userInterfaceSystem = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] private readonly SharedSupermatterSystem _supermatter = default!;
 
     public override void Initialize()
     {
@@ -75,6 +77,7 @@ public sealed class SupermatterConsoleSystem : SharedSupermatterConsoleSystem
         // Keep a list of UI entries for each gridUid, in case multiple consoles stand on the same grid
         var supermatterEntriesForEachGrid = new Dictionary<EntityUid, SupermatterConsoleEntry[]>();
 
+        // TODO: LOOK AT THIS CAUSE SEEMS LIKE DOING EVERYTHING EVERY UPDATE
         var query = AllEntityQuery<SupermatterConsoleComponent, TransformComponent>();
         while (query.MoveNext(out var ent, out var entConsole, out var entXform))
         {
@@ -176,8 +179,8 @@ public sealed class SupermatterConsoleSystem : SharedSupermatterConsoleSystem
         return new SupermatterFocusData(
             GetNetEntity(focusSupermatter.Value),
             gases,
-            GetIntegrity(sm),
-            GetHeatHealing(sm),
+            _supermatter.GetIntegrity((focusSupermatter.Value, sm)),
+            _supermatter.GetHeatHealing((focusSupermatter.Value, sm)),
             sm.Power,
             sm.PowerLoss,
             radiationComp.Intensity,
@@ -185,22 +188,6 @@ public sealed class SupermatterConsoleSystem : SharedSupermatterConsoleSystem
             Math.Max(sm.GasWasteModifier, sm.GasWasteModifierMinimum),
             sm.GasWasteModifier, // sm.GasWasteSurgeModifier, DOUBLE CHECK THIS VAL
             sm.GasEfficiency * 100);
-    }
-
-    private static float GetIntegrity(SupermatterComponent sm)
-    {
-        var integrity = sm.Damage / sm.DamageDelaminationThreshold;
-        integrity = (float)Math.Round(100 - integrity * 100, 2);
-        integrity = integrity < 0 ? 0 : integrity;
-        return integrity;
-    }
-
-    private static float GetHeatHealing(SupermatterComponent sm)
-    {
-        var heatHealing = sm.HeatHealing / sm.DamageDelaminationThreshold;
-        heatHealing = (float)Math.Round(heatHealing * 100, 2);
-        heatHealing = heatHealing > 0 ? 0 : heatHealing;
-        return heatHealing;
     }
 
     private void InitalizeConsole(EntityUid uid, SupermatterConsoleComponent component)

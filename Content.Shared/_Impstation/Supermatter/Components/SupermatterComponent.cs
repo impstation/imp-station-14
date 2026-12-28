@@ -42,9 +42,6 @@ public sealed partial class SupermatterComponent : Component
     #region Prototypes
 
     [DataField]
-    public EntProtoId AnomalyPrototype = "RandomAnomalySpawner";
-
-    [DataField]
     public EntProtoId CollisionResultPrototype = "Ash";
 
 
@@ -130,42 +127,6 @@ public sealed partial class SupermatterComponent : Component
     public float MoleHeatPenaltyThreshold;
 
     /// <summary>
-    /// The minimum distance from the supermatter that anomalies will spawn at
-    /// </summary>
-    [DataField]
-    public float AnomalySpawnMinRange = 5f;
-
-    /// <summary>
-    /// The maximum distance from the supermatter that anomalies will spawn at
-    /// </summary>
-    [DataField]
-    public float AnomalySpawnMaxRange = 10f;
-
-    /// <summary>
-    /// The chance for a anomaly to spawn while supermatter is active
-    /// </summary>
-    [DataField]
-    public float AnomalyNaturalChance = 8000f;
-
-    /// <summary>
-    /// The chance for a anomaly to spawn while supermatter has reached the damage penalty threshold
-    /// </summary>
-    [DataField]
-    public float AnomalyDamagePenaltyChance = 250f;
-
-    /// <summary>
-    /// The chance for a anomaly to spawn while supermatter is active and the power penalty threshold is exceeded
-    /// </summary>
-    [DataField]
-    public float AnomalyPenaltyChance = 500f;
-
-    /// <summary>
-    /// The chance for a anomaly to spawn while supermatter is active and the severe power penalty threshold is exceeded
-    /// </summary>
-    [DataField]
-    public float AnomalySeverePenaltyChance = 150f;
-
-    /// <summary>
     /// The base number of rads produced by the crystal.
     /// </summary>
     [DataField]
@@ -192,9 +153,6 @@ public sealed partial class SupermatterComponent : Component
     #endregion
 
     #region Timing
-
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField, AutoNetworkedField]
-    public TimeSpan? AnnounceNext;
 
     [DataField]
     public TimeSpan AnnounceInterval = TimeSpan.FromSeconds(60);
@@ -259,45 +217,6 @@ public sealed partial class SupermatterComponent : Component
     [DataField]
     public float MaxSpaceExposureDamage = 2;
 
-    /// <summary>
-    /// The point at which the SM begins shooting lightning.
-    /// </summary>
-    [DataField]
-    public float DamagePenaltyPoint = 550;
-
-    /// <summary>
-    /// The point at which we should start sending radio messages about the damage.
-    /// </summary>
-    [DataField]
-    public float DamageWarningThreshold = 50;
-
-    /// <summary>
-    /// The point at which the SM begins showing warning signs.
-    /// </summary>
-    [DataField]
-    public float DamageDangerThreshold = 300;
-
-    /// <summary>
-    /// The point at which we start sending station announcements about the damage.
-    /// </summary>
-    [DataField]
-    public float DamageEmergencyThreshold = 500;
-
-    /// <summary>
-    /// The point at which the SM begins delaminating.
-    /// </summary>
-    [DataField]
-    public float DamageDelaminationThreshold = 900;
-
-    /// <summary>
-    /// Whether the SM is currently in the delaminating process. 
-    /// </summary>
-    /// <remarks>
-    /// <para>This can be false while the <see cref="Status"/> is <see cref="SupermatterStatusType.Delaminating"/>, such as when the crystal is just entering the delamination process. If you don't need the distinction, use Status instead.</para>
-    /// </remarks>
-    [DataField, AutoNetworkedField]
-    public bool IsDelaminating;
-
     [DataField, AutoNetworkedField]
     public ProtoId<SupermatterDelaminationPrototype>? ForcedDelamination;
 
@@ -313,12 +232,6 @@ public sealed partial class SupermatterComponent : Component
     #endregion
 
     #region Announcements
-
-    /// <summary>
-    /// Whether the current delamination process has been announced.
-    /// </summary>
-    [DataField]
-    public bool IsDelaminationAnnounced;
 
     /// <summary>
     /// Whether to suppress announcements for this supermatter.
@@ -364,19 +277,6 @@ public sealed partial class SupermatterComponent : Component
 }
 
 [Serializable, NetSerializable]
-public enum SupermatterStatusType : sbyte
-{
-    Error = -1,
-    Inactive = 0,
-    Normal = 1,
-    Caution = 2, // should be a damage threshold based caution warning probably or seperated from the status system
-    Warning = 3,
-    Danger = 4,
-    Emergency = 5,
-    Delaminating = 6
-}
-
-[Serializable, NetSerializable]
 public enum SupermatterCrystalState : byte
 {
     Normal,
@@ -394,12 +294,6 @@ public enum SupermatterVisuals : byte
 
 // IMP TODO: will get changed to use staged threshold sys in future
 /// <summary>
-/// Raised when the supermatter takes damage, with the amount of damage taken.
-/// </summary>
-[ByRefEvent]
-public record struct SupermatterDamagedEvent;
-
-/// <summary>
 /// Raised when the supermatter starts the delamination process.
 /// </summary>
 [ByRefEvent]
@@ -416,15 +310,3 @@ public record struct SupermatterDelaminationCancelledEvent;
 /// </summary>
 [ByRefEvent]
 public record struct SupermatterDelaminationEvent;
-
-/// <summary>
-/// Raised when the supermatter should announce its status.
-/// </summary>
-[ByRefEvent]
-public record struct SupermatterAnnouncementEvent;
-
-/// <summary>
-/// Raised when the supermatter's status changes.
-/// </summary>
-[ByRefEvent]
-public record struct SupermatterStatusChangedEvent;

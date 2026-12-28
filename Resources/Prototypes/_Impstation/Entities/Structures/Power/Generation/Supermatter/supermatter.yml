@@ -120,21 +120,6 @@
       - Godmode
       - Ghost
   - type: DestabilizerAffected
-  - type: SupermatterLightning
-    lightningPrototype: SupermatterLightning
-    damageThresholds:
-      550:
-        zaps: 1
-        chance: 0.05
-    powerThresholds:
-      5000:
-        zaps: 2
-      7000:
-        zaps: 1
-        lightningPrototype: SupermatterLightningCharged
-      9000:
-        zaps: 1
-        lightningPrototype: SupermatterLightningSupercharged
   - type: PsychologicalSoothingReceiver
     rateDecay: 0.0016 # about 10 minutes to decay
     rateGrowth: 0.0083 # about 2 minutes to soothe
@@ -166,16 +151,20 @@
   - type: StagedThreshold
     stagedThresholds:
       damage:
-        0: Normal
-        50: Warning
-        300: Danger
-        500: Emergency
-        900: Critical
+        min: 0
+        max: 900
+        thresholds:
+          0: Normal
+          50: Warning
+          300: Danger
+          500: Emergency
+          900: Critical
       power:
-        0: Normal
-        5000: Warning
-        7000: Danger
-        9000: Critical
+        min: 0
+        thresholds:
+          5000: Warning
+          7000: Danger
+          9000: Critical
   - type: AmbientSoundOnThreshold
     keysIn:
     - damage
@@ -190,6 +179,9 @@
     - damage
     gradientStart: "#ffe000"
     gradientEnd: "#ff5555"
+  - type: PeriodicTimerOnThreshold
+    keysIn:
+    - damage
   - type: SpeechSoundsOnThreshold
     keysIn:
     - damage

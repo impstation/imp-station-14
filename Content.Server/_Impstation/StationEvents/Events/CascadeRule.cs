@@ -1,6 +1,7 @@
 using Content.Server._Impstation.StationEvents.Components;
 using Content.Server.RoundEnd;
 using Content.Server.StationEvents.Events;
+using Content.Shared._Impstation.Supermatter;
 using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared._Impstation.Supermatter.Prototypes;
 using Content.Shared.GameTicking.Components;
@@ -31,7 +32,7 @@ public sealed class CascadeRule : StationEventSystem<CascadeRuleComponent>
         var query = EntityQueryEnumerator<SupermatterComponent, TransformComponent>();
         while (query.MoveNext(out _, out var sm, out var xform))
         {
-            if (sm.PreferredDelamination != CascadeDelamination || sm.DelaminationTime > Timing.CurTime)
+            if (sm.PreferredDelamination != CascadeDelamination || sm.Status != SupermatterStatusType.Delaminating)
                 continue;
 
             if (xform.GridUid is not { } grid)

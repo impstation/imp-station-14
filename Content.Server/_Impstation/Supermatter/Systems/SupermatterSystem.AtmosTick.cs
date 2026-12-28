@@ -1,11 +1,8 @@
-using System.Linq;
-using System.Numerics;
 using Content.Server.Atmos.Piping.Components;
 using Content.Shared._Impstation.Supermatter;
 using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared.Atmos;
 using Content.Shared.Radiation.Components;
-using Robust.Shared.Map.Components;
 
 namespace Content.Server._Impstation.Supermatter.Systems;
 
@@ -28,20 +25,13 @@ public sealed partial class SupermatterSystem
         var mix = _atmosphere.GetContainingMixture(ent.Owner, excite: true);
 
         ProcessAtmos(ent, mix, args.dt);
-
-        if (!ent.Comp.IsDelaminating
+        if (ent.Comp.Status != SupermatterStatusType.Delaminating
             && TryChooseDelaminationPrototype(ent, out var delam))
             ent.Comp.PreferredDelamination = delam.ID;
 
         HandleDamage(ent, mix);
-
-        UpdateSupermatterStatus(ent);
-
-        // if (_lightQuery.TryComp(ent, out var light))
-        //     UpdateLight(ent, light);
-
+        ent.Comp.Status = CalculateSupermatterStatus(ent);    
         UpdateAccent(ent);
-        // UpdateAmbient(ent);
         Dirty(ent);
     }
 
@@ -248,9 +238,6 @@ public sealed partial class SupermatterSystem
             // IMP TODO: will get changed to use staged threshold sys in future
             ent.Comp.Damage += voidDamage;
 
-            // IMP TODO: will get changed to use staged threshold sys in future
-            var spacingVoidDamageEv = new SupermatterDamagedEvent();
-            RaiseLocalEvent(ent, ref spacingVoidDamageEv);
             return;
         }
 
@@ -266,8 +253,8 @@ public sealed partial class SupermatterSystem
             ent.Comp.MoleHeatPenaltyThreshold / 150f * ent.Comp.DamageMultiplier;
         totalDamage += tempDamage;
 
-        // Power only starts affecting damage when it is above 5000
-        var powerDamage = Math.Max(ent.Comp.Power - SupermatterConstants.PowerPenaltyThreshold, 0f) / 500f * ent.Comp.DamageMultiplier;
+        // Power only starts affecting damage when above initial threshold
+        var powerDamage = Math.Max(ent.Comp.Power - StagedThreshold.GetLowestThresholdValue(ent.Owner, SupermatterConstants.PowerKey), 0f) / 500f * ent.Comp.DamageMultiplier;
         totalDamage += powerDamage;
 
         // Mol count only starts affecting damage when it is above 600
@@ -293,31 +280,31 @@ public sealed partial class SupermatterSystem
 
         // remove this mabye, shard is movable
         // Check for space tiles next to SM
-        if (TryComp<MapGridComponent>(gridId, out var grid))
-        {
-            var localpos = xform.Coordinates.Position;
-            var tilerefs = Map.GetLocalTilesIntersecting(
-                gridId.Value,
-                grid,
-                new Box2(localpos + new Vector2(-1, -1), localpos + new Vector2(1, 1)));
+        // if (TryComp<MapGridComponent>(gridId, out var grid))
+        // {
+        //     var localpos = xform.Coordinates.Position;
+        //     var tilerefs = Map.GetLocalTilesIntersecting(
+        //         gridId.Value,
+        //         grid,
+        //         new Box2(localpos + new Vector2(-1, -1), localpos + new Vector2(1, 1)));
 
-            // We should have 9 tiles in total, any less means there's a space tile nearby
-            if (tilerefs.Count() < 9)
-            {
-                var factor = GetIntegrity(ent.AsNullable()) switch
-                {
-                    < 10 => 0.0005f,
-                    < 25 => 0.0009f,
-                    < 45 => 0.005f,
-                    < 75 => 0.002f,
-                    _ => 0f
-                };
+        //     // We should have 9 tiles in total, any less means there's a space tile nearby
+        //     if (tilerefs.Count() < 9)
+        //     {
+        //         var factor = GetIntegrity(ent.AsNullable()) switch
+        //         {
+        //             < 10 => 0.0005f,
+        //             < 25 => 0.0009f,
+        //             < 45 => 0.005f,
+        //             < 75 => 0.002f,
+        //             _ => 0f
+        //         };
 
-                totalDamage += Math.Clamp(ent.Comp.Power * factor * ent.Comp.DamageMultiplier, 0, ent.Comp.MaxSpaceExposureDamage);
-            }
-        }
+        //         totalDamage += Math.Clamp(ent.Comp.Power * factor * ent.Comp.DamageMultiplier, 0, ent.Comp.MaxSpaceExposureDamage);
+        //     }
+        // }
 
-        var damage = Math.Min(ent.Comp.DamageArchived + ent.Comp.MaximumDamagePerCycle * ent.Comp.DamageDelaminationThreshold, ent.Comp.Damage + totalDamage);
+        var damage = Math.Min(ent.Comp.DamageArchived + ent.Comp.MaximumDamagePerCycle * StagedThreshold.GetHighestThresholdValue(ent.Owner, SupermatterConstants.DamageKey), ent.Comp.Damage + totalDamage);
 
         // Prevent it from going negative
         // IMP TODO: will get changed to use staged threshold sys in future
@@ -328,8 +315,5 @@ public sealed partial class SupermatterSystem
         // Check if the actual damage is close to zero
         if (MathHelper.CloseTo(actualDamage, 0f, float.Epsilon))
             return;
-
-        var damageEv = new SupermatterDamagedEvent();
-        RaiseLocalEvent(ent, ref damageEv);
     }
 }

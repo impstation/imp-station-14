@@ -7,11 +7,24 @@ namespace Content.Shared._Impstation.StagedThreshold;
 public sealed partial class StagedThresholdComponent : Component
 {
     [DataField(required: true)]
-    public Dictionary<string, SortedDictionary<float, ProtoId<StagedThresholdPrototype>>> StagedThresholds = new();
+    public Dictionary<string, StagedThresholdData> StagedThresholds = new();
 
     [DataField, AutoNetworkedField]
     public Dictionary<string, ProtoId<StagedThresholdPrototype>> CurrentStagedThresholds = new();
 
     [DataField, AutoNetworkedField]
     public Dictionary<string, float> CurrentValues = new();
+}
+
+[DataDefinition]
+public partial record struct StagedThresholdData
+{
+    [DataField(required: true)]
+    public SortedDictionary<float, ProtoId<StagedThresholdPrototype>> Thresholds = new();
+
+    [DataField]
+    public float? Min;
+
+    [DataField]
+    public float? Max;
 }

@@ -1,5 +1,8 @@
 using System.Collections.Frozen;
+using Content.Shared._Impstation.StagedThreshold;
 using Content.Shared.Atmos;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared._Impstation.Supermatter;
 
@@ -13,22 +16,34 @@ public static class SupermatterConstants
     /// </summary>
     public static readonly FrozenDictionary<Gas, SupermatterGasData> GasData = new Dictionary<Gas, SupermatterGasData>()
     {
-        { Gas.Oxygen,        new(1.5f, 1f,    1f,  1f) },
-        { Gas.Nitrogen,      new(0f,   -1.5f, -1f, 1f) },
-        { Gas.CarbonDioxide, new(0f,   0.1f,  1f,  1f) },
-        { Gas.Plasma,        new(4f,   15f,   1f,  1f) },
-        { Gas.Tritium,       new(30f,  10f,   1f,  1f) },
-        { Gas.WaterVapor,    new(2f,   12f,   1f,  1f) },
-        { Gas.Ammonia,       new(0f,   1f,    1f , 1f) },
-        { Gas.NitrousOxide,  new(0f,   -5f,   -1f, 6f) },
-        { Gas.Frezon,        new(3f,   -10f,  -1f, 1f) },
+        { Gas.Oxygen,           new(1.5f, 1f,    1f,  1f) },
+        { Gas.Nitrogen,         new(0f,   -1.5f, -1f, 1f) },
+        { Gas.CarbonDioxide,    new(0f,   0.1f,  1f,  1f) },
+        { Gas.Plasma,           new(4f,   15f,   1f,  1f) },
+        { Gas.Tritium,          new(30f,  10f,   1f,  1f) },
+        { Gas.WaterVapor,       new(2f,   12f,   1f,  1f) },
+        { Gas.Ammonia,          new(0f,   1f,    1f , 1f) },
+        { Gas.NitrousOxide,     new(0f,   -5f,   -1f, 6f) },
+        { Gas.Frezon,           new(3f,   -10f,  -1f, 1f) },
     }.ToFrozenDictionary();
 
-    /// <summary>
-    /// The cutoff on power properly doing damage, pulling shit around, and delaminating into a tesla.
-    /// The supermatter will also spawn anomalies, and gains +2 bolts of electricity.
-    /// </summary>
-    public const float PowerPenaltyThreshold = 5000f;
+    public static readonly FrozenDictionary<ProtoId<StagedThresholdPrototype>, SupermatterStatusType> DamagedThresholds = new Dictionary<ProtoId<StagedThresholdPrototype>, SupermatterStatusType>()
+    {
+        { "Warning", SupermatterStatusType.Warning },
+        { "Danger", SupermatterStatusType.Danger },
+        { "Emergency", SupermatterStatusType.Emergency },
+        { "Critical", SupermatterStatusType.Delaminating },
+    }.ToFrozenDictionary();
+
+    public static readonly FrozenDictionary<ProtoId<StagedThresholdPrototype>, SupermatterLightningPowerThreshold> PowerThresholds = new Dictionary<ProtoId<StagedThresholdPrototype>, SupermatterLightningPowerThreshold>()
+    {
+        { "Warning",    new(2, "SupermatterLightning") },
+        { "Danger",     new(1, "SupermatterLightningCharged") },
+        { "Critical",   new(1, "SupermatterLightningSupercharged") },
+    }.ToFrozenDictionary();
+
+    public const string DamageKey = "damage";
+    public const string PowerKey = "power";
 
     /// <summary>
     /// The minimum pressure for a pure ammonia atmosphere to begin being consumed.
@@ -116,4 +131,30 @@ public readonly record struct SupermatterGasData(float TransmitModifier, float W
     /// Affects the supermatter's resistance to temperature
     /// </summary>
     public readonly float HeatResistance = HeatResistance;
+}
+
+[Serializable, NetSerializable]
+public enum SupermatterStatusType : sbyte
+{
+    Error = -1,
+    Inactive = 0,
+    Normal = 1,
+    Caution = 2,
+    Warning = 3,
+    Danger = 4,
+    Emergency = 5,
+    Delaminating = 6
+}
+
+public readonly record struct SupermatterLightningPowerThreshold(int Zaps, EntProtoId LightningPrototype)
+{
+    /// <summary>
+    /// The number of zaps to add if this threshold is met.
+    /// </summary>
+    public readonly int Zaps = Zaps;
+
+    /// <summary>
+    /// The prototype of the lightning entity to spawn.
+    /// </summary>
+    public readonly EntProtoId LightningPrototype = LightningPrototype;
 }

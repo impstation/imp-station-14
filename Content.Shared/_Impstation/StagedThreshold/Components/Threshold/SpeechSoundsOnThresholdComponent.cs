@@ -7,6 +7,6 @@ namespace Content.Shared._Impstation.StagedThreshold.Components.Threshold;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class SpeechSoundsOnThresholdComponent : BaseXOnStagedThresholdComponent
 {
-    [DataField]
+    [DataField, AutoNetworkedField]
     public Dictionary<ProtoId<StagedThresholdPrototype>, ProtoId<SpeechSoundsPrototype>> Sounds = new();
 }
