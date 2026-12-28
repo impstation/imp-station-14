@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: sev7ves
-  changes:
-  - message: The aloha snackbar sign has been removed because it was a bad joke.
-    type: Remove
-  id: 2618
-  time: '2026-02-11T00:06:06.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4108
 - author: FlippenPage
   changes:
   - message: A toggle for weather effects has been added.
@@ -4034,3 +4027,11 @@
   id: 3117
   time: '2026-12-27T02:47:09.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4892
+- author: FancyPlanks
+  changes:
+  - message: Zombified Infant Animals will no longer infinitely spawn clones of themselves
+      when attempting to grow.
+    type: Fix
+  id: 3118
+  time: '2026-12-28T01:33:22.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4890
