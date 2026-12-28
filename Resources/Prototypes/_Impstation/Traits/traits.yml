@@ -393,7 +393,6 @@
     - Vox
   disallows:
     - Blindness
-    - PoorVision
   components:
   - type: NightVision # EE edit
     isActive: false
@@ -489,30 +488,32 @@
 
 # kodepiia + reptilian + gastropoid + allulalo
 
-- type: trait
-  id: Mimic
-  name: trait-mimic-name
-  description: trait-mimic-desc
-  category: Traits
-  allowedSpecies:
-    - Allulalo
-    - Gastropoid
-    - Kodepiia
-    - Reptilian
-  components:
-  - type: Stealth
-    enabled: true
-    enabledOnDeath: false
-    hadOutline: true
-    lastVisibility: 1
-    minVisibility: 0.45
-    maxVisibility: 1
-    useAltShader: false
-    examineThreshold: 0.5
-  - type: StealthOnMove
-    passiveVisibilityRate: -0.03
-    movementVisibilityRate: 0.40
-  cost: 3
+# disabled untill a better fix is real
+
+#- type: trait 
+#  id: Mimic
+#  name: trait-mimic-name
+#  description: trait-mimic-desc
+#  category: Traits
+#  allowedSpecies:
+#    - Allulalo
+#    - Gastropoid
+#    - Kodepiia
+#    - Reptilian
+#  components:
+#  - type: Stealth
+#    enabled: true
+#    enabledOnDeath: false
+#    hadOutline: true
+#    lastVisibility: 1
+#    minVisibility: 0.45
+#    maxVisibility: 1
+#    useAltShader: false
+#    examineThreshold: 0.5
+#  - type: StealthOnMove
+#    passiveVisibilityRate: -0.03
+#    movementVisibilityRate: 0.40
+#  cost: 3
 
 # decapoid
 
