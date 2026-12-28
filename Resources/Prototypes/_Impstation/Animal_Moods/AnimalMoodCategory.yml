@@ -1,0 +1,9 @@
+- type: MoodModifierCategory
+  id: Food
+
+- type: MoodModifierCategory
+  id: Temperature
+  mutuallyExclusive: true
+
+- type: MoodModifierCategory
+  id: Health
