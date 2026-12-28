@@ -592,7 +592,7 @@
     sprite: _Impstation/Clothing/Uniforms/Jumpsuit/tailcoatsuit.rsi
   - type: Clothing
     sprite: _Impstation/Clothing/Uniforms/Jumpsuit/tailcoatsuit.rsi
-  
+
 - type: entity
   parent: [ClothingUniformBase, ClothingUniformFoldableBase]
   id: ClothingUniformAtmosFlightSuit
@@ -659,6 +659,28 @@
   - type: Clothing
     sprite: _Impstation/Clothing/Uniforms/Jumpsuit/postmaster_suit.rsi
 
+- type: entity
+  parent: [ClothingUniformBase, BaseCommandContraband]
+  id: ClothingUniformJumpsuitHoPTurtleneck
+  name: head of personnel's turtleneck
+  description: A warm sweater for watching movies in the office.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/hop_turtle.rsi
+  - type: Clothing
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/hop_turtle.rsi
+
+- type: entity
+  parent: [ClothingUniformBase, BaseCommandContraband]
+  id: ClothingUniformJumpsuitHoPTurtleneckLight
+  name: head of personnel's light turtleneck
+  description: A warm sweater for watching romcoms in the office.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/hop_turtle_light.rsi
+  - type: Clothing
+    sprite: _Impstation/Clothing/Uniforms/Jumpsuit/hop_turtle_light.rsi
+    
 - type: entity
   parent: [ClothingUniformBase, ClothingUniformFoldableBase]
   id: ClothingUniformJumpsuitMaintTech
