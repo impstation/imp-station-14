@@ -206,7 +206,7 @@ trait-pets-name = Good Petter
 trait-pets-desc = A well known human skill.
 
 trait-throw-name = Pitcher
-trait-throw-desc = Ah yes baseball, notable human recreational activity.
+trait-throw-desc = Ah yes, Baseball, a notable human recreational activity. You never miss when throwing items into disposals.
 
 trait-carp-name = Cosmically Aquatic
 trait-carp-desc = You are Able to 'swim' through the void of space.
