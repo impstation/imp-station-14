@@ -27,7 +27,10 @@ public sealed partial class ReplaceClothingSpecial : JobSpecial
 
         foreach (var slot in Slots.Keys)
         {
-            var spawns =  entityTableSystem.GetSpawns(Slots[slot]);
+            var spawns =  entityTableSystem.GetSpawns(Slots[slot]).ToList();
+
+            if (!spawns.Any()) // no valid clothes
+                return;
 
             var entity = entMan.SpawnNextToOrDrop(spawns.First(), mob);
 

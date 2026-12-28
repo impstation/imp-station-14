@@ -608,25 +608,17 @@
     - Human
   components:
   - type: PerfectThrower
-  cost: 1
-
-- type: trait
-  id: Baseball
-  name: trait-baseball-name
-  description: trait-baseball-desc
-  category: Traits
-  allowedSpecies:
-  - Human
   specials:
   - !type:ReplaceClothingSpecial
     slots:
       head: !type:GroupSelector
+        prob: 0.5 # 50% of the time you'll spawn with a baseball cap
         children:
         - id: ClothingHeadHatNanoballsoft
           weight: 10
         - id: ClothingHeadHatSyndieballsoft # rooting for the wrong team
           weight: 1
-  cost: 0
+  cost: 1
 
 # diona
 
