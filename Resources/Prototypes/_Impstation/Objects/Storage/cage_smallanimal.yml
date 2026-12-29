@@ -45,6 +45,7 @@
     - type: ContainerContainer
       containers:
         entity_storage: !type:Container
+          ents: []
         paper_label: !type:ContainerSlot
     - type: GenericVisualizer
       visuals:
