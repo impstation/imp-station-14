@@ -3,10 +3,6 @@
   name: small animal cage
   parent: [ BaseItem, BasePaperLabelableVisualized ]
   description: Even Pleebnars stay still in it!
-  # For all those who come after me
-  # If you have the critique "the cage should have a visual for when something is inside it"
-  # I dare you to figure out how to make it work while keeping the cage functioning like a crate
-  # - Fan
   components:
     - type: Item
       size: Large
