@@ -47,7 +47,7 @@ public sealed class LawSyncSystem : EntitySystem
             return;
         }
 
-        // Check if the lawboard is already added by mappers, and don't randomize it if so
+        // Check if the lawboard slot is already full or doesn't exist for some reason, and return if so
         if (!TryComp<ItemSlotsComponent>(uid, out var itemSlots) ||
             !_itemSlot.TryGetSlot(uid, "circuit_holder", out var slot, itemSlots) ||
             slot.ContainerSlot == null ||
