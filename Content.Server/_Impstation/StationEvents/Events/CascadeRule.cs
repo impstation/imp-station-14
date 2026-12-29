@@ -1,5 +1,4 @@
 using Content.Server._Impstation.StationEvents.Components;
-using Content.Server.RoundEnd;
 using Content.Server.StationEvents.Events;
 using Content.Shared._Impstation.Supermatter;
 using Content.Shared._Impstation.Supermatter.Components;
@@ -13,12 +12,11 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._Impstation.StationEvents.Events;
 
 /// <summary>
-///     Manages <see cref="CascadeRuleComponent"/>
+/// Manages <see cref="CascadeRuleComponent"/>
 /// </summary>
 public sealed class CascadeRule : StationEventSystem<CascadeRuleComponent>
 {
     [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly RoundEndSystem _roundEndSystem = default!;
     private static readonly ProtoId<ContentTileDefinition> CrystalMassPlating = "PlatingCrystalMass";
     private static readonly ProtoId<SupermatterDelaminationPrototype> CascadeDelamination = "CascadeSupermatterDelamination";
     private static readonly EntProtoId CrystalBulb = "CrystalBulbSpreader";
@@ -60,12 +58,5 @@ public sealed class CascadeRule : StationEventSystem<CascadeRuleComponent>
             _map.SetTile(targetGrid, mapGrid, coords, tile);
             Spawn(CrystalBulb, coords);
         }
-    }
-
-    protected override void Ended(EntityUid uid, CascadeRuleComponent comp, GameRuleComponent gameRule, GameRuleEndedEvent args)
-    {
-        base.Ended(uid, comp, gameRule, args);
-
-        _roundEndSystem.EndRound();
     }
 }

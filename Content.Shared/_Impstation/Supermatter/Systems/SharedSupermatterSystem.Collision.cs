@@ -3,12 +3,9 @@ using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared.Database;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Components;
-using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
-using Content.Shared.Projectiles;
 using Content.Shared.Whitelist;
 using Robust.Shared.Physics;
-using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 
 namespace Content.Shared._Impstation.Supermatter.Systems;
@@ -18,16 +15,10 @@ public abstract partial class SharedSupermatterSystem
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
     private EntityQuery<UnremoveableComponent> _unremoveableQuery;
-    private EntityQuery<ProjectileComponent> _projectileQuery;
-    private EntityQuery<MobStateComponent> _mobStateQuery;
-    private EntityQuery<PhysicsComponent> _physicsQuery;
 
     private void InitializeCollision()
     {
         _unremoveableQuery = GetEntityQuery<UnremoveableComponent>();
-        _projectileQuery = GetEntityQuery<ProjectileComponent>();
-        _mobStateQuery = GetEntityQuery<MobStateComponent>();
-        _physicsQuery = GetEntityQuery<PhysicsComponent>();
 
         SubscribeLocalEvent<SupermatterComponent, InteractUsingEvent>(OnItemInteract);
         SubscribeLocalEvent<SupermatterComponent, InteractHandEvent>(OnHandInteract);
@@ -101,11 +92,11 @@ public abstract partial class SharedSupermatterSystem
             || _whitelist.IsWhitelistPass(ent.Comp.CollisionBlacklist, target))
             return false;
 
-        if (!_projectileQuery.HasComp(target))
+        if (!ProjectileQuery.HasComp(target))
         {
             var popup = "supermatter-collide";
 
-            if (_mobStateQuery.HasComp(target))
+            if (MobStateQuery.HasComp(target))
             {
                 popup = "supermatter-collide-mob";
                 PredictedSpawnAtPosition(ent.Comp.CollisionResultPrototype, Transform(target).Coordinates);
@@ -130,24 +121,5 @@ public abstract partial class SharedSupermatterSystem
         return true;
     }
 
-    private void AbsorbPower(Entity<SupermatterComponent> ent, EntityUid target, bool matterPower = false)
-    {
-        var power = 0f;
-        if (!ent.Comp.HasBeenPowered)
-            LogFirstPower(ent, target);
-
-        if (_mobStateQuery.HasComp(target))
-            power += SupermatterConstants.BaseMobMatterPower;
-
-        // TODO: predict SingularityFood giving matter power
-        if (_projectileQuery.TryComp(target, out var projectile))
-            power += (float)projectile.Damage.GetTotal();
-        else if (_physicsQuery.TryComp(target, out var physics))
-            power += physics.Mass;
-
-        if (matterPower)
-            ent.Comp.MatterPower += power;
-        else
-            ent.Comp.Power += power;
-    }
+    protected virtual void AbsorbPower(Entity<SupermatterComponent> ent, EntityUid target, bool matterPower = false) { }
 }

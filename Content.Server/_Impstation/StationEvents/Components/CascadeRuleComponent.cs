@@ -4,7 +4,7 @@ using Content.Shared.Destructible.Thresholds;
 namespace Content.Server._Impstation.StationEvents.Components;
 
 /// <summary>
-/// Gamerule that starts & ends the resonance cascade event
+/// Gamerule that creates the crystal mass for cascade delamination
 /// </summary>
 [RegisterComponent, Access(typeof(CascadeRule))]
 public sealed partial class CascadeRuleComponent : Component

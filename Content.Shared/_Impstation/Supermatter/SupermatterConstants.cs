@@ -51,7 +51,7 @@ public static class SupermatterConstants
     public const float MaximumDamagePerCycle = 0.002f;
 
     /// <summary>
-    /// The minimum functional value of <see cref="GasWasteModifier"/>.
+    /// The minimum gas waste modifier value
     /// </summary>
     public const float GasWasteModifierMinimum = 0.5f;
 

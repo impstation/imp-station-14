@@ -30,12 +30,6 @@ public abstract partial class SharedDestabilizerAffectedSystem : EntitySystem
         if (!TryComp<SupermatterDestabilizerComponent>(args.Used, out var destabilizer))
             return;
 
-        if (!TryComp<SupermatterComponent>(ent, out var supermatter))
-            return;
-
-        if (supermatter.ForcedDelamination != null)
-            return;
-
         if (_stagedThreshold.GetHighestThresholdPercentage(ent.Owner, SupermatterConstants.DamageKey) >= destabilizer.MaxPercentDamage)
         {
             _popup.PopupClient(Loc.GetString("destabilize-integrity-low"), ent, args.User);
@@ -61,9 +55,7 @@ public abstract partial class SharedDestabilizerAffectedSystem : EntitySystem
             return;
 
         OnDestabilizer(destabilizer.AddedGameRules);
-
         ent.Comp.ForcedDelamination = destabilizer.Delamination;
-        Dirty(ent);
 
         _popup.PopupClient(Loc.GetString("destabilize-end"), ent, args.User);
         PredictedQueueDel(args.Used);

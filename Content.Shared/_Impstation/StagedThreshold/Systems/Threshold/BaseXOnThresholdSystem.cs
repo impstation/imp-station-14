@@ -11,10 +11,10 @@ public abstract class BaseXOnThresholdSystem<T> : EntitySystem where T : BaseXOn
     {
         base.Initialize();
 
-        SubscribeLocalEvent<T, StagedThresholdChangedEvent>(OnStagedThresholdChanged);
+        SubscribeLocalEvent<T, CurrentThresholdChangedEvent>(OnCurrentThresholdChanged);
     }
 
-    private void OnStagedThresholdChanged(Entity<T> ent, ref StagedThresholdChangedEvent args)
+    private void OnCurrentThresholdChanged(Entity<T> ent, ref CurrentThresholdChangedEvent args)
     {
         if (!ent.Comp.KeysIn.Contains(args.Key))
             return;
@@ -22,5 +22,5 @@ public abstract class BaseXOnThresholdSystem<T> : EntitySystem where T : BaseXOn
         OnThresholdChanged(ent, ref args);
     }
 
-    protected abstract void OnThresholdChanged(Entity<T> ent, ref StagedThresholdChangedEvent args);
+    protected abstract void OnThresholdChanged(Entity<T> ent, ref CurrentThresholdChangedEvent args);
 }

@@ -1,3 +1,4 @@
+using Content.Shared._Impstation.StagedThreshold;
 using Content.Shared._Impstation.Supermatter;
 using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared._Impstation.Supermatter.Consoles;
@@ -11,6 +12,7 @@ namespace Content.Server._Impstation.Supermatter.Console.Systems;
 
 public sealed class SupermatterConsoleSystem : SharedSupermatterConsoleSystem
 {
+    [Dependency] private readonly StagedThresholdSystem _stagedThreshold = default!;
     [Dependency] private readonly UserInterfaceSystem _userInterfaceSystem = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly SharedSupermatterSystem _supermatter = default!;
@@ -181,13 +183,13 @@ public sealed class SupermatterConsoleSystem : SharedSupermatterConsoleSystem
             GetNetEntity(focusSupermatter.Value),
             gases,
             _supermatter.GetIntegrity((focusSupermatter.Value, sm)),
-            _supermatter.GetHeatHealing((focusSupermatter.Value, sm)),
-            sm.Power,
-            sm.PowerLoss,
+            1000f, // _supermatter.GetHeatHealing((focusSupermatter.Value, sm)),
+            _stagedThreshold.GetCurrentValue(focusSupermatter.Value, SupermatterConstants.PowerKey),
+            1000f, // sm.PowerLoss,
             radiationComp.Intensity,
-            tempThreshold * sm.DynamicHeatResistance,
-            Math.Max(sm.GasWasteModifier, SupermatterConstants.GasWasteModifierMinimum), // this shouldnt be calculated here
-            sm.GasWasteModifier, // sm.GasWasteSurgeModifier, DOUBLE CHECK THIS VAL
+            1000f, // tempThreshold * sm.DynamicHeatResistance,
+            100f, // Math.Max(sm.GasWasteModifier, SupermatterConstants.GasWasteModifierMinimum), // this shouldnt be calculated here
+            1000f, // sm.GasWasteModifier, // sm.GasWasteSurgeModifier, DOUBLE CHECK THIS VAL
             sm.GasEfficiency * 100);
     }
 

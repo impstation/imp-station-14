@@ -1,69 +1,57 @@
 using Content.Server.Atmos.EntitySystems;
-using Content.Server.Atmos.Piping.Components;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.Singularity.Components;
 using Content.Server.Singularity.EntitySystems;
+using Content.Shared._Impstation.StagedThreshold;
 using Content.Shared._Impstation.Supermatter;
 using Content.Shared._Impstation.Supermatter.Components;
-using Content.Shared._Impstation.Supermatter.Prototypes;
 using Content.Shared._Impstation.Supermatter.Systems;
-using Content.Shared.Chat;
+using Content.Shared.Atmos;
+using Content.Shared.Database;
 using Robust.Shared.Audio;
-using Robust.Shared.Player;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Random;
 
 namespace Content.Server._Impstation.Supermatter.Systems;
 
 public sealed partial class SupermatterSystem : SharedSupermatterSystem
 {
+    [Dependency] private readonly IChatManager _chatManager = default!;
+    [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
     [Dependency] private readonly GameTicker _gameTicker = default!;
     [Dependency] private readonly GravityWellSystem _gravityWell = default!;
     [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
     private EntityQuery<GravityWellComponent> _gravityWellQuery;
+    private EntityQuery<PhysicsComponent> _physicsQuery;
+    private EntityQuery<SinguloFoodComponent> _singuloFoodQuery;
 
     /// <inheritdoc />
     public override void Initialize()
     {
         base.Initialize();
 
-        InitializeAtmosTick();
+        InitializeAtmosDevice();
+        InitializeDelamination();
 
         _gravityWellQuery = GetEntityQuery<GravityWellComponent>();
+        _physicsQuery = GetEntityQuery<PhysicsComponent>();
+        _singuloFoodQuery = GetEntityQuery<SinguloFoodComponent>();
 
-        SubscribeLocalEvent<SupermatterComponent, AtmosDeviceUpdateEvent>(OnAtmosDeviceUpdate);
         SubscribeLocalEvent<SupermatterComponent, GravPulseEvent>(OnGravPulse);
     }
 
-    private void OnAtmosDeviceUpdate(Entity<SupermatterComponent> ent, ref AtmosDeviceUpdateEvent args)
-    {
-        var mix = _atmosphere.GetContainingMixture(ent.Owner, excite: true);
-
-        ProcessAtmos(ent, mix, args.dt);
-        if (ent.Comp.Status != SupermatterStatusType.Delaminating
-            && TryChooseDelaminationPrototype(ent, out var delam))
-            ent.Comp.PreferredDelamination = delam.ID;
-
-        HandleDamage(ent, mix);
-        ent.Comp.Status = CalculateSupermatterStatus(ent);
-        Dirty(ent);
-    }
-
+    // make constants or some sort of non hardcoded scaling, lerp?
     private void OnGravPulse(Entity<SupermatterComponent> ent, ref GravPulseEvent args)
     {
         if (!_gravityWellQuery.TryComp(ent, out var gravityWell))
             return;
 
-        if (ent.Comp.GasStorage is not { } storage)
-            return;
-
-        var absorbedMoles = storage.TotalMoles;
+        var absorbedMoles = ent.Comp.GasStorage.TotalMoles;
         gravityWell.MaxRange = Math.Clamp(absorbedMoles / 50f, 0.5f, 10f);
         gravityWell.BaseRadialAcceleration = Math.Clamp(absorbedMoles / 5f, 1f, 100f);
         gravityWell.BaseTangentialAcceleration = Math.Clamp(absorbedMoles / 10f, 0.1f, 50f);
@@ -79,53 +67,65 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         Audio.PlayPvs(ent.Comp.PullSound, ent, audioParams);
     }
 
-    /// <summary>
-    /// Sends the given message to local chat and a radio channel
-    /// </summary>
-    /// <param name="global">If true, sends the message to the common radio</param>
-    protected override void SendSupermatterAnnouncement(Entity<SupermatterComponent> ent, string message, bool global = false)
+    protected override void AbsorbPower(Entity<SupermatterComponent> ent, EntityUid target, bool matterPower)
     {
-        if (ent.Comp.SuppressAnnouncements)
-            return;
+        if (!ent.Comp.HasBeenPowered)
+            LogFirstPower(ent, target);
 
-        if (string.IsNullOrEmpty(message))
-            return;
+        var power = 0f;
+        if (MobStateQuery.HasComp(target))
+            power += SupermatterConstants.BaseMobMatterPower;
 
-        var channel = global ? SharedChatSystem.CommonChannel : ent.Comp.Channel;
+        if (ProjectileQuery.TryComp(target, out var projectile))
+            power += (float)projectile.Damage.GetTotal();
+        else if (_physicsQuery.TryComp(target, out var physics))
+            power += physics.Mass;
 
-        _chat.TrySendInGameICMessage(ent, message, InGameICChatType.Speak, hideChat: false, checkRadioPrefix: true);
-        _radio.SendRadioMessage(ent, message, channel, ent);
+        if (_singuloFoodQuery.TryComp(target, out var singuloFood))
+            power += MathF.Pow(singuloFood.Energy, 3f) / 2f; // make constants or a more clear curve
+
+        if (matterPower)
+            ent.Comp.MatterPower += power;
+        else
+            StagedThreshold.ChangeCurrentValue(ent.Owner, power, SupermatterConstants.PowerKey);
     }
 
-    protected override void OnDelamination(Entity<SupermatterComponent> ent, SupermatterDelaminationPrototype delam)
+    private void LogFirstPower(Entity<SupermatterComponent> ent, EntityUid? trigger = null)
     {
-        _chatManager.SendAdminAlert($"{ToPrettyString(ent):uid} delaminated with type {ent.Comp.PreferredDelamination} at {Transform(ent).Coordinates:coordinates}");
+        if (trigger != null)
+            AdminLogger.Add(LogType.Unknown, LogImpact.Extreme, $"{ToPrettyString(ent):uid} was powered for the first time by {ToPrettyString(trigger):target} at {Transform(ent).Coordinates:coordinates}");
+        else
+            AdminLogger.Add(LogType.Unknown, LogImpact.Extreme, $"{ToPrettyString(ent):uid} was powered for the first time by gas mixture at {Transform(ent).Coordinates:coordinates}");
 
-        var xform = Transform(ent);
-        var mapId = xform.MapID;
-        var mapFilter = Filter.BroadcastMap(mapId);
-        var message = Loc.GetString("supermatter-delam-player");
-        var wrappedMessage = Loc.GetString("chat-manager-server-wrap-message", ("message", message));
+        ent.Comp.HasBeenPowered = true;
+    }
 
-        // see if this can be put in shared
-        // Send the reality distortion message to every player on the map
-        _chatManager.ChatMessageToManyFiltered(mapFilter,
-            ChatChannel.Server,
-            message,
-            wrappedMessage,
-            ent,
-            false,
-            true,
-            Color.Red);
+    private void UpdateSupermatterStatus(Entity<SupermatterComponent, StagedThresholdComponent?> ent)
+    {
+        if (!StagedThresholdQuery.Resolve(ent, ref ent.Comp2))
+            return;
 
-        // Play the reality distortion sound for every player on the map
-        Audio.PlayGlobal(ent.Comp.DistortSound, mapFilter, true);
+        var newStatus = CalculateSupermatterStatus((ent, ent.Comp1, ent.Comp2));
+        if (newStatus == ent.Comp1.Status)
+            return;
 
-        // now we run the gamerules
-        foreach (var gameRule in delam.GameRules)
-        {
-            // delamination game rules
-            _gameTicker.StartGameRule(gameRule);
-        }
+        ent.Comp1.Status = newStatus;
+    }
+
+    private SupermatterStatusType CalculateSupermatterStatus(Entity<SupermatterComponent, StagedThresholdComponent> ent)
+    {
+        if (!StagedThreshold.TryGetCurrentThreshold((ent, ent.Comp2), out var threshold, SupermatterConstants.DamageKey))
+            return SupermatterStatusType.Error;
+
+        if (SupermatterConstants.DamagedThresholds.TryGetValue(threshold, out var status))
+            return status;
+
+        if (ent.Comp1.GasStorage.Temperature > Atmospherics.T0C + SupermatterConstants.HeatPenaltyThreshold * 0.8)
+            return SupermatterStatusType.Caution;
+
+        if (StagedThreshold.GetCurrentValue((ent, ent.Comp2), SupermatterConstants.PowerKey) > 5)
+            return SupermatterStatusType.Normal;
+
+        return SupermatterStatusType.Inactive;
     }
 }

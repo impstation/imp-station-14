@@ -12,7 +12,7 @@ public sealed partial class LightValuesOnValueSystem : BaseXOnValueSystem<LightV
         if (!_light.TryGetLight(ent, out var light))
             return;
 
-        var clampedScalar = Math.Clamp(args.Value / ent.Comp.Divisor, 0f, 1f);
+        var clampedScalar = Math.Clamp(args.NewValue / ent.Comp.Divisor, 0f, 1f);
         var scalar = MathHelper.Lerp(ent.Comp.MinScalar, ent.Comp.MaxScalar, clampedScalar);
 
         _light.SetEnergy(ent, ent.Comp.BaseEnergy * scalar, light);

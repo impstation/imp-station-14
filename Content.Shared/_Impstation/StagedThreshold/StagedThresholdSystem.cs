@@ -34,23 +34,24 @@ public sealed partial class StagedThresholdSystem : EntitySystem
             highestThreshold = threshold;
         }
 
-        if (highestThreshold is not { } currentThreshold)
-            return;
-
-        ChangeCurrentThreshold(ent, currentThreshold, key);
+        ChangeCurrentThreshold(ent, highestThreshold, key);
     }
 
-    private void ChangeCurrentThreshold(Entity<StagedThresholdComponent> ent, ProtoId<StagedThresholdPrototype> newThreshold, string key)
+    private void ChangeCurrentThreshold(Entity<StagedThresholdComponent> ent, ProtoId<StagedThresholdPrototype>? newThreshold, string key)
     {
         ProtoId<StagedThresholdPrototype>? oldThreshold = null;
-        if (ent.Comp.CurrentStagedThresholds.TryGetValue(key, out var previousThreshold))
+        if (ent.Comp.CurrentThresholds.TryGetValue(key, out var previousThreshold))
             oldThreshold = previousThreshold;
 
         if (oldThreshold == newThreshold)
             return;
 
-        ent.Comp.CurrentStagedThresholds[key] = newThreshold;
-        var ev = new StagedThresholdChangedEvent(newThreshold, oldThreshold, key);
+        if (newThreshold is { } threshold)
+            ent.Comp.CurrentThresholds[key] = threshold;
+        else
+            ent.Comp.CurrentThresholds.Remove(key);
+
+        var ev = new CurrentThresholdChangedEvent(newThreshold, oldThreshold, key);
         RaiseLocalEvent(ent, ref ev);
         Dirty(ent);
     }

@@ -17,14 +17,14 @@ public sealed partial class SupermatterComponent : Component
     /// <summary>
     /// The current status of the supermatter, used for alert sounds and the monitoring console
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField]
     public SupermatterStatusType Status = SupermatterStatusType.Inactive;
 
     /// <summary>
     /// The supermatter's internal gas storage
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public GasMixture? GasStorage; // refac this having so many null checks is goofy
+    [DataField, ViewVariables]
+    public GasMixture GasStorage = GasMixture.SpaceGas;
 
     [DataField]
     public EntityWhitelist? CollisionBlacklist;
@@ -36,6 +36,11 @@ public sealed partial class SupermatterComponent : Component
     [DataField]
     public EntProtoId CollisionResultPrototype = "Ash";
 
+    [DataField]
+    public ProtoId<SupermatterDelaminationPrototype>? ForcedDelamination;
+
+    [DataField]
+    public ProtoId<SupermatterDelaminationPrototype> DefaultDelamination = "ExplosionSupermatterDelamination";
 
     [DataField]
     public List<ProtoId<SupermatterDelaminationPrototype>> EnabledDelaminations = new();
@@ -58,10 +63,16 @@ public sealed partial class SupermatterComponent : Component
     #region Processing
 
     /// <summary>
-    /// The internal energy of the supermatter
+    /// The current preferred delamination
     /// </summary>
+    /// <remarks>
+    /// Updated every atmos device update
+    /// </remarks>
+    [DataField, ViewVariables]
+    public ProtoId<SupermatterDelaminationPrototype>? PreferredDelamination;
+
     [DataField]
-    public float Power;
+    public float DamageArchived;
 
     /// <summary>
     /// Takes the energy that supermatter collision generates and slowly turns it into actual power
@@ -72,14 +83,16 @@ public sealed partial class SupermatterComponent : Component
     /// <summary>
     /// The percentage of the gas on the supermatter's tile that is absorbed and evaluated each atmos tick. The absorbed gasses are stored in <see cref="GasStorage"/> until the next atmos tick.
     /// </summary>
-    /// <remarks>Waste gasses are added to the evaluated gas mixture, and the new mixture is released after processing.</remarks>
+    /// <remarks>
+    /// Waste gasses are added to the evaluated gas mixture, and the new mixture is released after processing.
+    /// </remarks>
     [DataField]
     public float GasEfficiency = 0.15f;
 
     /// <summary>
     /// Uses <see cref="PowerlossDynamicScaling"/> and <see cref="GasStorage"/> to lessen the effects of our powerloss functions
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
+    [DataField, ViewVariables]
     public float PowerlossInhibitor = 1;
 
     /// <summary>
@@ -88,18 +101,6 @@ public sealed partial class SupermatterComponent : Component
     /// </summary>
     [DataField, ViewVariables]
     public float PowerlossDynamicScaling;
-
-    /// <summary>
-    /// Affects the amount of damage and minimum point at which the SM takes heat damage
-    /// </summary>
-    [DataField, ViewVariables]
-    public float DynamicHeatResistance = 1;
-
-    /// <summary>
-    /// More moles of gases are harder to heat than fewer, so let's scale heat damage around them
-    /// </summary>
-    [DataField, ViewVariables]
-    public float MoleHeatPenaltyThreshold; // this can be removed if atmos and damage communicate better
 
     /// <summary>
     /// The base number of rads produced by the crystal.
@@ -112,12 +113,6 @@ public sealed partial class SupermatterComponent : Component
     /// </summary>
     [DataField]
     public float RadsModifier = 1.0f;
-
-    /// <summary>
-    /// The waste modifier without the <see cref="GasWasteModifierMinimum"/> applied.
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public float GasWasteModifier; // moved down to console only value probably
 
     #endregion
 
@@ -137,39 +132,13 @@ public sealed partial class SupermatterComponent : Component
 
     #endregion
 
-    // IMP TODO: will get changed to use staged threshold sys in future
     #region Damage
 
     /// <summary>
-    /// The amount of damage taken
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public float Damage;
-
-    /// <summary>
-    /// The damage from before this cycle.
-    /// Used to limit the damage we can take each cycle, and for safe alert.
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
-    public float DamageArchived;
-
-    /// <summary>
     /// Supermatter Damage is multiplied by this value.
-    /// </summary>
+    /// </summary> // why does this exist
     [DataField]
     public float DamageMultiplier = 0.25f;
-
-    [DataField, AutoNetworkedField]
-    public ProtoId<SupermatterDelaminationPrototype>? ForcedDelamination;
-
-    /// <summary>
-    /// The preferred delamination
-    /// </summary>
-    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadOnly)]
-    public ProtoId<SupermatterDelaminationPrototype>? PreferredDelamination;
-
-    [DataField]
-    public ProtoId<SupermatterDelaminationPrototype> DefaultDelamination = "ExplosionSupermatterDelamination";
 
     #endregion
 
@@ -190,42 +159,8 @@ public sealed partial class SupermatterComponent : Component
     /// <summary>
     /// Used for logging if the supermatter has been powered
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField]
     public bool HasBeenPowered;
 
     #endregion
-
-    #region Console-Only Values
-
-    /// <summary>
-    /// The power decay of the supermatter, to be displayed on the monitoring console
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public float PowerLoss;
-
-    /// <summary>
-    /// The low temperature healing of the supermatter, to be displayed on the monitoring console
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public float HeatHealing;
-
-    #endregion
 }
-
-/// <summary>
-/// Raised when the supermatter starts the delamination process.
-/// </summary>
-[ByRefEvent]
-public record struct SupermatterDelaminationStartedEvent;
-
-/// <summary>
-/// Raised when the supermatter cancels the delamination process.
-/// </summary>
-[ByRefEvent]
-public record struct SupermatterDelaminationCancelledEvent;
-
-/// <summary>
-/// Raised when the supermatter finishes the delamination timer.
-/// </summary>
-[ByRefEvent]
-public record struct SupermatterDelaminationEvent;

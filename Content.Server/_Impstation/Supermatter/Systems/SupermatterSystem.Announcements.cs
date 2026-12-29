@@ -1,39 +1,27 @@
-using Content.Shared._Impstation.StagedThreshold.Systems.Threshold;
-using Content.Shared._Impstation.StagedThreshold.Systems.Value;
+using Content.Shared._Impstation.Supermatter;
 using Content.Shared._Impstation.Supermatter.Components;
+using Content.Shared.Chat;
 using Content.Shared.Speech;
 
-namespace Content.Shared._Impstation.Supermatter.Systems;
+namespace Content.Server._Impstation.Supermatter.Systems;
 
-public abstract partial class SharedSupermatterSystem
+public sealed partial class SupermatterSystem
 {
-    private void InitializeAnnouncements()
+    // TODO this needs a good look at
+    protected override void OnPeriodicStagedThreshold(Entity<SupermatterComponent> ent)
     {
-        SubscribeLocalEvent<SupermatterComponent, PeriodicStagedThresholdEvent>(OnPeriodicStagedThreshold);
-        SubscribeLocalEvent<SupermatterComponent, BeforeSpamEmitIntervalOnValueEvent>(OnBeforeSpamEmitIntervalOnValue);
-    }
-
-    /// <summary>
-    /// Sends the given message to local chat and a radio channel
-    /// </summary>
-    /// <param name="global">If true, sends the message to the common radio</param>
-    protected virtual void SendSupermatterAnnouncement(Entity<SupermatterComponent> ent, string message, bool global = false) { }
-
-    private void OnPeriodicStagedThreshold(Entity<SupermatterComponent> ent, ref PeriodicStagedThresholdEvent args)
-    {
-        if (ent.Comp.DelaminationTime is { } delamTime)
-            args.PeriodicInterval = GetAnnouncementDelay(ent, delamTime);
-
         if (ent.Comp.SuppressAnnouncements)
             return;
 
+        var damage = StagedThreshold.GetCurrentValue(ent.Owner, SupermatterConstants.DamageKey);
+
         // We do not need to send any announcements if the supermatter is not damaged.
-        if (MathHelper.CloseTo(ent.Comp.Damage, 0.0f, 0.05f))
+        if (MathHelper.CloseTo(damage, 0.0f, 0.05f))
             return;
 
         var integrity = GetIntegrity(ent.AsNullable()).ToString("0.00");
-        var isHealing = ent.Comp.Damage < ent.Comp.DamageArchived;
-        var isTakingDamage = ent.Comp.Damage > ent.Comp.DamageArchived;
+        var isHealing = damage < ent.Comp.DamageArchived;
+        var isTakingDamage = damage > ent.Comp.DamageArchived;
 
         switch (ent.Comp.Status)
         {
@@ -84,7 +72,7 @@ public abstract partial class SharedSupermatterSystem
                         SendSupermatterAnnouncement(ent, Loc.GetString(ent.Comp.PowerlossInhibitor >= 0.5 ? "supermatter-threshold-power" : "supermatter-threshold-powerloss"));
                     }
 
-                    if (ent.Comp.GasStorage != null && ent.Comp.GasStorage.TotalMoles >= SupermatterConstants.MolePenaltyThreshold)
+                    if (ent.Comp.GasStorage.TotalMoles >= SupermatterConstants.MolePenaltyThreshold)
                     {
                         message = Loc.GetString("supermatter-threshold-mole");
                         SendSupermatterAnnouncement(ent, message);
@@ -95,25 +83,21 @@ public abstract partial class SharedSupermatterSystem
         }
     }
 
-    private TimeSpan GetAnnouncementDelay(Entity<SupermatterComponent> ent, TimeSpan delamTime)
+    /// <summary>
+    /// Sends the given message to local chat and a radio channel
+    /// </summary>
+    /// <param name="global">If true, sends the message to the common radio</param>
+    private void SendSupermatterAnnouncement(Entity<SupermatterComponent> ent, string message, bool global = false)
     {
-        var secondsRemaining = delamTime.TotalSeconds - Timing.CurTime.TotalSeconds;
-
-        return secondsRemaining switch
-        {
-            > 30 => TimeSpan.FromSeconds(10),
-            > 5 => TimeSpan.FromSeconds(5),
-            <= 5 => TimeSpan.FromSeconds(1),
-            _ => TimeSpan.FromSeconds(60) // edit all this to be simpler or mabye even use a const list
-        };
-    }
-
-    private void OnBeforeSpamEmitIntervalOnValue(Entity<SupermatterComponent> ent, ref BeforeSpamEmitIntervalOnValueEvent args)
-    {
-        if (args.Key != SupermatterConstants.PowerKey)
+        if (ent.Comp.SuppressAnnouncements)
             return;
 
-        var damage = StagedThreshold.GetCurrentValue(ent.Owner, SupermatterConstants.DamageKey);
-        args.Scalar *= damage / SupermatterConstants.AccentSoundDamageDivisor;
+        if (string.IsNullOrEmpty(message))
+            return;
+
+        var channel = global ? SharedChatSystem.CommonChannel : ent.Comp.Channel;
+
+        _chat.TrySendInGameICMessage(ent, message, InGameICChatType.Speak, hideChat: false, checkRadioPrefix: true);
+        _radio.SendRadioMessage(ent, message, channel, ent);
     }
 }

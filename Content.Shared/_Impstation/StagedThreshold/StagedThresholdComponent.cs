@@ -10,7 +10,7 @@ public sealed partial class StagedThresholdComponent : Component
     public Dictionary<string, StagedThresholdData> StagedThresholds = new();
 
     [DataField, AutoNetworkedField]
-    public Dictionary<string, ProtoId<StagedThresholdPrototype>> CurrentStagedThresholds = new();
+    public Dictionary<string, ProtoId<StagedThresholdPrototype>> CurrentThresholds = new();
 
     [DataField, AutoNetworkedField]
     public Dictionary<string, float> CurrentValues = new();

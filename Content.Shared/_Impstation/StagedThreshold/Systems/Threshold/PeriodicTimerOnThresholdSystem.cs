@@ -8,7 +8,7 @@ public sealed partial class PeriodicTimerOnThresholdSystem : BaseXOnThresholdSys
 {
     [Dependency] private readonly IGameTiming _timing = default!;
 
-    protected override void OnThresholdChanged(Entity<PeriodicTimerOnThresholdComponent> ent, ref StagedThresholdChangedEvent args)
+    protected override void OnThresholdChanged(Entity<PeriodicTimerOnThresholdComponent> ent, ref CurrentThresholdChangedEvent args)
     {
         ent.Comp.NextPeriodic = ent.Comp.PeriodicAfterThreshold + _timing.CurTime;
         Dirty(ent);
@@ -25,7 +25,7 @@ public sealed partial class PeriodicTimerOnThresholdSystem : BaseXOnThresholdSys
                 continue;
 
 
-            var ev = new PeriodicStagedThresholdEvent(stagedThreshold.CurrentStagedThresholds, periodic.PeriodicInterval);
+            var ev = new PeriodicStagedThresholdEvent(stagedThreshold.CurrentThresholds, periodic.PeriodicInterval);
             RaiseLocalEvent(uid, ref ev);
 
             periodic.NextPeriodic = ev.PeriodicInterval + _timing.CurTime;

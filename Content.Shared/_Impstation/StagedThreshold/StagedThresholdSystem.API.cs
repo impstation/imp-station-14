@@ -14,18 +14,32 @@ public sealed partial class StagedThresholdSystem
         if (!Resolve(ent, ref ent.Comp))
             return;
 
+        var currentValue = ent.Comp.CurrentValues.GetValueOrDefault(key);
+        SetCurrentValue(ent, currentValue + value, key);
+    }
+
+    [PublicAPI]
+    public void SetCurrentValue(Entity<StagedThresholdComponent?> ent, float value, string key = DefaultThresholdKey)
+    {
+        if (!Resolve(ent, ref ent.Comp))
+            return;
+
         if (!ent.Comp.StagedThresholds.TryGetValue(key, out var data))
             return;
 
-        var newVal = ent.Comp.CurrentValues.GetValueOrDefault(key) + value;
+        var newValue = value;
         if (data.Min is { } min)
-            newVal = Math.Max(min, newVal);
+            newValue = Math.Max(min, newValue);
         if (data.Max is { } max)
-            newVal = Math.Min(max, newVal);
+            newValue = Math.Min(max, newValue);
 
-        ent.Comp.CurrentValues[key] = newVal;
+        var currentValuePopulated = ent.Comp.CurrentValues.TryGetValue(key, out var currentValue);
+        if (currentValuePopulated && MathHelper.CloseTo(newValue, currentValue))
+            return;
 
-        var ev = new CurrentValueChangedEvent(newVal, key);
+        ent.Comp.CurrentValues[key] = newValue;
+
+        var ev = new CurrentValueChangedEvent(newValue, currentValue, key);
         RaiseLocalEvent(ent, ref ev);
 
         CheckThresholds((ent, ent.Comp), key);
@@ -48,7 +62,7 @@ public sealed partial class StagedThresholdSystem
         if (!Resolve(ent, ref ent.Comp))
             return false;
 
-        return ent.Comp.CurrentStagedThresholds.TryGetValue(key, out threshold);
+        return ent.Comp.CurrentThresholds.TryGetValue(key, out threshold);
     }
 
     [PublicAPI]

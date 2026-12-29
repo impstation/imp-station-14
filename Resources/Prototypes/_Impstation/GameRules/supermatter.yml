@@ -72,8 +72,18 @@
   id: CascadeRule
   components:
   - type: StationEvent
-    duration: 6m
   - type: CascadeRule
+
+- type: entity
+  parent: BaseGameRule
+  id: CascadeEndRoundRule
+  components:
+  - type: GameRule
+    delay:
+      min: 280
+      max: 320
+  - type: StationEvent
+  - type: EndRoundRule
 
 - type: entity
   parent: BaseGameRule
@@ -81,8 +91,8 @@
   components:
   - type: GameRule
     delay:
-      min: 300
-      max: 300
+      min: 280
+      max: 320
   - type: StationEvent
   - type: RandomSpawnRule
     prototype: Singularity

@@ -5,12 +5,15 @@ namespace Content.Shared._Impstation.StagedThreshold.Systems.Threshold;
 
 public sealed partial class SpeechSoundsOnThresholdSystem : BaseXOnThresholdSystem<SpeechSoundsOnThresholdComponent>
 {
-    protected override void OnThresholdChanged(Entity<SpeechSoundsOnThresholdComponent> ent, ref StagedThresholdChangedEvent args)
+    protected override void OnThresholdChanged(Entity<SpeechSoundsOnThresholdComponent> ent, ref CurrentThresholdChangedEvent args)
     {
-        if (!TryComp<SpeechComponent>(ent, out var speech))
+        if (args.NewThreshold is not { } newThreshold)
             return;
 
-        if (!ent.Comp.Sounds.TryGetValue(args.NewThreshold, out var sound))
+        if (!ent.Comp.Sounds.TryGetValue(newThreshold, out var sound))
+            return;
+
+        if (!TryComp<SpeechComponent>(ent, out var speech))
             return;
 
         speech.SpeechSounds = sound;

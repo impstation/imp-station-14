@@ -43,7 +43,7 @@ public sealed partial class SupermatterDelaminationPrototype : IPrototype, IInhe
     public EntityEffect[] SupermatterEffects = [];
 
     /// <summary>
-    /// The effects that will be applied to mobs on the same map as the supermatter entity when this delamination occurs.
+    /// The effects that will be applied to all mobs when this delamination occurs.
     /// </summary>
     [DataField, AlwaysPushInheritance]
     public EntityEffect[] MobEffects = [];
@@ -83,7 +83,7 @@ public readonly partial record struct SupermatterDelaminationRequirements
     public float? MaxMoles { get; init; }
 
     /// <summary>
-    /// The minimum moles of each gas required for this delamination to occur. If null, there is no minimum.
+    /// The minimum ratio from 0 to 1 of each gas required for this delamination to occur. If null, there is no minimum.
     /// </summary>
     [DataField]
     public Dictionary<Gas, float>? GasRatio { get; init; }
