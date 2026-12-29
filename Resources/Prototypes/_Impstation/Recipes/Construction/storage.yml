@@ -7,3 +7,11 @@
   objectType: Structure
   placementMode: SnapgridCenter
   canRotate: true
+
+- type: construction
+  id: CageAnimal
+  graph: CageAnimal
+  startNode: start
+  targetNode: cageAnimal
+  category: construction-category-storage
+  objectType: Item
