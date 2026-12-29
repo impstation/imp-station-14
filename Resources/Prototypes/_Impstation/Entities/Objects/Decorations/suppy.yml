@@ -39,6 +39,7 @@
     - Maintenance
     - Engineering
   - type: Appearance
+  - type: Body #needed to be put in disposals
   - type: Buckle
   - type: Climbing
   - type: Pullable
@@ -86,7 +87,7 @@
   - type: DamageOtherOnHit
     damage:
       types:
-        Blunt: 25
+        Blunt: 40
     soundHit:
       collection: MetalThud
   - type: StaminaDamageOnHit #if you launch suppy at someone, it'll bonk them bad and knock them on their ass
@@ -94,7 +95,7 @@
   - type: Inventory
     speciesId: suppy
     templateId: suppy
-  - type: ContainerContainer
+  - type: ContainerContainer #these are needed since the Body component expects these containers to exist
     containers:
       body_root_part: !type:ContainerSlot
         showEnts: False
@@ -112,6 +113,10 @@
         showEnts: False
         occludes: False
         ent: null
+      body_organs: !type:Container
+        showEnts: False
+        occludes: True
+        ents: []
   - type: SentienceTarget
     flavorKind: station-event-random-sentience-flavor-superdense
   - type: InteractionPopup

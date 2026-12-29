@@ -102,6 +102,9 @@ accent-words-babyanom-4 = Blblbl?
 accent-words-babyanom-5 = Brbl.
 accent-words-babyanom-6 = Klklkl!
 
+# Kill everyon
+accent-words-killeveryon-1 = Kill everyon
+
 #monkey
 accent-words-monkey-1 = o
 accent-words-monkey-1-suffix = k

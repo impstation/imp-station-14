@@ -178,6 +178,15 @@
   - type: WirelessNetworkConnection
     range: 0
 
+- type: entity
+  id: BigRedButtonEmergencyLockedYellow
+  parent: BigRedButton
+  name: emergency button
+  suffix: yellow
+  components:
+  - type: AlertLevelChangeOnTrigger
+    level: yellow
+
 # this ones for shits n giggles.
 - type: entity
   id: BigGreenButton

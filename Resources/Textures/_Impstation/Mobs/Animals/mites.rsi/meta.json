@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Created by Starlighthowls",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "lil-alive",
+      "directions": 4
+    },
+    {
+      "name": "big-alive",
+      "directions": 4
+    },
+    {
+      "name": "lil-alive-inhand",
+      "directions": 4
+    },
+    {
+      "name": "lil-dead"
+    },
+    {
+       "name": "big-dead"
+    }
+  ]
+}

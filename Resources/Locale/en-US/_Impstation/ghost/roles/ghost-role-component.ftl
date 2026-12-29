@@ -222,3 +222,8 @@ ghost-role-information-space-snake-description = You are a snake who just woke u
 ghost-role-information-space-snake-rules = You are a [color={role-type-team-antagonist-color}][bold]{role-type-team-antagonist-name}[/bold][/color] with all other space snakes.
 
                                             You don't remember any of your previous life, and you don't remember anything you learned as a ghost.
+
+ghost-role-information-mite-name = Spider Mite
+ghost-role-information-mite-description = Some kinda weird bug.
+
+ghost-role-information-maint-tech-description = Looks like you're running a little early for your shift, but you might as well get a head start on restocking...

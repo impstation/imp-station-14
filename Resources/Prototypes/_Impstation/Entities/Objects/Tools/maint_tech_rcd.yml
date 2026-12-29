@@ -1,0 +1,18 @@
+- type: entity
+  id: RCDRechargingMaintTech
+  parent: RCD
+  name: maintenance supplies teleporter
+  description: A RCD-shaped device that harnesses bluespace technology and compressed matter to refill and replace the closets in the station's maintenance tunnels.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Tools/maint_tech_rcd.rsi
+    state: icon
+  - type: LimitedCharges
+    maxCharges: 20
+  - type: AutoRecharge
+    rechargeDuration: 10
+  - type: RCD
+    availablePrototypes:
+    - RCDMaintLockerFill
+    - RCDMaintCloset
+    

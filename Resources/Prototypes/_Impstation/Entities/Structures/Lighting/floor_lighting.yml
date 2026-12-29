@@ -1117,3 +1117,19 @@
     intensitySlope: 4
     totalIntensity: 300
     canCreateVacuum: true
+
+# lighthouse
+
+- type: entity
+  id: LighthouseLight
+  suffix: LED
+  parent: PoweredFloorLightLed
+  components:
+  - type: PointLight
+    mask: /Textures/Effects/LightMasks/double_cone.png
+    color: "#FFE4CE"
+    energy: 4
+    radius: 40
+    softness: 0.5
+    offset: "0, 0.35"
+  - type: RotatingLight

@@ -123,6 +123,7 @@ namespace Content.IntegrationTests.Tests
             //"Snowball",
 
             // IMP PROTOTYPES:
+            "Aufeis",
             "AmberImp",
             "BagelImp",
             "Banana",

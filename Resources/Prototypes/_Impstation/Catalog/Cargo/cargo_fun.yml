@@ -107,3 +107,13 @@
   cost: 750
   category: cargoproduct-category-name-fun
   group: market
+
+- type: cargoProduct
+  id: FunPillowSet
+  icon:
+    sprite: _Impstation/Objects/Decoration/pillows.rsi
+    state: red
+  product: CrateFunPillowSet
+  cost: 1500
+  category: cargoproduct-category-name-fun
+  group: market

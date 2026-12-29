@@ -1,0 +1,33 @@
+- type: entity
+  name: Mite Timed Spawner
+  id: MiteTimedSpawner
+  parent: MarkerBase
+  components:
+    - type: Sprite
+      layers:
+        - state: blue
+    - type: Timer
+    - type: TimedSpawner
+      prototypes:
+        - MobSpiderMite
+      chance: 0.5
+      intervalSeconds: 540
+      minimumEntitiesSpawned: 1
+      maximumEntitiesSpawned: 1
+
+- type: entity
+  name: Big Mite Timed Spawner
+  id: BigMiteTimedSpawner
+  parent: MarkerBase
+  components:
+    - type: Sprite
+      layers:
+        - state: blue
+    - type: Timer
+    - type: TimedSpawner
+      prototypes:
+        - MobSpiderMiteBig
+      chance: 0.2
+      intervalSeconds: 540
+      minimumEntitiesSpawned: 1
+      maximumEntitiesSpawned: 1

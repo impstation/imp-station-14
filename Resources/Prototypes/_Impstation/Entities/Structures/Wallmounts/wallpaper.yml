@@ -463,6 +463,12 @@
     node: WallpaperStarsSmall
 
 - type: entity
+  id: GlowingFlowers
+  parent: WallpaperStarsSmall
+  name: glowing flowers
+  description: They're shaped like stars.
+
+- type: entity
   id: WallpaperStarsMoon
   parent: BaseBanner
   name: glow in the dark stars and moon

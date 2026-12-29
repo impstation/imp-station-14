@@ -137,6 +137,17 @@
         - !type:BreathingCondition
         - !type:InternalsCondition
           inverted: true
+      # imp edit start
+      - !type:Emote
+        emote: Sneeze
+        showInGuidebook: true
+        showInChat: true
+        conditions:
+        - !type:BreathingCondition
+        - !type:InternalsCondition
+          inverted: true
+        probability: 0.5
+      # imp edit end
 
 - type: reagent
   id: Vinegar

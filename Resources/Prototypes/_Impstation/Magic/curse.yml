@@ -17,7 +17,9 @@
   - type: TargetAction
     range: 10
   - type: WorldTargetAction
-    event: !type:CurseSummonTentacleAction
+    event: !type:GoliathSummonTentacleAction
+      entityId: EffectCurseTentacleSpawn
+      onUsePopup: curse-ability-use-popup
 
 - type: entity
   id: CurseTentacle
