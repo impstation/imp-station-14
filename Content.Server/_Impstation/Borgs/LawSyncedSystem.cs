@@ -2,10 +2,15 @@ using Content.Server.Silicons.Laws;
 using Content.Server.StationEvents.Events;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Mind;
+using Content.Shared.Random;
+using Content.Shared.Random.Helpers;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Content.Shared.Silicons.Laws;
 using Content.Shared.Silicons.Laws.Components;
+using Robust.Shared.Containers;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 
 namespace Content.Server._Impstation.Borgs.LawSync;
 
@@ -18,6 +23,9 @@ public sealed class LawSyncSystem : EntitySystem
     [Dependency] private readonly SharedMindSystem _mind = default!;
     [Dependency] private readonly SharedRoleSystem _role = default!;
     [Dependency] private readonly SiliconLawSystem _siliconLaws = default!;
+    [Dependency] private readonly SharedContainerSystem _containers = default!;
+    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private readonly IRobustRandom _robustRandom = default!;
 
     public override void Initialize()
     {
@@ -26,6 +34,33 @@ public sealed class LawSyncSystem : EntitySystem
         SubscribeLocalEvent<LawSyncedComponent, ComponentStartup>(OnComponentStartup);
         SubscribeLocalEvent<LawSyncedComponent, SiliconEmaggedEvent>(OnGotEmagged);
         SubscribeLocalEvent<LawSyncedComponent, IonStormEvent>(OnIonStormTargeted);
+        SubscribeLocalEvent<RandomLawboardComponent, MapInitEvent>(OnRandomLawboardMapInit);
+    }
+
+    // On map init, spawn a random lawboard and insert it into the upload console
+    private void OnRandomLawboardMapInit(EntityUid uid, RandomLawboardComponent component, MapInitEvent args)
+    {
+        // If the lawboard table is empty for some reason, don't crash the server
+        var lawboards = _prototypes.Index<WeightedRandomPrototype>(component.lawboards);
+        if (lawboards.Weights.Count == 0)
+        {
+            return;
+        }
+
+        // Check if the lawboard is already added by mappers, and don't randomize it if so
+        if (!TryComp<ItemSlotsComponent>(uid, out var itemSlots) ||
+            !_itemSlot.TryGetSlot(uid, "circuit_holder", out var slot, itemSlots) ||
+            slot.ContainerSlot == null ||
+            slot.HasItem)
+            return;
+
+        // Grab a random lawboard and spawn it next to the table for a moment
+        var lawboardId = lawboards.Pick(_robustRandom);
+        var lawboard = Spawn(lawboardId, Transform(uid).Coordinates);
+
+        // Insert the lawboard into the console
+        if (_containers.Insert(lawboard, slot.ContainerSlot))
+            return;
     }
 
     private void OnComponentStartup(Entity<LawSyncedComponent> ent, ref ComponentStartup args)

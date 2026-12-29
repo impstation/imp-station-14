@@ -1,0 +1,12 @@
+- type: weightedRandom
+  id: RandomLawboards
+  weights:
+    AsimovCircuitBoard: 50
+    NTDefaultCircuitBoard: 30
+    CorporateCircuitBoard: 5
+    CommandmentCircuitBoard: 0
+    PaladinCircuitBoard: 5
+    LiveLetLiveCircuitBoard: 5
+    StationEfficiencyCircuitBoard: 5
+    RobocopCircuitBoard: 0
+    ArtistCircuitBoard: 0

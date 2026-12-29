@@ -1793,6 +1793,8 @@
   - type: SiliconLawUpdater
     components:
     - type: LawSynced # imp
+  - type: RandomLawboard # imp
+    lawboards: RandomLawboards # imp
   - type: ItemSlotsLock
     slots:
     - circuit_holder
@@ -1807,7 +1809,6 @@
           components:
           - SiliconLawProvider
           - Item
-        startingItem: AsimovCircuitBoard # imp
   - type: ContainerContainer
     containers:
       circuit_holder: !type:ContainerSlot
