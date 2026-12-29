@@ -166,6 +166,7 @@
   - type: FactionException
   - type: NpcFactionMember
     factions:
+    - Bee # imp add
     - Passive
   - type: HTN
     rootTask:
@@ -204,7 +205,8 @@
       task: SimpleHostileCompound
   - type: NpcFactionMember
     factions:
-    - Bee # imp change from SimpleHostile
+    - Bee # imp add
+    - SimpleHostile
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -252,7 +254,7 @@
     - DoorBumpOpener
     - Chicken
     - VimPilot
-  # - type: Reproductive    Imp 
+  # - type: Reproductive    Imp
   #   breedChance: 0.05     Replaced by ImpReproductive
   #   birthPopup: reproductive-laid-egg-popup
   #   makeOffspringInfant: false
@@ -312,7 +314,7 @@
     breedPrototype: HenSettings
   - type: Grammar
     attributes:
-      gender: female    
+      gender: female
   # imp edit end
 
 - type: entity
@@ -1190,7 +1192,7 @@
 #      - Goat
 #    offspring:
 #    - id: MobGoat
-#  - type: ReproductivePartner 
+#  - type: ReproductivePartner
   - type: Appearance
   - type: DamageStateVisuals
     states:
@@ -2156,7 +2158,7 @@
   # imp edit start
   - type: ImpReproductive
     hungerPerBirth: 20
-    sex: none  
+    sex: none
     breedPrototype: MouseSettings
     pregnancyLength: 30
     maxBreedDamage: 5
@@ -2991,6 +2993,13 @@
   - type: VentCrawler
     enterDelay: 3
   - type: Carriable #DeltaV
+  - type: NpcFactionMember
+    factions:
+    - Spider
+    - SimpleHostile
+  - type: NPCRetaliation
+    anyInteraction: true
+  - type: FactionException
   # imp edit end
 
 - type: entity
@@ -2998,9 +3007,9 @@
   id: MobSpiderAngryBase
   abstract: true
   components:
-  - type: NpcFactionMember
-    factions:
-      - Xeno
+#  - type: NpcFactionMember # imp remove so it inherits correctly
+#    factions:
+#      - Xeno
   - type: InputMover
   - type: MobMover
   - type: HTN

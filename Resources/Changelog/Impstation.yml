@@ -1,127 +1,4 @@
 ﻿Entries:
-- author: msTheowo
-  changes:
-  - message: Anomalocards now vomit Discount Dan's ShrimpSips!
-    type: Tweak
-  id: 2608
-  time: '2026-02-08T21:10:14.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3932
-- author: starlighthowls
-  changes:
-  - message: Remade the AAC tablet word list.
-    type: Tweak
-  - message: Wirecutters can now be used on the AAC tablet to unlock new words!
-    type: Add
-  id: 2609
-  time: '2026-02-08T21:26:52.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4022
-- author: eviltori
-  changes:
-  - message: the medsec hud is no longer craftable.
-    type: Remove
-  - message: the medsec hud can no longer see wanted statuses.
-    type: Remove
-  - message: brigmedic now starts with the medsec hud in their loadout.
-    type: Tweak
-  id: 2610
-  time: '2026-02-08T21:36:44.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4070
-- author: BubbaBean
-  changes:
-  - message: New SOS sound effect to alert nearby people when you're being stabbed
-      in the maints.
-    type: Add
-  id: 2611
-  time: '2026-02-08T21:38:57.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4078
-- author: lobsterpaw
-  changes:
-  - message: Lowered DAGD odds by half.
-    type: Tweak
-  id: 2612
-  time: '2026-02-08T21:40:48.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4088
-- author: FancyPlanks
-  changes:
-  - message: Cryopods have a new look
-    type: Tweak
-  id: 2613
-  time: '2026-02-08T21:42:50.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4092
-- author: yesteryuri
-  changes:
-  - message: Mysterious gray puking disease has been cured
-    type: Fix
-  id: 2614
-  time: '2026-02-08T21:43:33.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4096
-- author: msTheowo
-  changes:
-  - message: Soap can clean decals again.
-    type: Fix
-  id: 2615
-  time: '2026-02-09T01:41:50.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4100
-- author: coyragon96
-  changes:
-  - message: Night Oppas are no longer extinct!
-    type: Fix
-  id: 2616
-  time: '2026-02-09T07:50:07.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4101
-- author: jkwookee
-  changes:
-  - message: Supermatter no longer improperly destroys the gas it absorbs.
-    type: Fix
-  - message: Supermatter damage & delamination calculation is no longer affected by
-      gas changes caused by the SM
-    type: Fix
-  - message: Supermatter gas absorption back to 15% alongside related values
-    type: Tweak
-  - message: Supermatter no longer has a grace period of lower gas absorption.
-    type: Tweak
-  id: 2617
-  time: '2026-02-10T01:31:17.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3902
-- author: sev7ves
-  changes:
-  - message: The aloha snackbar sign has been removed because it was a bad joke.
-    type: Remove
-  id: 2618
-  time: '2026-02-11T00:06:06.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4108
-- author: FlippenPage
-  changes:
-  - message: A toggle for weather effects has been added.
-    type: Add
-  id: 2619
-  time: '2026-02-11T19:59:01.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4077
-- author: hivehum
-  changes:
-  - message: In anticipation for the biggest holiday of the year, the NanoTrasen logistics
-      team is providing cargo with an old classic.
-    type: Add
-  id: 2620
-  time: '2026-02-12T20:21:20.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4083
-- author: Starlighthowls and many many many helpers
-  changes:
-  - message: Wizards have a new spell library!
-    type: Add
-  - message: Slowed the flash effect on the KILL and EAT tags.
-    type: Tweak
-  id: 2621
-  time: '2026-02-17T18:41:24.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3606
-- author: yesteryuri
-  changes:
-  - message: During Revolutionaries, there is now an automated announcement and blue
-      alert when 30% of the crew is converted.
-    type: Add
-  id: 2622
-  time: '2026-02-17T19:05:29.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4090
 - author: mqole
   changes:
   - message: The SecTech can now be used to access the SecLink store.
@@ -4031,3 +3908,149 @@
   id: 3107
   time: '2026-12-22T20:30:26.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4870
+- author: Kandiyaki
+  changes:
+  - message: ported Aurora Song's traits menu reskin.
+    type: Tweak
+  - message: the Slight and Hefty traits no longer cost trait points, as they have
+      built-in upsides and downsides.
+    type: Tweak
+  id: 3108
+  time: '2026-12-23T21:24:32.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4725
+- author: Kandiyaki
+  changes:
+  - message: fixed positive traits being erased on client startup.
+    type: Fix
+  id: 3109
+  time: '2026-12-24T23:42:27.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4879
+- author: starlighthowls
+  changes:
+  - message: Added 24 new traits, many of which are species specific.
+    type: Add
+  - message: Changes the point cost of most traits.
+    type: Tweak
+  - message: You now start with 0 trait points in the main category.
+    type: Tweak
+  - message: Added a new special trait category which allows Kodepiia to change their
+      speech sounds, verbs and typing indicator to those of another species
+    type: Add
+  - message: Gives Apids their own typing indicator.
+    type: Add
+  id: 3110
+  time: '2026-12-25T23:28:03.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4868
+- author: sev7ves
+  changes:
+  - message: Lumbago flare ups will no longer be able to last up to 5 minutes
+    type: Fix
+  id: 3111
+  time: '2026-12-26T03:42:47.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4881
+- author: salamanderskies
+  changes:
+  - message: Added new traits to let you choose what kind of melee attack you do.
+    type: Add
+  id: 3112
+  time: '2026-12-26T04:17:07.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4882
+- author: yesteryuri
+  changes:
+  - message: The traits Flowering, Slime Friend, Spider Friend, and Hated by Dogs
+      can no longer be selected together.
+    type: Fix
+  id: 3113
+  time: '2026-12-26T15:28:57.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4886
+- author: starlighthowls
+  changes:
+  - message: Grays with radioactive no longer get erased from existence when they
+      die.
+    type: Fix
+  id: 3114
+  time: '2026-12-26T15:42:19.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4888
+- author: Toasterblast
+  changes:
+  - message: Fancy schmancy velvet rope barriers.
+    type: Add
+  id: 3115
+  time: '2026-12-26T21:41:45.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4883
+- author: Toasterblast
+  changes:
+  - message: nerfed thaven for being too op (removed their stun damage if they take
+      a melee replacement trait)
+    type: Tweak
+  id: 3116
+  time: '2026-12-27T02:10:55.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4891
+- author: Yental
+  changes:
+  - message: Added an Engiedrobe to Omega cause I forgot about it.
+    type: Add
+  - message: Changed some minor stuff about the Omega SM and named Omega cameras.
+    type: Tweak
+  id: 3117
+  time: '2026-12-27T02:47:09.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4892
+- author: FancyPlanks
+  changes:
+  - message: Zombified Infant Animals will no longer infinitely spawn clones of themselves
+      when attempting to grow.
+    type: Fix
+  id: 3118
+  time: '2026-12-28T01:33:22.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4890
+- author: starlighthowls
+  changes:
+  - message: Mimic trait has been removed for now.
+    type: Remove
+  - message: The Hungry trait is now -1 points.
+    type: Tweak
+  - message: Slimes can now have the trait Evanescent.
+    type: Tweak
+  - message: Moths can now have the trait Dark Vision.
+    type: Tweak
+  - message: Diona bee friends are no longer ghost roles.
+    type: Tweak
+  - message: You can no longer be both a heavyweight and lightweight drunk.
+    type: Tweak
+  - message: Clarified some of the trait descriptions.
+    type: Fix
+  id: 3119
+  time: '2026-12-28T07:46:25.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4887
+- author: starlighthowls
+  changes:
+  - message: 'Two new traits for everyone: Bad Knees and Raccoon.'
+    type: Add
+  - message: A Human only trait called Pitcher.
+    type: Add
+  - message: A Diona and Slime trait called Juice Master.
+    type: Add
+  - message: A Gray trait called Power overwhelming.
+    type: Add
+  - message: The trait Duck has become Penguin and lets you slide on the floor when
+      laying down.
+    type: Tweak
+  id: 3120
+  time: '2026-12-28T10:04:48.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4894
+- author: Toasterblast
+  changes:
+  - message: Nanotrasen has begun scheduling Maintenance Technicians in the IMP sector.
+    type: Add
+  id: 3121
+  time: '2026-12-28T15:41:12.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4880
+- author: glassgardens
+  changes:
+  - message: a new HoP turtleneck in two exciting colors
+    type: Add
+  - message: touch up the boatswain turtleneck's sprite
+    type: Tweak
+  id: 3122
+  time: '2026-12-28T19:48:15.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4878

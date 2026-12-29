@@ -6,20 +6,24 @@
   components:
     - type: UltraVision
   # imp addition starts
-  subcategories:
-    - Visual
-  cost: -1
+  disallows:
+    - Monochromacy
+    - DogVision
+    - Blindness
+  cost: 0
   # imp addition ends
 
 - type: trait
-  id: DogVision
+  id: DogVision # YOU TOOK DOG VISION
   name: trait-deuteranopia-name
   description: trait-deuteranopia-desc
   category: Traits # imp
   components:
     - type: DogVision
   # imp addition starts
-  subcategories:
-    - Visual
-  cost: -1
+  disallows:
+    - Monochromacy
+    - UltraVision
+    - Blindness
+  cost: 0
   # imp addition ends

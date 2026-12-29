@@ -77,3 +77,19 @@
   parent: [ClothingHeadHeadHatBaseFlipped, ClothingHeadHatPositivityForcesoft]
   id: ClothingHeadHatPositivityForcesoftFlipped
   name: positivity force cap
+
+- type: entity
+  parent: ClothingHeadHeadHatBaseFlippable
+  id: ClothingHeadHatMaintTechSoft
+  name: maintenance technician's cap
+  description: A soft brown baseball cap emblazoned with a yellow Nanotrasen logo.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Clothing/Head/Soft/maint_tech_soft.rsi
+  - type: Clothing
+    sprite: _Impstation/Clothing/Head/Soft/maint_tech_soft.rsi
+
+- type: entity
+  parent: [ClothingHeadHeadHatBaseFlipped, ClothingHeadHatMaintTechSoft]
+  id: ClothingHeadHatMaintTechSoftFlipped
+  name: maintenance technician's cap
