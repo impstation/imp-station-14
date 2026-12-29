@@ -1,12 +1,14 @@
 - type: weightedRandom
-  id: RandomLawboards
-  weights: # This doesn't have to add up to 100% but for my sanity it should
-    AsimovCircuitBoard: 50
-    NTDefaultCircuitBoard: 30
-    CorporateCircuitBoard: 5
-    CommandmentCircuitBoard: 0
-    PaladinCircuitBoard: 5
-    LiveLetLiveCircuitBoard: 5
-    StationEfficiencyCircuitBoard: 5
-    RobocopCircuitBoard: 0
-    ArtistCircuitBoard: 0
+  id: RandomLawboards # This doesn't have to add up to 100% but for my sanity it should
+  weights:
+    AsimovCircuitBoard: 100 #crewsimov should probably remain the most common
+    AntmovCircuitBoard: 0
+    CorporateCircuitBoard: 0
+    DeceptimovCircuitBoard: 0
+    FriendimovCircuitBoard: 0
+    LiveLetLiveCircuitBoard: 0
+    NTDefaultCircuitBoard: 0
+    NutimovCircuitBoard: 0
+    OverlordCircuitBoard: 0
+    PaladinCircuitBoard: 0
+    StationEfficiencyCircuitBoard: 0
