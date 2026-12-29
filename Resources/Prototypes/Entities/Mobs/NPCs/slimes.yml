@@ -201,9 +201,6 @@
       factions:
       - Slime # imp add
       - SimpleHostile
-    - type: NPCRetaliation # imp add
-      anyInteraction: true
-    - type: FactionException # imp add
     - type: GhostRole
       description: ghost-role-information-angry-slimes-description
       rules: ghost-role-information-angry-slimes-rules
@@ -257,9 +254,6 @@
       factions:
       - Slime # imp add
       - SimpleHostile
-    - type: NPCRetaliation # imp add
-      anyInteraction: true
-    - type: FactionException # imp add
     - type: GhostRole
       description: ghost-role-information-angry-slimes-description
       rules: ghost-role-information-angry-slimes-rules
@@ -312,9 +306,6 @@
       factions:
       - Slime # imp add
       - SimpleHostile
-    - type: NPCRetaliation # imp add
-      anyInteraction: true
-    - type: FactionException # imp add
     - type: GhostRole
       description: ghost-role-information-angry-slimes-description
       rules: ghost-role-information-angry-slimes-rules
