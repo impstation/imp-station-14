@@ -22,12 +22,12 @@ public abstract partial class SharedAnimalMoodSystem : EntitySystem
     private void OnExamined(Entity<AnimalMoodComponent> entity, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange ||
-            !entity.Comp.MoodLocals.TryGetValue(entity.Comp.CurrentMood, out var moodState))
+            !entity.Comp.Moods.TryGetValue(entity.Comp.CurrentMood, out var moodState))
             return;
 
         var identity = Identity.Entity(entity, EntityManager);
 
-        args.PushMarkup(Loc.GetString(moodState, ("entity", identity)));
+        args.PushMarkup(Loc.GetString(moodState.Locale, ("entity", identity)));
     }
 
     /// <summary>

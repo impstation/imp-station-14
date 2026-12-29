@@ -232,8 +232,8 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
     {
         var oldMood = entity.Comp.CurrentMood;
         var currentThreshold =
-            entity.Comp.MoodThresholds.Where(x => entity.Comp.MoodScore >= x.Value)
-                .MaxBy(x => x.Value)
+            entity.Comp.Moods.Where(x => entity.Comp.MoodScore >= x.Value.Threshold)
+                .MaxBy(x => x.Value.Threshold)
                 .Key;
 
         if (oldMood != currentThreshold)

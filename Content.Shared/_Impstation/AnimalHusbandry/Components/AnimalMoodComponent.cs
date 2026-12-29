@@ -35,33 +35,6 @@ public sealed partial class AnimalMoodComponent : Component
     };
 
     /// <summary>
-    ///     The animals different <see cref="MoodState"/> thresholds. Each time <see cref="MoodScore"/> lands in
-    ///     one of these thresholds it will change the <see cref="CurrentMood"/> to match.
-    /// </summary>
-    [ViewVariables, DataField("moodStates")]
-    public Dictionary<MoodState, int> MoodThresholds = new Dictionary<MoodState, int>
-    {
-        { MoodState.Miserable, -40 },
-        { MoodState.Upset, -20 },
-        { MoodState.Neutral, 0 },
-        { MoodState.Happy, 20 },
-        { MoodState.Elated, 40 },
-    };
-
-    /// <summary>
-    ///     Contains the different localization strings for our animal moods.
-    /// </summary>
-    [ViewVariables, DataField]
-    public Dictionary<MoodState, string> MoodLocals = new Dictionary<MoodState, string>
-    {
-        { MoodState.Miserable, "animal-mood-miserable" },
-        { MoodState.Upset, "animal-mood-upset" },
-        { MoodState.Neutral, "animal-mood-neutral" },
-        { MoodState.Happy, "animal-mood-happy" },
-        { MoodState.Elated, "animal-mood-elated" },
-    };
-
-    /// <summary>
     ///     The current modifiers affecting the animals mood.
     /// </summary>
     [ViewVariables]
