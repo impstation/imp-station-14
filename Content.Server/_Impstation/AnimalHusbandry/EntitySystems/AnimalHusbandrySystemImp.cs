@@ -132,8 +132,12 @@ public sealed partial class AnimalHusbandrySystemImp : EntitySystem
         _thirst.ModifyThirst(approacher, -approacher.Comp.HungerPerBirth);
         _thirst.ModifyThirst(approached, -partnerComp.HungerPerBirth);
 
-        var completeBreedEvent = new AnimalBreedCompletionEvent(approacher);
-        RaiseLocalEvent(approacher, ref completeBreedEvent);
+        // Raise events for both sides of this interaction
+        var completeBreedEventPartner = new AnimalBreedCompletionEvent(approached, true);
+        RaiseLocalEvent(approacher, ref completeBreedEventPartner);
+
+        var completeBreedEventApproached = new AnimalBreedCompletionEvent(approacher);
+        RaiseLocalEvent(approached, ref completeBreedEventApproached);
 
         _adminLog.Add(LogType.Action, $"{ToPrettyString(approached)} (carrier) and {ToPrettyString(approacher)} (partner) successfully bred.");
         return true;

@@ -17,6 +17,8 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
     [Dependency] private readonly IConfigurationManager _config = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly IGameTiming _time = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+
     private ISawmill _sawmill = default!;
 
     private TimeSpan _lastUpdated = TimeSpan.Zero;
@@ -106,7 +108,12 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
         var ev = new AnimalMoodModifiedEvent(mood, true, mood.MoodAdjust);
         RaiseLocalEvent(entity, ref ev);
 
-        _timer.AddTimer();
+        if (mood.MoodAdjust == 0 && entity.Comp.NeutralReaction != null)
+            Spawn(entity.Comp.NeutralReaction, _transform.GetMapCoordinates(entity));
+        else if (mood.MoodAdjust < 0 && entity.Comp.SadReaction != null)
+            Spawn(entity.Comp.SadReaction, _transform.GetMapCoordinates(entity));
+        else if (mood.MoodAdjust > 0 && entity.Comp.HappyReaction != null)
+            Spawn(entity.Comp.HappyReaction, _transform.GetMapCoordinates(entity));
 
         entity.Comp.ActiveModifiers.Add(mood.ID, mood);
         CalculateMoodRating(entity);
@@ -190,6 +197,10 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
                 oldMood,
                 currentThreshold);
             RaiseLocalEvent(entity, ref ev);
+
+            if (entity.Comp.Moods.TryGetValue(currentThreshold, out var threshold) &&
+                threshold.Popup != null)
+                Spawn(threshold.Popup, _transform.GetMapCoordinates(entity));
         }
 
         return currentThreshold;
@@ -202,7 +213,6 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
     /// <param name="args">Our event.</param>
     private void OnInteractSuccess(Entity<AnimalMoodComponent> entity, ref InteractionSuccessEvent args)
     {
-        //AdjustMood(entity, entity.Comp.MoodGainOnPet);
         var ev = new RequestMoodModifierEvent(entity.Comp.MoodGainOnPet);
         RaiseLocalEvent(entity, ref ev);
     }
@@ -214,7 +224,6 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
     /// <param name="args">Our event.</param>
     private void OnFinishBreeding(Entity<AnimalMoodComponent> entity, ref AnimalBreedCompletionEvent args)
     {
-        //AdjustMood(entity, entity.Comp.MoodGainedOnBreed);
         var ev = new RequestMoodModifierEvent(entity.Comp.MoodGainedOnBreed);
         RaiseLocalEvent(entity, ref ev);
     }

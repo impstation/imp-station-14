@@ -11,3 +11,27 @@
   decay: true
   duration: 60
   moodAdjust: 30
+
+- type: entity
+  id: Pet
+  abstract: true
+  components: 
+  - type: AnimalMoodModifier
+    examineText: animal-mood-pet-examine
+    description: animal-mood-pet-description
+    category: Interaction
+    moodAdjust: 10
+  - type: DecayAnimalMoodModifier
+    duration: 30
+
+- type: entity
+  id: Breed
+  abstract: true
+  components: 
+  - type: AnimalMoodModifier
+    examineText: animal-mood-breed-examine
+    description: animal-mood-breed-description
+    category: Interaction
+    moodAdjust: 30
+  - type: DecayAnimalMoodModifier
+    duration: 60

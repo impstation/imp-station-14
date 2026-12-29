@@ -22,6 +22,19 @@ public sealed partial class AnimalMoodComponent : Component
     public float MoodScore = 80;
 
     /// <summary>
+    ///     Contains the different mood states this animal can be in alongside their associated info.
+    /// </summary>
+    [ViewVariables, DataField]
+    public Dictionary<MoodState, MoodStateInfo> Moods = new Dictionary<MoodState, MoodStateInfo>()
+    {
+        { MoodState.Miserable, new MoodStateInfo(-40, "animal-mood-miserable", "EffectSad") },
+        { MoodState.Upset, new MoodStateInfo(-20, "animal-mood-upset", "EffectSad") },
+        { MoodState.Neutral, new MoodStateInfo(0, "animal-mood-neutral", "EffectNeutral") },
+        { MoodState.Happy, new MoodStateInfo(20, "animal-mood-happy", "EffectHappy") },
+        { MoodState.Elated, new MoodStateInfo(40, "animal-mood-elated", "EffectHappy") },
+    };
+
+    /// <summary>
     ///     The animals different <see cref="MoodState"/> thresholds. Each time <see cref="MoodScore"/> lands in
     ///     one of these thresholds it will change the <see cref="CurrentMood"/> to match.
     /// </summary>
@@ -38,6 +51,7 @@ public sealed partial class AnimalMoodComponent : Component
     /// <summary>
     ///     Contains the different localization strings for our animal moods.
     /// </summary>
+    [ViewVariables, DataField]
     public Dictionary<MoodState, string> MoodLocals = new Dictionary<MoodState, string>
     {
         { MoodState.Miserable, "animal-mood-miserable" },
@@ -60,6 +74,27 @@ public sealed partial class AnimalMoodComponent : Component
     public MoodState CurrentMood = MoodState.Neutral;
 
     /// <summary>
+    ///     Effect spawned when having a neutral interaction
+    /// </summary>
+    /// <remarks>This is ReadWrite because Admins are freaks and like their toys.</remarks>>
+    [ViewVariables(VVAccess.ReadWrite), DataField]
+    public EntProtoId? NeutralReaction = "EffectNeutral";
+
+    /// <summary>
+    ///     Effect spawned when having a neutral interaction
+    /// </summary>
+    /// <remarks>This is ReadWrite because Admins are freaks and like their toys.</remarks>>
+    [ViewVariables(VVAccess.ReadWrite), DataField]
+    public EntProtoId? HappyReaction = "EffectHappy";
+
+    /// <summary>
+    ///     Effect spawned when having a neutral interaction
+    /// </summary>
+    /// <remarks>This is ReadWrite because Admins are freaks and like their toys.</remarks>>
+    [ViewVariables(VVAccess.ReadWrite), DataField]
+    public EntProtoId? SadReaction = "EffectSad";
+
+    /// <summary>
     ///     The amount of mood regained when successfully pet.
     /// </summary>
     [ViewVariables, DataField]
@@ -80,4 +115,33 @@ public enum MoodState
     Neutral,
     Upset,
     Miserable
+}
+
+[Serializable, NetSerializable, DataDefinition]
+public partial struct MoodStateInfo
+{
+    /// <summary>
+    ///     The threshold we pass to be in this state
+    /// </summary>
+    [DataField]
+    public int Threshold;
+
+    /// <summary>
+    ///     The examine text the animal displays in this state
+    /// </summary>
+    [DataField]
+    public string Locale;
+
+    /// <summary>
+    ///     The animation that appears when entering this state
+    /// </summary>
+    [DataField]
+    public EntProtoId? Popup;
+
+    public MoodStateInfo(int threshold, string locale, EntProtoId? popup)
+    {
+        Threshold = threshold;
+        Locale = locale;
+        Popup = popup;
+    }
 }

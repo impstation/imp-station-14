@@ -1,2 +1,5 @@
-animal-mood-warm = {CAPITALIZE(SUBJECT($entity))} a bit sweaty.
-animal-mood-overheating = {CAPITALIZE(SUBJECT($entity))} panting and sweating profusely.
+animal-mood-breed-examine = {CAPITALIZE(SUBJECT($entity))} looks incredibly satisfied.
+animal-mood-breed-description = I got to breed!
+
+animal-mood-pet-examine = {CAPITALIZE(SUBJECT($entity))} looks loved.
+animal-mood-pet-description = I got my head pat!

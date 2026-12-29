@@ -16,4 +16,4 @@ public record struct AnimalBreedAttemptEvent(EntityUid Partner, bool Cancelled =
 /// </summary>
 /// <param name="Handled"></param>
 [ByRefEvent]
-public record struct AnimalBreedCompletionEvent(EntityUid Partner, bool Handled = false);
+public record struct AnimalBreedCompletionEvent(EntityUid Partner, bool isPartner = false, bool Handled = false);
