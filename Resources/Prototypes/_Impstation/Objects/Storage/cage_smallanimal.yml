@@ -47,7 +47,6 @@
     - type: ContainerContainer
       containers:
         entity_storage: !type:Container
-          ents: []
     - type: GenericVisualizer
       visuals:
         enum.PaperLabelVisuals.HasLabel:
