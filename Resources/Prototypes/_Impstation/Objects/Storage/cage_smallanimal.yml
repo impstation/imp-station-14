@@ -45,7 +45,7 @@
     - type: ContainerContainer
       containers:
         entity_storage: !type:Container
-          ents: []
+          showEnts: true
         paper_label: !type:ContainerSlot
     - type: GenericVisualizer
       visuals:
@@ -74,3 +74,5 @@
     - type: Construction
       graph: CageAnimal
       node: cageAnimal
+      containers:
+      - entity_storage
