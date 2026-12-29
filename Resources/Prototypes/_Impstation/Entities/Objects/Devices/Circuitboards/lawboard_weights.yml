@@ -1,6 +1,6 @@
 - type: weightedRandom
   id: RandomLawboards
-  weights:
+  weights: # This doesn't have to add up to 100% but for my sanity it should
     AsimovCircuitBoard: 50
     NTDefaultCircuitBoard: 30
     CorporateCircuitBoard: 5

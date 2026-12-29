@@ -54,7 +54,7 @@ public sealed class LawSyncSystem : EntitySystem
             slot.HasItem)
             return;
 
-        // Grab a random lawboard and spawn it next to the table for a moment
+        // Grab a random lawboard and spawn it next to the console for a moment
         var lawboardId = lawboards.Pick(_robustRandom);
         var lawboard = Spawn(lawboardId, Transform(uid).Coordinates);
 
