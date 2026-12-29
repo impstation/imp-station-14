@@ -7,7 +7,7 @@
     <BoxContainer Orientation="Vertical" VerticalExpand="True">
         <BoxContainer Orientation="Vertical">
             <Label Text="{Loc atm-recipient-transfer-number}"/>
-            <LineEdit Name="TransferNumberBox" Access="Public" HorizontalExpand="True" PlaceHolder="0000"/>
+            <LineEdit Name="TransferNumberBox" Access="Public" HorizontalExpand="True" PlaceHolder="000000"/>
         </BoxContainer>
         <BoxContainer Orientation="Vertical">
             <Label Text="{Loc atm-transfer-amount}"/>

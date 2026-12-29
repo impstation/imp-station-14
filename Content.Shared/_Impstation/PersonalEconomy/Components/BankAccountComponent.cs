@@ -131,7 +131,7 @@ public sealed partial class BankTransaction
 public partial struct AccountNumber : IEquatable<AccountNumber>
 {
     [DataField(required: true)]
-    public readonly int Number;
+    public int Number;
 
     public AccountNumber(int number)
     {
@@ -168,7 +168,7 @@ public partial struct AccountNumber : IEquatable<AccountNumber>
 public partial struct Pin : IEquatable<Pin>
 {
     [DataField(required: true)]
-    public readonly int Number;
+    public int Number;
 
     public Pin(int number)
     {

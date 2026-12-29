@@ -27,8 +27,8 @@ public sealed partial class TransactionMenu : FancyWindow
         TransferNumberBox.OnTextChanged += args =>
         {
             var numberStr = string.Concat(args.Text.Where(char.IsDigit));
-            if (numberStr.Length > 4)
-                numberStr = numberStr[..4];
+            if (numberStr.Length > 6)
+                numberStr = numberStr[..6];
 
             TransferNumberBox.Text = numberStr;
         };
