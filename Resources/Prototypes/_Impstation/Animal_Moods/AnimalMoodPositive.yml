@@ -1,0 +1,13 @@
+- type: moodModifier
+  id: pet
+  category: Interaction
+  decay: true
+  duration: 20
+  moodAdjust: 10
+
+- type: moodModifier
+  id: breed
+  category: Interaction
+  decay: true
+  duration: 60
+  moodAdjust: 30

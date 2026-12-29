@@ -29,8 +29,17 @@ public sealed partial class MoodModifierPrototype : IPrototype
     public float MoodAdjust;
 
     /// <summary>
+    ///     Decides if this modifier will be removed after a time period.
+    /// </summary>
+    [DataField]
+    public bool Decay = false;
+
+    /// <summary>
     ///     How long this modifier will last.
     /// </summary>
     [DataField]
     public TimeSpan Duration = TimeSpan.FromDays(1);
+
+    [ViewVariables]
+    public TimeSpan DurationLeft = TimeSpan.Zero;
 }

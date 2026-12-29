@@ -1,5 +1,6 @@
 ﻿using Content.Shared._Impstation.AnimalHusbandry.Prototypes.Moods;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._Impstation.AnimalHusbandry.Components;
@@ -21,29 +22,17 @@ public sealed partial class AnimalMoodComponent : Component
     public float MoodScore = 80;
 
     /// <summary>
-    ///     The cap for <see cref="MoodScore"/>.
-    /// </summary>
-    [ViewVariables]
-    public int MoodScoreCap = 100;
-
-    /// <summary>
-    ///     The rate that an animals mood will decay.
-    /// </summary>
-    [DataField("decayRate")]
-    public float MoodDecayRate = 1;
-
-    /// <summary>
     ///     The animals different <see cref="MoodState"/> thresholds. Each time <see cref="MoodScore"/> lands in
     ///     one of these thresholds it will change the <see cref="CurrentMood"/> to match.
     /// </summary>
     [ViewVariables, DataField("moodStates")]
     public Dictionary<MoodState, int> MoodThresholds = new Dictionary<MoodState, int>
     {
-        { MoodState.Miserable, 20 },
-        { MoodState.Upset, 40 },
-        { MoodState.Neutral, 60 },
-        { MoodState.Happy, 80 },
-        { MoodState.Elated, 100 },
+        { MoodState.Miserable, -40 },
+        { MoodState.Upset, -20 },
+        { MoodState.Neutral, 0 },
+        { MoodState.Happy, 20 },
+        { MoodState.Elated, 40 },
     };
 
     /// <summary>
@@ -74,13 +63,13 @@ public sealed partial class AnimalMoodComponent : Component
     ///     The amount of mood regained when successfully pet.
     /// </summary>
     [ViewVariables, DataField]
-    public float MoodGainOnPet = 3;
+    public ProtoId<MoodModifierPrototype> MoodGainOnPet = "pet";
 
     /// <summary>
     ///     The amount of mood regained when breeding
     /// </summary>
     [ViewVariables, DataField]
-    public float MoodGainedOnBreed = 15;
+    public ProtoId<MoodModifierPrototype> MoodGainedOnBreed = "breed";
 }
 
 [Serializable, NetSerializable]

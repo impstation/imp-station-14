@@ -1,7 +1,9 @@
-- type: MoodModifier
+- type: moodModifier
   id: warm
+  category: Temperature
   moodAdjust: -15
 
-- type: MoodModifier
+- type: moodModifier
   id: overheating
+  category: Temperature
   moodAdjust: -30
