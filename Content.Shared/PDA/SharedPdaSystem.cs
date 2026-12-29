@@ -30,6 +30,16 @@ namespace Content.Shared.PDA
             ItemSlotsSystem.AddItemSlot(uid, PdaComponent.PdaPenSlotId, pda.PenSlot);
             ItemSlotsSystem.AddItemSlot(uid, PdaComponent.PdaPaiSlotId, pda.PaiSlot);
 
+            // funky edit start - since pdas dont exist anymore need to redo this, this can stay though
+            if (pda.BankCardSlot != null)
+            {
+                if (pda.BankCard != null)
+                    pda.BankCardSlot.StartingItem = pda.BankCard;
+
+                ItemSlotsSystem.AddItemSlot(uid, PdaComponent.PdaBankCardSlotId, pda.BankCardSlot); // funky edit for banking
+            }
+            // funky edit end
+
             UpdatePdaAppearance(uid, pda);
         }
 
@@ -38,6 +48,8 @@ namespace Content.Shared.PDA
             ItemSlotsSystem.RemoveItemSlot(uid, pda.IdSlot);
             ItemSlotsSystem.RemoveItemSlot(uid, pda.PenSlot);
             ItemSlotsSystem.RemoveItemSlot(uid, pda.PaiSlot);
+            if (pda.BankCardSlot != null) // funky edit for banking
+                ItemSlotsSystem.RemoveItemSlot(uid, pda.BankCardSlot); // funky edit for banking
         }
 
         protected virtual void OnItemInserted(EntityUid uid, PdaComponent pda, EntInsertedIntoContainerMessage args)

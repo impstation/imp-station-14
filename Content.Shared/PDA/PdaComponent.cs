@@ -38,5 +38,15 @@ namespace Content.Shared.PDA
         [ViewVariables] public string? StationName;
         [ViewVariables] public string? StationAlertLevel;
         [ViewVariables] public Color StationAlertColor = Color.White;
+
+        // funky edit start - bank cards
+        public const string PdaBankCardSlotId = "PDA-bank-card";
+        [DataField]
+        public ItemSlot? BankCardSlot;
+
+        //see above for the ID card stuff
+        [DataField]
+        public EntProtoId? BankCard;
+        // funky edit end
     }
 }

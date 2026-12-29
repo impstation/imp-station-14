@@ -1,0 +1,10 @@
+﻿# Payment Squares
+- type: cargoProduct
+  id: ServicePaymentSquares
+  icon:
+    sprite: _Impstation/Objects/Economy/pay-square.rsi
+    state: icon
+  product: CrateServicePaymentSquares
+  cost: 1000
+  category: cargoproduct-category-name-service
+  group: market
