@@ -30,8 +30,6 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
 
         _sawmill = Logger.GetSawmill("rancher");
 
-        SubscribeLocalEvent<AnimalMoodComponent, InteractionSuccessEvent>(OnInteractSuccess);
-        SubscribeLocalEvent<AnimalMoodComponent, AnimalBreedCompletionEvent>(OnFinishBreeding);
         SubscribeLocalEvent<AnimalMoodComponent, RequestMoodModifierEvent>(TryAddNewMoodModifier);
         SubscribeLocalEvent<AnimalMoodComponent, RequestRemoveMoodModifierEvent>(TryRemoveMoodModifier);
 
@@ -253,27 +251,5 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
         }
 
         return currentThreshold;
-    }
-
-    /// <summary>
-    ///     Called when an animal is successfully pet and then adjusts their mood.
-    /// </summary>
-    /// <param name="entity">The animal.</param>
-    /// <param name="args">Our event.</param>
-    private void OnInteractSuccess(Entity<AnimalMoodComponent> entity, ref InteractionSuccessEvent args)
-    {
-        var ev = new RequestMoodModifierEvent(entity.Comp.MoodGainOnPet);
-        RaiseLocalEvent(entity, ref ev);
-    }
-
-    /// <summary>
-    ///     Called when an animal finishes breeding and then adjusts their mood.
-    /// </summary>
-    /// <param name="entity">The animal.</param>
-    /// <param name="args">Our event.</param>
-    private void OnFinishBreeding(Entity<AnimalMoodComponent> entity, ref AnimalBreedCompletionEvent args)
-    {
-        var ev = new RequestMoodModifierEvent(entity.Comp.MoodGainedOnBreed);
-        RaiseLocalEvent(entity, ref ev);
     }
 }

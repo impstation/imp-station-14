@@ -93,18 +93,6 @@ public sealed partial class AnimalMoodComponent : Component
     /// <remarks>This is ReadWrite because Admins are freaks and like their toys.</remarks>>
     [ViewVariables(VVAccess.ReadWrite), DataField]
     public EntProtoId? SadReaction = "EffectSad";
-
-    /// <summary>
-    ///     The amount of mood regained when successfully pet.
-    /// </summary>
-    [ViewVariables, DataField]
-    public EntProtoId? MoodGainOnPet = "MoodModPet";
-
-    /// <summary>
-    ///     The amount of mood regained when breeding
-    /// </summary>
-    [ViewVariables, DataField]
-    public EntProtoId? MoodGainedOnBreed = "MoodModBreed";
 }
 
 [Serializable, NetSerializable]
