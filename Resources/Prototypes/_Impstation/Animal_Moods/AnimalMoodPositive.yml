@@ -1,20 +1,6 @@
-- type: moodModifier
-  id: pet
-  category: Interaction
-  decay: true
-  duration: 20
-  moodAdjust: 10
-
-- type: moodModifier
-  id: breed
-  category: Interaction
-  decay: true
-  duration: 60
-  moodAdjust: 30
-
 - type: entity
-  id: Pet
-  abstract: true
+  id: MoodModPet
+  categories: [ HideSpawnMenu ]
   components: 
   - type: AnimalMoodModifier
     examineText: animal-mood-pet-examine
@@ -25,8 +11,8 @@
     duration: 30
 
 - type: entity
-  id: Breed
-  abstract: true
+  id: MoodModBreed
+  categories: [ HideSpawnMenu ]
   components: 
   - type: AnimalMoodModifier
     examineText: animal-mood-breed-examine

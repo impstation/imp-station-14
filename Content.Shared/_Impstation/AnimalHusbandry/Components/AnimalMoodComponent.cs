@@ -65,7 +65,7 @@ public sealed partial class AnimalMoodComponent : Component
     ///     The current modifiers affecting the animals mood.
     /// </summary>
     [ViewVariables]
-    public Dictionary<string, MoodModifierPrototype> ActiveModifiers = new Dictionary<string, MoodModifierPrototype>();
+    public Dictionary<string, Entity<AnimalMoodModifierComponent>> ActiveModifiers = new Dictionary<string, Entity<AnimalMoodModifierComponent>>();
 
     /// <summary>
     ///     The current mood the animal is feeling.
@@ -98,13 +98,13 @@ public sealed partial class AnimalMoodComponent : Component
     ///     The amount of mood regained when successfully pet.
     /// </summary>
     [ViewVariables, DataField]
-    public ProtoId<MoodModifierPrototype> MoodGainOnPet = "pet";
+    public EntProtoId? MoodGainOnPet = "MoodModPet";
 
     /// <summary>
     ///     The amount of mood regained when breeding
     /// </summary>
     [ViewVariables, DataField]
-    public ProtoId<MoodModifierPrototype> MoodGainedOnBreed = "breed";
+    public EntProtoId? MoodGainedOnBreed = "MoodModBreed";
 }
 
 [Serializable, NetSerializable]

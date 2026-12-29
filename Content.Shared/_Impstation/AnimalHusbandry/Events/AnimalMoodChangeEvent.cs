@@ -23,7 +23,7 @@ public record struct AnimalMoodChangeEvent(
 /// <param name="cancelled">If we should cancel adding the modifier.</param>
 [ByRefEvent]
 public record struct AnimalMoodModifyAttemptEvent(
-    MoodModifierPrototype modifier,
+    Entity<AnimalMoodModifierComponent> modifier,
     bool cancelled = false);
 
 /// <summary>
@@ -34,7 +34,7 @@ public record struct AnimalMoodModifyAttemptEvent(
 /// <param name="scoreChange">The amount the animals mood score changed by.</param>
 [ByRefEvent]
 public record struct AnimalMoodModifiedEvent(
-    MoodModifierPrototype modifier,
+    Entity<AnimalMoodModifierComponent> modifier,
     bool newModifier,
     float scoreChange);
 
@@ -44,7 +44,7 @@ public record struct AnimalMoodModifiedEvent(
 /// <param name="modifier">The modifier we want to add.</param>
 /// <param name="added">If the modifier was applied.</param>
 [ByRefEvent]
-public record struct RequestMoodModifierEvent(ProtoId<MoodModifierPrototype> modifier, bool added = false);
+public record struct RequestMoodModifierEvent(EntProtoId? modifier, bool added = false);
 
 /// <summary>
 ///     Called by Entity Systems to request the <see cref="AnimalMoodSystem"/> to remove a modifier from an animals mood.
@@ -52,4 +52,4 @@ public record struct RequestMoodModifierEvent(ProtoId<MoodModifierPrototype> mod
 /// <param name="modifier">The modifier we want to remove.</param>
 /// <param name="added">If the modifier was removed.</param>
 [ByRefEvent]
-public record struct RequestRemoveMoodModifierEvent(ProtoId<MoodModifierPrototype> modifier, bool removed = false);
+public record struct RequestRemoveMoodModifierEvent(EntProtoId? modifier, bool removed = false);

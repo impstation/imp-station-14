@@ -56,17 +56,23 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
         var growthTime = _time.CurTime - _lastUpdated;
         _lastUpdated = _time.CurTime;
 
-        var moodQuery = EntityQueryEnumerator<AnimalMoodComponent>();
+        var moodQuery = EntityQueryEnumerator<DecayAnimalMoodModifierComponent>();
         while (moodQuery.MoveNext(out var uid, out var animal))
         {
-            foreach (var modifier in animal.ActiveModifiers)
-            {
-                if (modifier.Value.Decay)
-                    modifier.Value.DurationLeft -= growthTime;
+            animal.TimeLeft -= growthTime;
 
-                if(modifier.Value.DurationLeft <= TimeSpan.Zero)
-                    RemoveMoodModifier((uid, animal), modifier.Value);
+            if (animal.TimeLeft > TimeSpan.Zero)
+                continue;
+
+            if (TryComp<AnimalMoodModifierComponent>(uid, out var comp) &&
+                comp.AttachedTo != null)
+                RemoveMoodModifier((Entity<AnimalMoodComponent>)comp.AttachedTo, (uid, comp), comp.AssignedName);
+            else
+            {
+                _sawmill.Error("Modifier lacks an attached entity.");
+                QueueDel(uid);
             }
+
         }
     }
 
@@ -77,45 +83,66 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
     /// <param name="args">The event containing the new modifier.</param>
     private void TryAddNewMoodModifier(Entity<AnimalMoodComponent> entity, ref RequestMoodModifierEvent args)
     {
-        if (!_proto.TryIndex<MoodModifierPrototype>(args.modifier.Id, out var modifier))
+        if (args.modifier == null
+            || !_proto.TryIndex(args.modifier, out var modifier)
+            || entity.Comp.ActiveModifiers.ContainsKey(modifier.ID))
         {
-            _sawmill.Error("Mood modifier prototype not found: " + args.modifier.Id);
+            _sawmill.Error("Mood modifier prototype not found: " + args.modifier);
             args.added = false;
             return;
         }
 
-        var attemptEvent = new AnimalMoodModifyAttemptEvent(modifier);
+        var mod = Spawn(args.modifier);
+
+        if (!TryComp<AnimalMoodModifierComponent>(mod, out var comp))
+            return;
+
+        var attemptEvent = new AnimalMoodModifyAttemptEvent((mod, comp));
         RaiseLocalEvent(entity, ref attemptEvent);
 
-        if (attemptEvent.cancelled ||
-            entity.Comp.ActiveModifiers.ContainsKey(modifier.ID))
+        if (attemptEvent.cancelled)
         {
+            QueueDel(mod);
             args.added = false;
             return;
         }
 
         args.added = true;
-        AddMoodModifier(entity, modifier);
+        AddMoodModifier(entity, (mod, comp), args.modifier);
     }
 
     /// <summary>
-    ///     Adds a new mood modifier to an animal.
+    ///     Adds a new mood modifier to an animal. <br/>
+    ///     This will spawn an associated mood effect if the <see cref="AnimalMoodComponent"/> has them. <br/>
+    ///     This will also set the time in <see cref="DecayAnimalMoodModifierComponent"/> if said component exists on <paramref name="mood"/>
     /// </summary>
     /// <param name="entity">The animal whose mood we're changing.</param>
     /// <param name="mood">The modifier.</param>
-    private void AddMoodModifier(Entity<AnimalMoodComponent> entity, MoodModifierPrototype mood)
+    /// <param name="name">The name of the modifier in the dictionary.</param>
+    private void AddMoodModifier(Entity<AnimalMoodComponent> entity, Entity<AnimalMoodModifierComponent> mood, string name)
     {
-        var ev = new AnimalMoodModifiedEvent(mood, true, mood.MoodAdjust);
+        var ev = new AnimalMoodModifiedEvent(mood, true, mood.Comp.MoodAdjust);
         RaiseLocalEvent(entity, ref ev);
 
-        if (mood.MoodAdjust == 0 && entity.Comp.NeutralReaction != null)
+        // Spawns one of the 3 emotional reactions
+        if (mood.Comp.MoodAdjust == 0 && entity.Comp.NeutralReaction != null)
             Spawn(entity.Comp.NeutralReaction, _transform.GetMapCoordinates(entity));
-        else if (mood.MoodAdjust < 0 && entity.Comp.SadReaction != null)
+        else if (mood.Comp.MoodAdjust < 0 && entity.Comp.SadReaction != null)
             Spawn(entity.Comp.SadReaction, _transform.GetMapCoordinates(entity));
-        else if (mood.MoodAdjust > 0 && entity.Comp.HappyReaction != null)
+        else if (mood.Comp.MoodAdjust > 0 && entity.Comp.HappyReaction != null)
             Spawn(entity.Comp.HappyReaction, _transform.GetMapCoordinates(entity));
 
-        entity.Comp.ActiveModifiers.Add(mood.ID, mood);
+        mood.Comp.AttachedTo = entity;
+        mood.Comp.AssignedName = name;
+
+        if(_proto.TryIndex<MoodModifierCategoryPrototype>(name, out var proto) &&
+           proto.MutuallyExclusive)
+            FilterMutuallyExclusive(entity, mood.Comp.Category);
+
+        if (TryComp<DecayAnimalMoodModifierComponent>(mood, out var comp))
+            comp.TimeLeft = _time.CurTime + comp.Duration;
+
+        entity.Comp.ActiveModifiers.Add(name, mood);
         CalculateMoodRating(entity);
     }
 
@@ -126,14 +153,16 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
     /// <param name="args">The event containing the old modifier.</param>
     private void TryRemoveMoodModifier(Entity<AnimalMoodComponent> entity, ref RequestRemoveMoodModifierEvent args)
     {
-        if (!_proto.TryIndex<MoodModifierPrototype>(args.modifier.Id, out var modifier))
+        if (args.modifier == null
+            || !_proto.TryIndex(args.modifier, out var modifier)
+            || !entity.Comp.ActiveModifiers.TryGetValue(args.modifier, out var mod))
         {
-            _sawmill.Error("Mood modifier prototype not found: " + args.modifier.Id);
+            _sawmill.Error("Mood modifier prototype not found: " + args.modifier);
             args.removed = false;
             return;
         }
 
-        var attemptEvent = new AnimalMoodModifyAttemptEvent(modifier);
+        var attemptEvent = new AnimalMoodModifyAttemptEvent(mod);
         RaiseLocalEvent(entity, ref attemptEvent);
 
         if (attemptEvent.cancelled ||
@@ -144,7 +173,7 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
         }
 
         args.removed = true;
-        RemoveMoodModifier(entity, modifier);
+        RemoveMoodModifier(entity, mod, args.modifier.Value);
     }
 
     /// <summary>
@@ -152,13 +181,33 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
     /// </summary>
     /// <param name="entity">The animal whose mood we're changing.</param>
     /// <param name="mood">The modifier.</param>
-    private void RemoveMoodModifier(Entity<AnimalMoodComponent> entity, MoodModifierPrototype mood)
+    /// <param name="name">The name of the modifier in the dictionary.</param>
+    private void RemoveMoodModifier(Entity<AnimalMoodComponent> entity, Entity<AnimalMoodModifierComponent> mood, string name)
     {
-        var ev = new AnimalMoodModifiedEvent(mood, true, mood.MoodAdjust);
+        var ev = new AnimalMoodModifiedEvent(mood, true, mood.Comp.MoodAdjust);
         RaiseLocalEvent(entity, ref ev);
 
-        entity.Comp.ActiveModifiers.Remove(mood.ID);
+        entity.Comp.ActiveModifiers.Remove(name);
+
+        QueueDel(mood);
         CalculateMoodRating(entity);
+    }
+
+    /// <summary>
+    ///     Goes through the entity's applied modifiers to see if any fit in the category and remove them. <br/>
+    ///     This is used for categories where the modifiers are mutually exclusive with one another such as temperature based modifiers.
+    /// </summary>
+    /// <param name="entity"></param>
+    /// <param name="category"></param>
+    private void FilterMutuallyExclusive(Entity<AnimalMoodComponent> entity, ProtoId<MoodModifierCategoryPrototype> category)
+    {
+        foreach (var modifier in entity.Comp.ActiveModifiers)
+        {
+            if(modifier.Value.Comp.Category != category)
+                continue;
+
+            RemoveMoodModifier(entity, modifier.Value, modifier.Key);
+        }
     }
 
     /// <summary>
@@ -170,7 +219,7 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
         var finalScore = 0.0f;
         foreach (var modifier in entity.Comp.ActiveModifiers)
         {
-            finalScore += modifier.Value.MoodAdjust;
+            finalScore += modifier.Value.Comp.MoodAdjust;
         }
 
         entity.Comp.MoodScore = finalScore;

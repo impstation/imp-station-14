@@ -10,6 +10,16 @@ namespace Content.Shared._Impstation.AnimalHusbandry.Components;
 public sealed partial class AnimalMoodModifierComponent : Component
 {
     /// <summary>
+    ///     The name assigned to this modifier when added to the entity.
+    /// </summary>
+    public string AssignedName = "";
+
+    /// <summary>
+    ///     The entity we are attached to.
+    /// </summary>
+    public Entity<AnimalMoodComponent>? AttachedTo;
+
+    /// <summary>
     ///     The text that will be displayed when examining the animal. <br/>
     ///     Leave blank for it to not display.
     /// </summary>
