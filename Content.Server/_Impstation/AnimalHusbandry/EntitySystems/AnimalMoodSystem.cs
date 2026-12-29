@@ -40,10 +40,9 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
     }
 
     /// <summary>
-    ///     Loop through all the entities with an <see cref="AnimalMoodComponent"/> and decay their mood. <br/>
+    ///     Loop through actively decaying mood modifiers and check if they should be deleted. <br/>
     ///     How frequently this happens if set in <see cref="ImpCCVars.AnimalMoodDecayUpdateInterval"/>
     /// </summary>
-    /// <remarks>While the CVar is 15 seconds by default, if you're an admin and want to make your ranchers lives miserable you can set it to 1!</remarks>
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
