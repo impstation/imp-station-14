@@ -40,7 +40,7 @@ public sealed class LawSyncSystem : EntitySystem
     // On map init, spawn a random lawboard and insert it into the upload console
     private void OnRandomLawboardMapInit(EntityUid uid, RandomLawboardComponent component, MapInitEvent args)
     {
-        // If the lawboard table is empty for some reason, don't crash the server
+        // If the lawboard console is empty for some reason, don't crash the server
         var lawboards = _prototypes.Index<WeightedRandomPrototype>(component.lawboards);
         if (lawboards.Weights.Count == 0)
         {
