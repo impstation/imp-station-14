@@ -87,6 +87,10 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         PopulateSalaries();
     }
 
+    /// <summary>
+    ///     Attempts to resend the bank pin to the client on reconnect.
+    /// </summary>
+    /// <param name="ev">Our event.</param>
     private void OnPlayerConnected(PlayerAttachedEvent ev)
     {
         if (!TryGetOwnedAccount(ev.Entity, out var account))
