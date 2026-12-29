@@ -2,7 +2,7 @@
 
 namespace Content.Shared._Impstation.AnimalHusbandry.MoodReacts.Components;
 
-[RegisterComponent]
+[Serializable, ImplicitDataDefinitionForInheritors]
 public abstract partial class BaseMoodReactComponent : Component
 {
     /// <summary>
