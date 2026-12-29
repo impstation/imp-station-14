@@ -1,6 +1,6 @@
 - type: entity
   id: EffectNeutral
-  categories:
+  categories: [ HideSpawnMenu ]
   components:
   - type: TimedDespawn
     lifetime: 2
@@ -19,7 +19,7 @@
 - type: entity
   id: EffectHappy
   parent: EffectNeutral
-  categories:
+  categories: [ HideSpawnMenu ]
   components: 
   - type: Sprite
     state: happy
@@ -27,7 +27,7 @@
 - type: entity
   id: EffectSad
   parent: EffectNeutral
-  categories:
+  categories: [ HideSpawnMenu ]
   components: 
   - type: Sprite
     state: sad

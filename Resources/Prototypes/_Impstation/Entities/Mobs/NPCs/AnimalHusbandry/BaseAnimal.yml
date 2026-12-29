@@ -1,9 +1,9 @@
 - type: entity
   id: BaseMobFarm
   abstract: true
-  components: 
-  - type: AnimalMood
-  - type: MoodReactOnPet
-    moodModifier: MoodModPet
-  - type: MoodReactOnBreed
-    moodModifier: MoodModBreed
+  #components: 
+  #- type: AnimalMood
+  #- type: MoodReactOnPet
+  #  moodModifier: MoodModPet
+  #- type: MoodReactOnBreed
+  #  moodModifier: MoodModBreed
