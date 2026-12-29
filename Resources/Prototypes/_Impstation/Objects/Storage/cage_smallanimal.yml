@@ -12,6 +12,7 @@
       size: Large
     - type: Sprite
       sprite: _Impstation/Objects/Storage/animal-cage-small.rsi
+      drawdepth: Mobs
       layers:
       - state: base
         map: ["enum.StorageVisualLayers.Base"]
@@ -37,6 +38,7 @@
           hard: true
     - type: Pullable
     - type: EntityStorage
+      showContents: true
       whitelist:
         tags:
         - AnimalSmall
