@@ -1,9 +1,19 @@
-- type: moodModifier
-  id: warm
-  category: Temperature
-  moodAdjust: -15
+- type: entity
+  id: MoodModWarm
+  categories: [ HideSpawnMenu ]
+  components: 
+  - type: AnimalMoodModifier
+    examineText: animal-mood-warm-examine
+    description: animal-mood-warm-description
+    category: Temperature
+    moodAdjust: -15
 
-- type: moodModifier
-  id: overheating
-  category: Temperature
-  moodAdjust: -30
+- type: entity
+  id: MoodModOverheating
+  categories: [ HideSpawnMenu ]
+  components: 
+  - type: AnimalMoodModifier
+    examineText: animal-mood-overheating-examine
+    description: animal-mood-overheating-description
+    category: Temperature
+    moodAdjust: -30
