@@ -1,18 +1,4 @@
 ﻿Entries:
-- author: mqole
-  changes:
-  - message: The SecTech can now be used to access the SecLink store.
-    type: Add
-  - message: Fully-charged stun batons and disablers can now be used on the SecTech
-      to redeem them for SecLink currency.
-    type: Add
-  - message: Security Officers once again start with stun batons in their belts.
-    type: Tweak
-  - message: SecLink radios have been removed from lockers.
-    type: Remove
-  id: 2623
-  time: '2026-02-17T19:04:50.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4020
 - author: msTheowo
   changes:
   - message: You don't automatically guzzle drinks as fast as you can anymore.
@@ -4054,3 +4040,10 @@
   id: 3122
   time: '2026-12-28T19:48:15.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4878
+- author: snaviian
+  changes:
+  - message: Very small Geode update.
+    type: Tweak
+  id: 3123
+  time: '2026-12-30T11:53:47.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4904
