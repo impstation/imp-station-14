@@ -11,7 +11,6 @@ using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared._Impstation.Supermatter.Systems;
 using Content.Shared.Atmos;
 using Content.Shared.Database;
-using Robust.Shared.Audio;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Random;
 
@@ -29,6 +28,11 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
     private EntityQuery<GravityWellComponent> _gravityWellQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
     private EntityQuery<SinguloFoodComponent> _singuloFoodQuery;
+    private EntityQuery<StagedThresholdComponent> _stagedThresholdQuery;
+    private const float SinguloFoodPower = 3f;
+    private const float SinguloFoodDivisor = 2f;
+    private const float MinCautionTemperature = Atmospherics.T0C + SupermatterConstants.HeatPenaltyThreshold * 0.8f;
+    private const float MinActivePower = 5f;
 
     /// <inheritdoc />
     public override void Initialize()
@@ -41,30 +45,33 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         _gravityWellQuery = GetEntityQuery<GravityWellComponent>();
         _physicsQuery = GetEntityQuery<PhysicsComponent>();
         _singuloFoodQuery = GetEntityQuery<SinguloFoodComponent>();
+        _stagedThresholdQuery = GetEntityQuery<StagedThresholdComponent>();
 
         SubscribeLocalEvent<SupermatterComponent, GravPulseEvent>(OnGravPulse);
     }
 
-    // make constants or some sort of non hardcoded scaling, lerp?
     private void OnGravPulse(Entity<SupermatterComponent> ent, ref GravPulseEvent args)
     {
         if (!_gravityWellQuery.TryComp(ent, out var gravityWell))
             return;
 
         var absorbedMoles = ent.Comp.GasStorage.TotalMoles;
-        gravityWell.MaxRange = Math.Clamp(absorbedMoles / 50f, 0.5f, 10f);
-        gravityWell.BaseRadialAcceleration = Math.Clamp(absorbedMoles / 5f, 1f, 100f);
-        gravityWell.BaseTangentialAcceleration = Math.Clamp(absorbedMoles / 10f, 0.1f, 50f);
+        var blend = Math.Clamp(absorbedMoles / ent.Comp.MolesDivisor, 0f, 1f);
 
-        var randomPulse = 0.5f * _random.NextFloat(1f, 30f);
+        var maxRange = MathHelper.Lerp(ent.Comp.MinRange, ent.Comp.MaxRange, blend);
+        gravityWell.MaxRange = maxRange;
 
-        // Weights nextPulse to be closer to 0.5 depending on amount of moles, otherwise randomPulse
-        var nextPulse = Math.Clamp(randomPulse / (absorbedMoles / 150f), 0.5f, randomPulse);
+        var radialAcceleration = MathHelper.Lerp(ent.Comp.MinRadialAcceleration, ent.Comp.MaxRadialAcceleration, blend);
+        gravityWell.BaseRadialAcceleration = radialAcceleration;
 
+        var tangentialAcceleration = MathHelper.Lerp(ent.Comp.MinTangentialAcceleration, ent.Comp.MaxTangentialAcceleration, blend);
+        gravityWell.BaseTangentialAcceleration = tangentialAcceleration;
+
+        var maxPulse = MathHelper.Lerp(ent.Comp.LowMolesMaxPulseLength, ent.Comp.HighMolesMaxPulseLength, blend);
+        var nextPulse = _random.NextFloat(ent.Comp.MinPulseLength, maxPulse);
         _gravityWell.SetPulsePeriod(ent, TimeSpan.FromSeconds(nextPulse), gravityWell);
 
-        var audioParams = AudioParams.Default.WithMaxDistance(gravityWell.MaxRange);
-        Audio.PlayPvs(ent.Comp.PullSound, ent, audioParams);
+        Audio.PlayPvs(ent.Comp.PullSound, ent, ent.Comp.PullSound.Params.WithMaxDistance(gravityWell.MaxRange));
     }
 
     protected override void AbsorbPower(Entity<SupermatterComponent> ent, EntityUid target, bool matterPower)
@@ -82,7 +89,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
             power += physics.Mass;
 
         if (_singuloFoodQuery.TryComp(target, out var singuloFood))
-            power += MathF.Pow(singuloFood.Energy, 3f) / 2f; // make constants or a more clear curve
+            ent.Comp.MatterPower += MathF.Pow(singuloFood.Energy, SinguloFoodPower) / SinguloFoodDivisor;
 
         if (matterPower)
             ent.Comp.MatterPower += power;
@@ -102,7 +109,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
 
     private void UpdateSupermatterStatus(Entity<SupermatterComponent, StagedThresholdComponent?> ent)
     {
-        if (!StagedThresholdQuery.Resolve(ent, ref ent.Comp2))
+        if (!_stagedThresholdQuery.Resolve(ent, ref ent.Comp2))
             return;
 
         var newStatus = CalculateSupermatterStatus((ent, ent.Comp1, ent.Comp2));
@@ -120,10 +127,10 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         if (SupermatterConstants.DamagedThresholds.TryGetValue(threshold, out var status))
             return status;
 
-        if (ent.Comp1.GasStorage.Temperature > Atmospherics.T0C + SupermatterConstants.HeatPenaltyThreshold * 0.8)
+        if (ent.Comp1.GasStorage.Temperature > MinCautionTemperature)
             return SupermatterStatusType.Caution;
 
-        if (StagedThreshold.GetCurrentValue((ent, ent.Comp2), SupermatterConstants.PowerKey) > 5)
+        if (StagedThreshold.GetCurrentValue((ent, ent.Comp2), SupermatterConstants.PowerKey) >= MinActivePower)
             return SupermatterStatusType.Normal;
 
         return SupermatterStatusType.Inactive;

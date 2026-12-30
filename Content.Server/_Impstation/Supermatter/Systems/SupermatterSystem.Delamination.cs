@@ -15,7 +15,7 @@ namespace Content.Server._Impstation.Supermatter.Systems;
 
 public sealed partial class SupermatterSystem
 {
-    [Dependency] private readonly SharedEntityEffectsSystem _effects = default!;
+    [Dependency] private readonly SharedEntityEffectsSystem _entityEffects = default!;
     private EntityQuery<InsideEntityStorageComponent> _insideEntityStorageQuery;
 
     private void InitializeDelamination()
@@ -54,6 +54,7 @@ public sealed partial class SupermatterSystem
             ent.Comp.DelaminationTime = Timing.CurTime + ent.Comp.DelaminationDelay;
             Dirty(ent);
 
+            ent.Comp.PreferredDelamination = GetPreferredDelamination(ent, StagedThreshold.GetCurrentValue(ent.Owner, SupermatterConstants.PowerKey));
             if (!PrototypeManager.Resolve(ent.Comp.PreferredDelamination, out var delam))
                 return;
 
@@ -61,10 +62,10 @@ public sealed partial class SupermatterSystem
 
             var name = Name(ent);
             var sb = new StringBuilder();
-            sb.AppendLine(Loc.GetString(delam.Message ?? "supermatter-delam-generic",
+            sb.AppendLine(Loc.GetString(delam.DelaminationAnnouncementMessage ?? "supermatter-delam-generic",
                 ("typeUpper", name.ToUpper()),
                 ("type", name)));
-            sb.Append(Loc.GetString("supermatter-time-before-delam", ("time", ent.Comp.DelaminationDelay.TotalSeconds)));
+            sb.Append(Loc.GetString("supermatter-time-before-delam", ("seconds", ent.Comp.DelaminationDelay.TotalSeconds)));
 
             SendSupermatterAnnouncement(ent, sb.ToString(), true);
         }
@@ -77,7 +78,7 @@ public sealed partial class SupermatterSystem
             AdminLogger.Add(LogType.Unknown, LogImpact.Medium, $"{ToPrettyString(ent):uid} delamination cancelled");
 
             var integrity = GetIntegrity(ent.AsNullable()).ToString("0.00");
-            SendSupermatterAnnouncement(ent, Loc.GetString("supermatter-delam-cancel", ("integrity", integrity)), true);
+            SendSupermatterAnnouncement(ent, Loc.GetString("supermatter-delam-cancel", ("integrity", integrity)), true, true);
         }
     }
 
@@ -95,7 +96,7 @@ public sealed partial class SupermatterSystem
         AdminLogger.Add(LogType.Unknown, LogImpact.Medium, $"{ToPrettyString(ent):uid} delaminated with type {ent.Comp.PreferredDelamination} at {Transform(ent).Coordinates:coordinates}");
         _chatManager.SendAdminAlert($"{ToPrettyString(ent):uid} delaminated with type {ent.Comp.PreferredDelamination} at {Transform(ent).Coordinates:coordinates}");
 
-        var message = Loc.GetString("supermatter-delam-player");
+        var message = Loc.GetString(delam.DelaminationPlayerMessage ?? "supermatter-delam-player");
         var wrappedMessage = Loc.GetString("chat-manager-server-wrap-message", ("message", message));
 
         // Send the reality distortion message to every player
@@ -117,10 +118,10 @@ public sealed partial class SupermatterSystem
             if (_insideEntityStorageQuery.HasComp(uid))
                 continue;
 
-            _effects.ApplyEffects(uid, delam.MobEffects);
+            _entityEffects.ApplyEffects(uid, delam.MobEffects);
         }
 
-        _effects.ApplyEffects(ent, delam.SupermatterEffects);
+        _entityEffects.ApplyEffects(ent, delam.SupermatterEffects);
 
         foreach (var gameRule in delam.GameRules)
             _gameTicker.StartGameRule(gameRule);
@@ -133,7 +134,7 @@ public sealed partial class SupermatterSystem
     /// <summary>
     /// Decide on how to delaminate.
     /// </summary>
-    private ProtoId<SupermatterDelaminationPrototype> GetDelamination(Entity<SupermatterComponent> ent, float power)
+    private ProtoId<SupermatterDelaminationPrototype> GetPreferredDelamination(Entity<SupermatterComponent> ent, float power)
     {
         if (ent.Comp.ForcedDelamination is { } forcedDelam)
             return forcedDelam;

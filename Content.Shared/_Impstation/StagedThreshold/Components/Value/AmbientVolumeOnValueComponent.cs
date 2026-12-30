@@ -6,10 +6,10 @@ namespace Content.Shared._Impstation.StagedThreshold.Components.Value;
 public sealed partial class AmbientVolumeOnValueComponent : BaseXOnStagedThresholdComponent
 {
     [DataField(required: true), AutoNetworkedField]
-    public float MinVolume;
+    public float StartVolume;
 
     [DataField(required: true), AutoNetworkedField]
-    public float MaxVolume;
+    public float EndVolume;
 
     [DataField, AutoNetworkedField]
     public float Divisor = 1f;

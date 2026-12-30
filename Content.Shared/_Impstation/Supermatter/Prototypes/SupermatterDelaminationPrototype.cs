@@ -1,7 +1,7 @@
 ﻿using Content.Shared.Atmos;
 using Content.Shared.EntityEffects;
+using Content.Shared.GameTicking.Components;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
 
 namespace Content.Shared._Impstation.Supermatter.Prototypes;
@@ -27,14 +27,14 @@ public sealed partial class SupermatterDelaminationPrototype : IPrototype, IInhe
     /// <summary>
     /// The requirements for this delamination to occur. All non-null requirements must be met for this delamination to be valid.
     /// </summary>
-    [DataField]
+    [DataField, AlwaysPushInheritance]
     public SupermatterDelaminationRequirements Requirements;
 
     /// <summary>
     /// The GameRules to be added after delamination.
     /// </summary>
     [DataField, AlwaysPushInheritance]
-    public EntProtoId[] GameRules = [];
+    public EntProtoId<GameRuleComponent>[] GameRules = [];
 
     /// <summary>
     /// The effects that will be applied to the supermatter entity when this delamination occurs.
@@ -49,13 +49,25 @@ public sealed partial class SupermatterDelaminationPrototype : IPrototype, IInhe
     public EntityEffect[] MobEffects = [];
 
     /// <summary>
+    /// The threshold message that the supermatter will say when the supermatter is actively taking damage.
+    /// </summary>
+    [DataField]
+    public LocId? ThresholdMessage;
+
+    /// <summary>
     /// The message that the supermatter will say when this delamination is announced.
     /// </summary>
     [DataField]
-    public string? Message;
+    public LocId? DelaminationAnnouncementMessage;
+
+    /// <summary>
+    /// The message that all players receive when the supermatter delamination occurs.
+    /// </summary>
+    [DataField]
+    public LocId? DelaminationPlayerMessage;
 }
 
-[DataDefinition, Serializable, NetSerializable]
+[DataDefinition]
 public readonly partial record struct SupermatterDelaminationRequirements
 {
     /// <summary>

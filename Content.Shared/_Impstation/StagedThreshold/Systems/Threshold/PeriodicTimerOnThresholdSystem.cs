@@ -10,7 +10,13 @@ public sealed partial class PeriodicTimerOnThresholdSystem : BaseXOnThresholdSys
 
     protected override void OnThresholdChanged(Entity<PeriodicTimerOnThresholdComponent> ent, ref CurrentThresholdChangedEvent args)
     {
-        ent.Comp.NextPeriodic = ent.Comp.PeriodicAfterThreshold + _timing.CurTime;
+        if (args.NewThreshold is not { } newThreshold)
+            return;
+
+        if (!ent.Comp.PeriodicAfterThreshold.TryGetValue(newThreshold, out var period))
+            return;
+
+        ent.Comp.NextPeriodic = period + _timing.CurTime;
         Dirty(ent);
     }
 
@@ -19,13 +25,12 @@ public sealed partial class PeriodicTimerOnThresholdSystem : BaseXOnThresholdSys
         base.Update(frameTime);
 
         var query = EntityQueryEnumerator<PeriodicTimerOnThresholdComponent, StagedThresholdComponent>();
-        while (query.MoveNext(out var uid, out var periodic, out var stagedThreshold))
+        while (query.MoveNext(out var uid, out var periodic, out _))
         {
             if (periodic.NextPeriodic >= _timing.CurTime)
                 continue;
 
-
-            var ev = new PeriodicStagedThresholdEvent(stagedThreshold.CurrentThresholds, periodic.PeriodicInterval);
+            var ev = new PeriodicStagedThresholdEvent(periodic.PeriodicInterval);
             RaiseLocalEvent(uid, ref ev);
 
             periodic.NextPeriodic = ev.PeriodicInterval + _timing.CurTime;
@@ -35,4 +40,4 @@ public sealed partial class PeriodicTimerOnThresholdSystem : BaseXOnThresholdSys
 }
 
 [ByRefEvent]
-public record struct PeriodicStagedThresholdEvent(Dictionary<string, ProtoId<StagedThresholdPrototype>> CurrentThresholds, TimeSpan PeriodicInterval);
+public record struct PeriodicStagedThresholdEvent(TimeSpan PeriodicInterval);

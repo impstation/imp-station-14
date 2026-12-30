@@ -48,7 +48,6 @@
     sound:
       path: /Audio/_Impstation/Supermatter/calm.ogg
   - type: Speech
-    speechSounds: SupermatterSilent
     speechVerb: Supermatter
     soundCooldownTime: 0
     suffixSpeechVerbs:
@@ -111,9 +110,9 @@
   - type: Appearance
   - type: Supermatter
     enabledDelaminations:
+    - CascadeSupermatterDelamination
     - SingularitySupermatterDelamination
     - TeslaSupermatterDelamination
-    - CascadeSupermatterDelamination
     collisionBlacklist:
       components:
       - SupermatterImmune
@@ -183,11 +182,17 @@
   - type: LightColorOnValue
     keysIn:
     - damage
-    gradientStart: "#ffe000"
-    gradientEnd: "#ff5555"
+    startGradient: "#ffe000"
+    endGradient: "#ff5555"
   - type: PeriodicTimerOnThreshold
     keysIn:
     - damage
+    periodicAfterThreshold:
+      Normal: 1
+      Warning: 1
+      Danger: 1
+      Emergency: 1
+      Critical: 15
   - type: SpamEmitSoundOnThreshold
     keysIn:
     - damage
@@ -202,37 +207,54 @@
         collection: SupermatterAccentDelam
       Critical:
         collection: SupermatterAccentDelam
-  - type: SpeechSoundsOnThreshold
+  - type: SpeechOnThreshold
     keysIn:
     - damage
     sounds:
-      Normal: SupermatterSilent
+      Normal: null
       Warning: SupermatterWarning
       Danger: SupermatterDanger
       Emergency: SupermatterEmergency
       Critical: SupermatterDelaminating
+    audioParams:
+      Normal:
+        volume: 5
+      Warning:
+        volume: 7.5
+      Danger:
+        volume: 10
+      Emergency:
+        volume: 10
+      Critical:
+        volume: 10
+    cooldowns:
+      Normal: 0
+      Warning: 0
+      Danger: 0
+      Emergency: 0
+      Critical: 3
   - type: AmbientVolumeOnValue
     keysIn:
     - power
-    minVolume: -5
-    maxVolume: 5
     divisor: 500
+    startVolume: -5
+    endVolume: 5
   - type: LightValuesOnValue
     keysIn:
     - power
-    minScalar: 1
-    maxScalar: 2
     divisor: 2500
-    baseEnergy: 2
-    baseRadius: 10
+    startEnergy: 2
+    endEnergy: 4
+    startRadius: 10
+    endRadius: 20
   - type: SpamEmitIntervalOnValue
     keysIn:
     - power
-    minScalar: 0.005
-    maxScalar: 1
     divisor: 2500
-    baseMin: 500
-    baseMax: 600
+    startMin: 400
+    startMax: 600
+    endMin: 1.5
+    endMax: 2.5
 
 - type: entity
   parent: BaseSupermatter

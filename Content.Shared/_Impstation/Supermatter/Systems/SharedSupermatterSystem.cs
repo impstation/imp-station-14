@@ -25,7 +25,6 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
     [Dependency] protected readonly StagedThresholdSystem StagedThreshold = default!;
     protected EntityQuery<MobStateComponent> MobStateQuery;
     protected EntityQuery<ProjectileComponent> ProjectileQuery;
-    protected EntityQuery<StagedThresholdComponent> StagedThresholdQuery;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -36,7 +35,6 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
 
         MobStateQuery = GetEntityQuery<MobStateComponent>();
         ProjectileQuery = GetEntityQuery<ProjectileComponent>();
-        StagedThresholdQuery = GetEntityQuery<StagedThresholdComponent>();
 
         SubscribeLocalEvent<SupermatterComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<SupermatterComponent, BeforeSpamEmitIntervalOnValueEvent>(OnBeforeSpamEmitIntervalOnValue);
@@ -46,7 +44,7 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
     private void OnExamine(Entity<SupermatterComponent> ent, ref ExaminedEvent args)
     {
         // This is for ghosts only, because alive players should just use the console.
-        if (!args.IsInDetailsRange || !HasComp<GhostComponent>(args.Examiner)) // IMP TODO mabye make this a entity whitelist
+        if (!args.IsInDetailsRange || !HasComp<GhostComponent>(args.Examiner))
             return;
 
         args.PushMarkup(Loc.GetString("supermatter-examine-integrity", ("integrity", GetIntegrity(ent.AsNullable()).ToString("0.00"))));
@@ -58,29 +56,28 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
             return;
 
         var damage = StagedThreshold.GetCurrentValue(ent.Owner, SupermatterConstants.DamageKey);
-        args.Scalar *= damage / SupermatterConstants.AccentSoundDamageDivisor;
+        args.Blend *= damage / SupermatterConstants.AccentSoundDamageDivisor;
     }
 
     private void OnPeriodicStagedThreshold(Entity<SupermatterComponent> ent, ref PeriodicStagedThresholdEvent args)
     {
         if (ent.Comp.DelaminationTime is { } delamTime)
-            args.PeriodicInterval = GetAnnouncementDelay(ent, delamTime);
+            args.PeriodicInterval = GetDelaminationAnnouncementDelay(delamTime);
 
         OnPeriodicStagedThreshold(ent);
     }
 
-    protected virtual void OnPeriodicStagedThreshold(Entity<SupermatterComponent> ent) { }
-
-    private TimeSpan GetAnnouncementDelay(Entity<SupermatterComponent> ent, TimeSpan delamTime)
+    private TimeSpan GetDelaminationAnnouncementDelay(TimeSpan delamTime)
     {
-        var secondsRemaining = delamTime.TotalSeconds - Timing.CurTime.TotalSeconds;
+        var seconds = delamTime.TotalSeconds - Timing.CurTime.TotalSeconds;
 
-        return secondsRemaining switch
+        return seconds switch
         {
             > 30 => TimeSpan.FromSeconds(10),
             > 5 => TimeSpan.FromSeconds(5),
-            <= 5 => TimeSpan.FromSeconds(1),
-            _ => TimeSpan.FromSeconds(60) // edit all this to be simpler or mabye even use a const list
+            _ => TimeSpan.FromSeconds(1),
         };
     }
+
+    protected virtual void OnPeriodicStagedThreshold(Entity<SupermatterComponent> ent) { }
 }

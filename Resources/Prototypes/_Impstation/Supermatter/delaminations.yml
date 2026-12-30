@@ -1,6 +1,6 @@
 - type: supermatterDelamination
+  abstract: true
   id: BaseSupermatterDelamination
-  message: supermatter-delam-generic
   gameRules:
   - SupermatterDelamEventScheduler
   - DelaminationStrangeMoodUpset
@@ -13,14 +13,14 @@
 - type: supermatterDelamination
   parent: BaseSupermatterDelamination
   id: ExplosionSupermatterDelamination
-  message: supermatter-delam-explosion
+  delaminationAnnouncementMessage: supermatter-delam-explosion
   supermatterEffects:
   - !type:Explode
 
 - type: supermatterDelamination
   parent: BaseSupermatterDelamination
   id: SingularitySupermatterDelamination
-  message: supermatter-delam-overmass
+  delaminationAnnouncementMessage: supermatter-delam-overmass
   requirements:
     minMoles: 600
   supermatterEffects:
@@ -30,7 +30,7 @@
 - type: supermatterDelamination
   parent: BaseSupermatterDelamination
   id: TeslaSupermatterDelamination
-  message: supermatter-delam-tesla
+  delaminationAnnouncementMessage: supermatter-delam-tesla
   requirements:
     minPower: 5000
   supermatterEffects:
@@ -40,7 +40,9 @@
 - type: supermatterDelamination
   parent: BaseSupermatterDelamination
   id: CascadeSupermatterDelamination
-  message: supermatter-delam-cascade
+  thresholdMessage: supermatter-threshold-cascade
+  delaminationAnnouncementMessage: supermatter-delam-cascade
+  delaminationPlayerMessage: supermatter-delam-cascade-player
   requirements:
     minMoles: 240
     gasRatio:
@@ -54,3 +56,8 @@
   - CascadeMiddleAnnouncementRule
   - CascadeEndRoundRule
   - CascadeSingularitySpawnRule
+  supermatterEffects:
+  - !type:SetTile
+    tile: PlatingCrystalMass
+  - !type:SpawnEntity
+    entity: CrystalBulbSpreader

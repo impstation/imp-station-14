@@ -136,9 +136,9 @@
   - type: StationEvent
     duration: 10m
   - type: DisruptEvacuationRule
-    recallMessage: emergancy-shuttle-cascade-enroute
-    recallSender: emergancy-shuttle-announcement-sender
-    consoleCancelMessage: emergancy-shuttle-cascade-call-unavailable
+    recallMessage: emergency-shuttle-cascade-enroute
+    recallSender: emergency-shuttle-announcement-sender
+    consoleCancelMessage: emergency-shuttle-cascade-call-unavailable
 
 - type: entity
   abstract: true

@@ -17,13 +17,13 @@ public sealed partial class SupermatterComponent : Component
     /// <summary>
     /// The current status of the supermatter, used for alert sounds and the monitoring console
     /// </summary>
-    [DataField]
+    [ViewVariables]
     public SupermatterStatusType Status = SupermatterStatusType.Inactive;
 
     /// <summary>
     /// The supermatter's internal gas storage
     /// </summary>
-    [DataField, ViewVariables]
+    [ViewVariables]
     public GasMixture GasStorage = GasMixture.SpaceGas;
 
     [DataField]
@@ -42,6 +42,9 @@ public sealed partial class SupermatterComponent : Component
     [DataField]
     public ProtoId<SupermatterDelaminationPrototype> DefaultDelamination = "ExplosionSupermatterDelamination";
 
+    /// <summary>
+    /// Delaminations that the supermatter can have occur, priority based on whichever is listed first
+    /// </summary>
     [DataField]
     public List<ProtoId<SupermatterDelaminationPrototype>> EnabledDelaminations = new();
 
@@ -65,19 +68,16 @@ public sealed partial class SupermatterComponent : Component
     /// <summary>
     /// The current preferred delamination
     /// </summary>
-    /// <remarks>
-    /// Updated every atmos device update
-    /// </remarks>
-    [DataField, ViewVariables]
+    [ViewVariables]
     public ProtoId<SupermatterDelaminationPrototype>? PreferredDelamination;
 
-    [DataField]
+    [ViewVariables]
     public float DamageArchived;
 
     /// <summary>
     /// Takes the energy that supermatter collision generates and slowly turns it into actual power
     /// </summary>
-    [DataField]
+    [ViewVariables(VVAccess.ReadWrite)]
     public float MatterPower;
 
     /// <summary>
@@ -92,14 +92,14 @@ public sealed partial class SupermatterComponent : Component
     /// <summary>
     /// Uses <see cref="PowerlossDynamicScaling"/> and <see cref="GasStorage"/> to lessen the effects of our powerloss functions
     /// </summary>
-    [DataField, ViewVariables]
+    [ViewVariables]
     public float PowerlossInhibitor = 1;
 
     /// <summary>
     /// Based on CO2 percentage, this slowly moves between 0 and 1.
     /// We use it to calculate <see cref="PowerlossInhibitor"/>.
     /// </summary>
-    [DataField, ViewVariables]
+    [ViewVariables]
     public float PowerlossDynamicScaling;
 
     /// <summary>
@@ -159,8 +159,42 @@ public sealed partial class SupermatterComponent : Component
     /// <summary>
     /// Used for logging if the supermatter has been powered
     /// </summary>
-    [DataField]
+    [ViewVariables]
     public bool HasBeenPowered;
+
+    #endregion
+
+    #region Gravity Well Scaling
+
+    [DataField]
+    public float MolesDivisor = 500f;
+
+    [DataField]
+    public float MinRange = 0.5f;
+
+    [DataField]
+    public float MaxRange = 10f;
+
+    [DataField]
+    public float MinRadialAcceleration = 1f;
+
+    [DataField]
+    public float MaxRadialAcceleration = 100f;
+
+    [DataField]
+    public float MinTangentialAcceleration = 0.1f;
+
+    [DataField]
+    public float MaxTangentialAcceleration = 50f;
+
+    [DataField]
+    public float LowMolesMaxPulseLength = 15f;
+
+    [DataField]
+    public float HighMolesMaxPulseLength = 3f;
+
+    [DataField]
+    public float MinPulseLength = 0.5f;
 
     #endregion
 }

@@ -1,4 +1,5 @@
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Impstation.StagedThreshold.Components.Threshold;
@@ -7,10 +8,10 @@ namespace Content.Shared._Impstation.StagedThreshold.Components.Threshold;
 public sealed partial class PeriodicTimerOnThresholdComponent : BaseXOnStagedThresholdComponent
 {
     [DataField, AutoNetworkedField]
-    public TimeSpan PeriodicInterval = TimeSpan.FromMinutes(1f);
+    public Dictionary<ProtoId<StagedThresholdPrototype>, TimeSpan> PeriodicAfterThreshold = new();
 
     [DataField, AutoNetworkedField]
-    public TimeSpan PeriodicAfterThreshold = TimeSpan.FromSeconds(1f);
+    public TimeSpan PeriodicInterval = TimeSpan.FromMinutes(1f);
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField, AutoNetworkedField]
     public TimeSpan NextPeriodic;

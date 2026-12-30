@@ -23,7 +23,7 @@ public sealed partial class SupermatterSystem
 
     private void OnAtmosDeviceUpdate(Entity<SupermatterComponent> ent, ref AtmosDeviceUpdateEvent args)
     {
-        if (!StagedThresholdQuery.TryComp(ent, out var stagedThreshold))
+        if (!_stagedThresholdQuery.TryComp(ent, out var stagedThreshold))
             return;
 
         var mix = _atmosphere.GetContainingMixture(ent.Owner, excite: true);
@@ -41,7 +41,7 @@ public sealed partial class SupermatterSystem
         if (!ent.Comp.HasBeenPowered && power > 0f)
             LogFirstPower(ent);
         if (ent.Comp.Status != SupermatterStatusType.Delaminating)
-            ent.Comp.PreferredDelamination = GetDelamination(ent, power);
+            ent.Comp.PreferredDelamination = GetPreferredDelamination(ent, power);
 
         ProcessRadiation(ent, newPower);
         ProcessWaste(ent, mix, newPower, args.dt);

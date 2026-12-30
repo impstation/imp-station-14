@@ -1,8 +1,5 @@
 using Content.Server._Impstation.StationEvents.Components;
 using Content.Server.StationEvents.Events;
-using Content.Shared._Impstation.Supermatter;
-using Content.Shared._Impstation.Supermatter.Components;
-using Content.Shared._Impstation.Supermatter.Prototypes;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Maps;
 using Robust.Shared.Map;
@@ -18,7 +15,6 @@ public sealed class CascadeRule : StationEventSystem<CascadeRuleComponent>
 {
     [Dependency] private readonly SharedMapSystem _map = default!;
     private static readonly ProtoId<ContentTileDefinition> CrystalMassPlating = "PlatingCrystalMass";
-    private static readonly ProtoId<SupermatterDelaminationPrototype> CascadeDelamination = "CascadeSupermatterDelamination";
     private static readonly EntProtoId CrystalBulb = "CrystalBulbSpreader";
 
     protected override void Started(EntityUid uid, CascadeRuleComponent comp, GameRuleComponent gameRule, GameRuleStartedEvent args)
@@ -27,25 +23,6 @@ public sealed class CascadeRule : StationEventSystem<CascadeRuleComponent>
 
         var tile = new Tile(PrototypeManager.Index(CrystalMassPlating).TileId);
 
-        var query = EntityQueryEnumerator<SupermatterComponent, TransformComponent>();
-        while (query.MoveNext(out _, out var sm, out var xform))
-        {
-            if (sm.PreferredDelamination != CascadeDelamination || sm.Status != SupermatterStatusType.Delaminating)
-                continue;
-
-            if (xform.GridUid is not { } grid)
-                continue;
-
-            if (!TryComp<MapGridComponent>(grid, out var mapGrid))
-                continue;
-
-            _map.SetTile(grid, mapGrid, xform.Coordinates, tile);
-            Spawn(CrystalBulb, xform.Coordinates);
-            break;
-        }
-
-        // Even if a supermatter is not found, will spawn crystal mass
-        // Admins surely won't accidently add this gamerule right...
         var count = comp.MinMaxCrystalMassSpawn.Next(RobustRandom);
         for (var i = 0; i < count; i++)
         {

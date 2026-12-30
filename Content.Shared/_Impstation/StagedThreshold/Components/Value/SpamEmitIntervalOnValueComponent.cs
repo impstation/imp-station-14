@@ -6,17 +6,17 @@ namespace Content.Shared._Impstation.StagedThreshold.Components.Value;
 public sealed partial class SpamEmitIntervalOnValueComponent : BaseXOnStagedThresholdComponent
 {
     [DataField(required: true), AutoNetworkedField]
-    public float MinScalar;
+    public TimeSpan StartMin;
 
     [DataField(required: true), AutoNetworkedField]
-    public float MaxScalar;
+    public TimeSpan StartMax;
+
+    [DataField(required: true), AutoNetworkedField]
+    public TimeSpan EndMin;
+
+    [DataField(required: true), AutoNetworkedField]
+    public TimeSpan EndMax;
 
     [DataField, AutoNetworkedField]
     public float Divisor = 1f;
-
-    [DataField, AutoNetworkedField]
-    public TimeSpan BaseMin = TimeSpan.FromSeconds(1);
-
-    [DataField, AutoNetworkedField]
-    public TimeSpan BaseMax = TimeSpan.FromSeconds(1);
 }

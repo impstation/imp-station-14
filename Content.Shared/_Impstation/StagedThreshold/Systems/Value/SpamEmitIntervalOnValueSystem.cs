@@ -13,15 +13,13 @@ public sealed partial class SpamEmitIntervalOnValueSystem : BaseXOnValueSystem<S
         if (!TryComp<SpamEmitSoundComponent>(ent, out var spamEmit))
             return;
 
-        var valueScalar = args.NewValue / ent.Comp.Divisor;
-        var ev = new BeforeSpamEmitIntervalOnValueEvent(valueScalar, args.Key);
+        var valueBlend = args.NewValue / ent.Comp.Divisor;
+        var ev = new BeforeSpamEmitIntervalOnValueEvent(valueBlend, args.Key);
         RaiseLocalEvent(ent, ref ev);
 
-        var clampedScalar = Math.Clamp(ev.Scalar, 0f, 1f);
-        var scalar = MathHelper.Lerp(ent.Comp.MaxScalar, ent.Comp.MinScalar, clampedScalar);
-
-        spamEmit.MinInterval = ent.Comp.BaseMin * scalar;
-        spamEmit.MaxInterval = ent.Comp.BaseMax * scalar;
+        var blend = Math.Clamp(ev.Blend, 0f, 1f);
+        spamEmit.MinInterval = MathHelper.Lerp(ent.Comp.StartMin, ent.Comp.EndMin, blend);
+        spamEmit.MaxInterval = MathHelper.Lerp(ent.Comp.StartMax, ent.Comp.EndMax, blend);
 
         var maxNextSound = _timing.CurTime + spamEmit.MaxInterval;
         if (spamEmit.NextSound <= maxNextSound)
@@ -33,4 +31,4 @@ public sealed partial class SpamEmitIntervalOnValueSystem : BaseXOnValueSystem<S
 }
 
 [ByRefEvent]
-public record struct BeforeSpamEmitIntervalOnValueEvent(float Scalar, string Key);
+public record struct BeforeSpamEmitIntervalOnValueEvent(float Blend, string Key);

@@ -7,87 +7,84 @@ namespace Content.Server._Impstation.Supermatter.Systems;
 
 public sealed partial class SupermatterSystem
 {
-    // TODO this needs a good look at
+    private const float MaxPowerlossInhibitorForAnnouncement = 0.5f;
+
     protected override void OnPeriodicStagedThreshold(Entity<SupermatterComponent> ent)
     {
         if (ent.Comp.SuppressAnnouncements)
             return;
 
-        var damage = StagedThreshold.GetCurrentValue(ent.Owner, SupermatterConstants.DamageKey);
+        if (ent.Comp.DelaminationTime is { } delaminationTime)
+        {
+            DelaminatingAnnouncement(ent, delaminationTime);
+            return;
+        }
 
         // We do not need to send any announcements if the supermatter is not damaged.
-        if (MathHelper.CloseTo(damage, 0.0f, 0.05f))
+        if (ent.Comp.Status < SupermatterStatusType.Warning)
             return;
 
-        var integrity = GetIntegrity(ent.AsNullable()).ToString("0.00");
-        var isHealing = damage < ent.Comp.DamageArchived;
-        var isTakingDamage = damage > ent.Comp.DamageArchived;
+        var damage = StagedThreshold.GetCurrentValue(ent.Owner, SupermatterConstants.DamageKey);
+        if (damage < ent.Comp.DamageArchived)
+            HealingAnnouncement(ent);
+        else if (damage > ent.Comp.DamageArchived)
+            DamagingAnnouncement(ent);
+    }
 
-        switch (ent.Comp.Status)
+    private void DelaminatingAnnouncement(Entity<SupermatterComponent> ent, TimeSpan delaminationTime)
+    {
+        var seconds = Math.Ceiling(delaminationTime.TotalSeconds - Timing.CurTime.TotalSeconds);
+        if (seconds <= 0)
+            return;
+
+        var message = seconds switch
         {
-            case SupermatterStatusType.Delaminating when ent.Comp.DelaminationTime.HasValue:
-                {
-                    var seconds = Math.Ceiling(ent.Comp.DelaminationTime.Value.TotalSeconds - Timing.CurTime.TotalSeconds);
+            > 60 => Loc.GetString("supermatter-time-before-delam", ("seconds", seconds)),
+            > 5 => Loc.GetString("supermatter-seconds-before-delam-countdown", ("seconds", seconds)),
+            _ => Loc.GetString("supermatter-seconds-before-delam-imminent", ("seconds", seconds)),
+        };
 
-                    var message = seconds switch
-                    {
-                        > 60 => Loc.GetString("supermatter-time-before-delam", ("time", ent.Comp.DelaminationTime.Value - Timing.CurTime)),
-                        < 5 => Loc.GetString("supermatter-seconds-before-delam-imminent", ("seconds", seconds)),
-                        _ => Loc.GetString("supermatter-seconds-before-delam-countdown", ("seconds", seconds)),
-                    };
+        SendSupermatterAnnouncement(ent, message, true);
+    }
 
-                    if (seconds < 5 && TryComp<SpeechComponent>(ent, out var speech))
-                        speech.SoundCooldownTime = 4.5f;
+    private void HealingAnnouncement(Entity<SupermatterComponent> ent)
+    {
+        var isEmergency = ent.Comp.Status >= SupermatterStatusType.Emergency;
+        var message = Loc.GetString("supermatter-healing", ("integrity", GetIntegrity(ent.AsNullable()).ToString("0.00")));
 
-                    SendSupermatterAnnouncement(ent, message, true);
-                    break;
-                }
+        SendSupermatterAnnouncement(ent, message, isEmergency, true);
+    }
 
-            case >= SupermatterStatusType.Warning when isHealing:
-                {
-                    var message = Loc.GetString("supermatter-healing", ("integrity", integrity));
-                    var global = ent.Comp.Status >= SupermatterStatusType.Emergency;
+    private void DamagingAnnouncement(Entity<SupermatterComponent> ent)
+    {
+        // We don't want to send the 0% integrity message, and we only want to emit the warning if the supermatter is taking damage. 
+        var isEmergency = ent.Comp.Status >= SupermatterStatusType.Emergency;
+        var name = Name(ent);
+        var message = Loc.GetString(isEmergency ? "supermatter-emergency" : "supermatter-warning",
+            ("typeUpper", name.ToUpper()),
+            ("type", name),
+            ("integrity", GetIntegrity(ent.AsNullable()).ToString("0.00")));
 
-                    if (TryComp<SpeechComponent>(ent, out var speech))
-                        // Reset speech cooldown after healing is started
-                        speech.SoundCooldownTime = 0.5f;
+        SendSupermatterAnnouncement(ent, message, isEmergency);
 
-                    SendSupermatterAnnouncement(ent, message, global);
-                    break;
-                }
+        if (StagedThreshold.IsLowestThresholdReached(ent.Owner, SupermatterConstants.PowerKey))
+            SendSupermatterAnnouncement(ent, Loc.GetString("supermatter-threshold-power"), isEmergency);
 
-            case >= SupermatterStatusType.Warning when isTakingDamage:
-                {
-                    // We don't want to send the 0% integrity message, and we only want to emit the warning if the supermatter is taking damage. 
-                    var isEmergency = ent.Comp.Status >= SupermatterStatusType.Emergency;
-                    var name = Name(ent);
-                    var message = Loc.GetString(isEmergency ? "supermatter-emergency" : "supermatter-warning",
-                        ("integrity", integrity),
-                        ("typeUpper", name.ToUpper()),
-                        ("type", name));
-                    SendSupermatterAnnouncement(ent, message, isEmergency);
+        if (ent.Comp.PowerlossInhibitor < MaxPowerlossInhibitorForAnnouncement)
+            SendSupermatterAnnouncement(ent, Loc.GetString("supermatter-threshold-powerloss"), isEmergency);
 
-                    if (StagedThreshold.IsLowestThresholdReached(ent.Owner, SupermatterConstants.PowerKey))
-                    {
-                        SendSupermatterAnnouncement(ent, Loc.GetString(ent.Comp.PowerlossInhibitor >= 0.5 ? "supermatter-threshold-power" : "supermatter-threshold-powerloss"));
-                    }
+        if (ent.Comp.GasStorage.TotalMoles >= SupermatterConstants.MolePenaltyThreshold)
+            SendSupermatterAnnouncement(ent, Loc.GetString("supermatter-threshold-mole"), isEmergency);
 
-                    if (ent.Comp.GasStorage.TotalMoles >= SupermatterConstants.MolePenaltyThreshold)
-                    {
-                        message = Loc.GetString("supermatter-threshold-mole");
-                        SendSupermatterAnnouncement(ent, message);
-                    }
-
-                    break;
-                }
-        }
+        if (PrototypeManager.Resolve(ent.Comp.PreferredDelamination, out var delam) && delam.ThresholdMessage is { } delamMessage)
+            SendSupermatterAnnouncement(ent, Loc.GetString(delamMessage), isEmergency);
     }
 
     /// <summary>
     /// Sends the given message to local chat and a radio channel
     /// </summary>
     /// <param name="global">If true, sends the message to the common radio</param>
-    private void SendSupermatterAnnouncement(Entity<SupermatterComponent> ent, string message, bool global = false)
+    private void SendSupermatterAnnouncement(Entity<SupermatterComponent> ent, string message, bool global = false, bool silent = false)
     {
         if (ent.Comp.SuppressAnnouncements)
             return;
@@ -95,9 +92,19 @@ public sealed partial class SupermatterSystem
         if (string.IsNullOrEmpty(message))
             return;
 
-        var channel = global ? SharedChatSystem.CommonChannel : ent.Comp.Channel;
+        if (silent && TryComp<SpeechComponent>(ent, out var speech))
+        {
+            var oldSpeechSounds = speech.SpeechSounds;
+            speech.SpeechSounds = null;
 
-        _chat.TrySendInGameICMessage(ent, message, InGameICChatType.Speak, hideChat: false, checkRadioPrefix: true);
+            _chat.TrySendInGameICMessage(ent, message, InGameICChatType.Speak, false);
+
+            speech.SpeechSounds = oldSpeechSounds;
+        }
+        else
+            _chat.TrySendInGameICMessage(ent, message, InGameICChatType.Speak, false);
+
+        var channel = global ? SharedChatSystem.CommonChannel : ent.Comp.Channel;
         _radio.SendRadioMessage(ent, message, channel, ent);
     }
 }

@@ -6,17 +6,17 @@ namespace Content.Shared._Impstation.StagedThreshold.Components.Value;
 public sealed partial class LightValuesOnValueComponent : BaseXOnStagedThresholdComponent
 {
     [DataField(required: true), AutoNetworkedField]
-    public float MinScalar;
+    public float StartEnergy;
 
     [DataField(required: true), AutoNetworkedField]
-    public float MaxScalar;
+    public float EndEnergy;
+
+    [DataField(required: true), AutoNetworkedField]
+    public float StartRadius;
+
+    [DataField(required: true), AutoNetworkedField]
+    public float EndRadius;
 
     [DataField, AutoNetworkedField]
     public float Divisor = 1f;
-
-    [DataField, AutoNetworkedField]
-    public float BaseEnergy = 1f;
-
-    [DataField, AutoNetworkedField]
-    public float BaseRadius = 1f;
 }
