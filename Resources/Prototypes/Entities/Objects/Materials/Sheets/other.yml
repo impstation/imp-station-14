@@ -102,7 +102,6 @@
     state: plasma_3
     layers:
     - state: plasma_3
-      shader: Plasma # Impstation: Materials Resprite
       map: ["base"]
   - type: Item
     heldPrefix: plasma
@@ -125,6 +124,9 @@
         - ReagentId: Plasma
           Quantity: 10
         canReact: false
+  - type: PostShaderToggle # Impstation: Materials Resprite
+    shader: Plasma
+    cVar: "accessibility.disable_plasma_shader"
 
 - type: entity
   parent: SheetPlasma
@@ -238,7 +240,6 @@
     state: uranium_3
     layers:
     - state: uranium_3
-      shader: Uranium # Impstation: Materials Resprite
       map: ["base"]
   - type: Appearance
   - type: Item
@@ -272,6 +273,9 @@
     energy: 0.8
     castShadows: false
     color: "#9be792"
+  - type: PostShaderToggle 
+    shader: Uranium
+    cVar: "accessibility.disable_uranium_shader"
   # imp edit end
 
 - type: entity

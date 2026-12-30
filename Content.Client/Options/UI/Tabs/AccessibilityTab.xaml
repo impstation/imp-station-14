@@ -15,6 +15,8 @@
                 <CheckBox Name="EnableColorNameCheckBox" Text="{Loc 'ui-options-enable-color-name'}" />
                 <CheckBox Name="ColorblindFriendlyCheckBox" Text="{Loc 'ui-options-colorblind-friendly'}" />
                 <CheckBox Name="DisableWeatherCheckBox" Text="{Loc 'ui-options-disable-weather'}" />
+                <CheckBox Name="DisablePlasmaEffectCheckBox" Text="{Loc 'ui-options-disable-plasma-shader'}" />
+                <CheckBox Name="DisableUraniumEffectCheckBox" Text="{Loc 'ui-options-disable-uranium-shader'}" />
                 <ui:OptionSlider Name="ScreenShakeIntensitySlider" Title="{Loc 'ui-options-screen-shake-intensity'}" />
                 <ui:OptionSlider Name="ChatWindowOpacitySlider" Title="{Loc 'ui-options-chat-window-opacity'}" />
                 <ui:OptionSlider Name="SpeechBubbleTextOpacitySlider" Title="{Loc 'ui-options-speech-bubble-text-opacity'}" />

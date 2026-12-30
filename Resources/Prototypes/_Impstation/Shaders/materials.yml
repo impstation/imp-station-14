@@ -6,6 +6,7 @@
     cutoff: 0.65
     sparkCutoff: 0.95
     noiseSpeed: 1
+    enabled: true
 
 - type: shader
   id: Uranium
@@ -15,3 +16,4 @@
     cutoff: 0.55
     sparkCutoff: 0.95
     noiseSpeed: 5
+    #enabled: true

@@ -1,6 +1,7 @@
 uniform highp float cutoff;
 uniform highp float sparkCutoff;
 uniform highp float noiseSpeed;
+uniform bool enabled;
 
 const highp vec4[6] colors = vec4[6](
     vec4(245, 188, 217, 255),
@@ -162,7 +163,7 @@ void fragment()
     COLOR = texture2D(TEXTURE, UV);
     highp vec3 rgbColor = texture2D(TEXTURE, UV).rgb * 255.0;
 
-    if(!checkForFullTransparency(false))
+    if(!checkForFullTransparency(false) && enabled)
     {
         highp float result = worley((pixelRes) / 4, 0.5, 0.5, noiseSpeed);
 

@@ -36,6 +36,18 @@ public sealed class ImpCCVars : CVars
         CVarDef.Create("accessibility.enable_biomagnetic_polarization_symbols", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    /// Disables the shader effect on plasma materials.
+    /// </summary>
+    public static readonly CVarDef<bool> DisablePlasmaShader =
+        CVarDef.Create("accessibility.disable_plasma_shader", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Disables the shader effect on uranium materials.
+    /// </summary>
+    public static readonly CVarDef<bool> DisableUraniumShader =
+        CVarDef.Create("accessibility.disable_uranium_shader", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
     /// The number of shared moods to give thaven by default.
     /// </summary>
     public static readonly CVarDef<uint> ThavenSharedMoodCount =
