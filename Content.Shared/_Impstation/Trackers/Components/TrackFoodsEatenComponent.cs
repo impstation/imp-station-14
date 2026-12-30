@@ -25,11 +25,4 @@ public sealed partial class TrackFoodsEatenComponent : Component
     /// </summary>
     [ViewVariables(VVAccess.ReadOnly)]
     public Dictionary<ProtoId<TagPrototype>, float> IngestedEntities = new();
-
-    /// <summary>
-    ///     If this isn't empty then only tags that start with the inputted string will be tracked.
-    /// </summary>
-    /// <remarks>If you wanted to ONLY tag food tags, you would tag foods "FoodThing" and then make this "Food"</remarks>
-    [DataField]
-    public string TrackTagsStarting = "";
 }
