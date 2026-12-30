@@ -163,11 +163,12 @@ public record struct IngestingEvent(EntityUid Food, Solution Split, bool ForceFe
 /// </summary>
 /// <param name="User">Who is doing the action?</param>
 /// <param name="Target">Who is doing the eating?</param>
+/// <param name="Consumed">The entity that was consumed.</param>
 /// <param name="Split">The solution we're currently eating.</param>
 /// <param name="ForceFed">Whether we're being fed by someone else, checkec enough I might as well pass it.</param>
 /// <param name="TryRepeat">Whether we try to repeat the doafter.</param> #imp addition
 [ByRefEvent]
-public record struct IngestedEvent(EntityUid User, EntityUid Target, Solution Split, bool ForceFed, bool TryRepeat = false) //imp edit, added TryRepeat
+public record struct IngestedEvent(EntityUid User, EntityUid Target, EntityUid Consumed, Solution Split, bool ForceFed, bool TryRepeat = false) //imp edit, added TryRepeat & Consumed
 {
     // Should we destroy the ingested entity?
     public bool Destroy;
