@@ -123,11 +123,20 @@ public sealed partial class AnimalMoodSystem : SharedAnimalMoodSystem
 
         // Spawns one of the 3 emotional reactions
         if (mood.Comp.MoodAdjust == 0 && entity.Comp.NeutralReaction != null)
-            Spawn(entity.Comp.NeutralReaction, _transform.GetMapCoordinates(entity));
+        {
+            var spawn = Spawn(entity.Comp.NeutralReaction, _transform.GetMapCoordinates(entity));
+            _transform.SetParent(spawn, entity);
+        }
         else if (mood.Comp.MoodAdjust < 0 && entity.Comp.SadReaction != null)
-            Spawn(entity.Comp.SadReaction, _transform.GetMapCoordinates(entity));
+        {
+            var spawn = Spawn(entity.Comp.SadReaction, _transform.GetMapCoordinates(entity));
+            _transform.SetParent(spawn, entity);
+        }
         else if (mood.Comp.MoodAdjust > 0 && entity.Comp.HappyReaction != null)
-            Spawn(entity.Comp.HappyReaction, _transform.GetMapCoordinates(entity));
+        {
+            var spawn = Spawn(entity.Comp.HappyReaction, _transform.GetMapCoordinates(entity));
+            _transform.SetParent(spawn, entity);
+        }
 
         mood.Comp.AttachedTo = entity;
         mood.Comp.AssignedName = name;
