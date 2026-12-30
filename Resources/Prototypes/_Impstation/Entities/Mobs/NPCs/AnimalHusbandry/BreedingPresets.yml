@@ -23,11 +23,6 @@
         validPartners:
         - BoarWild
     - id: MobPigInfant
-      conditions:
-      - !type:RequireIngestedCondition
-        reduceOnTrue: true
-        requiredFoods:
-          Meat: 10
       weight: 10
     - id: MobBoarInfant
       weight: 3
