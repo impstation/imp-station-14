@@ -21,7 +21,7 @@ namespace Content.Server.Disposal.Tube
 {
     public sealed class DisposalTubeSystem : SharedDisposalTubeSystem
     {
-        [Dependency] private readonly IRobustRandom _random = default!;
+        // [Dependency] private readonly IRobustRandom _random = default!; // imp edit, line commented out
         [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
         [Dependency] private readonly PopupSystem _popups = default!;
         [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
@@ -197,7 +197,7 @@ namespace Content.Server.Disposal.Tube
             if (args.Holder.PreviousDirectionFrom == Direction.Invalid ||
                 args.Holder.PreviousDirectionFrom == next)
             {
-                args.Next = _random.Pick(directions);
+                args.Next = args.Holder.PreviousDirectionFrom.GetOpposite(); // imp edit, makes disposals networks more predictable and thus easier to make more complex disposals systems.
                 return;
             }
 
