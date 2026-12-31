@@ -1,15 +1,4 @@
 - type: entity
-  abstract: true
-  parent: BaseGameRule
-  id: BaseTraitorRuleNoRandomObjectives
-  components:
-  - type: TraitorRule
-  # TODO: codewords in yml
-  # TODO: uplink in yml
-  - type: AntagSelection
-    agentName: traitor-round-end-agent-name
-
-- type: entity
   parent: BaseGameRule
   id: SpaceTrafficControlPossibleHostileEventScheduler
   components:
@@ -31,109 +20,89 @@
       tableId: UnknownShuttlesPossibleHostileTable
 
 - type: entity
-  parent: BaseTraitorRuleNoRandomObjectives
-  id: SpyVsSpy3TC
+  abstract: true
+  parent: [ BaseGameRule, BaseRoundstartAntagRule ]
+  id: BaseSpyVsSpyRule
   components:
   - type: TraitorRule
-    startingBalance: 3
-  - type: GameRule
-    minPlayers: 15
-    delay:
-      min: 240
-      max: 420
+    giveUplink: false
+    giveBriefing: false # handled by antag specifier
+  - type: AntagSelection
+    agentName: traitor-round-end-agent-name
+    antags:
+    - !type:AllPlayersAntagCount
+      proto: Spy
+      playerRatio: 1
+    lateJoinAdditional: true
   - type: AntagObjectives
     objectives:
-    - KillRandomTraitorSvSObjective
-    - RandomTraitorAliveSvSObjective
+    - KillRandomSpyObjective
+    - RandomSpyAliveObjective
     - EscapeShuttleObjective
-  - type: AntagSelection
-    definitions:
-    - prefRoles: [ Traitor ]
-      fallbackRoles: [ TraitorSleeper ]
-      max: 100
-      playerRatio: 1
-      blacklist:
-        components:
-        - AntagImmune
-      lateJoinAdditional: true
-      forceAllPossible: true
-      mindRoles:
-      - MindRoleTraitor
 
 - type: entity
-  parent: BaseTraitorRuleNoRandomObjectives
+  parent: BaseSpyVsSpyRule
   id: SpyVsSpy
   components:
-  - type: TraitorRule
-    startingBalance: 0
   - type: GameRule
     minPlayers: 35
     delay:
       min: 240
       max: 420
-  - type: AntagObjectives
-    objectives:
-    - KillRandomTraitorSvSObjective
-    - RandomTraitorAliveSvSObjective
-    - EscapeShuttleObjective
-  - type: AntagSelection
-    definitions:
-    - prefRoles: [ Traitor ]
-      fallbackRoles: [ TraitorSleeper ]
-      max: 100
-      playerRatio: 1
-      blacklist:
-        components:
-        - AntagImmune
-      lateJoinAdditional: true
-      forceAllPossible: true
-      mindRoles:
-      - MindRoleTraitor
 
 - type: entity
-  parent: BaseTraitorRuleNoRandomObjectives
-  id: SpyVsSpy20TC
+  parent: BaseSpyVsSpyRule
+  id: SpyVsSpy3TC # Lowpop variant
   components:
   - type: TraitorRule
-    startingBalance: 20
+    startingBalance: 3
+    giveUplink: true
   - type: GameRule
     minPlayers: 15
     delay:
       min: 240
       max: 420
-  - type: AntagObjectives
-    objectives:
-    - KillRandomTraitorSvSObjective
-    - RandomTraitorAliveSvSObjective
-    - EscapeShuttleObjective
   - type: AntagSelection
-    definitions:
-    - prefRoles: [ Traitor ]
-      fallbackRoles: [ TraitorSleeper ]
-      max: 100
+    antags:
+    - !type:AllPlayersAntagCount
+      proto: Spy
       playerRatio: 1
-      blacklist:
-        components:
-        - AntagImmune
-      lateJoinAdditional: true
-      forceAllPossible: true
-      mindRoles:
-      - MindRoleTraitor
+    lateJoinAdditional: true
+
+- type: entity
+  parent: BaseSpyVsSpyRule
+  id: SpyVsSpy20TC # All Aboard variant
+  components:
+  - type: TraitorRule
+    startingBalance: 20
+    giveUplink: true
+  - type: GameRule
+    minPlayers: 15
+    delay:
+      min: 240
+      max: 420
+  - type: AntagSelection
+    antags:
+    - !type:AllPlayersAntagCount
+      proto: Spy
+      playerRatio: 1
+    lateJoinAdditional: true
 
 - type: entity
   id: TraitorInfiltrator
-  parent: BaseTraitorRule
+  parent: [ BaseTraitorRule, BaseAntagGhostRoleRule ]
   components:
   - type: TraitorRule
     startingBalance: 4 # 2 are used for the uplink implant, leaving them with a budget of 2.
     giveUplink: true
     giveCodewords: false
     giveBriefing: false
+  - type: AntagSpawner
+    prototype: TraitorInfiltrator
   - type: AntagSelection
-    definitions:
-    - prefRoles: [ Traitor ]
-      mindRoles:
-      - MindRoleInfiltrator
+    antags:
+    - !type:FixedAntagCount
+      proto: TraitorInfiltrator
 
 - type: entity
   id: SleeperlessStationEventScheduler
@@ -174,7 +143,7 @@
     maxPlayers: 14
     cancelPresetOnTooManyPlayers: true
 
-- type: entity 
+- type: entity
   parent: BaseGameRule
   id: PopLimiter20 #for lowpop versions of the gamemodes that usually have a 20-person minimum
   components:
@@ -182,6 +151,7 @@
     maxPlayers: 20
     cancelPresetOnTooManyPlayers: true
 
+# THIS NEEDS WORK
 - type: entity
   id: PacifistVsPacifist
   parent: SpyVsSpy
@@ -194,21 +164,11 @@
       min: 240
       max: 420
   - type: AntagSelection
-    definitions:
-    - prefRoles: [ Traitor ]
-      fallbackRoles: [ TraitorSleeper ]
-      max: 100
+    antags:
+    - !type:AllPlayersAntagCount
       playerRatio: 1
-      blacklist:
-        components:
-        - AntagImmune
-      briefing:
-        text: pacifist-vs-pacifist-role-greeting
-        color: SkyBlue
-      lateJoinAdditional: true
-      forceAllPossible: true
-      mindRoles:
-      - MindRoleTraitor
+      proto: Traitor
+    lateJoinAdditional: true
   - type: EveryonePacifiedRule
 
 - type: entity

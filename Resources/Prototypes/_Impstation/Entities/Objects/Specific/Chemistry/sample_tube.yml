@@ -16,10 +16,10 @@
     sprite: _Impstation/Objects/Specific/Chemistry/sample_tube.rsi
   - type: StaticPrice
     price: 120
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
+  - type: Solution
+    id: beaker
+    solution:
+      maxVol: 10
   - type: Edible
     edible: Drink
     solution: beaker
@@ -45,8 +45,9 @@
   - type: SolutionContainerVisuals
     maxFillLevels: 5
     fillBaseName: sample_tube
-  - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
+  - type: Damageable
     damageModifierSet: Glass
   - type: Destructible
     thresholds:
@@ -206,7 +207,6 @@
     - id: ChemSampleTubeLaughter
     - id: ChemSampleTubeBenzene
     - id: ChemSampleTubeBleach
-    - id: ChemSampleTubeSaxoite
     - id: ChemSampleTubeSomething
     - id: ChemSampleTubeBacchussBlessing
     - id: ChemSampleTubeNothing
@@ -243,13 +243,11 @@
   id: ChemSampleTubeBlood
   suffix: Blood
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Blood
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -258,13 +256,11 @@
   id: ChemSampleTubeCopperBlood
   suffix: CopperBlood
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: CopperBlood
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CopperBlood
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -273,13 +269,11 @@
   id: ChemSampleTubeInsectBlood
   suffix: InsectBlood
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: InsectBlood
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: InsectBlood
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -288,13 +282,11 @@
   id: ChemSampleTubeShimmeringBlood
   suffix: ShimmeringBlood
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: ShimmeringBlood
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ShimmeringBlood
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -303,13 +295,11 @@
   id: ChemSampleTubeAmmoniaBlood
   suffix: AmmoniaBlood
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: AmmoniaBlood
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: AmmoniaBlood
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -318,13 +308,11 @@
   id: ChemSampleTubeGrayBlood
   suffix: GrayBlood
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: GrayBlood
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GrayBlood
+        Quantity: 10
   - type: Label
     currentLabel: Radioactive, Handle With Care
 
@@ -333,13 +321,11 @@
   id: ChemSampleTubeBloodKodepiia
   suffix: BloodKodepiia
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: BloodKodepiia
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BloodKodepiia
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -348,13 +334,11 @@
   id: ChemSampleTubeBloodAllulalo
   suffix: BloodAllulalo
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: BloodAllulalo
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BloodAllulalo
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -363,13 +347,11 @@
   id: ChemSampleTubeSap
   suffix: Sap
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Sap
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sap
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -378,13 +360,11 @@
   id: ChemSampleCarbonDioxide
   suffix: CarbonDioxide
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: CarbonDioxide
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CarbonDioxide
+        Quantity: 10
   - type: Label
     currentLabel: Airborn Hazard, Do Not Inhale
 
@@ -393,13 +373,11 @@
   id: ChemSampleAmmonia
   suffix: Ammonia
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Ammonia
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ammonia
+        Quantity: 10
   - type: Label
     currentLabel: Airborn Hazard, Do Not Inhale
 
@@ -408,13 +386,11 @@
   id: ChemSampleTubeSlime
   suffix: Slime
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Slime
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Slime
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -423,13 +399,11 @@
   id: ChemSampleTubeSynthBlood
   suffix: SynthBlood
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: SynthBlood
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SynthBlood
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -438,13 +412,11 @@
   id: ChemSampleTubeRadium
   suffix: Radium
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Radium
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Radium
+        Quantity: 10
   - type: Label
     currentLabel: Radioactive Sample, Handle With Care
 
@@ -453,13 +425,11 @@
   id: ChemSampleTubeBarozine
   suffix: Barozine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Barozine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Barozine
+        Quantity: 10
   - type: Label
     currentLabel: Pressurized Sample, Handle With Care
 
@@ -468,13 +438,11 @@
   id: ChemSampleTubeDiphenhydramine
   suffix: Diphenhydramine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Diphenhydramine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Diphenhydramine
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -483,13 +451,11 @@
   id: ChemSampleTubeDiphenylmethylamine
   suffix: Diphenylmethylamine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Diphenylmethylamine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Diphenylmethylamine
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -498,13 +464,11 @@
   id: ChemSampleTubeTestosterone
   suffix: Testosterone
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Testosterone
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Testosterone
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -513,13 +477,11 @@
   id: ChemSampleTubeEstradiol
   suffix: Estradiol
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Estradiol
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Estradiol
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -528,13 +490,11 @@
   id: ChemSampleTubeEthylredoxrazine
   suffix: Ethylredoxrazine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Ethylredoxrazine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ethylredoxrazine
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -543,13 +503,11 @@
   id: ChemSampleTubeHaloperidol
   suffix: Haloperidol
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Haloperidol
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Haloperidol
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -558,13 +516,11 @@
   id: ChemSampleTubeOculine
   suffix: Oculine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Oculine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Oculine
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -573,13 +529,11 @@
   id: ChemSampleTubeSynaptizine
   suffix: Synaptizine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Synaptizine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Synaptizine
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -588,13 +542,11 @@
   id: ChemSampleTubeTranexamicAcid
   suffix: TranexamicAcid
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: TranexamicAcid
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TranexamicAcid
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -603,13 +555,11 @@
   id: ChemSampleTubeBananadine
   suffix: Bananadine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Bananadine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Bananadine
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -618,13 +568,11 @@
   id: ChemSampleTubeImpedrezene
   suffix: Impedrezene
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Impedrezene
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Impedrezene
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -633,13 +581,11 @@
   id: ChemSampleTubeNicotine
   suffix: Nicotine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nicotine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nicotine
+        Quantity: 10
   - type: Label
     currentLabel: Botanical Sample, Handle With Care
 
@@ -648,13 +594,11 @@
   id: ChemSampleTubeTHC
   suffix: THC
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: THC
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: THC
+        Quantity: 10
   - type: Label
     currentLabel: Botanical Sample, Handle With Care
 
@@ -663,13 +607,11 @@
   id: ChemSampleTubeFluorosurfactant
   suffix: Fluorosurfactant
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fluorosurfactant
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Fluorosurfactant
+        Quantity: 10
   - type: Label
     currentLabel: Highly Reactive With Water, Handle With Care
 
@@ -678,13 +620,11 @@
   id: ChemSampleTubeFoamingAgent
   suffix: FoamingAgent
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: FoamingAgent
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: FoamingAgent
+        Quantity: 10
   - type: Label
     currentLabel: Highly Reactive With Metal, Handle With Care
 
@@ -693,13 +633,11 @@
   id: ChemSampleTubeBrosochloricBros
   suffix: BrosochloricBros
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: BrosochloricBros
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BrosochloricBros
+        Quantity: 10
   - type: Label
     currentLabel: Botanical Sample, Handle With Care
 
@@ -708,13 +646,11 @@
   id: ChemSampleTubeButterflies
   suffix: Butterflies
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: ButterfliesReagent
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ButterfliesReagent
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -723,13 +659,11 @@
   id: ChemSampleTubeEthanotoxin
   suffix: Ethanotoxin
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Ethanotoxin
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ethanotoxin
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -738,13 +672,11 @@
   id: ChemSampleTubeGastroToxin
   suffix: GastroToxin
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: GastroToxin
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GastroToxin
+        Quantity: 10
   - type: Label
     currentLabel: Toxic Substance, Handle With Care
 
@@ -753,13 +685,11 @@
   id: ChemSampleTubeHonk
   suffix: Honk
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Honk
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Honk
+        Quantity: 10
   - type: Label
     currentLabel: Humerous Substance, Hand With Reckless Abandon
 
@@ -768,13 +698,11 @@
   id: ChemSampleTubeToxin
   suffix: Toxin
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Toxin
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Toxin
+        Quantity: 10
   - type: Label
     currentLabel: Toxic Substance, Handle With Care
 
@@ -783,13 +711,11 @@
   id: ChemSampleTubeTheobromine
   suffix: Theobromine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Theobromine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Theobromine
+        Quantity: 10
   - type: Label
     currentLabel: Botanical Sample, Handle With Care
 
@@ -798,13 +724,11 @@
   id: ChemSampleTubeEveryspice
   suffix: Everyspice
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Everyspice
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Everyspice
+        Quantity: 10
   - type: Label
     currentLabel: Botanical Sample, Handle With Care
 
@@ -813,13 +737,11 @@
   id: ChemSampleTubeFrostOil
   suffix: FrostOil
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: FrostOil
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: FrostOil
+        Quantity: 10
   - type: Label
     currentLabel: Botanical Sample, Handle With Care
 
@@ -828,13 +750,11 @@
   id: ChemSampleTubeHoney
   suffix: Honey
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Honey
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Honey
+        Quantity: 10
   - type: Label
     currentLabel: Botanical Sample, Handle With Care
 
@@ -843,13 +763,11 @@
   id: ChemSampleTubeKetchunaise
   suffix: Ketchunaise
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Ketchunaise
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ketchunaise
+        Quantity: 10
   - type: Label
     currentLabel: Botanical Sample, Handle With Care
 
@@ -858,13 +776,11 @@
   id: ChemSampleTubeLaughinSyrup
   suffix: LaughinSyrup
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: LaughinSyrup
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: LaughinSyrup
+        Quantity: 10
   - type: Label
     currentLabel: Botanical Sample, Handle With Care
 
@@ -873,13 +789,11 @@
   id: ChemSampleTubeLeft4Zed
   suffix: Left4Zed
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Left4Zed
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Left4Zed
+        Quantity: 10
   - type: Label
     currentLabel: Highly Reactive With Plantlife, Handle With Care
 
@@ -888,13 +802,11 @@
   id: ChemSampleTubeMucin
   suffix: Mucin
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Mucin
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Mucin
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -903,10 +815,8 @@
   id: ChemSampleTubeSedin
   suffix: Sedin
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
+  - type: Solution
+    solution:
         reagents:
         - ReagentId: Sedin
           Quantity: 10
@@ -918,13 +828,11 @@
   id: ChemSampleTubeGroundBee
   suffix: GroundBee
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: GroundBee
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GroundBee
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -933,13 +841,11 @@
   id: ChemSampleTubeGroundBros
   suffix: GroundBros
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: GroundBros
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GroundBros
+        Quantity: 10
   - type: Label
     currentLabel: Botanical Sample, Handle With Care
 
@@ -948,13 +854,11 @@
   id: ChemSampleTubeIrwizine
   suffix: Irwizine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Irwizine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Irwizine
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -963,13 +867,11 @@
   id: ChemSampleTubeMouseBites
   suffix: MouseBites
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: MouseBites
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MouseBites
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -978,13 +880,11 @@
   id: ChemSampleTubeNitrousOxide
   suffix: NitrousOxide
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: NitrousOxide
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: NitrousOxide
+        Quantity: 10
   - type: Label
     currentLabel: Airborn Hazard, Do Not Inhale
 
@@ -993,13 +893,11 @@
   id: ChemSampleTubeSadness
   suffix: Sadness
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Sadness
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sadness
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -1008,13 +906,11 @@
   id: ChemSampleTubeGoblinBlood
   suffix: GoblinBlood
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: GoblinBlood
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GoblinBlood
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -1023,13 +919,11 @@
   id: ChemSampleTubeAloe
   suffix: Aloe
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Aloe
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Aloe
+        Quantity: 10
   - type: Label
     currentLabel: Botanical Sample, Handle With Care
 
@@ -1038,13 +932,11 @@
   id: ChemSampleTubeAntifreeze
   suffix: Antifreeze
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Antifreeze
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Antifreeze
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -1053,13 +945,11 @@
   id: ChemSampleTubeDoubleGreen
   suffix: DoubleGreen
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: DoubleGreen
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: DoubleGreen
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -1068,13 +958,11 @@
   id: ChemSampleTubeJuiceRose
   suffix: JuiceRose
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: JuiceRose
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: JuiceRose
+        Quantity: 10
   - type: Label
     currentLabel: Botanical Sample, Handle With Care
 
@@ -1083,13 +971,11 @@
   id: ChemSampleTubeJuiceBerry
   suffix: JucieBerry
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: JuiceBerry
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: JuiceBerry
+        Quantity: 10
   - type: Label
     currentLabel: Botanical Sample, Handle With Care
 
@@ -1098,13 +984,11 @@
   id: ChemSampleTubeLiquidLunch
   suffix: LiquidLunch
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: LiquidLunch
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: LiquidLunch
+        Quantity: 10
   - type: Label
     currentLabel: Biological Substance, Handle With Care
 
@@ -1113,13 +997,11 @@
   id: ChemSampleTubeSalvagersSoothe
   suffix: SalvagersSoothe
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: SalvagersSoothe
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SalvagersSoothe
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -1128,13 +1010,11 @@
   id: ChemSampleTubeDoctorsDelight
   suffix: DoctorsDelight
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: DoctorsDelight
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: DoctorsDelight
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -1143,13 +1023,11 @@
   id: ChemSampleTubeUAP
   suffix: UAP
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: UAP
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: UAP
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -1160,13 +1038,11 @@
   id: ChemSampleTubeDinoBlood
   suffix: DinoBlood
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: DinoBlood
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: DinoBlood
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -1175,13 +1051,11 @@
   id: ChemSampleTubeBloodChangeling
   suffix: BloodChangeling
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: BloodChangeling
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BloodChangeling
+        Quantity: 10
   - type: Label
     currentLabel: Biological Hazard, Handle With Caution
 
@@ -1190,13 +1064,11 @@
   id: ChemSampleTubeFerrochromicAcid
   suffix: FerrochromicAcid
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: FerrochromicAcid
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: FerrochromicAcid
+        Quantity: 10
   - type: Label
     currentLabel: Biological Hazard, Handle With Caution
 
@@ -1205,13 +1077,11 @@
   id: ChemSampleTubeZombieBlood
   suffix: ZombieBlood
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: ZombieBlood
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ZombieBlood
+        Quantity: 10
   - type: Label
     currentLabel: Biological Hazard, Handle With Caution
 
@@ -1220,13 +1090,11 @@
   id: ChemSamplePlasma
   suffix: Plasma
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Plasma
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Plasma
+        Quantity: 10
   - type: Label
     currentLabel: Airborn Hazard, Do Not Inhale
 
@@ -1235,13 +1103,11 @@
   id: ChemSampleFrezon
   suffix: Frezon
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Frezon
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Frezon
+        Quantity: 10
   - type: Label
     currentLabel: Airborn Hazard, Do Not Inhale
 
@@ -1250,13 +1116,11 @@
   id: ChemSampleTritium
   suffix: Tritium
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Tritium
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Tritium
+        Quantity: 10
   - type: Label
     currentLabel: Airborn Hazard, Do Not Inhale
 
@@ -1265,13 +1129,11 @@
   id: ChemSampleAnomalium
   suffix: Anomalium
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Anomalium
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Anomalium
+        Quantity: 10
   - type: Label
     currentLabel: Anomalous Materials, Handle With Care
 
@@ -1280,13 +1142,11 @@
   id: ChemSampleArtifexium
   suffix: Artifexium
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Artifexium
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Artifexium
+        Quantity: 10
   - type: Label
     currentLabel: Anomalous Materials, Handle With Care
 
@@ -1295,13 +1155,11 @@
   id: ChemSampleArtifactGlue
   suffix: ArtifactGlue
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: ArtifactGlue
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ArtifactGlue
+        Quantity: 10
   - type: Label
     currentLabel: Anomalous Materials, Handle With Care
 
@@ -1310,13 +1168,11 @@
   id: ChemSampleTubeRororium
   suffix: Rororium
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Rororium
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Rororium
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -1325,13 +1181,11 @@
   id: ChemSampleTubeIchor
   suffix: Ichor
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Ichor
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ichor
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -1340,13 +1194,11 @@
   id: ChemSampleTubeMuteToxin
   suffix: MuteToxin
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: MuteToxin
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MuteToxin
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -1355,13 +1207,11 @@
   id: ChemSampleTubeNocturine
   suffix: Nocturine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nocturine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nocturine
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -1370,13 +1220,11 @@
   id: ChemSampleTubeHyperzine
   suffix: Hyperzine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Stimulants
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Stimulants
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -1385,13 +1233,11 @@
   id: ChemSampleTubeGold
   suffix: Gold
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Gold
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Gold
+        Quantity: 10
   - type: Label
     currentLabel: Metallurgic Sample, Handle With Care
 
@@ -1400,13 +1246,11 @@
   id: ChemSampleTubeSilver
   suffix: Silver
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Silver
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Silver
+        Quantity: 10
   - type: Label
     currentLabel: Metallurgic Sample, Handle With Care
 
@@ -1416,13 +1260,11 @@
   id: ChemSampleTubeLead
   suffix: Lead
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Lead
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Lead
+        Quantity: 10
   - type: Label
     currentLabel: Metallurgic Sample, Handle With Care
 
@@ -1431,13 +1273,11 @@
   id: ChemSampleTubeUranium
   suffix: Uranium
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Uranium
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Uranium
+        Quantity: 10
   - type: Label
     currentLabel: Metallurgic Sample, Handle With Care
 
@@ -1446,13 +1286,11 @@
   id: ChemSampleTubeAmbuzol
   suffix: Ambuzol
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Ambuzol
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ambuzol
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -1461,13 +1299,11 @@
   id: ChemSampleTubeCryptobiolin
   suffix: Cryptobiolin
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Cryptobiolin
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Cryptobiolin
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -1476,13 +1312,11 @@
   id: ChemSampleTubeDoxarubixadone
   suffix: Doxarubixadone
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Doxarubixadone
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Doxarubixadone
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -1491,13 +1325,11 @@
   id: ChemSampleTubeIpecac
   suffix: Ipecac
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Ipecac
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ipecac
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -1506,13 +1338,11 @@
   id: ChemSampleTubePolypyryliumOligomers
   suffix: PolypyryliumOligomers
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: PolypyryliumOligomers
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PolypyryliumOligomers
+        Quantity: 10
   - type: Label
     currentLabel: Botanical Sample, Handle With Care
 
@@ -1521,13 +1351,11 @@
   id: ChemSampleTubePsicodine
   suffix: Psicodine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Psicodine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Psicodine
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -1536,13 +1364,11 @@
   id: ChemSampleTubeUltravasculine
   suffix: Ultravasculine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Ultravasculine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ultravasculine
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -1551,13 +1377,11 @@
   id: ChemSampleTubeDesoxyephedrine
   suffix: Desoxyephedrine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Desoxyephedrine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Desoxyephedrine
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Sample, Handle With Care
 
@@ -1566,13 +1390,11 @@
   id: ChemSampleTubeHappiness
   suffix: Happiness
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Happiness
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Happiness
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -1581,13 +1403,11 @@
   id: ChemSampleTubeSpaceMirage
   suffix: SpaceMirage
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: SpaceDrugs
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SpaceDrugs
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -1596,13 +1416,11 @@
   id: ChemSampleTubePax
   suffix: Pax
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Pax
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Pax
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -1611,13 +1429,11 @@
   id: ChemSampleTubeThermite
   suffix: Thermite
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Thermite
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Thermite
+        Quantity: 10
   - type: Label
     currentLabel: Highly Reactive Substance, Handle With Extreme Caution
 
@@ -1626,13 +1442,11 @@
   id: ChemSampleTubeAquaAvari
   suffix: AquaAvari
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: AquaAvari
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: AquaAvari
+        Quantity: 10
   - type: Label
     currentLabel: UNSacred Sample, Handle With Care
 
@@ -1641,13 +1455,11 @@
   id: ChemSampleTubeAquamDivinos
   suffix: AquamDivinos
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: AquamDivinos
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: AquamDivinos
+        Quantity: 10
   - type: Label
     currentLabel: Sacred Sample, Handle With Care
 
@@ -1656,13 +1468,11 @@
   id: ChemSampleTubeBungotoxin
   suffix: Bungotoxin
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Bungotoxin
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Bungotoxin
+        Quantity: 10
   - type: Label
     currentLabel: Botanical Sample, Handle With Care
 
@@ -1671,13 +1481,11 @@
   id: ChemSampleTubeButterfliesInfestation
   suffix: ButterfliesInfestation
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: ButterfliesBiggerReagent
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ButterfliesBiggerReagent
+        Quantity: 10
   - type: Label
     currentLabel: Highly Infectious, Handle With Caution
 
@@ -1686,13 +1494,11 @@
   id: ChemSampleTubeBuzzochloricBees
   suffix: BuzzochloricBees
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: BuzzochloricBees
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BuzzochloricBees
+        Quantity: 10
   - type: Label
     currentLabel: Hazardous Sample, Handle With Caution
 
@@ -1701,13 +1507,11 @@
   id: ChemSampleTubeCarpotoxin
   suffix: Carpotoxin
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: CarpoToxin
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CarpoToxin
+        Quantity: 10
   - type: Label
     currentLabel: Toxic Substance, Handle With Caution
 
@@ -1716,13 +1520,11 @@
   id: ChemSampleTubeChloralHydrate
   suffix: ChloralHydrate
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: ChloralHydrate
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ChloralHydrate
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -1731,13 +1533,11 @@
   id: ChemSampleTubeCorgium
   suffix: Corgium
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: CorgiJuice
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CorgiJuice
+        Quantity: 10
   - type: Label
     currentLabel: Body And Mind Altering Substance, Handle With Caution
 
@@ -1746,13 +1546,11 @@
   id: ChemSampleTubeFresium
   suffix: Fresium
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fresium
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Fresium
+        Quantity: 10
   - type: Label
     currentLabel: Hazardous Substance, Handle With Caution
 
@@ -1761,13 +1559,11 @@
   id: ChemSampleTubeMindbreakerToxin
   suffix: MindbreakerToxin
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: MindbreakerToxin
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MindbreakerToxin
+        Quantity: 10
   - type: Label
     currentLabel: Hazardous Substance, Handle With Caution
 
@@ -1776,13 +1572,11 @@
   id: ChemSampleTubeRazorium
   suffix: Razorium
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Razorium
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Razorium
+        Quantity: 10
   - type: Label
     currentLabel: Hazardous Substance, Handle With Caution
 
@@ -1791,13 +1585,11 @@
   id: ChemSampleTubeLipolicide
   suffix: Lipolicide
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Lipolicide
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Lipolicide
+        Quantity: 10
   - type: Label
     currentLabel: Hazardous Substance, Handle With Caution
 
@@ -1806,13 +1598,11 @@
   id: ChemSampleTubeUnstableMutagen
   suffix: UnstableMutagen
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: UnstableMutagen
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: UnstableMutagen
+        Quantity: 10
   - type: Label
     currentLabel: Radioactive Substance, Handle With Caution
 
@@ -1821,13 +1611,11 @@
   id: ChemSampleTubeDiethylamine
   suffix: Diethylamine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Diethylamine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Diethylamine
+        Quantity: 10
   - type: Label
     currentLabel: Toxic Substance, Handle With Caution
 
@@ -1836,13 +1624,11 @@
   id: ChemSampleTubeEctoplasm
   suffix: Ectoplasm
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: ReaperBlood
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ReaperBlood
+        Quantity: 10
   - type: Label
     currentLabel: Supernatural Substance, Handle With Caution
 
@@ -1851,13 +1637,11 @@
   id: ChemSampleTubeSynthflesh
   suffix: Synthflesh
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: SynthFlesh
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SynthFlesh
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -1866,13 +1650,11 @@
   id: ChemSampleTubeLaughter
   suffix: Laughter
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Laughter
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Laughter
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -1881,13 +1663,11 @@
   id: ChemSampleTubeBenzene
   suffix: Benzene
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Benzene
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Benzene
+        Quantity: 10
   - type: Label
     currentLabel: Carcenogenic Substance, Handle With Caution
 
@@ -1896,43 +1676,24 @@
   id: ChemSampleTubeBleach
   suffix: Bleach
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Bleach
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Bleach
+        Quantity: 10
   - type: Label
     currentLabel: Carcenogenic Substance, Handle With Caution
-
-- type: entity
-  parent: ChemSampleTube
-  id: ChemSampleTubeSaxoite
-  suffix: Saxoite
-  components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Saxoite
-          Quantity: 10
-  - type: Label
-    currentLabel: Groovy Substance, Handle With Care
 
 - type: entity
   parent: ChemSampleTube
   id: ChemSampleTubeSomething
   suffix: Something
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Something
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Something
+        Quantity: 10
   - type: Label
     currentLabel: Substance
 
@@ -1941,13 +1702,11 @@
   id: ChemSampleTubeBacchussBlessing
   suffix: BacchussBlessing
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: BacchusBlessing
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BacchusBlessing
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -1956,13 +1715,11 @@
   id: ChemSampleTubeNothing
   suffix: Nothing
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nothing
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nothing
+        Quantity: 10
   - type: Label
     currentLabel:
 
@@ -1971,13 +1728,11 @@
   id: ChemSampleTubeDrink
   suffix: Drink
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: TheDrink
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TheDrink
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -1986,13 +1741,11 @@
   id: ChemSampleTubeGenderfluid
   suffix: Genderfluid
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Genderfluid
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Genderfluid
+        Quantity: 10
   - type: Label
     currentLabel: Biological Sample, Handle With Care
 
@@ -2001,13 +1754,11 @@
   id: ChemSampleTubeFeverDream
   suffix: FeverDream
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: FeverDream
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: FeverDream
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -2016,13 +1767,11 @@
   id: ChemSampleTubeGinAndSonic
   suffix: GinAndSonic
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: GinAndSonic
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GinAndSonic
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -2031,13 +1780,11 @@
   id: ChemSampleTubeNeurotoxin
   suffix: Neurotoxin
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Neurotoxin
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Neurotoxin
+        Quantity: 10
   - type: Label
     currentLabel: Toxic Substance, Handle With Caution
 
@@ -2046,13 +1793,11 @@
   id: ChemSampleTubePoisonWine
   suffix: PoisonWine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: PoisonWine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PoisonWine
+        Quantity: 10
   - type: Label
     currentLabel: Toxic Substance, Handle With Caution
 
@@ -2061,13 +1806,11 @@
   id: ChemSampleTubeTheGrease
   suffix: TheGrease
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: TheGrease
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TheGrease
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -2076,13 +1819,11 @@
   id: ChemSampleTubeTheHorsepussy
   suffix: TheHorsepussy
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: TheeHorsepussy
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TheeHorsepussy
+        Quantity: 10
   - type: Label
     currentLabel: Hazardous Substance, Handle With Caution
 
@@ -2093,13 +1834,11 @@
   id: ChemSampleTubeCognizine
   suffix: Cognizine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Cognizine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Cognizine
+        Quantity: 10
   - type: Label
     currentLabel: Mind Altering Substance, Handle With Caution
 
@@ -2108,13 +1847,11 @@
   id: ChemSampleTubeOmnizine
   suffix: Omnizine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Omnizine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Substance, Handle With Care
 
@@ -2123,13 +1860,11 @@
   id: ChemSampleTubeForeverWeed
   suffix: ForeverWeed
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: ForeverWeed
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ForeverWeed
+        Quantity: 10
   - type: Label
     currentLabel: Permanent Mind Altering Substance, Handle With Extreme Caution
 
@@ -2138,13 +1873,11 @@
   id: ChemSampleTubeLexorin
   suffix: Lexorin
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Lexorin
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Lexorin
+        Quantity: 10
   - type: Label
     currentLabel: Hazardous Substance, Handle With Caution
 
@@ -2153,13 +1886,11 @@
   id: ChemSampleTubeVestine
   suffix: Vestine
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Vestine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Vestine
+        Quantity: 10
   - type: Label
     currentLabel: Completly Normal Substance, Handle With Caution
 
@@ -2168,13 +1899,11 @@
   id: ChemSampleTubeOpporozidone
   suffix: Opporozidone
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Opporozidone
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Opporozidone
+        Quantity: 10
   - type: Label
     currentLabel: Medicinal Substance, Handle With Care
 
@@ -2183,13 +1912,11 @@
   id: ChemSampleTubeChlorineTrifluoride
   suffix: ChlorineTrifluoride
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: ChlorineTrifluoride
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ChlorineTrifluoride
+        Quantity: 10
   - type: Label
     currentLabel: Highly Reactive Substance, Handle With Extreme Caution
 
@@ -2198,13 +1925,11 @@
   id: ChemSampleTubeEchion
   suffix: Echion
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Echion
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Echion
+        Quantity: 10
   - type: Label
     currentLabel: Radioactive Substnace, Handle With Caution
 
@@ -2213,13 +1938,11 @@
   id: ChemSampleTubePhlogiston
   suffix: Phlogiston
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: Phlogiston
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Phlogiston
+        Quantity: 10
   - type: Label
     currentLabel: Highly Reactive Substance, Handle With Extreme Caution
 
@@ -2228,13 +1951,11 @@
   id: ChemSampleTubeFluorosulfuricAcid
   suffix: FluorosulfuricAcid
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: FluorosulfuricAcid
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: FluorosulfuricAcid
+        Quantity: 10
   - type: Label
     currentLabel: Highly Corrosive Substance, Hanlde With Caution
 
@@ -2243,12 +1964,10 @@
   id: ChemSampleTubePhilosophersJuice
   suffix: PhilosophersJuice
   components:
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 10
-        reagents:
-        - ReagentId: PhilosophersJuice
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PhilosophersJuice
+        Quantity: 10
   - type: Label
     currentLabel: Matter Alteringing Substance, Handle With Caution

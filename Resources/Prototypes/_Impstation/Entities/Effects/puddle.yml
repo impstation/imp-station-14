@@ -3,24 +3,20 @@
   parent: PuddleTemporary
   suffix: Water
   components:
-  - type: SolutionContainerManager
-    solutions:
-      puddle:
-        maxVol: 100
-        reagents:
+  - type: Solution
+    solution:
+      reagents:
         - ReagentId: Water
-          Quantity: 40
+          Quantity: 30 # princess told me to stick to 30u per tile to "avoid hell balancing"
 
 - type: entity
   parent: PuddleTemporary
   id: PuddleDriedZombieBlood
   suffix: Dried Zombie Blood (30u)
   components:
-  - type: SolutionContainerManager
-    solutions:
-      puddle:
-        maxVol: 1000
-        reagents:
+  - type: Solution
+    solution:
+      reagents:
         - ReagentId: DriedZombieBlood
           Quantity: 30
 
@@ -29,11 +25,28 @@
   id: PuddleDriedZombieBloodSmall
   suffix: Dried Zombie Blood (5u)
   components:
-  - type: SolutionContainerManager
-    solutions:
-      puddle:
-        maxVol: 1000
-        reagents:
+  - type: Solution
+    solution:
+      reagents:
         - ReagentId: DriedZombieBlood
           Quantity: 5
-          
+
+- type: entity
+  id: PuddleMucin
+  parent: PuddleTemporary
+  save: false # PropulsionComponent has a chance of being modified on spawn. This would fail UninitializedSaveTest
+  suffix: Mucin
+  components:
+  - type: Solution
+    id: puddle
+    solution:
+      maxVol: 1000
+      reagents:
+      - ReagentId: Mucin
+        Quantity: 20
+  - type: Propulsion
+    walkSpeedModifier: 2.0
+    sprintSpeedModifier: 2.0
+    whitelist:
+      components:
+        - SnailSprint

@@ -18,13 +18,13 @@
     layers:
       - state: reaperwater
         shader: unshaded
-  - type: SolutionContainerManager
-    solutions:
-      pool:
-        maxVol: 9999999 #.inf seems to break the whole yaml file, but would definitely be preferable.
-        reagents:
-        - ReagentId: ReaperBlood
-          Quantity: 9999999
+  - type: Solution
+    id: pool
+    solution:
+      maxVol: 9999999 #.inf seems to break the whole yaml file, but would definitely be preferable.
+      reagents:
+      - ReagentId: ReaperBlood
+        Quantity: 9999999
   - type: SolutionRegeneration
     solution: tank
     generated:

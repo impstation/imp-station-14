@@ -142,12 +142,12 @@
   - type: FlavorProfile
     flavors:
     - meaty
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 50
+  - type: Solution # imp edit - solution fix
+    id: food
+    solution:
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 50
   - type: BadFood
   - type: NightVision # EE edit
     isActive: true
@@ -348,12 +348,12 @@
   - type: FlavorProfile
     flavors:
     - meaty
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+  - type: Solution # imp edit - solution fix
+    id: food
+    solution:
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 5
   - type: BadFood
   - type: NightVision # EE edit
     isActive: true

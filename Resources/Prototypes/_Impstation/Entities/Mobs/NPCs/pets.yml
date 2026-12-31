@@ -486,14 +486,13 @@
   description: A friend to all those wearing gray. He's proficient at welding. You should probably still wear eye protection.
   components:
   - type: RefillableSolution
-    solution: Welder
-  - type: SolutionContainerManager
-    solutions:
-      Welder:
-        reagents:
-        - ReagentId: WeldingFuel
-          Quantity: 75
-        maxVol: 75
+    solution: welder
+  - type: Solution
+    id: welder
+    solution:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 30
   - type: Tool
     useSound:
       collection: Welder

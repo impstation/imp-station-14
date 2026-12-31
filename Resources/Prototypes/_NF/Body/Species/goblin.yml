@@ -408,17 +408,25 @@
   parent: [ OrganBaseHeart, OrganGoblinInternal, OrganGoblinMetabolizer ]
   id: OrganGoblinHeart
 
+- type: entity # imp add, smaller stomach for gobbies
+  parent: OrganBaseStomach
+  id: OrganBaseStomachSmall
+  abstract: true
+  components:
+  - type: Solution
+    id: stomach
+    solution:
+      maxVol: 50
+
 - type: entity
-  parent: [ OrganBaseStomach, OrganGoblinInternal, OrganGoblinMetabolizer ]
+  parent: [ OrganBaseStomachSmall, OrganGoblinInternal, OrganGoblinMetabolizer ] # imp edit, OrganBaseStomach -> OrganBaseStomachSmall
   id: OrganGoblinStomach
   description: "Shrooms go in here."
   components:
-  - type: SolutionContainerManager #imp edit, needs fixing when solutions refactor is merged. something scary is happening here.
-    solutions:
-      stomach:
-          maxVol: 50
-      food:
-        maxVol: 15
+  - type: Solution # imp edit, solutions refactor
+    id: food
+    solution:
+      maxVol: 15
 
 - type: entity
   parent: [ OrganBaseLiver, OrganGoblinInternal, OrganGoblinMetabolizer ]

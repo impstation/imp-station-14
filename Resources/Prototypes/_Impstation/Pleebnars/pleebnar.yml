@@ -108,12 +108,12 @@
     baseDecayRate: 0.01
   - type: Extractable
     grindableSolutionName: food
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: GrayBlood
-          Quantity: 3
+  - type: Solution
+    id: food
+    solution:
+      reagents:
+      - ReagentId: GrayBlood
+        Quantity: 3
   - type: AdvancedFullReplacementAccent
     accent: pleebnar
   - type: Tag
@@ -154,8 +154,9 @@
   - type: FireVisuals
     sprite: Mobs/Effects/onfire.rsi
     normalState: Mouse_burning
-  - type: Damageable
+  - type: Injurable
     damageContainer: Biological
+  - type: Damageable
     damageModifierSet: Mouse
   - type: PointLight
     enabled: true

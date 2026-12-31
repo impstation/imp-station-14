@@ -116,13 +116,13 @@
       reagents:
       - ReagentId: Bananadine
         Quantity: 300
-  - type: SolutionContainerManager
-    solutions:
-      udder:
-        maxVol: 250
-        reagents:
-        - ReagentId: JuiceBanana
-          Quantity: 50
+  - type: Solution
+    id: udder
+    solution:
+      maxVol: 250
+      reagents:
+      - ReagentId: JuiceBanana
+        Quantity: 50
   - type: Udder
     reagentId: JuiceBanana
     quantityPerUpdate: 25

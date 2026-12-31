@@ -124,12 +124,10 @@
     normalState: Mouse_burning
   - type: Extractable
     grindableSolutionName: food
-  - type: SolutionContainerManager
-    solutions:
-      melee:
-        maxVol: 30
-      food:
-        reagents:
+  - type: Solution
+    id: food
+    solution:
+      reagents:
         - ReagentId: UncookedAnimalProteins
           Quantity: 5
         - ReagentId: Fat
@@ -154,5 +152,6 @@
         slot: head
         entity: WaterDropletHat
   - type: Edible
+    solution: food
   - type: Appearance
   - type: IgnoreSpiderWeb

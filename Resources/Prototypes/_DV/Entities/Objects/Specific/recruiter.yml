@@ -21,9 +21,9 @@
       - RecruiterRole # no silly goose
     currency: #currency prototype spawned on signing
       TreatCoin5
-  - type: SolutionContainerManager
-    solutions:
-      blood:
+  - type: Solution # imp edit - solution fix
+    id: blood
+    solution:
         maxVol: 5
   - type: Appearance
   - type: SolutionContainerVisuals

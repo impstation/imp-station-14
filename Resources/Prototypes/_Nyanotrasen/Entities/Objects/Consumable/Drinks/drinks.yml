@@ -4,13 +4,13 @@
   name: silverjack glass
   description: Reminds you of family.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Silverjack
-          Quantity: 30
+  - type: Solution # imp edit - solution fix
+    id: drink
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Silverjack
+        Quantity: 30
   - type: Sprite
     sprite: _Nyanotrasen/Objects/Consumable/Drinks/silverjack.rsi
 
@@ -20,13 +20,13 @@
   name: sapo picante glass
   description: Tastes nothing like a toad.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: SapoPicante
-          Quantity: 30
+  - type: Solution # imp edit - solution fix
+    id: drink
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: SapoPicante
+        Quantity: 30
   - type: Sprite
     sprite: _Nyanotrasen/Objects/Consumable/Drinks/sapopicante.rsi
 
@@ -36,12 +36,12 @@
   name: atomic punch glass
   description: Will NOT make you immune to bullets; Isotopes included!
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: AtomicPunch
-          Quantity: 30
+  - type: Solution # imp edit - solution fix
+    id: drink
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: AtomicPunch
+        Quantity: 30
   - type: Sprite
     sprite: _Nyanotrasen/Objects/Consumable/Drinks/atomicpunch.rsi

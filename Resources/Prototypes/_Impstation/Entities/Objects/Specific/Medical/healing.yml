@@ -11,15 +11,15 @@
     state: pill22
   - type: Label
     currentLabel: psicodine 20u
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Psicodine
-          Quantity: 18
-        - ReagentId: Happiness
-          Quantity: 2
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Psicodine
+        Quantity: 18
+      - ReagentId: Happiness
+        Quantity: 2
 
 - type: entity
   name: head of security's pill canister
@@ -112,13 +112,13 @@
     state: pill22
   - type: Label
     currentLabel: happiness 10u
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Happiness
-          Quantity: 10
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Happiness
+        Quantity: 10
 
 - type: entity
   name: pill canister
@@ -148,13 +148,13 @@
     pillType: 21
   - type: Sprite
     state: pill22
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Sugar
-          Quantity: 10
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Sugar
+        Quantity: 10
 
 - type: entity
   name: pill
@@ -168,13 +168,13 @@
     pillType: 21
   - type: Sprite
     state: pill22
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: SpaceDrugs
-          Quantity: 20
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: SpaceDrugs
+        Quantity: 20
 
 - type: entity
   name: pill
@@ -188,13 +188,13 @@
     pillType: 21
   - type: Sprite
     state: pill22
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: ChloralHydrate
-          Quantity: 10
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: ChloralHydrate
+        Quantity: 10
 
 - type: entity
   name: pill
@@ -208,13 +208,13 @@
     pillType: 21
   - type: Sprite
     state: pill22
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Pax
-          Quantity: 10
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Pax
+        Quantity: 10
 
 - type: entity
   name: pill
@@ -228,13 +228,13 @@
     pillType: 21
   - type: Sprite
     state: pill22
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Testosterone
-          Quantity: 10
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Testosterone
+        Quantity: 10
 
 - type: entity
   name: pill
@@ -248,13 +248,13 @@
     pillType: 21
   - type: Sprite
     state: pill22
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Estradiol
-          Quantity: 10
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Estradiol
+        Quantity: 10
 
 - type: entity
   name: pill
@@ -268,13 +268,13 @@
     pillType: 21
   - type: Sprite
     state: pill22
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: MindbreakerToxin
-          Quantity: 10
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: MindbreakerToxin
+        Quantity: 10
 
 - type: entity
   name: pill
@@ -288,13 +288,13 @@
     pillType: 21
   - type: Sprite
     state: pill22
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: JuiceThatMakesYouWeh
-          Quantity: 10
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: JuiceThatMakesYouWeh
+        Quantity: 10
 
 - type: entity
   name: pill
@@ -308,13 +308,13 @@
     pillType: 21
   - type: Sprite
     state: pill22
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Ephedrine
-          Quantity: 10
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Ephedrine
+        Quantity: 10
 
 - type: entity
   name: pill
@@ -328,13 +328,13 @@
     pillType: 21
   - type: Sprite
     state: pill22
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Frezon
-          Quantity: 10
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Frezon
+        Quantity: 10
 
 - type: entityTable
   id: RandomSafePyschPillTable #i thought about using the random stuff strange pills use but i really wanted these to be labelled
@@ -561,8 +561,9 @@
     damage:
       types:
         Blunt: 5
-  - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
+  - type: Damageable
   - type: Destructible
     thresholds:
     - trigger:
@@ -683,12 +684,12 @@
     state: pill19
   - type: Label
     currentLabel: emergency
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-          - ReagentId: Epinephrine
-            Quantity: 12
-          - ReagentId: TranexamicAcid
-            Quantity: 3
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 20
+      reagents:
+        - ReagentId: Epinephrine
+          Quantity: 12
+        - ReagentId: TranexamicAcid
+          Quantity: 3

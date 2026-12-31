@@ -64,10 +64,10 @@
     size: Small
   - type: FitsInDispenser
     solution: grail
-  - type: SolutionContainerManager
-    solutions:
-      grail:
-        maxVol: 60
+  - type: Solution
+    id: grail
+    solution:
+      maxVol: 60
   - type: MixableSolution
     solution: grail
   - type: RefillableSolution

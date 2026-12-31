@@ -60,8 +60,9 @@
     allowedStates:
     - Alive
     - Dead
-  - type: Damageable
+  - type: Injurable
     damageContainer: Biological
+  - type: Damageable
     damageModifierSet: Dinosaur
   - type: Flammable
     fireSpread: true
@@ -160,13 +161,11 @@
   id: PuddleBloodDinosaur
   suffix: Dino blood (50u)
   components:
-  - type: SolutionContainerManager
-    solutions:
-      puddle:
-        maxVol: 1000
-        reagents:
+  - type: Solution
+    solution:
+      reagents:
         - ReagentId: DinoBlood
-          Quantity: 50
+          Quantity: 30
 
 - type: entity
   name: Dino Loot Spawner

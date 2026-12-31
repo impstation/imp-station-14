@@ -13,7 +13,7 @@
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
   metabolisms:
-    Metabolites:
+    Digestion:
       metabolites:
         Ethanol: 0.15
         Desoxyephedrine: 0.15
@@ -21,16 +21,16 @@
       - !type:SatiateThirst
         factor: 2
       - !type:HealthChange
-        probability: 0.99
-        damage:
-          types:
-            Blunt: 100
         conditions:
         - !type:ReagentCondition
           reagent: TheeHorsepussy
           min: 20
         - !type:MobStateCondition
           mobstate: Alive
+        probability: 0.99
+        damage:
+          types:
+            Blunt: 100
 
 - type: reagent
   id: LoveTap
@@ -67,10 +67,10 @@
       effects:
       - !type:SatiateThirst
         factor: 2
-      - !type:GenericStatusEffect
-        key: Drowsiness
-        time: 5
-        type: Add
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 4
+        type: Update
       - !type:ModifyStatusEffect
         effectProto: StatusEffectSeeingRainbow
         type: Add
@@ -123,10 +123,10 @@
       effects:
       - !type:SatiateThirst
         factor: 2
-      - !type:GenericStatusEffect
-        key: Drowsiness
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
         time: 5
-        type: Add
+        type: Update
       - !type:HealthChange
         probability: 0.25
         damage:
@@ -404,10 +404,11 @@
         Ethanol: 0.20
         Uranium: 0.05
         Radium: 0.05
+    Digestion:
       effects:
-        - !type:GenericStatusEffect
-          key: GrayLanguage
-          component: GrayAccent
+        #- !type:GenericStatusEffect
+        #  key: GrayLanguage #commented out in upmerge april 27th due to undiagnosable crashing
+        #  component: GrayAccent
         - !type:SatiateThirst
           factor: 2
         - !type:PopupMessage
@@ -622,11 +623,10 @@
       - !type:MovementSpeedModifier
         walkSpeedModifier: 0.85
         sprintSpeedModifier: 0.85
-      - !type:GenericStatusEffect
-        key: Drowsiness
-        component: Drowsiness
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
         time: 2
-        type: Add
+        type: Update
   fizziness: .1
 
 - type: reagent
@@ -996,7 +996,7 @@
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
   metabolisms:
-    Metabolites:
+    Digestion:
       metabolites:
         Ethanol: 0.3
       effects:

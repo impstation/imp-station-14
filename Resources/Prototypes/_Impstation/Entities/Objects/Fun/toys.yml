@@ -91,7 +91,18 @@
       CottonBurger: UrsaMinorPlushie
 
 - type: entity
-  parent: BasePlushie
+  parent: SolutionVeryTiny
+  id: SolutionBugBlood
+  components:
+  - type: Solution
+    id: bugblood
+    solution:
+      reagents:
+      - ReagentId: CopperBlood
+        Quantity: 10
+
+- type: entity
+  parent: [ BasePlushie, SolutionBugBlood ]
   id: PlushieBug
   name: bug plushie
   description: What the hell is this ugly thing? Better throw it away.
@@ -138,18 +149,13 @@
       CottonBurger: BugPlushie
   - type: Extractable
     grindableSolutionName: bugblood #AUUUUH!!!!!!
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: HeartbreakerToxin #anti-mice countermeasures
-          Quantity: 10
-      bugblood:
-        maxVol: 10
-        reagents:
-        - ReagentId: CopperBlood
-          Quantity: 10
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: HeartbreakerToxin #anti-mice countermeasures
+        Quantity: 10
   - type: Clothing
     quickEquip: false
     sprite: _Impstation/Objects/Fun/toys.rsi
@@ -162,7 +168,7 @@
         offset: "0, 0.06"
 
 - type: entity
-  parent: BasePlushie
+  parent: [ BasePlushie, SolutionBugBlood ]
   id: PlushieEvilBug
   name: evil bug plushie
   categories: [ DoNotMap ]
@@ -215,18 +221,13 @@
       CottonBurger: EvilBugPlushie
   - type: Extractable
     grindableSolutionName: bugblood
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Razorium
-          Quantity: 10
-      bugblood:
-        maxVol: 10
-        reagents:
-        - ReagentId: CopperBlood
-          Quantity: 10
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Razorium
+        Quantity: 10
   - type: Clothing
     quickEquip: false
     sprite: _Impstation/Objects/Fun/toys.rsi
@@ -290,8 +291,6 @@
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_Impstation/Voice/Gastropoid/snail_scream.ogg
-  - type: Edible
-    requiresSpecialDigestion: true
   - type: FlavorProfile
     flavors:
     - slimy
@@ -300,18 +299,13 @@
       CottonBurger: SnailPlushie
   - type: Extractable
     grindableSolutionName: mucin
-  - type: SolutionContainerManager
-    solutions:
-      mucin:
-        maxVol: 10
-        reagents:
-        - ReagentId: Mucin
-          Quantity: 10
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 10
+  - type: Solution
+    id: mucin
+    solution: 
+      maxVol: 10
+      reagents:
+      - ReagentId: Mucin
+        Quantity: 10
 
 - type: entity
   parent: BasePlushie
@@ -341,15 +335,15 @@
     requiresSpecialDigestion: true
     useSound:
       path: /Audio/_Impstation/Voice/Misc/wuhey.ogg
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 5
-        - ReagentId: THC
-          Quantity: 5
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 5
+      - ReagentId: THC
+        Quantity: 5
   - type: FlavorProfile
     flavors:
     - imp
@@ -510,23 +504,15 @@
     preventMelee: false
   - type: Absorbent
     pickupAmount: 15
-  - type: Edible
-    solution: food
   - type: DrainableSolution
     solution: absorbed
     overrideEdibleSolution: true
-  - type: SolutionContainerManager
-    solutions:
-      absorbed++:
-        maxVol: 15
-        reagents:
-        - ReagentId: Milk
-          Quantity: 15
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 10
+  - type: Solution
+    id: absorbed
+    solution:
+      reagents:
+      - ReagentId: Milk
+        Quantity: 15
   - type: FlavorProfile
     flavors:
     - weird
@@ -732,8 +718,9 @@
       right:
         - state: plushie_odds-inhand-right
   - type: MeleeWeapon
-  - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
+  - type: Damageable
   - type: Destructible
     thresholds:
     - trigger:
@@ -851,15 +838,15 @@
   - type: EmitSoundOnLand
     sound:
       path: /Audio/_Impstation/Effects/Emotes/wetblink.ogg
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Laughter
-          Quantity: 5
-        - ReagentId: Radium
-          Quantity: 5
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Laughter
+        Quantity: 5
+      - ReagentId: Radium
+        Quantity: 5
   - type: Clothing
     quickEquip: false
     sprite: _Impstation/Objects/Fun/toys.rsi
@@ -978,13 +965,13 @@
     useSound:
       collection: ToySqueak
     delay: 2
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 10
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 10
   - type: ContainerContainer
     containers:
       stash: !type:ContainerSlot { }
@@ -1019,15 +1006,15 @@
     state: icon
   - type: Item
     sprite: _Impstation/Mobs/Animals/Bros/bros.rsi
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 5
-        - ReagentId: JuiceThatMakesYouUngh
-          Quantity: 5
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 5
+      - ReagentId: JuiceThatMakesYouUngh
+        Quantity: 5
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_Impstation/Animals/bros_hurt.ogg
@@ -1065,15 +1052,15 @@
     state: icon
   - type: Item
     sprite: _Impstation/Mobs/Animals/Bros/sorb.rsi
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 5
-        - ReagentId: JuiceThatMakesYouUngh
-          Quantity: 5
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 5
+      - ReagentId: JuiceThatMakesYouUngh
+        Quantity: 5
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_Impstation/Animals/bros_hurt.ogg
@@ -1187,15 +1174,15 @@
     useSound:
      path: /Audio/_Impstation/Effects/Emotes/wetblink.ogg
     delay: 2
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 5
-        - ReagentId: WeldingCoils
-          Quantity: 5
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 5
+      - ReagentId: WeldingCoils
+        Quantity: 5
   - type: ContainerContainer
     containers:
       stash: !type:ContainerSlot { }
@@ -1344,10 +1331,10 @@
       path: /Audio/Effects/pop.ogg
     soundEmpty: null
     projectileSpeed: 1.2
-  - type: SolutionContainerManager
-    solutions:
-      chamber:
-        maxVol: 25
+  - type: Solution
+    id: chamber
+    solution:
+      maxVol: 25
   - type: SolutionAmmoProvider
     solutionId: chamber
     fireCost: 1

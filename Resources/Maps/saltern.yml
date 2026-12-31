@@ -6156,17 +6156,17 @@ entities:
     - type: Transform
       pos: 7.7243433,-13.122412
       parent: 31
-    - type: SolutionContainerManager
-      solutions:
-        beaker:
-          temperature: 293.15
-          canReact: True
-          maxVol: 50
-          name: null
-          reagents:
-          - data: null
-            ReagentId: Leporazine
-            Quantity: 40
+    - type: Solution
+      id: beaker
+      solution:
+        temperature: 293.15
+        canReact: True
+        maxVol: 50
+        name: null
+        reagents:
+        - data: null
+          ReagentId: Leporazine
+          Quantity: 40
   - uid: 10800
     components:
     - type: Transform

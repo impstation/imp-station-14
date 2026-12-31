@@ -34,7 +34,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ SolutionVeryTiny, ClothingHeadBase ]
   id: ClothingHeadHatWebHat
   name: web hat
   description: A roughly woven wide-brim hat made of spider silk! Some strands drift in the air.
@@ -56,13 +56,11 @@
       - cobwebs
     ignoreReagents:
       - Fiber
-  - type: SolutionContainerManager
-    solutions: # 9 (3 (fiber count of web) * 3 (to craft)) + 6 (magical crafting bonus)
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 15
+  - type: Solution
+    solution: # 9 (3 (fiber count of web) * 3 (to craft)) + 6 (magical crafting bonus)
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 15
   - type: Construction
     graph: WebObjects
     node: widehat
@@ -304,10 +302,13 @@
   - type: ExaminableSolution
     solution: drink
   - type: Appearance
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: DrGibb #if I dont override this it spawns full of 15 cotton. and you just. drink the fabric of the hat
+        Quantity: 15
   - type: MixableSolution
     solution: drink
   - type: SolutionTransfer
@@ -532,7 +533,7 @@
     sprite: _Impstation/Clothing/Head/Hats/buckethat.rsi
   - type: Clothing
     sprite: _Impstation/Clothing/Head/Hats/buckethat.rsi
-    
+
 - type: entity
   parent: [ClothingHeadBase, BaseCommandContraband]
   id: ClothingHeadHatHOSColonelCap

@@ -53,7 +53,7 @@
   name: tech wall
   components:
   - type: StaticPrice
-    price: 330
+    price: 0
   - type: Tag
     tags:
       - Wall
@@ -371,8 +371,9 @@
   - type: Icon
     sprite: _Impstation/Structures/Walls/decawall_diagonal.rsi
     state: state0
-  - type: Damageable
+  - type: Injurable
     damageContainer: StructuralInorganic
+  - type: Damageable
     damageModifierSet: StructuralMetallicStrong
   - type: Destructible
     thresholds:

@@ -6,25 +6,23 @@
   components:
   - type: Item
     size: Small
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Water
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Water
+        Quantity: 30
   - type: Sprite
     sprite: _Impstation/Objects/Consumable/Drinks/Flask/commandflask.rsi
     layers:
-      - state: icon
-        map: ["enum.OpenableVisuals.Layer"]
+    - state: icon
+      map: ["enum.OpenableVisuals.Layer"]
   - type: Appearance
   - type: Sealable
   - type: FitsInDispenser
     solution: drink
 
 - type: entity
-  parent: [DrinkVisualsAllFilled, DrinkBottlePlasticBaseFull]
+  parent: [ SolutionTiny, DrinkVisualsAllFilled, DrinkBottlePlasticBaseFull]
   id: DrinkAsteradeBottleFull
   abstract: true
   description: It's got what Salvage Specialists crave!
@@ -39,10 +37,6 @@
     fillBaseName: fill-
     inHandsMaxFillLevels: 0
     inHandsFillBaseName: null
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
   - type: PhysicalComposition
     materialComposition:
       Plastic: 30
@@ -53,12 +47,11 @@
   name: orange Asterade™ bottle
   description: Ostensibly healthy for you. The label says "Outrageous Orange"
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: OrangeAsterade
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: OrangeAsterade
+        Quantity: 30
 
 - type: entity
   parent: DrinkAsteradeBottleFull
@@ -66,12 +59,11 @@
   name: purple Asterade™ bottle
   description: Ostensibly healthy for you. The label says "Groovy Grape"
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: PurpleAsterade
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PurpleAsterade
+        Quantity: 30
 
 - type: entity
   parent: DrinkAsteradeBottleFull
@@ -79,12 +71,11 @@
   name: red Asterade™ bottle
   description: Ostensibly healthy for you. The label says "Wild Watermelon"
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: RedAsterade
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: RedAsterade
+        Quantity: 30
 
 - type: entity
   parent: DrinkAsteradeBottleFull
@@ -92,12 +83,11 @@
   name: green Asterade™ bottle
   description: Ostensibly healthy for you. The label says "Lightning Lime"
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: GreenAsterade
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GreenAsterade
+        Quantity: 30
 
 - type: entity
   parent: DrinkAsteradeBottleFull
@@ -105,12 +95,11 @@
   name: yellow Asterade™ bottle
   description: Ostensibly healthy for you. The label says "Preposterous Pineapple"
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: YellowAsterade
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: YellowAsterade
+        Quantity: 30
 
 - type: entity
   parent: DrinkAsteradeBottleFull
@@ -118,12 +107,11 @@
   name: teal Asterade™ bottle
   description: Ostensibly healthy for you. The label says "Tesloose Twist"
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: TealAsterade
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TealAsterade
+        Quantity: 30
 
 - type: entity
   parent: DrinkAsteradeBottleFull
@@ -131,12 +119,11 @@
   name: blue Asterade™ bottle
   description: Ostensibly healthy for you. The label says "Boisterous Berry"
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: BlueAsterade
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BlueAsterade
+        Quantity: 30
 
 - type: entity
   parent: DrinkAsteradeBottleFull
@@ -144,12 +131,11 @@
   name: pink Asterade™ bottle
   description: Ostensibly healthy for you. The label says "Super Strawberry"
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: PinkAsterade
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PinkAsterade
+        Quantity: 30
 
 - type: entity
   parent: DrinkAsteradeBottleFull
@@ -157,12 +143,11 @@
   name: black Asterade™ bottle
   description: Ostensibly healthy for you. The label has been scratched off and "OOPS" has been written with a marker in its place.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: BlackAsterade
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BlackAsterade
+        Quantity: 30
 
 - type: entity
   parent: [DrinkVisualsAllFilled, DrinkBottlePlasticBaseFull]
@@ -170,12 +155,11 @@
   name: apple martini Crystal Lite™ bottle
   description: A bottle of apple martini flavored Crystal Lite™. Their mocktails line was discontinued in 2015, and it was sold as a powder, so this is very strange.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: AppleMartiniCrystalLite
-          Quantity: 100
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: AppleMartiniCrystalLite
+        Quantity: 30
   - type: SolutionContainerVisuals
     maxFillLevels: 6
     fillBaseName: fill-
@@ -188,7 +172,7 @@
   - type: Sealable
 
 - type: entity
-  parent: [DrinkVisualsAllFilled, DrinkBottlePlasticSmallBaseFull]
+  parent: [ SolutionVeryTiny, DrinkVisualsAllFilled, DrinkBottlePlasticSmallBaseFull]
   id: DrinkFoodColoringBottleFull
   abstract: true
   components:
@@ -204,10 +188,6 @@
     fillBaseName: fill-
     inHandsMaxFillLevels: 0
     inHandsFillBaseName: null
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 15
   - type: PhysicalComposition
     materialComposition:
       Plastic: 15
@@ -221,12 +201,11 @@
   components:
   - type: Sprite
     color: "#720000"
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: RedFoodColoring
-          Quantity: 15
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: RedFoodColoring
+        Quantity: 15
 
 - type: entity
   parent: DrinkFoodColoringBottleFull
@@ -235,12 +214,11 @@
   components:
   - type: Sprite
     color: "#b15f02"
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: OrangeFoodColoring
-          Quantity: 15
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: OrangeFoodColoring
+        Quantity: 15
 
 - type: entity
   parent: DrinkFoodColoringBottleFull
@@ -249,12 +227,11 @@
   components:
   - type: Sprite
     color: "#bdad1e"
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: YellowFoodColoring
-          Quantity: 15
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: YellowFoodColoring
+        Quantity: 15
 
 - type: entity
   parent: DrinkFoodColoringBottleFull
@@ -263,12 +240,11 @@
   components:
   - type: Sprite
     color: "#00970d"
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: GreenFoodColoring
-          Quantity: 15
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GreenFoodColoring
+        Quantity: 15
 
 - type: entity
   parent: DrinkFoodColoringBottleFull
@@ -277,12 +253,11 @@
   components:
   - type: Sprite
     color: "#4fb182"
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: CyanFoodColoring
-          Quantity: 15
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CyanFoodColoring
+        Quantity: 15
 
 - type: entity
   parent: DrinkFoodColoringBottleFull
@@ -291,12 +266,11 @@
   components:
   - type: Sprite
     color: "#1f3b8a"
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: BlueFoodColoring
-          Quantity: 15
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BlueFoodColoring
+        Quantity: 15
 
 - type: entity
   parent: DrinkFoodColoringBottleFull
@@ -305,12 +279,11 @@
   components:
   - type: Sprite
     color: "#913469"
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: PinkFoodColoring
-          Quantity: 15
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PinkFoodColoring
+        Quantity: 15
 
 - type: entity
   parent: DrinkFoodColoringBottleFull
@@ -319,15 +292,14 @@
   components:
   - type: Sprite
     color: "#832bb6"
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: PurpleFoodColoring
-          Quantity: 15
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PurpleFoodColoring
+        Quantity: 15
 
 - type: entity
-  parent: [DrinkVisualsAllFilled, DrinkBottlePlasticBaseFull]
+  parent: [ SolutionSmall, DrinkVisualsAllFilled, DrinkBottlePlasticBaseFull ]
   id: DrinkWaterBottleLargeFull
   suffix: Decapoid
   name: water bottle
@@ -335,15 +307,13 @@
   components:
   - type: Item
     size: Small
-    shape: 
+    shape:
     - 0,0,1,1
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: Water
-          Quantity: 50
-        maxVol: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Water
+        Quantity: 60
   - type: Sprite
     sprite: _Impstation/Objects/Consumable/Drinks/Plastic/bigwaterbottle.rsi
   - type: FitsInDispenser
@@ -352,23 +322,21 @@
     currentLabel: reagent-name-water
 
 - type: entity
-  parent: [DrinkVisualsAllFilled, DrinkBottlePlasticBaseFull]
+  parent: [ SolutionNormal, DrinkVisualsAllFilled, DrinkBottlePlasticBaseFull ]
   id: DrinkWaterBottleTallFull
   suffix: Decapoid, Extended
   name: extended-capacity water bottle
   description: A tall bottle of clean water designed with claw-based ergonomics in mind. Fresh from the mineral-aquifers of Nest Krr'kik.
-  components: 
+  components:
   - type: Item
     size: Small
-    shape: 
+    shape:
     - 0,0,0,2
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: Water
-          Quantity: 80
-        maxVol: 80
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Water
+        Quantity: 120
   - type: Sprite
     sprite: _Impstation/Objects/Consumable/Drinks/Plastic/tallwaterbottle.rsi
   - type: FitsInDispenser
@@ -381,14 +349,13 @@
   id: DrinkWaterBottleLargeFunnyFull
   suffix: Decapoid, funny
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: Water
-          Quantity: 35
-        - ReagentId: Laughter
-          Quantity: 15
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Water
+        Quantity: 42
+      - ReagentId: Laughter
+        Quantity: 18
   - type: FitsInDispenser
     solution: drink
   - type: Label

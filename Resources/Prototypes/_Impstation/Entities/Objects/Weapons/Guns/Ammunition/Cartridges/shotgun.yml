@@ -142,12 +142,12 @@
   - type: CartridgeAmmo
     proto: PelletShotgunTranquilizer
   - type: ChemicalAmmo
-  - type: SolutionContainerManager
-    solutions:
-      ammo:
-        reagents:
-        - ReagentId: ChloralHydrate
-          Quantity: 7
+  - type: Solution
+    id: ammo
+    solution:
+      reagents:
+      - ReagentId: ChloralHydrate
+        Quantity: 7
   - type: SolutionTransfer
     maxTransferAmount: 7
   - type: SpentAmmoVisuals

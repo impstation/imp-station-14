@@ -1461,17 +1461,6 @@ entities:
       anchored: True
       pos: -3.5,-4.5
       parent: 1
-    - type: SolutionContainerManager
-      solutions:
-        tank:
-          temperature: 293.15
-          canReact: True
-          maxVol: 200
-          name: null
-          reagents:
-          - data: []
-            ReagentId: WeldingFuel
-            Quantity: 1500
     - type: Explosive
       totalIntensity: 25
       intensitySlope: 3

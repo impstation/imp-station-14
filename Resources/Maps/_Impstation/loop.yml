@@ -86369,14 +86369,14 @@ entities:
     components:
     - type: Transform
       parent: 5918
-    - type: SolutionContainerManager
-      solutions:
-        food:
-          temperature: 293.15
-          canReact: True
-          maxVol: 0
-          name: food
-          reagents: []
+    - type: Solution
+      id: food
+      solution:
+        temperature: 293.15
+        canReact: True
+        maxVol: 0
+        name: food
+        reagents: []
       containers:
       - food
     - type: EmitSoundOnCollide
@@ -86432,14 +86432,14 @@ entities:
     components:
     - type: Transform
       parent: 5918
-    - type: SolutionContainerManager
-      solutions:
-        food:
-          temperature: 293.15
-          canReact: True
-          maxVol: 0
-          name: food
-          reagents: []
+    - type: Solution
+      id: food
+      solution:
+        temperature: 293.15
+        canReact: True
+        maxVol: 0
+        name: food
+        reagents: []
       containers:
       - food
     - type: EmitSoundOnCollide
@@ -86613,14 +86613,14 @@ entities:
     components:
     - type: Transform
       parent: 5918
-    - type: SolutionContainerManager
-      solutions:
-        food:
-          temperature: 293.15
-          canReact: True
-          maxVol: 0
-          name: food
-          reagents: []
+    - type: Solution
+      id: food
+      solution:
+        temperature: 293.15
+        canReact: True
+        maxVol: 0
+        name: food
+        reagents: []
       containers:
       - food
     - type: EmitSoundOnCollide

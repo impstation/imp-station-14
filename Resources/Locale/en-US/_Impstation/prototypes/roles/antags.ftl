@@ -1,4 +1,6 @@
-﻿roles-antag-kill-everyon-name = Kill Everyon
+﻿roles-antag-spy-name = Syndicate Spy
+
+roles-antag-kill-everyon-name = Kill Everyon
 roles-antag-kill-everyon-objective = Kill Everyon
 
 # role timers
@@ -31,3 +33,4 @@ AntagSynthesisSpecialist = Syndicate Synthesis Specialist
 AntagChangeling = Changeling
 AntagHeretic = Heretic
 AntagVRex = V-Rex
+AntagSpy = Syndicate Spy

@@ -174618,17 +174618,17 @@ entities:
     - type: Transform
       pos: -38.5,62.5
       parent: 13329
-    - type: SolutionContainerManager
-      solutions:
-        puddle:
-          temperature: 293.15
-          canReact: True
-          maxVol: 1000
-          name: null
-          reagents:
-          - data: null
-            ReagentId: Ale
-            Quantity: 50
+    - type: Solution
+      id: puddle
+      solution:
+        temperature: 293.15
+        canReact: True
+        maxVol: 1000
+        name: null
+        reagents:
+        - data: null
+          ReagentId: Ale
+          Quantity: 50
 - proto: PuddleVomit
   entities:
   - uid: 12075

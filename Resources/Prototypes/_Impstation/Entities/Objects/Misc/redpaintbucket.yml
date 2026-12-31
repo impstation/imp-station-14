@@ -16,13 +16,13 @@
     slots:
     - HEAD
     quickEquip: false
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 200
-        reagents:
-        - ReagentId: Redpaint
-          Quantity: 200
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 200
+      reagents:
+      - ReagentId: Redpaint
+        Quantity: 200
   - type: SolutionTransfer
     transferAmount: 100
     maxTransferAmount: 100
