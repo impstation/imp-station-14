@@ -7,7 +7,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._Impstation.ShaderEffects.EntitySystems;
 
-public sealed partial class PostShaderToggleSystem : EntitySystem
+public sealed partial class ToggleableShaderSystem : EntitySystem
 {
     [Dependency] private readonly IConfigurationManager _config = default!;
     [Dependency] private readonly SpriteSystem _sprite = default!;
@@ -17,26 +17,21 @@ public sealed partial class PostShaderToggleSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<PostShaderToggleComponent, ComponentInit>(OnComponentInit);
+        SubscribeLocalEvent<ToggleableShaderComponent, ComponentInit>(OnComponentInit);
+
+        // This sucks and I hate it but there's seemingly no way to just listen for when any CVar changes that i can find
+        // When that eventually gets added HOPEFULLY, then these will be able to be merged into one.
+        // Until that day, if you want to add a new toggleable shader effect, you have to add one of these.
+        Subs.CVar(_config, ImpCCVars.DisablePlasmaShader, OnCvarChange,true);
+        Subs.CVar(_config, ImpCCVars.DisableUraniumShader, OnCvarChange,true);
     }
 
     /// <summary>
-    ///     Called when a Component starts up.
+    ///     Called when a relevant CVar is changed so we can update the value.
     /// </summary>
-    /// <param name="entity">The Entity.</param>
-    /// <param name="args">Our Event.</param>
-    private void OnComponentInit(Entity<PostShaderToggleComponent> entity, ref ComponentInit args)
+    private void OnCvarChange(bool value)
     {
-        TryToggleShader(entity);
-    }
-
-    /// <summary>
-    ///     Loop through the entities to update their shaders.
-    /// </summary>
-    /// <remarks>I feel dirty doing this but until CVars trigger events I'm not sure of another way around it.</remarks>
-    public override void Update(float frameTime)
-    {
-        var shaderQuery = EntityQueryEnumerator<PostShaderToggleComponent>();
+        var shaderQuery = EntityQueryEnumerator<ToggleableShaderComponent>();
         while (shaderQuery.MoveNext(out var uid, out var comp))
         {
             TryToggleShader((uid, comp));
@@ -44,10 +39,20 @@ public sealed partial class PostShaderToggleSystem : EntitySystem
     }
 
     /// <summary>
+    ///     Called when a Component starts up.
+    /// </summary>
+    /// <param name="entity">The Entity.</param>
+    /// <param name="args">Our Event.</param>
+    private void OnComponentInit(Entity<ToggleableShaderComponent> entity, ref ComponentInit args)
+    {
+        TryToggleShader(entity);
+    }
+
+    /// <summary>
     ///     Makes a new instance of the shader and sets its enabled status.
     /// </summary>
     /// <param name="entity">The entity whose shader we're changing.</param>
-    private void TryToggleShader(Entity<PostShaderToggleComponent> entity)
+    private void TryToggleShader(Entity<ToggleableShaderComponent> entity)
     {
         if (!TryComp<SpriteComponent>(entity, out var comp))
             return;

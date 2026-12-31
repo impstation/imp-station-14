@@ -124,7 +124,7 @@
         - ReagentId: Plasma
           Quantity: 10
         canReact: false
-  - type: PostShaderToggle # Impstation: Materials Resprite
+  - type: ToggleableShader # Impstation: Materials Resprite
     shader: Plasma
     cVar: "accessibility.disable_plasma_shader"
 
@@ -273,7 +273,7 @@
     energy: 0.8
     castShadows: false
     color: "#9be792"
-  - type: PostShaderToggle 
+  - type: ToggleableShader 
     shader: Uranium
     cVar: "accessibility.disable_uranium_shader"
   # imp edit end

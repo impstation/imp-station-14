@@ -4,7 +4,7 @@
 ///     Exists to allow an entity Post Shader to be a toggle
 /// </summary>
 [RegisterComponent]
-public sealed partial class PostShaderToggleComponent : Component
+public sealed partial class ToggleableShaderComponent : Component
 {
     /// <summary>
     ///     The shader we are using.
