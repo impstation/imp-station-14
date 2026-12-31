@@ -4,8 +4,8 @@ meta:
   engineVersion: 270.1.9
   forkId: ""
   forkVersion: ""
-  time: 12/11/2026 12:25:11
-  entityCount: 15667
+  time: 12/29/2026 14:19:19
+  entityCount: 15698
 maps:
 - 1
 grids:
@@ -325,6 +325,8 @@ entities:
             534: 48,-7
             871: 8,-34
             878: 10,-34
+            1644: -15,-13
+            1649: -18,-18
         - node:
             color: '#FFFFFFFF'
             id: Basalt2
@@ -332,6 +334,8 @@ entities:
             473: -23,1
             542: 46,-6
             543: 48,-10
+            1647: -19,-10
+            1648: -24,-15
         - node:
             color: '#FFFFFFFF'
             id: Basalt3
@@ -341,6 +345,7 @@ entities:
             544: 45,-9
             879: 11,-34
             880: 7,-32
+            1645: -21,-10
         - node:
             color: '#FFFFFFFF'
             id: Basalt4
@@ -389,6 +394,8 @@ entities:
             693: -9,-23
             875: 6,-32
             876: 10,-35
+            1650: -19,-16
+            1651: -17,-15
         - node:
             color: '#FFFFFFFF'
             id: Basalt8
@@ -398,6 +405,12 @@ entities:
             536: 47,-5
             692: -14,-21
             877: 11,-35
+        - node:
+            color: '#FFFFFFFF'
+            id: Basalt9
+          decals:
+            1657: -13,-14
+            1658: -24,-13
         - node:
             color: '#FFFFFFFF'
             id: Bot
@@ -744,14 +757,44 @@ entities:
             725: 17,-1
         - node:
             color: '#FFFFFFFF'
+            id: BushCThree
+          decals:
+            1673: -22,-14
+        - node:
+            color: '#FFFFFFFF'
+            id: BushCTwo
+          decals:
+            1674: -18,-15
+        - node:
+            color: '#FFFFFFFF'
             id: Busha2
           decals:
             1616: -10,-30
         - node:
             color: '#FFFFFFFF'
+            id: Bushc1
+          decals:
+            1675: -19,-12
+        - node:
+            color: '#FFFFFFFF'
             id: Bushc3
           decals:
             1622: -13,-32
+        - node:
+            color: '#FFFFFFFF'
+            id: Bushe2
+          decals:
+            1671: -17,-15
+        - node:
+            color: '#FFFFFFFF'
+            id: Bushe3
+          decals:
+            1672: -22,-15
+        - node:
+            color: '#FFFFFFFF'
+            id: Bushe4
+          decals:
+            1670: -20,-12
         - node:
             color: '#334E6DC8'
             id: CheckerNESW
@@ -1216,6 +1259,7 @@ entities:
             id: Grassa2
           decals:
             665: -12,-20
+            1642: -23,-10
         - node:
             color: '#FFFFFFFF'
             id: Grassa4
@@ -1243,6 +1287,8 @@ entities:
             703: -12,-26
             1619: -10,-34
             1627: -5,-27
+            1632: -17,-12
+            1633: -14,-15
         - node:
             color: '#FFFFFFFF'
             id: Grassb2
@@ -1255,6 +1301,10 @@ entities:
             699: -8,-27
             700: -11,-27
             1618: -11,-31
+            1680: -21,-12
+            1681: -24,-13
+            1682: -18,-16
+            1683: -21,-9
         - node:
             color: '#FFFFFFFF'
             id: Grassb3
@@ -1263,6 +1313,7 @@ entities:
             666: -12,-19
             697: -8,-25
             1626: -6,-29
+            1684: -11,-15
         - node:
             color: '#FFFFFFFF'
             id: Grassb4
@@ -1276,6 +1327,7 @@ entities:
             674: -15,-18
             681: -10,-19
             702: -11,-28
+            1643: -14,-14
         - node:
             color: '#FFFFFFFF'
             id: Grassb5
@@ -1284,6 +1336,8 @@ entities:
             667: -14,-20
             1617: -10,-29
             1629: -7,-32
+            1677: -20,-16
+            1679: -15,-12
         - node:
             color: '#FFFFFFFF'
             id: Grassc1
@@ -1395,7 +1449,7 @@ entities:
           decals:
             1155: -9,-6
             1162: -8,-9
-            1178: -13,-13
+            1685: -13,-13
         - node:
             color: '#FFFFFFFF'
             id: MiniTileSteelCornerNw
@@ -1478,6 +1532,7 @@ entities:
             1223: -9,9
             1264: -24,15
             1558: -8,18
+            1662: -24,-14
         - node:
             color: '#FFFFFFFF'
             id: MiniTileSteelLineE
@@ -1645,6 +1700,9 @@ entities:
             1342: 26,18
             1382: 49,-9
             1560: -8,17
+            1659: -24,-16
+            1660: -24,-17
+            1661: -24,-15
         - node:
             color: '#FFFFFFFF'
             id: MiniTileWhiteCornerSe
@@ -1778,6 +1836,7 @@ entities:
             id: Rock02
           decals:
             657: 29,7
+            1655: -16,-3
         - node:
             color: '#FFFFFFFF'
             id: Rock03
@@ -1797,6 +1856,8 @@ entities:
             423: -38,-3
             425: -39,-6
             691: -14,-18
+            1653: -19,-9
+            1656: -22,-12
         - node:
             color: '#FFFFFFFF'
             id: Rock07
@@ -1804,6 +1865,7 @@ entities:
             424: -38,-4
             427: -40,-3
             1624: -12,-32
+            1654: -18,-7
         - node:
             color: '#FFFFFFFF'
             id: WarnFull
@@ -4649,7 +4711,7 @@ entities:
       pos: 11.5,-39.5
       parent: 2
     - type: Door
-      secondsUntilStateChange: -12941.831
+      secondsUntilStateChange: -15171.536
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -37066,6 +37128,11 @@ entities:
     - type: Transform
       pos: -49.5,6.5
       parent: 2
+  - uid: 15675
+    components:
+    - type: Transform
+      pos: 39.5,12.5
+      parent: 2
 - proto: ChairCursed
   entities:
   - uid: 1154
@@ -37328,6 +37395,13 @@ entities:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 29.622845,-33.687077
+      parent: 2
+- proto: ChairPillowYellow
+  entities:
+  - uid: 15692
+    components:
+    - type: Transform
+      pos: 6.650723,-13.4770775
       parent: 2
 - proto: ChairRitual
   entities:
@@ -37858,6 +37932,11 @@ entities:
     - type: Transform
       pos: -21.5,-17.5
       parent: 2
+  - uid: 15682
+    components:
+    - type: Transform
+      pos: -28.5,18.5
+      parent: 2
 - proto: ClosetEmergencyN2FilledRandom
   entities:
   - uid: 1003
@@ -37974,6 +38053,11 @@ entities:
     components:
     - type: Transform
       pos: -20.5,-17.5
+      parent: 2
+  - uid: 15683
+    components:
+    - type: Transform
+      pos: -27.5,18.5
       parent: 2
 - proto: ClosetFireFilled
   entities:
@@ -47586,51 +47670,6 @@ entities:
       parent: 2
 - proto: FenceWoodSmallCorner
   entities:
-  - uid: 331
-    components:
-    - type: Transform
-      pos: -16.5,-14.5
-      parent: 2
-  - uid: 332
-    components:
-    - type: Transform
-      pos: -17.5,-15.5
-      parent: 2
-  - uid: 333
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -21.5,-15.5
-      parent: 2
-  - uid: 340
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -17.5,-14.5
-      parent: 2
-  - uid: 341
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -20.5,-11.5
-      parent: 2
-  - uid: 343
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -16.5,-11.5
-      parent: 2
-  - uid: 346
-    components:
-    - type: Transform
-      pos: -20.5,-12.5
-      parent: 2
-  - uid: 348
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -21.5,-12.5
-      parent: 2
   - uid: 1160
     components:
     - type: Transform
@@ -47643,14 +47682,6 @@ entities:
       rot: 3.141592653589793 rad
       pos: -45.5,-24.5
       parent: 2
-- proto: FenceWoodSmallGate
-  entities:
-  - uid: 347
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -16.5,-13.5
-      parent: 2
 - proto: FenceWoodSmallStraight
   entities:
   - uid: 159
@@ -47662,59 +47693,6 @@ entities:
     components:
     - type: Transform
       pos: -43.5,-25.5
-      parent: 2
-  - uid: 334
-    components:
-    - type: Transform
-      pos: -16.5,-12.5
-      parent: 2
-  - uid: 335
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -18.5,-11.5
-      parent: 2
-  - uid: 336
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -19.5,-11.5
-      parent: 2
-  - uid: 337
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -21.5,-13.5
-      parent: 2
-  - uid: 338
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -19.5,-15.5
-      parent: 2
-  - uid: 339
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -18.5,-15.5
-      parent: 2
-  - uid: 342
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -20.5,-15.5
-      parent: 2
-  - uid: 344
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -17.5,-11.5
-      parent: 2
-  - uid: 345
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -21.5,-14.5
       parent: 2
   - uid: 1161
     components:
@@ -50615,6 +50593,13 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -3.5,-13.5
       parent: 2
+- proto: FloraGreyStalagmite
+  entities:
+  - uid: 15698
+    components:
+    - type: Transform
+      pos: -23.518316,-13.243286
+      parent: 2
 - proto: FloraRockSolid
   entities:
   - uid: 5937
@@ -50652,6 +50637,11 @@ entities:
     components:
     - type: Transform
       pos: 10.567612,-33.5272
+      parent: 2
+  - uid: 15697
+    components:
+    - type: Transform
+      pos: -22.471294,-17.415161
       parent: 2
 - proto: FoodBadRecipe
   entities:
@@ -69815,7 +69805,7 @@ entities:
   - uid: 5377
     components:
     - type: Transform
-      pos: -21.5,-11.5
+      pos: -20.5,-12.5
       parent: 2
 - proto: KitchenAssembler
   entities:
@@ -70760,6 +70750,20 @@ entities:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 24.076313,-43.787018
+      parent: 2
+- proto: MaterialCloth
+  entities:
+  - uid: 15689
+    components:
+    - type: Transform
+      pos: 1.4074332,-38.35348
+      parent: 2
+- proto: MaterialDurathread
+  entities:
+  - uid: 15690
+    components:
+    - type: Transform
+      pos: 1.5636832,-38.41598
       parent: 2
 - proto: MaterialHideBear
   entities:
@@ -72998,6 +73002,11 @@ entities:
     - type: Transform
       pos: 22.5,9.5
       parent: 2
+  - uid: 15693
+    components:
+    - type: Transform
+      pos: -9.5,-38.5
+      parent: 2
 - proto: PoweredLEDSmallLight
   entities:
   - uid: 4864
@@ -74976,6 +74985,124 @@ entities:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: -28.5,-5.5
+      parent: 2
+- proto: RailingWood
+  entities:
+  - uid: 331
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -21.5,-13.5
+      parent: 2
+  - uid: 332
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -20.5,-15.5
+      parent: 2
+  - uid: 333
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -16.5,-13.5
+      parent: 2
+  - uid: 334
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -21.5,-14.5
+      parent: 2
+  - uid: 335
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -20.5,-12.5
+      parent: 2
+  - uid: 336
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -17.5,-14.5
+      parent: 2
+  - uid: 337
+    components:
+    - type: Transform
+      pos: -19.5,-11.5
+      parent: 2
+  - uid: 338
+    components:
+    - type: Transform
+      pos: -18.5,-11.5
+      parent: 2
+  - uid: 343
+    components:
+    - type: Transform
+      pos: -17.5,-11.5
+      parent: 2
+  - uid: 344
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -18.5,-15.5
+      parent: 2
+  - uid: 345
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -19.5,-15.5
+      parent: 2
+  - uid: 346
+    components:
+    - type: Transform
+      pos: -20.5,-12.5
+      parent: 2
+  - uid: 347
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -17.5,-14.5
+      parent: 2
+  - uid: 348
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -16.5,-12.5
+      parent: 2
+- proto: RailingWoodCornerSmall
+  entities:
+  - uid: 339
+    components:
+    - type: Transform
+      pos: -17.5,-15.5
+      parent: 2
+  - uid: 340
+    components:
+    - type: Transform
+      pos: -16.5,-14.5
+      parent: 2
+  - uid: 341
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -21.5,-12.5
+      parent: 2
+  - uid: 342
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -20.5,-11.5
+      parent: 2
+  - uid: 5953
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -16.5,-11.5
+      parent: 2
+  - uid: 15691
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -21.5,-15.5
       parent: 2
 - proto: RandomArtifactSpawner
   entities:
@@ -79403,6 +79530,21 @@ entities:
     - type: Transform
       pos: -0.5,-41.5
       parent: 2
+  - uid: 15694
+    components:
+    - type: Transform
+      pos: -17.5,-47.5
+      parent: 2
+  - uid: 15695
+    components:
+    - type: Transform
+      pos: -18.5,-47.5
+      parent: 2
+  - uid: 15696
+    components:
+    - type: Transform
+      pos: -16.5,-47.5
+      parent: 2
 - proto: SpawnMobBear
   entities:
   - uid: 1319
@@ -79676,13 +79818,6 @@ entities:
     - type: Transform
       pos: 39.5,-34.5
       parent: 2
-- proto: SpawnPointAnyJob
-  entities:
-  - uid: 5953
-    components:
-    - type: Transform
-      pos: -37.5,-3.5
-      parent: 2
 - proto: SpawnPointAtmos
   entities:
   - uid: 7802
@@ -79864,6 +79999,93 @@ entities:
     components:
     - type: Transform
       pos: 6.5,35.5
+      parent: 2
+- proto: SpawnPointLocationMidRoundAntag
+  entities:
+  - uid: 15668
+    components:
+    - type: Transform
+      pos: -46.5,-14.5
+      parent: 2
+  - uid: 15669
+    components:
+    - type: Transform
+      pos: -45.5,-22.5
+      parent: 2
+  - uid: 15670
+    components:
+    - type: Transform
+      pos: -30.5,-29.5
+      parent: 2
+  - uid: 15671
+    components:
+    - type: Transform
+      pos: 5.5,30.5
+      parent: 2
+  - uid: 15672
+    components:
+    - type: Transform
+      pos: 1.5,41.5
+      parent: 2
+  - uid: 15673
+    components:
+    - type: Transform
+      pos: 30.5,38.5
+      parent: 2
+  - uid: 15674
+    components:
+    - type: Transform
+      pos: 39.5,12.5
+      parent: 2
+  - uid: 15676
+    components:
+    - type: Transform
+      pos: 57.5,-22.5
+      parent: 2
+  - uid: 15677
+    components:
+    - type: Transform
+      pos: 29.5,-33.5
+      parent: 2
+  - uid: 15678
+    components:
+    - type: Transform
+      pos: 16.5,-29.5
+      parent: 2
+  - uid: 15679
+    components:
+    - type: Transform
+      pos: -1.5,-31.5
+      parent: 2
+  - uid: 15680
+    components:
+    - type: Transform
+      pos: -24.5,1.5
+      parent: 2
+  - uid: 15681
+    components:
+    - type: Transform
+      pos: -30.5,20.5
+      parent: 2
+  - uid: 15684
+    components:
+    - type: Transform
+      pos: -49.5,6.5
+      parent: 2
+  - uid: 15685
+    components:
+    - type: Transform
+      pos: -29.5,-11.5
+      parent: 2
+  - uid: 15686
+    components:
+    - type: Transform
+      pos: -14.5,15.5
+      parent: 2
+  - uid: 15687
+    components:
+    - type: Transform
+      pos: 65.5,-2.5
       parent: 2
 - proto: SpawnPointLogisticsAssistant
   entities:
@@ -85025,6 +85247,19 @@ entities:
           - Forward
         - - Middle
           - Off
+- proto: UniformPrinter
+  entities:
+  - uid: 15688
+    components:
+    - type: Transform
+      pos: 1.5,-38.5
+      parent: 2
+    - type: TechnologyDatabase
+      supportedDisciplines:
+      - Industrial
+      - Arsenal
+      - Experimental
+      - CivilianServices
 - proto: UraniumCrabSpawnerFrank
   entities:
   - uid: 132

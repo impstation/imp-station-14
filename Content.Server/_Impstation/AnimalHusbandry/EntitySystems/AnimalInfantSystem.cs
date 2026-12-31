@@ -7,6 +7,7 @@ using Content.Shared._Impstation.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Mind;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Zombies;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -112,6 +113,14 @@ public sealed partial class AnimalInfantSystem : EntitySystem
     /// <returns></returns>
     private bool AdvanceStage(Entity<ImpInfantComponent> infant)
     {
+        // Temporary catch just to fix a bug where zombie infants clone infinitely
+        // TODO: Change this up once Zombies is refactored to be more fun maybe.
+        if (TryComp<ZombieComponent>(infant, out var zombie))
+        {
+            RemComp<ImpInfantComponent>(infant);
+            return false;
+        }
+
         var newStage = _animalHusbandry.SpawnOnTop(infant, infant.Comp.NextStage);
 
         if (!_prototype.Resolve(infant.Comp.OffspringSettings, out var settings))

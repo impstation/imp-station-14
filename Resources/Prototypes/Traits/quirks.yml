@@ -8,7 +8,7 @@
   components:
   - type: Pacified
   # imp addition starts
-  cost: -12
+  cost: -3
   # imp addition ends
 
 - type: trait
@@ -16,6 +16,8 @@
   name: trait-lightweight-name
   description: trait-lightweight-desc
   category: Traits # imp
+  disallows: # imp
+    - HeavyweightDrunk
   components:
   - type: LightweightDrunk
     boozeStrengthMultiplier: 2

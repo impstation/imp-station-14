@@ -1,0 +1,15 @@
+- type: entity
+  name: maints closet supply drop
+  id: MaintenanceLockerFillSpawner
+  categories: [HideSpawnMenu]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    layers:
+      - sprite: _Impstation/Markers/questionmark.rsi
+        state: yellow
+  - type: EntityTableSpawner
+    deleteSpawnerAfterSpawn: true
+    table: !type:NestedSelector
+      tableId: MaintenanceLockerLoot

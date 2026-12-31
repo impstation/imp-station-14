@@ -63,3 +63,28 @@
       enabled: true
       isLooped: true
       reverseWhenFinished: true
+
+- type: entity
+  id: EffectFlashBluespaceRCD
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: PointLight
+    radius: 2
+    energy: 15
+    color: "#18abf5"
+  - type: LightBehaviour
+    behaviours:
+    - !type:FadeBehaviour
+      interpolate: Linear
+      minDuration: 0.5
+      maxDuration: 0.5
+      startValue: 0.1
+      endValue: 15
+      property: Energy
+      enabled: true
+      reverseWhenFinished: true
+  - type: TimedDespawn
+    lifetime: 3
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/Effects/Lightning/lightningbolt.ogg
