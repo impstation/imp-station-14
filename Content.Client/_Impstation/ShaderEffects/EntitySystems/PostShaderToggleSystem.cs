@@ -18,11 +18,10 @@ public sealed partial class PostShaderToggleSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<PostShaderToggleComponent, ComponentInit>(OnComponentInit);
-        SubscribeLocalEvent<PostShaderToggleComponent, BeforePostShaderRenderEvent>(OnShaderRender);
     }
 
     /// <summary>
-    ///
+    ///     Called when a Component starts up.
     /// </summary>
     /// <param name="entity">The Entity.</param>
     /// <param name="args">Our Event.</param>
@@ -62,7 +61,6 @@ public sealed partial class PostShaderToggleSystem : EntitySystem
         shaderCopy.SetParameter("enabled", !toggle);
 
         layer.Shader = shaderCopy;
-        //comp.PostShader = shaderCopy;
         comp.RaiseShaderEvent = true;
     }
 }
