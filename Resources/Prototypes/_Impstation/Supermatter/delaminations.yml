@@ -3,12 +3,13 @@
   id: BaseSupermatterDelamination
   gameRules:
   - SupermatterDelamEventScheduler
-  - DelaminationStrangeMoodUpset
+  - DelaminationSharedStrangeMoodsUpset
   - DelaminationBlinkingLights
   - DelaminationHallucinations
   mobEffects:
   - !type:IonStorm
     affectAI: true
+  - !type:StrangeMoodsRefresh
 
 - type: supermatterDelamination
   parent: BaseSupermatterDelamination

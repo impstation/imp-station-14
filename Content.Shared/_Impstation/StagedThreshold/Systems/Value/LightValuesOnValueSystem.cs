@@ -11,7 +11,7 @@ public sealed partial class LightValuesOnValueSystem : BaseXOnValueSystem<LightV
         if (!_light.TryGetLight(ent, out var light))
             return;
 
-        var blend = Math.Clamp(args.NewValue / ent.Comp.Divisor, 0f, 1f);
+        var blend = Math.Clamp(args.NewValue / ent.Comp.MaxValue, 0f, 1f);
         _light.SetEnergy(ent, MathHelper.Lerp(ent.Comp.StartEnergy, ent.Comp.EndEnergy, blend), light);
         _light.SetRadius(ent, MathHelper.Lerp(ent.Comp.StartRadius, ent.Comp.EndRadius, blend), light);
     }

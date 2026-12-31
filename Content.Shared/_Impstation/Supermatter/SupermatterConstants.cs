@@ -7,10 +7,12 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._Impstation.Supermatter;
 
 /// <summary>
-///     Class to store Supermatter constants.
+/// Class to store Supermatter constants.
 /// </summary>
 public static class SupermatterConstants
 {
+    #region Base
+
     /// <summary>
     /// Dictionary of gas values for the supermatter <see cref="Gas"/> <see cref="SupermatterGasData"/>
     /// </summary>
@@ -35,25 +37,19 @@ public static class SupermatterConstants
         { "Critical", SupermatterStatusType.Delaminating },
     }.ToFrozenDictionary();
 
-    public static readonly FrozenDictionary<ProtoId<StagedThresholdPrototype>, SupermatterLightningPowerThreshold> PowerThresholds = new Dictionary<ProtoId<StagedThresholdPrototype>, SupermatterLightningPowerThreshold>()
-    {
-        { "Warning",    new(2, "SupermatterLightning") },
-        { "Danger",     new(1, "SupermatterLightningCharged") },
-        { "Critical",   new(1, "SupermatterLightningSupercharged") },
-    }.ToFrozenDictionary();
+    // public static readonly FrozenDictionary<ProtoId<StagedThresholdPrototype>, SupermatterLightningPowerThreshold> PowerThresholds = new Dictionary<ProtoId<StagedThresholdPrototype>, SupermatterLightningPowerThreshold>()
+    // {
+    //     { "Warning",    new(2, "SupermatterLightning") },
+    //     { "Danger",     new(1, "SupermatterLightningCharged") },
+    //     { "Critical",   new(1, "SupermatterLightningSupercharged") },
+    // }.ToFrozenDictionary();
 
     public const string DamageKey = "damage";
     public const string PowerKey = "power";
 
-    /// <summary>
-    /// The maximum amount of damage the supermatter can take in a single cycle, proportional to <see cref="StagedThresholdComponent"/>
-    /// </summary>
-    public const float MaximumDamagePerCycle = 0.002f;
+    #endregion
 
-    /// <summary>
-    /// The minimum gas waste modifier value
-    /// </summary>
-    public const float GasWasteModifierMinimum = 0.5f;
+    #region Power
 
     /// <summary>
     /// The minimum pressure for a pure ammonia atmosphere to begin being consumed.
@@ -76,50 +72,153 @@ public static class SupermatterConstants
     public const float AmmoniaPowerGain = 30f;
 
     /// <summary>
-    /// Maximum safe operational temperature in degrees Celsius.
-    /// Supermatter begins taking damage above this temperature.
+    /// The divisor on the amount of matter power that is converted into power each atmos tick.
     /// </summary>
-    public const float HeatPenaltyThreshold = 40f;
+    public const float MatterPowerConversionDivisor = 10f;
+    public const float MatterPowerConversionMin = 40f;
+
+    public const float HeatEffectivenessPowerRatio = 0.8f;
+    public const float HeatEffectivenessPowerRatioAbove = 50f;
+    public const float HeatEffectivenessPowerRatioBelow = 30f;
+
+    public const float PowerDecayCo2MaxChange = 0.02f;
+    public const float PowerDecayMoleScalingDivisor = 20f;
+    public const float PowerDecayDivisor = 500f;
+    public const float PowerDecayExponent = 3f;
+
+    #endregion
+
+    #region Radiation
+
+    public const float TransmissionH2OStart = 1f;
+    public const float TransmissionH2OEnd = 0.75f;
+    public const float TransmissionBaseScaling = 1f;
+    public const float TransmissionBonusDivisor = 10f;
+
+    public const float RadiationPowerScaling = 0.003f;
+    public const float RadiationSlopeDivisor = 15f;
+    public const float RadiationSlopeMin = 0.2f;
+    public const float RadiationSlopeMax = 1f;
+
+    #endregion
+
+    #region Waste
+
+    public const float WasteSoothingStart = 1f;
+    public const float WasteSoothingEnd = 0.8f;
 
     /// <summary>
-    /// The percentage of the supermatter's matter power that is converted into power each atmos tick.
+    /// Scaling on power used for the released waste
     /// </summary>
-    public const float MatterPowerConversion = 10f;
+    public const float WastePowerScaling = 1.1f;
 
     /// <summary>
-    /// Divisor on the amount of damage that the supermatter takes from absorbing hot gas.
+    /// The minimum gas waste modifier value
     /// </summary>
-    public const float MoleHeatPenalty = 350f;
-
-    /// <summary>
-    /// Above this threshold the supermatter will delaminate into a singulo and take damage from gas moles.
-    /// Below this threshold, the supermatter can heal damage.
-    /// </summary>
-    public const float MolePenaltyThreshold = 600f;
-
-    /// <summary>
-    /// Divisor on the amount of oxygen released during atmospheric reactions.
-    /// </summary>
-    public const float OxygenReleaseModifier = 325f;
-
-    /// <summary>
-    /// Divisor on the amount of plasma released during atmospheric reactions.
-    /// </summary>
-    public const float PlasmaReleaseModifier = 750f;
-
-    /// <summary>
-    /// Multiplier on the overall power produced during supermatter atmospheric reactions.
-    /// </summary>
-    public const float ReactionPowerModifier = 1.1f;
+    public const float ReleaseGasModifierMin = 0.5f;
+    public const float ReleaseGasMaxTemperatureScaling = 2500f;
 
     /// <summary>
     /// Divisor on the amount that atmospheric reactions increase the supermatter's temperature.
     /// </summary>
-    public const float ThermalReleaseModifier = 5f;
+    public const float ReleaseGasTemperatureDivisor = 5f;
 
-    public const float BaseMobMatterPower = 200f;
+    /// <summary>
+    /// Divisor on the amount of plasma released during atmospheric reactions.
+    /// </summary>
+    public const float ReleaseGasPlasmaDivisor = 750f;
+
+    /// <summary>
+    /// Divisor on the amount of oxygen released during atmospheric reactions.
+    /// </summary>
+    public const float ReleaseGasOxygenDivisor = 325f;
+
+    #endregion
+
+    #region Damage
+
+    public const float DamageVoidDivisor = 2f;
+
+    public const float PowerDamageDivisor = 2000f;
+
+    /// <summary>
+    /// Above will take damage from moles
+    /// Below this threshold, the supermatter can heal damage.
+    /// </summary>
+    public const float MolesDamageThreshold = 600f;
+    public const float MolesDamageDivisor = 200f;
+
+    public const float HeatMolesScalingDivisor = 200f;
+    public const float HeatMolesScalingMin = 0.5f;
+
+    /// <summary>
+    /// Maximum safe operational temperature in degrees Celsius.
+    /// Supermatter begins taking damage above this temperature not factoring in heat resistance.
+    /// </summary>
+    public const float HeatDamageThresholdC = 40f;
+
+    /// <summary>
+    /// Maximum safe operational temperature in Kelvin.
+    /// Supermatter begins taking heat damage above this temperature, not factoring in heat resistance.
+    /// </summary>
+    public const float HeatDamageThresholdK = Atmospherics.T0C + HeatDamageThresholdC;
+
+    /// <summary>
+    /// Divisor on the amount of damage that the supermatter takes from absorbing hot gas.
+    /// </summary>
+    public const float HeatMolesDamageScalingDivisor = 350f;
+    public const float HeatMolesDamageScalingMin = 0.25f;
+
+    public const float HeatDamageDivisor = 600f;
+
+    public const float HeatHealingSoothingScaling = 45f;
+    public const float HeatHealingDivisor = 150f;
+
+    /// <summary>
+    /// rework this comment after atually doing dt
+    /// The maximum amount of damage the supermatter can take in a single cycle, proportional to <see cref="StagedThresholdComponent"/> and <see cref="dt"/>
+    /// </summary>
+    public const float DamageMaxPerProcessing = 0.002f;
+
+    #endregion
+
+    #region Collision
+
+    public const float MobBasePower = 200f;
+    public const float SinguloFoodExponent = 3f;
+    public const float SinguloFoodDivisor = 2f;
+
+    #endregion
+
+    #region Status
 
     public const float AccentSoundDamageDivisor = 800f;
+
+    public const float CautionTemperatureMin = Atmospherics.T0C + HeatDamageThresholdC * 0.8f;
+    public const float ActivePowerMin = 5f;
+
+    public const float AnnouncementPowerDecayInhibitorMax = 0.5f;
+
+    #endregion
+
+    #region Gravity
+
+    public const float GravityMolesDivisor = 500f;
+
+    public const float GravityRangeStart = 0.5f;
+    public const float GravityRangeEnd = 10f;
+
+    public const float GravityRadialStart = 1f;
+    public const float GravityRadialEnd = 100f;
+
+    public const float GravityTangentialStart = 0.1f;
+    public const float GravityTangentialEnd = 50f;
+
+    public const float GravityPulseLowMolesStart = 15f;
+    public const float GravityPulseHighMolesEnd = 3f;
+    public const float GravityPulseMin = 0.5f;
+
+    #endregion
 }
 
 public readonly record struct SupermatterGasData(float TransmitModifier, float WasteModifier, float PowerMixRatio, float HeatResistance)
@@ -158,15 +257,15 @@ public enum SupermatterStatusType : sbyte
     Delaminating = 6
 }
 
-public readonly record struct SupermatterLightningPowerThreshold(int Zaps, EntProtoId LightningPrototype)
-{
-    /// <summary>
-    /// The number of zaps to add if this threshold is met.
-    /// </summary>
-    public readonly int Zaps = Zaps;
+// public readonly record struct SupermatterLightningPowerThreshold(int Zaps, EntProtoId LightningPrototype)
+// {
+//     /// <summary>
+//     /// The number of zaps to add if this threshold is met.
+//     /// </summary>
+//     public readonly int Zaps = Zaps;
 
-    /// <summary>
-    /// The prototype of the lightning entity to spawn.
-    /// </summary>
-    public readonly EntProtoId LightningPrototype = LightningPrototype;
-}
+//     /// <summary>
+//     /// The prototype of the lightning entity to spawn.
+//     /// </summary>
+//     public readonly EntProtoId LightningPrototype = LightningPrototype;
+// }

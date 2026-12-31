@@ -37,16 +37,16 @@ public sealed partial class SupermatterDelaminationPrototype : IPrototype, IInhe
     public EntProtoId<GameRuleComponent>[] GameRules = [];
 
     /// <summary>
-    /// The effects that will be applied to the supermatter entity when this delamination occurs.
-    /// </summary>
-    [DataField, AlwaysPushInheritance]
-    public EntityEffect[] SupermatterEffects = [];
-
-    /// <summary>
     /// The effects that will be applied to all mobs when this delamination occurs.
     /// </summary>
     [DataField, AlwaysPushInheritance]
     public EntityEffect[] MobEffects = [];
+
+    /// <summary>
+    /// The effects that will be applied to the supermatter entity when this delamination occurs.
+    /// </summary>
+    [DataField, AlwaysPushInheritance]
+    public EntityEffect[] SupermatterEffects = [];
 
     /// <summary>
     /// The threshold message that the supermatter will say when the supermatter is actively taking damage.

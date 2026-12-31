@@ -118,7 +118,6 @@
       - SupermatterImmune
       - Godmode
       - Ghost
-  - type: DestabilizerAffected
   - type: PsychologicalSoothingReceiver
     rateDecay: 0.0016 # about 10 minutes to decay
     rateGrowth: 0.0083 # about 2 minutes to soothe
@@ -168,7 +167,7 @@
           7000: Danger
           9000: Critical
   - type: AmbientSoundOnThreshold
-    keysIn:
+    keys:
     - damage
     sounds:
       Normal: /Audio/_Impstation/Supermatter/calm.ogg
@@ -177,15 +176,15 @@
       Emergency: /Audio/_Impstation/Supermatter/delamming.ogg
       Critical: /Audio/_Impstation/Supermatter/delamming.ogg
   - type: AppearanceOnThreshold
-    keysIn:
+    keys:
     - damage
   - type: LightColorOnValue
-    keysIn:
+    keys:
     - damage
-    startGradient: "#ffe000"
-    endGradient: "#ff5555"
+    startColor: "#ffe000"
+    endColor: "#ff5555"
   - type: PeriodicTimerOnThreshold
-    keysIn:
+    keys:
     - damage
     periodicAfterThreshold:
       Normal: 1
@@ -194,7 +193,7 @@
       Emergency: 1
       Critical: 15
   - type: SpamEmitSoundOnThreshold
-    keysIn:
+    keys:
     - damage
     sounds:
       Normal:
@@ -208,7 +207,7 @@
       Critical:
         collection: SupermatterAccentDelam
   - type: SpeechOnThreshold
-    keysIn:
+    keys:
     - damage
     sounds:
       Normal: null
@@ -234,23 +233,23 @@
       Emergency: 0
       Critical: 3
   - type: AmbientVolumeOnValue
-    keysIn:
+    keys:
     - power
-    divisor: 500
+    maxValue: 500
     startVolume: -5
     endVolume: 5
   - type: LightValuesOnValue
-    keysIn:
+    keys:
     - power
-    divisor: 2500
+    maxValue: 2500
     startEnergy: 2
     endEnergy: 4
     startRadius: 10
     endRadius: 20
   - type: SpamEmitIntervalOnValue
-    keysIn:
+    keys:
     - power
-    divisor: 2500
+    maxValue: 2500
     startMin: 400
     startMax: 600
     endMin: 1.5
@@ -351,7 +350,7 @@
 #   - type: Supermatter
 #     isShard: true
 #     gasEfficiency: 0.1
-#     radsBase: 1
+#     RadiationBase: 1
 #     radsModifier: 0.25
 #     collisionBlacklist:
 #       components:

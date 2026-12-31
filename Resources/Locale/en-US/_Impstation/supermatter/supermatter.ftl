@@ -36,7 +36,7 @@ supermatter-emergency =
 
 supermatter-threshold-power =
     Warning: Hyperstructure has reached dangerous power level.
-supermatter-threshold-powerloss =
+supermatter-threshold-power-decay-inhibitor =
     DANGER: CHARGE INERTIA CHAIN REACTION IN PROGRESS.
 supermatter-threshold-mole =
     Warning: Critical coolant mass reached.

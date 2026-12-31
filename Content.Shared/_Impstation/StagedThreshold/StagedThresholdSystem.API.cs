@@ -93,7 +93,7 @@ public sealed partial class StagedThresholdSystem
     }
 
     [PublicAPI]
-    public float GetHighestThresholdPercentage(Entity<StagedThresholdComponent?> ent, string key = DefaultThresholdKey)
+    public float GetHighestThresholdRatio(Entity<StagedThresholdComponent?> ent, string key = DefaultThresholdKey)
     {
         if (!Resolve(ent, ref ent.Comp))
             return 0f;

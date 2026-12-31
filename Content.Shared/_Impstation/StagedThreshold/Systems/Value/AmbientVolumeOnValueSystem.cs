@@ -9,7 +9,7 @@ public sealed partial class AmbientVolumeOnValueSystem : BaseXOnValueSystem<Ambi
 
     protected override void OnValueChanged(Entity<AmbientVolumeOnValueComponent> ent, ref CurrentValueChangedEvent args)
     {
-        var blend = Math.Clamp(args.NewValue / ent.Comp.Divisor, 0f, 1f);
+        var blend = Math.Clamp(args.NewValue / ent.Comp.MaxValue, 0f, 1f);
         var volume = MathF.Round(MathHelper.Lerp(ent.Comp.StartVolume, ent.Comp.EndVolume, blend));
 
         _ambient.SetVolume(ent, volume);

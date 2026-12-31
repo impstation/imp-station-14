@@ -1,4 +1,5 @@
 using Content.Shared._Impstation.Supermatter.Prototypes;
+using Content.Shared._Impstation.Supermatter.Systems;
 using Content.Shared.Atmos;
 using Content.Shared.Radio;
 using Content.Shared.Whitelist;
@@ -9,7 +10,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Impstation.Supermatter.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause, Access(typeof(SharedSupermatterSystem))]
 public sealed partial class SupermatterComponent : Component
 {
     #region Base
@@ -20,65 +21,9 @@ public sealed partial class SupermatterComponent : Component
     [ViewVariables]
     public SupermatterStatusType Status = SupermatterStatusType.Inactive;
 
-    /// <summary>
-    /// The supermatter's internal gas storage
-    /// </summary>
-    [ViewVariables]
-    public GasMixture GasStorage = GasMixture.SpaceGas;
-
-    [DataField]
-    public EntityWhitelist? CollisionBlacklist;
-
     #endregion
 
-    #region Prototypes
-
-    [DataField]
-    public EntProtoId CollisionResultPrototype = "Ash";
-
-    [DataField]
-    public ProtoId<SupermatterDelaminationPrototype>? ForcedDelamination;
-
-    [DataField]
-    public ProtoId<SupermatterDelaminationPrototype> DefaultDelamination = "ExplosionSupermatterDelamination";
-
-    /// <summary>
-    /// Delaminations that the supermatter can have occur, priority based on whichever is listed first
-    /// </summary>
-    [DataField]
-    public List<ProtoId<SupermatterDelaminationPrototype>> EnabledDelaminations = new();
-
-    #endregion
-
-    #region Sounds
-
-    [DataField]
-    public SoundSpecifier DustSound = new SoundPathSpecifier("/Audio/_Impstation/Supermatter/supermatter.ogg");
-
-    [DataField]
-    public SoundSpecifier DistortSound = new SoundPathSpecifier("/Audio/_Impstation/Supermatter/charge.ogg");
-
-    [DataField]
-    public SoundSpecifier PullSound = new SoundPathSpecifier("/Audio/_Impstation/Supermatter/marauder.ogg");
-
-    #endregion
-
-    #region Processing
-
-    /// <summary>
-    /// The current preferred delamination
-    /// </summary>
-    [ViewVariables]
-    public ProtoId<SupermatterDelaminationPrototype>? PreferredDelamination;
-
-    [ViewVariables]
-    public float DamageArchived;
-
-    /// <summary>
-    /// Takes the energy that supermatter collision generates and slowly turns it into actual power
-    /// </summary>
-    [ViewVariables(VVAccess.ReadWrite)]
-    public float MatterPower;
+    #region Atmos
 
     /// <summary>
     /// The percentage of the gas on the supermatter's tile that is absorbed and evaluated each atmos tick. The absorbed gasses are stored in <see cref="GasStorage"/> until the next atmos tick.
@@ -90,39 +35,84 @@ public sealed partial class SupermatterComponent : Component
     public float GasEfficiency = 0.15f;
 
     /// <summary>
-    /// Uses <see cref="PowerlossDynamicScaling"/> and <see cref="GasStorage"/> to lessen the effects of our powerloss functions
+    /// The supermatter's internal gas storage
     /// </summary>
     [ViewVariables]
-    public float PowerlossInhibitor = 1;
+    public GasMixture GasStorage = GasMixture.SpaceGas;
+
+    #endregion
+
+    #region Power
+
+    /// <summary>
+    /// Used for logging if the supermatter has been powered
+    /// </summary>
+    [ViewVariables]
+    public bool HasBeenPowered;
+
+    /// <summary>
+    /// Takes the energy that supermatter collision generates and slowly turns it into actual power
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite)]
+    public float MatterPower;
 
     /// <summary>
     /// Based on CO2 percentage, this slowly moves between 0 and 1.
-    /// We use it to calculate <see cref="PowerlossInhibitor"/>.
+    /// We use it to calculate <see cref="PowerDecayInhibitor"/>.
     /// </summary>
     [ViewVariables]
-    public float PowerlossDynamicScaling;
+    public float PowerDecayDynamicScaling;
+
+    /// <summary>
+    /// Uses <see cref="PowerDecayDynamicScaling"/> and <see cref="GasStorage"/> to lessen the effects of power decay
+    /// </summary>
+    [ViewVariables]
+    public float PowerDecayInhibitor = 1;
+
+    #endregion
+
+    #region Radiation
 
     /// <summary>
     /// The base number of rads produced by the crystal.
     /// </summary>
     [DataField]
-    public float RadsBase = 4.0f;
+    public float RadiationBase = 4.0f;
 
     /// <summary>
     /// The multiplier used to scale the bonus rads produced by the supermatter.
     /// </summary>
     [DataField]
-    public float RadsModifier = 1.0f;
+    public float RadiationPowerScaling = 1.0f;
 
     #endregion
 
-    #region Timing
+    #region Collision
+
+    [DataField]
+    public EntityWhitelist? CollisionBlacklist;
+
+    [DataField]
+    public EntProtoId CollisionResultPrototype = "Ash";
+
+    #endregion
+
+    #region Delamination
 
     /// <summary>
-    /// Time when the delamination will occur
+    /// Delaminations that the supermatter can have occur, priority based on whichever is listed first
     /// </summary>
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField, AutoNetworkedField]
-    public TimeSpan? DelaminationTime;
+    [DataField]
+    public List<ProtoId<SupermatterDelaminationPrototype>> EnabledDelaminations = new();
+
+    [DataField]
+    public bool DestabilizerAffected;
+
+    [DataField]
+    public ProtoId<SupermatterDelaminationPrototype>? ForcedDelamination;
+
+    [DataField]
+    public ProtoId<SupermatterDelaminationPrototype> DefaultDelamination = "ExplosionSupermatterDelamination";
 
     /// <summary>
     /// How long it takes in seconds for the supermatter to delaminate after reaching zero integrity
@@ -130,15 +120,17 @@ public sealed partial class SupermatterComponent : Component
     [DataField]
     public TimeSpan DelaminationDelay = TimeSpan.FromSeconds(30);
 
-    #endregion
-
-    #region Damage
+    /// <summary>
+    /// The current preferred delamination
+    /// </summary>
+    [ViewVariables]
+    public ProtoId<SupermatterDelaminationPrototype>? PreferredDelamination;
 
     /// <summary>
-    /// Supermatter Damage is multiplied by this value.
-    /// </summary> // why does this exist
-    [DataField]
-    public float DamageMultiplier = 0.25f;
+    /// Time when the delamination will occur
+    /// </summary>
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField, AutoNetworkedField]
+    public TimeSpan? DelaminationTime;
 
     #endregion
 
@@ -156,45 +148,21 @@ public sealed partial class SupermatterComponent : Component
     [DataField]
     public ProtoId<RadioChannelPrototype> Channel = "Engineering";
 
-    /// <summary>
-    /// Used for logging if the supermatter has been powered
-    /// </summary>
     [ViewVariables]
-    public bool HasBeenPowered;
+    public float DamageArchived;
 
     #endregion
 
-    #region Gravity Well Scaling
+    #region Sound
 
     [DataField]
-    public float MolesDivisor = 500f;
+    public SoundSpecifier GravityWellSound = new SoundPathSpecifier("/Audio/_Impstation/Supermatter/marauder.ogg");
 
     [DataField]
-    public float MinRange = 0.5f;
+    public SoundSpecifier CollisionSound = new SoundPathSpecifier("/Audio/_Impstation/Supermatter/supermatter.ogg");
 
     [DataField]
-    public float MaxRange = 10f;
-
-    [DataField]
-    public float MinRadialAcceleration = 1f;
-
-    [DataField]
-    public float MaxRadialAcceleration = 100f;
-
-    [DataField]
-    public float MinTangentialAcceleration = 0.1f;
-
-    [DataField]
-    public float MaxTangentialAcceleration = 50f;
-
-    [DataField]
-    public float LowMolesMaxPulseLength = 15f;
-
-    [DataField]
-    public float HighMolesMaxPulseLength = 3f;
-
-    [DataField]
-    public float MinPulseLength = 0.5f;
+    public SoundSpecifier DelaminationSound = new SoundPathSpecifier("/Audio/_Impstation/Supermatter/charge.ogg");
 
     #endregion
 }

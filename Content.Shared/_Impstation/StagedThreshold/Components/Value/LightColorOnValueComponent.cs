@@ -6,8 +6,8 @@ namespace Content.Shared._Impstation.StagedThreshold.Components.Value;
 public sealed partial class LightColorOnValueComponent : BaseXOnStagedThresholdComponent
 {
     [DataField(required: true), AutoNetworkedField]
-    public Color StartGradient;
+    public Color StartColor;
 
     [DataField(required: true), AutoNetworkedField]
-    public Color EndGradient;
+    public Color EndColor;
 }

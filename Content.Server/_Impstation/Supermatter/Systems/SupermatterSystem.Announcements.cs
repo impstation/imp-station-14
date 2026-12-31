@@ -1,3 +1,5 @@
+using Content.Server.Chat.Systems;
+using Content.Server.Radio.EntitySystems;
 using Content.Shared._Impstation.Supermatter;
 using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared.Chat;
@@ -7,7 +9,8 @@ namespace Content.Server._Impstation.Supermatter.Systems;
 
 public sealed partial class SupermatterSystem
 {
-    private const float MaxPowerlossInhibitorForAnnouncement = 0.5f;
+    [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] private readonly RadioSystem _radio = default!;
 
     protected override void OnPeriodicStagedThreshold(Entity<SupermatterComponent> ent)
     {
@@ -70,10 +73,10 @@ public sealed partial class SupermatterSystem
         if (StagedThreshold.IsLowestThresholdReached(ent.Owner, SupermatterConstants.PowerKey))
             SendSupermatterAnnouncement(ent, Loc.GetString("supermatter-threshold-power"), isEmergency);
 
-        if (ent.Comp.PowerlossInhibitor < MaxPowerlossInhibitorForAnnouncement)
-            SendSupermatterAnnouncement(ent, Loc.GetString("supermatter-threshold-powerloss"), isEmergency);
+        if (ent.Comp.PowerDecayInhibitor < SupermatterConstants.AnnouncementPowerDecayInhibitorMax)
+            SendSupermatterAnnouncement(ent, Loc.GetString("supermatter-threshold-power-decay-inhibitor"), isEmergency);
 
-        if (ent.Comp.GasStorage.TotalMoles >= SupermatterConstants.MolePenaltyThreshold)
+        if (ent.Comp.GasStorage.TotalMoles >= SupermatterConstants.MolesDamageThreshold)
             SendSupermatterAnnouncement(ent, Loc.GetString("supermatter-threshold-mole"), isEmergency);
 
         if (PrototypeManager.Resolve(ent.Comp.PreferredDelamination, out var delam) && delam.ThresholdMessage is { } delamMessage)

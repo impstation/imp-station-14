@@ -12,7 +12,6 @@ namespace Content.Shared._Impstation.Supermatter.Systems;
 
 public abstract partial class SharedSupermatterSystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
     private EntityQuery<UnremoveableComponent> _unremoveableQuery;
 
@@ -59,7 +58,7 @@ public abstract partial class SharedSupermatterSystem
         }
 
         AbsorbPower(ent, args.Used, true);
-        Audio.PlayPredicted(ent.Comp.DustSound, ent, args.User);
+        Audio.PlayPredicted(ent.Comp.CollisionSound, ent, args.User);
         PredictedQueueDel(args.Used);
 
         args.Handled = true;
@@ -107,7 +106,7 @@ public abstract partial class SharedSupermatterSystem
             {
                 _popup.PopupPredicted(Loc.GetString(popup, ("sm", ent.Owner), ("target", target)),
                                         ent, target, PopupType.LargeCaution);
-                Audio.PlayPredicted(ent.Comp.DustSound, ent, target);
+                Audio.PlayPredicted(ent.Comp.CollisionSound, ent, target);
             }
 
             AdminLogger.Add(LogType.EntityDelete, LogImpact.High, $"{ToPrettyString(target):target} collided with {ToPrettyString(ent):uid} at {Transform(ent).Coordinates:coordinates}");

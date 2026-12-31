@@ -13,7 +13,7 @@ public sealed partial class SpamEmitIntervalOnValueSystem : BaseXOnValueSystem<S
         if (!TryComp<SpamEmitSoundComponent>(ent, out var spamEmit))
             return;
 
-        var valueBlend = args.NewValue / ent.Comp.Divisor;
+        var valueBlend = args.NewValue / ent.Comp.MaxValue;
         var ev = new BeforeSpamEmitIntervalOnValueEvent(valueBlend, args.Key);
         RaiseLocalEvent(ent, ref ev);
 

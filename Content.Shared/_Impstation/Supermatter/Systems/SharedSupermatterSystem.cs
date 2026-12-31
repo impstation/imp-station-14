@@ -6,6 +6,7 @@ using Content.Shared.Administration.Logs;
 using Content.Shared.Examine;
 using Content.Shared.Ghost;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Popups;
 using Content.Shared.Projectiles;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
@@ -23,6 +24,7 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
     [Dependency] protected readonly ISharedAdminLogManager AdminLogger = default!;
     [Dependency] protected readonly SharedAudioSystem Audio = default!;
     [Dependency] protected readonly StagedThresholdSystem StagedThreshold = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!;
     protected EntityQuery<MobStateComponent> MobStateQuery;
     protected EntityQuery<ProjectileComponent> ProjectileQuery;
 
@@ -32,6 +34,7 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
         base.Initialize();
 
         InitializeCollision();
+        InitializeDestabilizer();
 
         MobStateQuery = GetEntityQuery<MobStateComponent>();
         ProjectileQuery = GetEntityQuery<ProjectileComponent>();

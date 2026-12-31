@@ -177,7 +177,7 @@ public sealed class SupermatterConsoleSystem : SharedSupermatterConsoleSystem
         if (sm.GasStorage != null)
             gases = sm.GasStorage;
 
-        var tempThreshold = Atmospherics.T0C + SupermatterConstants.HeatPenaltyThreshold;
+        var tempThreshold = SupermatterConstants.HeatDamageThresholdK;
 
         return new SupermatterFocusData(
             GetNetEntity(focusSupermatter.Value),
@@ -188,7 +188,7 @@ public sealed class SupermatterConsoleSystem : SharedSupermatterConsoleSystem
             1000f, // sm.PowerLoss,
             radiationComp.Intensity,
             1000f, // tempThreshold * sm.DynamicHeatResistance,
-            100f, // Math.Max(sm.GasWasteModifier, SupermatterConstants.GasWasteModifierMinimum), // this shouldnt be calculated here
+            100f, // Math.Max(sm.GasWasteModifier, SupermatterConstants.WasteModifierMinimum), // this shouldnt be calculated here
             1000f, // sm.GasWasteModifier, // sm.GasWasteSurgeModifier, DOUBLE CHECK THIS VAL
             sm.GasEfficiency * 100);
     }

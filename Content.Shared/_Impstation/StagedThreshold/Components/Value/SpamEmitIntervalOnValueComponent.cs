@@ -18,5 +18,5 @@ public sealed partial class SpamEmitIntervalOnValueComponent : BaseXOnStagedThre
     public TimeSpan EndMax;
 
     [DataField, AutoNetworkedField]
-    public float Divisor = 1f;
+    public float MaxValue = 1f;
 }

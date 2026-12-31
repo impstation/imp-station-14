@@ -40,11 +40,10 @@
 
 - type: entity
   parent: BaseGameRule
-  id: DelaminationStrangeMoodUpset
+  id: DelaminationSharedStrangeMoodsUpset
   components:
   - type: StationEvent
-  - type: StrangeMoodsUpsetRule
-    newSharedMoods: true
+  - type: UpsetSharedStrangeMoodsRule
 
 - type: entity
   parent: BaseGameRule

@@ -16,7 +16,7 @@ public abstract class BaseXOnThresholdSystem<T> : EntitySystem where T : BaseXOn
 
     private void OnCurrentThresholdChanged(Entity<T> ent, ref CurrentThresholdChangedEvent args)
     {
-        if (!ent.Comp.KeysIn.Contains(args.Key))
+        if (!ent.Comp.Keys.Contains(args.Key))
             return;
 
         OnThresholdChanged(ent, ref args);

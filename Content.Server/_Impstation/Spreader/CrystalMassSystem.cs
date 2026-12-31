@@ -65,7 +65,7 @@ public sealed class CrystalMassSystem : SharedCrystalMassSystem
 
             // Popup text for nearby players could be added eventually
             if (_whitelist.IsWhitelistPass(ent.Comp.DeletionSoundWhitelist, uid))
-                _audio.PlayPvs(ent.Comp.DustSound, xform.Coordinates);
+                _audio.PlayPvs(ent.Comp.DeletionSound, xform.Coordinates);
 
             Del(uid);
         }
@@ -80,10 +80,10 @@ public sealed class CrystalMassSystem : SharedCrystalMassSystem
             return;
         }
 
-        if (_robustRandom.Prob(ent.Comp.SpreadChance))
+        if (!_robustRandom.Prob(ent.Comp.SpreadChance))
             return;
 
-        var prototype = _robustRandom.Prob(ent.Comp.SecondaryChance) ? ent.Comp.SecondarySpawnPrototype.Id : Prototype(ent)?.ID;
+        var prototype = _robustRandom.Prob(ent.Comp.SecondaryChance) ? ent.Comp.SecondarySpawn.Id : Prototype(ent)?.ID;
         if (prototype == null)
         {
             RemCompDeferred<ActiveEdgeSpreaderComponent>(ent);
@@ -101,7 +101,7 @@ public sealed class CrystalMassSystem : SharedCrystalMassSystem
         var neighborCoords = xform.Coordinates.Offset(dir);
         var bounds = GetBounds((gridUid, mapGrid), _transform.ToWorldPosition(neighborCoords));
 
-        HandleTiles((gridUid, mapGrid), xform.MapID, bounds, neighborCoords, ent.Comp.MassPlating);
+        HandleTiles((gridUid, mapGrid), xform.MapID, bounds, neighborCoords, ent.Comp.SpawnTile);
 
         var neighborUid = Spawn(prototype, neighborCoords);
         DebugTools.Assert(HasComp<EdgeSpreaderComponent>(neighborUid));
@@ -109,7 +109,7 @@ public sealed class CrystalMassSystem : SharedCrystalMassSystem
         DebugTools.Assert(Comp<EdgeSpreaderComponent>(neighborUid).Id == CrystalMassGroup);
 
         if (_robustRandom.Prob(ent.Comp.SpawningAudioChance))
-            _audio.PlayPvs(ent.Comp.SpawningCrystalSound, neighborCoords);
+            _audio.PlayPvs(ent.Comp.SpawningSound, neighborCoords);
 
         args.Updates--;
     }

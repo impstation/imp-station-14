@@ -15,7 +15,7 @@ public abstract partial class SharedSupermatterSystem
         if (!Resolve(ent, ref ent.Comp1, ref ent.Comp2))
             return 0f;
 
-        var percentage = StagedThreshold.GetHighestThresholdPercentage((ent.Owner, ent.Comp2), SupermatterConstants.DamageKey);
+        var percentage = StagedThreshold.GetHighestThresholdRatio((ent.Owner, ent.Comp2), SupermatterConstants.DamageKey);
         return (1f - percentage) * 100;
     }
 }

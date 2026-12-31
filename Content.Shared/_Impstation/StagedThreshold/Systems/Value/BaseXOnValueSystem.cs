@@ -16,7 +16,7 @@ public abstract class BaseXOnValueSystem<T> : EntitySystem where T : BaseXOnStag
 
     private void OnCurrentValueChanged(Entity<T> ent, ref CurrentValueChangedEvent args)
     {
-        if (!ent.Comp.KeysIn.Contains(args.Key))
+        if (!ent.Comp.Keys.Contains(args.Key))
             return;
 
         OnValueChanged(ent, ref args);

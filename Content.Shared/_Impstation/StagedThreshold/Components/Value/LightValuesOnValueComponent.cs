@@ -18,5 +18,5 @@ public sealed partial class LightValuesOnValueComponent : BaseXOnStagedThreshold
     public float EndRadius;
 
     [DataField, AutoNetworkedField]
-    public float Divisor = 1f;
+    public float MaxValue = 1f;
 }

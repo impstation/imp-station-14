@@ -12,11 +12,10 @@ public sealed partial class LightColorOnValueSystem : BaseXOnValueSystem<LightCo
         if (!_light.TryGetLight(ent, out var light))
             return;
 
-        var hsvStart = Color.ToHsv(ent.Comp.StartGradient);
-        var hsvEnd = Color.ToHsv(ent.Comp.EndGradient);
-        var percentage = StagedThreshold.GetHighestThresholdPercentage(ent.Owner, args.Key);
-        var clampedPercentage = Math.Clamp(percentage, 0f, 1f);
-        var hsvFinal = Vector4.Lerp(hsvStart, hsvEnd, clampedPercentage);
+        var hsvStart = Color.ToHsv(ent.Comp.StartColor);
+        var hsvEnd = Color.ToHsv(ent.Comp.EndColor);
+        var ratio = Math.Clamp(StagedThreshold.GetHighestThresholdRatio(ent.Owner, args.Key), 0f, 1f);
+        var hsvFinal = Vector4.Lerp(hsvStart, hsvEnd, ratio);
 
         _light.SetColor(ent, Color.FromHsv(hsvFinal), light);
     }
