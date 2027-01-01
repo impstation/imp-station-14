@@ -7,7 +7,7 @@ public sealed partial class AmbientVolumeOnValueSystem : BaseXOnValueSystem<Ambi
 {
     [Dependency] private readonly SharedAmbientSoundSystem _ambient = default!;
 
-    protected override void OnValueChanged(Entity<AmbientVolumeOnValueComponent> ent, ref CurrentValueChangedEvent args)
+    protected override void OnValueChanged(Entity<AmbientVolumeOnValueComponent> ent, ref StagedThresholdValueChangedEvent args)
     {
         var blend = Math.Clamp(args.NewValue / ent.Comp.MaxValue, 0f, 1f);
         var volume = MathF.Round(MathHelper.Lerp(ent.Comp.StartVolume, ent.Comp.EndVolume, blend));

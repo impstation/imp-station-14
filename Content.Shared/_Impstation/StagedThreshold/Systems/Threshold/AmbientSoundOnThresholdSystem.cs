@@ -7,7 +7,7 @@ public sealed partial class AmbientSoundOnThresholdSystem : BaseXOnThresholdSyst
 {
     [Dependency] private readonly SharedAmbientSoundSystem _ambient = default!;
 
-    protected override void OnThresholdChanged(Entity<AmbientSoundOnThresholdComponent> ent, ref CurrentThresholdChangedEvent args)
+    protected override void OnThresholdChanged(Entity<AmbientSoundOnThresholdComponent> ent, ref StagedThresholdChangedEvent args)
     {
         if (args.NewThreshold is not { } newThreshold)
             return;

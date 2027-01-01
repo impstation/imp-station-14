@@ -152,8 +152,8 @@
   - type: StagedThreshold
     stagedThresholds:
       damage:
-        min: 0
-        max: 900
+        minValue: 0
+        maxValue: 900
         thresholds:
           0: Normal
           50: Warning
@@ -161,7 +161,7 @@
           500: Emergency
           900: Critical
       power:
-        min: 0
+        minValue: 0
         thresholds:
           5000: Warning
           7000: Danger
@@ -183,15 +183,6 @@
     - damage
     startColor: "#ffe000"
     endColor: "#ff5555"
-  - type: PeriodicTimerOnThreshold
-    keys:
-    - damage
-    periodicAfterThreshold:
-      Normal: 1
-      Warning: 1
-      Danger: 1
-      Emergency: 1
-      Critical: 15
   - type: SpamEmitSoundOnThreshold
     keys:
     - damage
@@ -206,7 +197,7 @@
         collection: SupermatterAccentDelam
       Critical:
         collection: SupermatterAccentDelam
-  - type: SpeechOnThreshold
+  - type: SpeechSoundOnThreshold
     keys:
     - damage
     sounds:
@@ -250,10 +241,10 @@
     keys:
     - power
     maxValue: 2500
-    startMin: 400
-    startMax: 600
-    endMin: 1.5
-    endMax: 2.5
+    startMinInterval: 400
+    startMaxInterval: 600
+    endMinInterval: 1.5
+    endMaxInterval: 2.5
 
 - type: entity
   parent: BaseSupermatter

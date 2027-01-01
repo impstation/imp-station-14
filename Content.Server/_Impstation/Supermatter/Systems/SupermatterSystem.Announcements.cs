@@ -12,14 +12,12 @@ public sealed partial class SupermatterSystem
     [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly RadioSystem _radio = default!;
 
-    protected override void OnPeriodicStagedThreshold(Entity<SupermatterComponent> ent)
+    private void Announce(Entity<SupermatterComponent> ent)
     {
-        if (ent.Comp.SuppressAnnouncements)
-            return;
-
         if (ent.Comp.DelaminationTime is { } delaminationTime)
         {
-            DelaminatingAnnouncement(ent, delaminationTime);
+            ent.Comp.AnnouncementTime = GetDelaminationAnnouncementDelay(delaminationTime) + Timing.CurTime;
+            AnnounceDelamination(ent, delaminationTime);
             return;
         }
 
@@ -28,13 +26,29 @@ public sealed partial class SupermatterSystem
             return;
 
         var damage = StagedThreshold.GetCurrentValue(ent.Owner, SupermatterConstants.DamageKey);
-        if (damage < ent.Comp.DamageArchived)
-            HealingAnnouncement(ent);
-        else if (damage > ent.Comp.DamageArchived)
-            DamagingAnnouncement(ent);
+        if (damage < ent.Comp.LastDamage)
+            AnnounceHealing(ent);
+        else if (damage > ent.Comp.LastDamage)
+            AnnounceDamage(ent);
+        else
+            return;
+
+        ent.Comp.AnnouncementTime = ent.Comp.AnnouncementDelay + Timing.CurTime;
     }
 
-    private void DelaminatingAnnouncement(Entity<SupermatterComponent> ent, TimeSpan delaminationTime)
+    private TimeSpan GetDelaminationAnnouncementDelay(TimeSpan delamTime)
+    {
+        var seconds = delamTime.TotalSeconds - Timing.CurTime.TotalSeconds;
+
+        return seconds switch
+        {
+            > 30 => TimeSpan.FromSeconds(10),
+            > 5 => TimeSpan.FromSeconds(5),
+            _ => TimeSpan.FromSeconds(1),
+        };
+    }
+
+    private void AnnounceDelamination(Entity<SupermatterComponent> ent, TimeSpan delaminationTime)
     {
         var seconds = Math.Ceiling(delaminationTime.TotalSeconds - Timing.CurTime.TotalSeconds);
         if (seconds <= 0)
@@ -47,18 +61,18 @@ public sealed partial class SupermatterSystem
             _ => Loc.GetString("supermatter-seconds-before-delam-imminent", ("seconds", seconds)),
         };
 
-        SendSupermatterAnnouncement(ent, message, true);
+        SendAnnouncement(ent, message, true);
     }
 
-    private void HealingAnnouncement(Entity<SupermatterComponent> ent)
+    private void AnnounceHealing(Entity<SupermatterComponent> ent)
     {
         var isEmergency = ent.Comp.Status >= SupermatterStatusType.Emergency;
         var message = Loc.GetString("supermatter-healing", ("integrity", GetIntegrity(ent.AsNullable()).ToString("0.00")));
 
-        SendSupermatterAnnouncement(ent, message, isEmergency, true);
+        SendAnnouncement(ent, message, isEmergency, true);
     }
 
-    private void DamagingAnnouncement(Entity<SupermatterComponent> ent)
+    private void AnnounceDamage(Entity<SupermatterComponent> ent)
     {
         // We don't want to send the 0% integrity message, and we only want to emit the warning if the supermatter is taking damage. 
         var isEmergency = ent.Comp.Status >= SupermatterStatusType.Emergency;
@@ -68,26 +82,26 @@ public sealed partial class SupermatterSystem
             ("type", name),
             ("integrity", GetIntegrity(ent.AsNullable()).ToString("0.00")));
 
-        SendSupermatterAnnouncement(ent, message, isEmergency);
+        SendAnnouncement(ent, message, isEmergency);
 
         if (StagedThreshold.IsLowestThresholdReached(ent.Owner, SupermatterConstants.PowerKey))
-            SendSupermatterAnnouncement(ent, Loc.GetString("supermatter-threshold-power"), isEmergency);
+            SendAnnouncement(ent, Loc.GetString("supermatter-warning-power"), isEmergency);
 
-        if (ent.Comp.PowerDecayInhibitor < SupermatterConstants.AnnouncementPowerDecayInhibitorMax)
-            SendSupermatterAnnouncement(ent, Loc.GetString("supermatter-threshold-power-decay-inhibitor"), isEmergency);
+        if (ent.Comp.PowerDecayInhibitor >= SupermatterConstants.AnnouncementMinPowerDecayInhibitor)
+            SendAnnouncement(ent, Loc.GetString("supermatter-warning-power-decay-inhibitor"), isEmergency);
 
         if (ent.Comp.GasStorage.TotalMoles >= SupermatterConstants.MolesDamageThreshold)
-            SendSupermatterAnnouncement(ent, Loc.GetString("supermatter-threshold-mole"), isEmergency);
+            SendAnnouncement(ent, Loc.GetString("supermatter-warning-mole"), isEmergency);
 
-        if (PrototypeManager.Resolve(ent.Comp.PreferredDelamination, out var delam) && delam.ThresholdMessage is { } delamMessage)
-            SendSupermatterAnnouncement(ent, Loc.GetString(delamMessage), isEmergency);
+        if (PrototypeManager.Resolve(ent.Comp.PreferredDelamination, out var delam) && delam.WarningMessage is { } delamMessage)
+            SendAnnouncement(ent, Loc.GetString(delamMessage), isEmergency);
     }
 
     /// <summary>
     /// Sends the given message to local chat and a radio channel
     /// </summary>
     /// <param name="global">If true, sends the message to the common radio</param>
-    private void SendSupermatterAnnouncement(Entity<SupermatterComponent> ent, string message, bool global = false, bool silent = false)
+    private void SendAnnouncement(Entity<SupermatterComponent> ent, string message, bool global = false, bool silent = false)
     {
         if (ent.Comp.SuppressAnnouncements)
             return;

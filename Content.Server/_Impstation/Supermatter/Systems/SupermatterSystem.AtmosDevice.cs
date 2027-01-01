@@ -25,24 +25,23 @@ public sealed partial class SupermatterSystem
 
     private void OnAtmosDeviceUpdate(Entity<SupermatterComponent> ent, ref AtmosDeviceUpdateEvent args)
     {
-        if (!_stagedThresholdQuery.TryComp(ent, out var stagedThreshold))
+        if (!_stagedThresholdQuery.TryComp(ent, out var threshold))
             return;
 
         var environment = _atmosphere.GetContainingMixture(ent.Owner, excite: true);
         ent.Comp.GasStorage = environment != null ? environment.RemoveRatio(ent.Comp.GasEfficiency) : GasMixture.SpaceGas;
 
-        // TODO actually have everything process by dt
         var soothing = _psychologicalSoothingReceiverQuery.TryComp(ent, out var psy) ? psy.SoothedCurrent : 0f;
-        var newPower = ProcessNewPower((ent, ent.Comp, stagedThreshold));
-        var powerDecay = GetPowerDecay(ent, newPower);
-        var power = Math.Max(newPower - powerDecay, 0f);
-        StagedThreshold.SetCurrentValue((ent, stagedThreshold), power, SupermatterConstants.PowerKey);
+        var newPower = ProcessNewPower((ent, ent.Comp, threshold), args.dt);
+        var power = ProcessPowerDecay(ent, newPower, args.dt);
+        StagedThreshold.SetCurrentValue((ent, threshold), power, SupermatterConstants.PowerKey);
 
         // Power without decay is being used for radiation and waste to match old behavior
+        // TODO: mabye mirror some TG changes?
         ProcessRadiation(ent, newPower);
         ProcessWaste(environment, ent.Comp.GasStorage, newPower, soothing, args.dt);
-        ProcessDamage((ent, ent.Comp, stagedThreshold), power, soothing);
-        ent.Comp.Status = GetStatus((ent, ent.Comp, stagedThreshold));
+        ProcessDamage((ent, ent.Comp, threshold), power, soothing, args.dt);
+        ent.Comp.Status = GetStatus((ent, ent.Comp, threshold));
 
         if (!ent.Comp.HasBeenPowered && power > 0)
             LogFirstPower(ent);
@@ -50,7 +49,7 @@ public sealed partial class SupermatterSystem
             ent.Comp.PreferredDelamination = GetPreferredDelamination(ent, power);
     }
 
-    private float ProcessNewPower(Entity<SupermatterComponent, StagedThresholdComponent> ent)
+    private float ProcessNewPower(Entity<SupermatterComponent, StagedThresholdComponent> ent, float dt)
     {
         // TotalMoles actually does a horizontal add so we can just store that value instead of recalculating it 5+ times
         var absorbedMoles = ent.Comp1.GasStorage.TotalMoles;
@@ -59,84 +58,87 @@ public sealed partial class SupermatterSystem
         var powerRatio = Math.Clamp(GetMixtureModifier(ent.Comp1.GasStorage, absorbedMoles, data => data.PowerMixRatio), 0.0f, 1.0f);
 
         // Miasma is really just microscopic particulate. It gets consumed like anything else that touches the crystal.
-        ent.Comp1.MatterPower += GetAmmoniaToMatterPower(ent, absorbedMoles, powerRatio);
+        ent.Comp1.MatterPower += ProcessAmmonia(ent, absorbedMoles, powerRatio, dt);
 
-        var addedPower = GetHeatPower(powerRatio, ent.Comp1.GasStorage.Temperature);
+        var addedPower = GetHeatPower(powerRatio, ent.Comp1.GasStorage.Temperature, dt);
         if (ent.Comp1.MatterPower > 0f)
-            addedPower += GetAbsorbedMatterPower(ent);
+            addedPower += ProcessMatterPower(ent, dt);
 
         return addedPower + StagedThreshold.GetCurrentValue((ent, ent.Comp2), SupermatterConstants.PowerKey);
     }
 
-    private static float GetAmmoniaToMatterPower(Entity<SupermatterComponent> ent, float totalMoles, float powerRatio)
+    private static float ProcessAmmonia(Entity<SupermatterComponent> ent, float absorbedMoles, float powerRatio, float dt)
     {
-        // TODO this needs more splitting up
-        // also move these if checks to the processnewpower method
         if (ent.Comp.GasEfficiency <= 0f)
             return 0f;
 
-        var ammoniaRatio = GetGasRatio(ent.Comp.GasStorage, totalMoles, Gas.Ammonia);
-        var gasEfficiency = Math.Min(ent.Comp.GasEfficiency, 1f);
-        var ammoniaPartialPressure = ent.Comp.GasStorage.Pressure / gasEfficiency * ammoniaRatio;
-        if (ammoniaPartialPressure <= SupermatterConstants.AmmoniaConsumptionPressure)
+        var ratio = GetGasRatio(ent.Comp.GasStorage, absorbedMoles, Gas.Ammonia);
+        var partialPressure = ent.Comp.GasStorage.Pressure / ent.Comp.GasEfficiency * ratio;
+        if (partialPressure <= SupermatterConstants.AmmoniaPressureThreshold)
             return 0f;
 
-        var ammoniaPressureConsumption = ammoniaPartialPressure - SupermatterConstants.AmmoniaConsumptionPressure;
-        var ammoniaPressureScaling = ammoniaPartialPressure + SupermatterConstants.AmmoniaPressureScaling;
+        var pressureAboveThreshold = partialPressure - SupermatterConstants.AmmoniaPressureThreshold;
+        var pressureScaling = partialPressure + SupermatterConstants.AmmoniaPressureOffset;
 
-        var ammoniaPowerMixScaling = 1 + powerRatio * SupermatterConstants.AmmoniaGasMixScaling;
-        var consumedAmmonia = Math.Clamp(ammoniaPressureConsumption / ammoniaPressureScaling * ammoniaPowerMixScaling, 0f, 1f);
+        var powerMixScaling = MathHelper.Lerp(1f, SupermatterConstants.AmmoniaPowerMixScaling, powerRatio);
+        var baseConsumedScaling = Math.Clamp(pressureAboveThreshold / pressureScaling * powerMixScaling, 0f, 1f);
+        var consumedScaling = Math.Clamp(baseConsumedScaling * dt * SupermatterConstants.AmmoniaConsumedScaling, 0f, 1f);
 
-        consumedAmmonia *= ammoniaRatio * totalMoles;
-        if (consumedAmmonia < Atmospherics.GasMinMoles)
+        var consumed = absorbedMoles * consumedScaling * ratio;
+        if (consumed < Atmospherics.GasMinMoles)
             return 0f;
 
-        ent.Comp.GasStorage.AdjustMoles(Gas.Ammonia, -consumedAmmonia);
-        return consumedAmmonia * SupermatterConstants.AmmoniaPowerGain;
+        ent.Comp.GasStorage.AdjustMoles(Gas.Ammonia, -consumed);
+        return consumed * SupermatterConstants.AmmoniaMatterPowerPerMole;
     }
 
-    private static float GetAbsorbedMatterPower(Entity<SupermatterComponent> ent)
-    {
-        // We base our removed power off 1/10 the matter power.
-        var possibleConvertedMatterPower = ent.Comp.MatterPower / SupermatterConstants.MatterPowerConversionDivisor;
-        var convertedMatter = Math.Max(possibleConvertedMatterPower, SupermatterConstants.MatterPowerConversionMin);
-        ent.Comp.MatterPower = Math.Max(ent.Comp.MatterPower - convertedMatter, 0);
-
-        return convertedMatter;
-    }
-
-    private static float GetHeatPower(float powerRatio, float temperature)
+    private static float GetHeatPower(float powerRatio, float temperature, float dt)
     {
         // Based on gas mix, makes the power more based on heat or less effected by heat
-        var tempFactor = powerRatio > SupermatterConstants.HeatEffectivenessPowerRatio
-            ? SupermatterConstants.HeatEffectivenessPowerRatioAbove
-            : SupermatterConstants.HeatEffectivenessPowerRatioBelow;
+        var heatFactor = powerRatio > SupermatterConstants.HeatPowerRatioThreshold
+            ? SupermatterConstants.HeatPowerAboveThreshold
+            : SupermatterConstants.HeatPowerBelowThreshold;
 
         // If there is more frezon and N2 than anything else, we receive no power increase from heat
-        return temperature * tempFactor / Atmospherics.T0C * powerRatio;
+        return temperature * heatFactor / Atmospherics.T0C * powerRatio * dt;
     }
 
-    private static float GetPowerDecay(Entity<SupermatterComponent> ent, float power)
+    private static float ProcessMatterPower(Entity<SupermatterComponent> ent, float dt)
+    {
+        var baseConverted = ent.Comp.MatterPower / SupermatterConstants.MatterPowerConversionDivisor;
+        var converted = Math.Max(baseConverted, SupermatterConstants.MatterPowerMinConversion) * dt;
+
+        ent.Comp.MatterPower = Math.Max(ent.Comp.MatterPower - converted, 0);
+        return converted;
+    }
+
+    private static float ProcessPowerDecay(Entity<SupermatterComponent> ent, float power, float dt)
     {
         var absorbedMoles = ent.Comp.GasStorage.TotalMoles;
 
         // Ramps up or down in increments up to the Co2 gas ratio
         // Given infinite time, the value will equal the Co2 gas ratio
         // Some value from 0-1
-        var co2Ratio = GetGasRatio(ent.Comp.GasStorage, absorbedMoles, Gas.CarbonDioxide);
-        var co2Change = Math.Clamp(co2Ratio - ent.Comp.PowerDecayDynamicScaling,
-                                    -SupermatterConstants.PowerDecayCo2MaxChange,
-                                    SupermatterConstants.PowerDecayCo2MaxChange);
-        ent.Comp.PowerDecayDynamicScaling = Math.Clamp(ent.Comp.PowerDecayDynamicScaling + co2Change, 0f, 1f);
+        var carbonDioxideRatio = GetGasRatio(ent.Comp.GasStorage, absorbedMoles, Gas.CarbonDioxide);
+        var maxDynamicScalingChange = SupermatterConstants.PowerDecayDynamicScalingMaxChange * dt;
+        var dynamicScalingChange = Math.Clamp(carbonDioxideRatio - ent.Comp.PowerDecayDynamicScaling,
+                                                -maxDynamicScalingChange,
+                                                maxDynamicScalingChange);
+        ent.Comp.PowerDecayDynamicScaling = Math.Clamp(ent.Comp.PowerDecayDynamicScaling + dynamicScalingChange, 0f, 1f);
 
         // We take the mol count, and scale it to be our inhibitor
-        var moleScaling = absorbedMoles / SupermatterConstants.PowerDecayMoleScalingDivisor;
-        ent.Comp.PowerDecayInhibitor = Math.Clamp(1 - ent.Comp.PowerDecayDynamicScaling * moleScaling, 0f, 1f);
+        var inhibitorMolesScaling = absorbedMoles / SupermatterConstants.PowerDecayInhibitorMolesDivisor;
+        ent.Comp.PowerDecayInhibitor = Math.Clamp(ent.Comp.PowerDecayDynamicScaling * inhibitorMolesScaling, 0f, 1f);
 
-        var powerDecayBase = MathF.Pow(power / SupermatterConstants.PowerDecayDivisor, SupermatterConstants.PowerDecayExponent);
+        // TODO: this curve differs based on dt
+        var maxPowerDecay = power * SupermatterConstants.PowerDecayMaxScaling;
+        var basePowerDecay = MathF.Pow(power / SupermatterConstants.PowerDecayDivisor, SupermatterConstants.PowerDecayExponent);
+        var clampedPowerDecay = Math.Min(basePowerDecay, maxPowerDecay);
+        var powerDecay = MathHelper.Lerp(clampedPowerDecay * dt, 0f, ent.Comp.PowerDecayInhibitor);
 
-        // BIG TODO LOOK AT THIS FOR DT USAGE
-        return Math.Clamp(powerDecayBase * ent.Comp.PowerDecayInhibitor, 0f, power * 0.83f * ent.Comp.PowerDecayInhibitor);
+        // TODO: https://github.com/tgstation/tgstation/pull/67515, https://github.com/tgstation/tgstation/pull/67982
+        // Implementing gets complicated due to needing to factor in dt, with there being a possible change in threshold mid dt
+        return Math.Max(power - powerDecay, 0f);
     }
 
     private void ProcessRadiation(Entity<SupermatterComponent> ent, float power)
@@ -146,88 +148,93 @@ public sealed partial class SupermatterSystem
 
         var transmissionScaling = GetTransmissionScaling(ent.Comp.GasStorage);
 
-        var powerRads = power * SupermatterConstants.RadiationPowerScaling;
-        var scaledPowerRads = powerRads * transmissionScaling * ent.Comp.RadiationPowerScaling;
+        var powerRadiation = power * SupermatterConstants.RadiationPerPower;
+        var scaledPowerRadiation = powerRadiation * transmissionScaling * ent.Comp.RadiationPowerScaling;
 
-        rad.Intensity = ent.Comp.RadiationBase + scaledPowerRads;
+        rad.Intensity = ent.Comp.RadiationBase + scaledPowerRadiation;
         var slope = rad.Intensity / SupermatterConstants.RadiationSlopeDivisor;
-        rad.Slope = Math.Clamp(slope, SupermatterConstants.RadiationSlopeMin, SupermatterConstants.RadiationSlopeMax);
+        rad.Slope = Math.Clamp(slope, SupermatterConstants.RadiationMinSlope, SupermatterConstants.RadiationMaxSlope);
     }
 
     private static float GetTransmissionScaling(GasMixture gasStorage)
     {
         var absorbedMoles = gasStorage.TotalMoles;
 
-        var h2ORatio = GetGasRatio(gasStorage, absorbedMoles, Gas.WaterVapor);
-        var h2OScaling = MathHelper.Lerp(SupermatterConstants.TransmissionH2OStart, SupermatterConstants.TransmissionH2OEnd, h2ORatio);
+        var waterVaporRatio = GetGasRatio(gasStorage, absorbedMoles, Gas.WaterVapor);
+        var waterVaporScaling = MathHelper.Lerp(1f, SupermatterConstants.TransmissionWaterVaporScaling, waterVaporRatio);
 
-        var transmissionBonus = GetMixtureModifier(gasStorage, absorbedMoles, data => data.TransmitModifier);
-        transmissionBonus *= h2OScaling;
+        var modifier = GetMixtureModifier(gasStorage, absorbedMoles, data => data.TransmitModifier);
+        modifier *= waterVaporScaling;
 
-        var transmissionBonusScaling = transmissionBonus / SupermatterConstants.TransmissionBonusDivisor;
-        return Math.Max(0, transmissionBonusScaling + SupermatterConstants.TransmissionBaseScaling);
+        var modifierBonus = modifier / SupermatterConstants.TransmissionModifierDivisor;
+        return Math.Max(0, 1f + modifierBonus);
     }
 
-    private void ProcessWaste(GasMixture? environment, GasMixture gasStorage, float power, float soothing, float deltaTime)
+    private void ProcessWaste(GasMixture? environment, GasMixture gasStorage, float power, float soothing, float dt)
     {
         if (environment == null)
             return;
 
         // Psychological soothing can reduce the energy used for waste gasses and temperatures
-        var soothingScaling = MathHelper.Lerp(SupermatterConstants.WasteSoothingStart, SupermatterConstants.WasteSoothingEnd, soothing);
+        var soothingScaling = MathHelper.Lerp(1f, SupermatterConstants.WasteSoothingScaling, soothing);
 
         // This has to be differentiated with respect to time, since its going to be interacting with systems
-        // that also differentiate. Basically, if we don't multiply by deltaTime, the supermatter will explode faster if your server's tickrate is higher.
-        var energy = power * SupermatterConstants.WastePowerScaling * soothingScaling * deltaTime;
+        // that also differentiate. Basically, if we don't multiply by dt, the supermatter will explode faster if your server's tickrate is higher.
+        var energy = power * SupermatterConstants.WastePowerScaling * soothingScaling * dt;
 
-        var gasReleased = GetReleaseGas(gasStorage, energy);
+        var waste = GetWasteGas(gasStorage, energy, dt);
 
         // Release the waste
-        _atmosphere.Merge(environment, gasReleased);
+        _atmosphere.Merge(environment, waste);
     }
 
-    private static GasMixture GetReleaseGas(GasMixture gasStorage, float energy)
+    private static GasMixture GetWasteGas(GasMixture gasStorage, float energy, float dt)
     {
-        var gasReleased = gasStorage.Clone();
-        var wasteModifier = Math.Max(GetMixtureModifier(gasStorage, gasStorage.TotalMoles, data => data.WasteModifier), SupermatterConstants.ReleaseGasModifierMin);
-        var maxWasteTemperature = wasteModifier * SupermatterConstants.ReleaseGasMaxTemperatureScaling;
+        var waste = gasStorage.Clone();
+        var modifier = Math.Max(GetMixtureModifier(gasStorage, gasStorage.TotalMoles, data => data.WasteModifier),
+                                SupermatterConstants.WasteMinModifier);
+        var maxTemperature = modifier * SupermatterConstants.WasteMaxTemperatureScaling;
 
-        if (gasReleased.Temperature < maxWasteTemperature)
+        if (waste.Temperature < maxTemperature)
         {
             // Keep in mind we are only adding this temperature to (efficiency)% of the one tile the rock is on.
             // An increase of 4°C at 25% efficiency here results in an increase of 1°C / (#tilesincore) overall.
-            gasReleased.Temperature += energy * wasteModifier / SupermatterConstants.ReleaseGasTemperatureDivisor;
-            gasReleased.Temperature = Math.Min(gasReleased.Temperature, maxWasteTemperature);
+            waste.Temperature += energy * modifier / SupermatterConstants.WasteTemperatureDivisor;
+            waste.Temperature = Math.Min(waste.Temperature, maxTemperature);
         }
 
-        gasReleased.AdjustMoles(
+        waste.AdjustMoles(
             Gas.Plasma,
-            Math.Max(energy * wasteModifier / SupermatterConstants.ReleaseGasPlasmaDivisor, 0f));
-        gasReleased.AdjustMoles(
-            Gas.Oxygen,
-            Math.Max((energy + gasReleased.Temperature * wasteModifier - Atmospherics.T0C) / SupermatterConstants.ReleaseGasOxygenDivisor, 0f));
+            Math.Max(energy * modifier / SupermatterConstants.WastePlasmaDivisor, 0f));
 
-        return gasReleased;
+        var baseOxygenTemperatureEnergy = waste.Temperature * modifier - Atmospherics.T0C;
+        var oxygenTemperatureEnergy = baseOxygenTemperatureEnergy * SupermatterConstants.WasteOxygenTemperatureScaling * dt;
+        waste.AdjustMoles(
+            Gas.Oxygen,
+            Math.Max((energy + oxygenTemperatureEnergy) / SupermatterConstants.WasteOxygenDivisor, 0f));
+
+        return waste;
     }
 
-    private void ProcessDamage(Entity<SupermatterComponent, StagedThresholdComponent> ent, float power, float soothing)
+    private void ProcessDamage(Entity<SupermatterComponent, StagedThresholdComponent> ent, float power, float soothing, float dt)
     {
-        ent.Comp1.DamageArchived = StagedThreshold.GetCurrentValue((ent, ent.Comp2), SupermatterConstants.DamageKey);
+        ent.Comp1.LastDamage = StagedThreshold.GetCurrentValue((ent, ent.Comp2), SupermatterConstants.DamageKey);
 
         var absorbedMoles = ent.Comp1.GasStorage.TotalMoles;
         var delaminationThreshold = StagedThreshold.GetHighestThresholdValue((ent, ent.Comp2), SupermatterConstants.DamageKey);
+        var maxDamage = SupermatterConstants.MaxDamageScaling * delaminationThreshold;
 
         // We're in space or there is no gas to process
         if (absorbedMoles < Atmospherics.GasMinMoles)
         {
-            var voidDamage = SupermatterConstants.DamageMaxPerProcessing * delaminationThreshold / SupermatterConstants.DamageVoidDivisor;
-            StagedThreshold.ChangeCurrentValue((ent, ent.Comp2), voidDamage, SupermatterConstants.DamageKey);
+            var voidDamage = maxDamage / 2f;
+            StagedThreshold.ChangeCurrentValue((ent, ent.Comp2), voidDamage * dt, SupermatterConstants.DamageKey);
             return;
         }
 
         var totalDamage = 0f;
         totalDamage += GetPowerDamage((ent, ent.Comp2), power);
-        totalDamage += GetMoleDamage(absorbedMoles);
+        totalDamage += GetMolesDamage(absorbedMoles);
 
         var temperature = ent.Comp1.GasStorage.Temperature;
         totalDamage += GetHeatDamage(ent.Comp1.GasStorage, absorbedMoles, temperature);
@@ -235,56 +242,56 @@ public sealed partial class SupermatterSystem
         if (absorbedMoles < SupermatterConstants.MolesDamageThreshold)
             totalDamage += GetHeatHealing(temperature, soothing);
 
-        var damage = Math.Min(totalDamage, SupermatterConstants.DamageMaxPerProcessing * delaminationThreshold);
-        StagedThreshold.ChangeCurrentValue((ent, ent.Comp2), damage, SupermatterConstants.DamageKey);
+        var damage = Math.Min(totalDamage, maxDamage);
+        StagedThreshold.ChangeCurrentValue((ent, ent.Comp2), damage * dt, SupermatterConstants.DamageKey);
     }
 
     private float GetPowerDamage(Entity<StagedThresholdComponent> ent, float power)
     {
         // Power only starts affecting damage when above initial threshold
-        var powerThreshold = StagedThreshold.GetLowestThresholdValue(ent.AsNullable(), SupermatterConstants.PowerKey);
-        var powerAboveThreshold = Math.Max(power - powerThreshold, 0f);
+        var threshold = StagedThreshold.GetLowestThresholdValue(ent.AsNullable(), SupermatterConstants.PowerKey);
+        var aboveThreshold = Math.Max(power - threshold, 0f);
 
-        return powerAboveThreshold / SupermatterConstants.PowerDamageDivisor;
+        return aboveThreshold / SupermatterConstants.PowerDamageDivisor;
     }
 
-    private static float GetMoleDamage(float absorbedMoles)
+    private static float GetMolesDamage(float absorbedMoles)
     {
         // Mol count only starts affecting damage when it is above mole penalty threshold
-        var molesAboveThreshold = Math.Max(absorbedMoles - SupermatterConstants.MolesDamageThreshold, 0f);
-        return molesAboveThreshold / SupermatterConstants.MolesDamageDivisor;
+        var aboveThreshold = Math.Max(absorbedMoles - SupermatterConstants.MolesDamageThreshold, 0f);
+        return aboveThreshold / SupermatterConstants.MolesDamageDivisor;
     }
 
     private static float GetHeatDamage(GasMixture gasStorage, float absorbedMoles, float temperature)
     {
-        var molesHeatScaling = Math.Clamp(absorbedMoles / SupermatterConstants.HeatMolesScalingDivisor,
-                                            SupermatterConstants.HeatMolesScalingMin,
+        var molesScaling = Math.Clamp(absorbedMoles / SupermatterConstants.HeatMolesScalingDivisor,
+                                            SupermatterConstants.HeatMinMolesScaling,
                                             1f);
-        var heat = temperature * molesHeatScaling;
+        var scaledTemperature = temperature * molesScaling;
 
         // Affects the damage heat does to the crystal
-        var heatResistance = Math.Max(GetMixtureModifier(gasStorage, absorbedMoles, data => data.HeatResistance), 1);
-        var heatThreshold = SupermatterConstants.HeatDamageThresholdK * heatResistance;
+        var resistance = Math.Max(GetMixtureModifier(gasStorage, absorbedMoles, data => data.HeatResistance), 1);
+        var threshold = SupermatterConstants.HeatDamageThreshold * resistance;
 
-        var heatAboveThreshold = Math.Max(heat - heatThreshold, 0f);
+        var aboveThreshold = Math.Max(scaledTemperature - threshold, 0f);
 
         // More moles of gases are harder to heat than fewer, so let's scale heat damage around them
-        var molesHeatDamageScaling = Math.Max(absorbedMoles / SupermatterConstants.HeatMolesDamageScalingDivisor,
-                                                SupermatterConstants.HeatMolesDamageScalingMin);
+        var molesDamageScaling = Math.Max(absorbedMoles / SupermatterConstants.HeatMolesDamageScalingDivisor,
+                                                SupermatterConstants.HeatMinMolesDamageScaling);
 
-        return heatAboveThreshold * molesHeatDamageScaling / SupermatterConstants.HeatDamageDivisor;
+        return aboveThreshold * molesDamageScaling / SupermatterConstants.HeatDamageDivisor;
     }
 
     private static float GetHeatHealing(float temperature, float soothing)
     {
         // Only has a net positive effect when the temp is below the temp threshold
         // Psychologists increase this temp min
-        var soothingBonus = soothing * SupermatterConstants.HeatHealingSoothingScaling;
+        var threshold = MathHelper.Lerp(SupermatterConstants.HeatDamageThreshold,
+                                        SupermatterConstants.HeatHealingSoothingThreshold,
+                                        soothing);
+        var belowThreshold = Math.Min(temperature - threshold, 0f);
 
-        var heatHealingThreshold = SupermatterConstants.HeatDamageThresholdK + soothingBonus;
-        var heatHealingBelowThreshold = Math.Min(temperature - heatHealingThreshold, 0f);
-
-        return heatHealingBelowThreshold / SupermatterConstants.HeatHealingDivisor;
+        return belowThreshold / SupermatterConstants.HeatHealingDivisor;
     }
 
     private static float GetGasRatio(GasMixture gasStorage, float totalMoles, Gas gas)

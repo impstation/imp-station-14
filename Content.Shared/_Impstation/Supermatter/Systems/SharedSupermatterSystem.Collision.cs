@@ -19,13 +19,13 @@ public abstract partial class SharedSupermatterSystem
     {
         _unremoveableQuery = GetEntityQuery<UnremoveableComponent>();
 
-        SubscribeLocalEvent<SupermatterComponent, InteractUsingEvent>(OnItemInteract);
-        SubscribeLocalEvent<SupermatterComponent, InteractHandEvent>(OnHandInteract);
-        SubscribeLocalEvent<SupermatterComponent, StartCollideEvent>(OnCollideEvent);
+        SubscribeLocalEvent<SupermatterComponent, InteractUsingEvent>(OnInteractUsing);
+        SubscribeLocalEvent<SupermatterComponent, InteractHandEvent>(OnInteractHand);
+        SubscribeLocalEvent<SupermatterComponent, StartCollideEvent>(OnCollide);
         SubscribeLocalEvent<SupermatterComponent, EmbeddedEvent>(OnEmbedded);
     }
 
-    private void OnItemInteract(Entity<SupermatterComponent> ent, ref InteractUsingEvent args)
+    private void OnInteractUsing(Entity<SupermatterComponent> ent, ref InteractUsingEvent args)
     {
         if (args.Handled)
             return;
@@ -64,7 +64,7 @@ public abstract partial class SharedSupermatterSystem
         args.Handled = true;
     }
 
-    private void OnHandInteract(Entity<SupermatterComponent> ent, ref InteractHandEvent args)
+    private void OnInteractHand(Entity<SupermatterComponent> ent, ref InteractHandEvent args)
     {
         if (args.Handled)
             return;
@@ -72,7 +72,7 @@ public abstract partial class SharedSupermatterSystem
         args.Handled = TryCollision(ent, args.User);
     }
 
-    private void OnCollideEvent(Entity<SupermatterComponent> ent, ref StartCollideEvent args)
+    private void OnCollide(Entity<SupermatterComponent> ent, ref StartCollideEvent args)
     {
         if (args.OtherBody.BodyType == BodyType.Static)
             return;

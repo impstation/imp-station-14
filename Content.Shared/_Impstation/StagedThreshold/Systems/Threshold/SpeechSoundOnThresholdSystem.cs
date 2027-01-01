@@ -3,9 +3,9 @@ using Content.Shared.Speech;
 
 namespace Content.Shared._Impstation.StagedThreshold.Systems.Threshold;
 
-public sealed partial class SpeechOnThresholdSystem : BaseXOnThresholdSystem<SpeechOnThresholdComponent>
+public sealed partial class SpeechSoundOnThresholdSystem : BaseXOnThresholdSystem<SpeechSoundOnThresholdComponent>
 {
-    protected override void OnThresholdChanged(Entity<SpeechOnThresholdComponent> ent, ref CurrentThresholdChangedEvent args)
+    protected override void OnThresholdChanged(Entity<SpeechSoundOnThresholdComponent> ent, ref StagedThresholdChangedEvent args)
     {
         if (args.NewThreshold is not { } newThreshold)
             return;

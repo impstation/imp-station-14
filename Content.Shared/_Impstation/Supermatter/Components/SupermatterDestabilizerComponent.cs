@@ -12,11 +12,11 @@ public sealed partial class SupermatterDestabilizerComponent : Component
     public ProtoId<SupermatterDelaminationPrototype> Delamination;
 
     [DataField]
-    public List<EntProtoId<GameRuleComponent>> AddedGameRules = new();
+    public List<EntProtoId<GameRuleComponent>> GameRules = new();
 
     [DataField]
-    public float MaxPercentDamage;
+    public float MaxDamageRatio;
 
     [DataField]
-    public TimeSpan RequiredTime = TimeSpan.FromSeconds(30);
+    public TimeSpan Delay = TimeSpan.FromSeconds(5);
 }

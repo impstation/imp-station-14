@@ -9,7 +9,7 @@ public sealed partial class LightningOnThresholdSystem : BaseXOnThresholdSystem<
 {
     [Dependency] private readonly LightningSystem _lightning = default!;
 
-    protected override void OnThresholdChanged(Entity<LightningOnThresholdComponent> ent, ref CurrentThresholdChangedEvent args)
+    protected override void OnThresholdChanged(Entity<LightningOnThresholdComponent> ent, ref StagedThresholdChangedEvent args)
     {
         // oughghgh
     }

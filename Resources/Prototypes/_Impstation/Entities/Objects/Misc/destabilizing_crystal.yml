@@ -10,8 +10,8 @@
     - state: destabilizing_crystal
   - type: SupermatterDestabilizer
     delamination: CascadeSupermatterDelamination
-    addedGameRules:
+    gameRules:
     - CascadeDestabilizerAnnouncementRule
     - CascadeDestabilizerDeltaAlertRule
-    maxPercentDamage: 0.2
+    maxDamageRatio: 0.2
   - type: SupermatterImmune

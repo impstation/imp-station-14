@@ -6,7 +6,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._Impstation.StagedThreshold.Components.Threshold;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-public sealed partial class SpeechOnThresholdComponent : BaseXOnStagedThresholdComponent
+public sealed partial class SpeechSoundOnThresholdComponent : BaseXOnStagedThresholdComponent
 {
     [DataField, AutoNetworkedField]
     public Dictionary<ProtoId<StagedThresholdPrototype>, ProtoId<SpeechSoundsPrototype>?> Sounds = new();

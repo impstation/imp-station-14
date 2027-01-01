@@ -177,7 +177,7 @@ public sealed class SupermatterConsoleSystem : SharedSupermatterConsoleSystem
         if (sm.GasStorage != null)
             gases = sm.GasStorage;
 
-        var tempThreshold = SupermatterConstants.HeatDamageThresholdK;
+        var tempThreshold = SupermatterConstants.HeatDamageThreshold;
 
         return new SupermatterFocusData(
             GetNetEntity(focusSupermatter.Value),

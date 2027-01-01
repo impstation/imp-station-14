@@ -14,6 +14,13 @@ supermatter-cascade-player-message-4 =
 supermatter-cascade-player-message-5 =
     A drowning sense of dread washes over you.
 
+supermatter-destabilize-start =
+    You begin carefully holding the crystal onto the supermatter...
+supermatter-destabilize-end =
+    You feel the supermatter begin to pulsate, with the world shaking to its rhythm.
+supermatter-destabilize-integrity-low =
+    The supermatter rejects the crystal, unable to absorb it due to its failing integrity.
+
 supermatter-collide =
     {CAPITALIZE(THE($target))} slams into {THE($sm)}!
 supermatter-collide-mob =
@@ -34,13 +41,13 @@ supermatter-warning =
 supermatter-emergency =
     DANGER! {$typeUpper} hyperstructure integrity reaching critical levels! Integrity: {$integrity}%.
 
-supermatter-threshold-power =
+supermatter-warning-power =
     Warning: Hyperstructure has reached dangerous power level.
-supermatter-threshold-power-decay-inhibitor =
+supermatter-warning-power-decay-inhibitor =
     DANGER: CHARGE INERTIA CHAIN REACTION IN PROGRESS.
-supermatter-threshold-mole =
+supermatter-warning-mole =
     Warning: Critical coolant mass reached.
-supermatter-threshold-cascade =
+supermatter-warning-cascade =
     DANGER: Hyperstructure oscillation frequency out of bounds.
 
 supermatter-delam-cancel =
@@ -49,7 +56,7 @@ supermatter-delam-generic =
     {$typeUpper} DELAMINATION IMMINENT! {$typeUpper} has reached critical integrity failure!
 supermatter-delam-explosion =
     {$typeUpper} DELAMINATION IMMINENT! The {$type} has reached critical integrity failure! Emergency causality destabilization field has been engaged.
-supermatter-delam-overmass =
+supermatter-delam-singularity =
     {$typeUpper} DELAMINATION IMMINENT! {$typeUpper} hyperstructure integrity has reached critical mass failure! Singularity formation imminent!
 supermatter-delam-tesla =
     {$typeUpper} DELAMINATION IMMINENT! {$typeUpper} hyperstructure integrity has reached critical power surge failure! Energy ball formation imminent!

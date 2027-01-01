@@ -1,5 +1,4 @@
 using Content.Shared._Impstation.StagedThreshold;
-using Content.Shared._Impstation.StagedThreshold.Systems.Threshold;
 using Content.Shared._Impstation.StagedThreshold.Systems.Value;
 using Content.Shared._Impstation.Supermatter.Components;
 using Content.Shared.Administration.Logs;
@@ -41,7 +40,6 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
 
         SubscribeLocalEvent<SupermatterComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<SupermatterComponent, BeforeSpamEmitIntervalOnValueEvent>(OnBeforeSpamEmitIntervalOnValue);
-        SubscribeLocalEvent<SupermatterComponent, PeriodicStagedThresholdEvent>(OnPeriodicStagedThreshold);
     }
 
     private void OnExamine(Entity<SupermatterComponent> ent, ref ExaminedEvent args)
@@ -61,26 +59,4 @@ public abstract partial class SharedSupermatterSystem : EntitySystem
         var damage = StagedThreshold.GetCurrentValue(ent.Owner, SupermatterConstants.DamageKey);
         args.Blend *= damage / SupermatterConstants.AccentSoundDamageDivisor;
     }
-
-    private void OnPeriodicStagedThreshold(Entity<SupermatterComponent> ent, ref PeriodicStagedThresholdEvent args)
-    {
-        if (ent.Comp.DelaminationTime is { } delamTime)
-            args.PeriodicInterval = GetDelaminationAnnouncementDelay(delamTime);
-
-        OnPeriodicStagedThreshold(ent);
-    }
-
-    private TimeSpan GetDelaminationAnnouncementDelay(TimeSpan delamTime)
-    {
-        var seconds = delamTime.TotalSeconds - Timing.CurTime.TotalSeconds;
-
-        return seconds switch
-        {
-            > 30 => TimeSpan.FromSeconds(10),
-            > 5 => TimeSpan.FromSeconds(5),
-            _ => TimeSpan.FromSeconds(1),
-        };
-    }
-
-    protected virtual void OnPeriodicStagedThreshold(Entity<SupermatterComponent> ent) { }
 }

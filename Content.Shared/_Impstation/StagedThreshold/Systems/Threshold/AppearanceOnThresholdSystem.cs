@@ -7,7 +7,7 @@ public sealed partial class AppearanceOnThresholdSystem : BaseXOnThresholdSystem
 {
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
 
-    protected override void OnThresholdChanged(Entity<AppearanceOnThresholdComponent> ent, ref CurrentThresholdChangedEvent args)
+    protected override void OnThresholdChanged(Entity<AppearanceOnThresholdComponent> ent, ref StagedThresholdChangedEvent args)
     {
         if (args.NewThreshold is not { } newThreshold)
             return;

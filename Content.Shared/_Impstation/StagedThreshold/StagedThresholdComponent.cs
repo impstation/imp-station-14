@@ -23,8 +23,8 @@ public partial record struct StagedThresholdData
     public SortedDictionary<float, ProtoId<StagedThresholdPrototype>> Thresholds = new();
 
     [DataField]
-    public float? Min;
+    public float? MinValue;
 
     [DataField]
-    public float? Max;
+    public float? MaxValue;
 }

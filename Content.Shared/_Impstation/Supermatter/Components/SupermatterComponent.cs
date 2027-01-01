@@ -67,7 +67,7 @@ public sealed partial class SupermatterComponent : Component
     /// Uses <see cref="PowerDecayDynamicScaling"/> and <see cref="GasStorage"/> to lessen the effects of power decay
     /// </summary>
     [ViewVariables]
-    public float PowerDecayInhibitor = 1;
+    public float PowerDecayInhibitor;
 
     #endregion
 
@@ -106,9 +106,9 @@ public sealed partial class SupermatterComponent : Component
     public List<ProtoId<SupermatterDelaminationPrototype>> EnabledDelaminations = new();
 
     [DataField]
-    public bool DestabilizerAffected;
+    public bool Destabilizable;
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public ProtoId<SupermatterDelaminationPrototype>? ForcedDelamination;
 
     [DataField]
@@ -129,7 +129,7 @@ public sealed partial class SupermatterComponent : Component
     /// <summary>
     /// Time when the delamination will occur
     /// </summary>
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField, AutoNetworkedField]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan? DelaminationTime;
 
     #endregion
@@ -148,8 +148,20 @@ public sealed partial class SupermatterComponent : Component
     [DataField]
     public ProtoId<RadioChannelPrototype> Channel = "Engineering";
 
+    /// <summary>
+    /// Time between announcements
+    /// </summary>
+    [DataField]
+    public TimeSpan AnnouncementDelay = TimeSpan.FromSeconds(60);
+
     [ViewVariables]
-    public float DamageArchived;
+    public float LastDamage;
+
+    /// <summary>
+    /// Time when a announcement will occur
+    /// </summary>
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan AnnouncementTime;
 
     #endregion
 

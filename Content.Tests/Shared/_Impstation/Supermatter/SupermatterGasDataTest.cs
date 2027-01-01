@@ -7,7 +7,7 @@ namespace Content.Tests.Shared._Impstation.Supermatter;
 
 [TestFixture, TestOf(typeof(SupermatterConstants))]
 [Parallelizable(ParallelScope.All)]
-public sealed class GasDataTest
+public sealed class SupermatterGasDataTest
 {
     /// <summary>
     /// Assert that the supermatter has data for all gases.

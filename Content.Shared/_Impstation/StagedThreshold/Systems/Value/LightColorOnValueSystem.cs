@@ -7,7 +7,7 @@ public sealed partial class LightColorOnValueSystem : BaseXOnValueSystem<LightCo
 {
     [Dependency] private readonly SharedPointLightSystem _light = default!;
 
-    protected override void OnValueChanged(Entity<LightColorOnValueComponent> ent, ref CurrentValueChangedEvent args)
+    protected override void OnValueChanged(Entity<LightColorOnValueComponent> ent, ref StagedThresholdValueChangedEvent args)
     {
         if (!_light.TryGetLight(ent, out var light))
             return;

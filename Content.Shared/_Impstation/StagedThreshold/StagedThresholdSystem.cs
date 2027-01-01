@@ -51,7 +51,7 @@ public sealed partial class StagedThresholdSystem : EntitySystem
         else
             ent.Comp.CurrentThresholds.Remove(key);
 
-        var ev = new CurrentThresholdChangedEvent(newThreshold, oldThreshold, key);
+        var ev = new StagedThresholdChangedEvent(oldThreshold, newThreshold, key);
         RaiseLocalEvent(ent, ref ev);
         Dirty(ent);
     }

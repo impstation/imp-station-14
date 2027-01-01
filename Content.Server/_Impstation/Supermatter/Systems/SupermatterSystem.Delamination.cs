@@ -24,40 +24,25 @@ public sealed partial class SupermatterSystem
 
     private void InitializeDelamination()
     {
-        SubscribeLocalEvent<SupermatterComponent, CurrentThresholdChangedEvent>(OnCurrentThresholdChanged);
+        SubscribeLocalEvent<SupermatterComponent, StagedThresholdChangedEvent>(OnStagedThresholdChanged);
     }
 
-    public override void Update(float frameTime)
-    {
-        base.Update(frameTime);
-
-        var query = EntityQueryEnumerator<SupermatterComponent>();
-        while (query.MoveNext(out var uid, out var comp))
-        {
-            if (comp.DelaminationTime is not { } delaminationTime
-                || delaminationTime > Timing.CurTime)
-                continue;
-
-            Delaminate((uid, comp));
-        }
-    }
-
-    protected override void OnDestabilizerDoAfter(List<EntProtoId<GameRuleComponent>> gameRules)
+    protected override void OnSupermatterDestabilizerDoAfter(List<EntProtoId<GameRuleComponent>> gameRules)
     {
         foreach (var gameRule in gameRules)
             _gameTicker.StartGameRule(gameRule);
     }
 
-    private void OnCurrentThresholdChanged(Entity<SupermatterComponent> ent, ref CurrentThresholdChangedEvent args)
+    private void OnStagedThresholdChanged(Entity<SupermatterComponent> ent, ref StagedThresholdChangedEvent args)
     {
         if (args.Key != SupermatterConstants.DamageKey)
             return;
 
-        if (!_stagedThresholdQuery.TryComp(ent, out var stagedThreshold))
+        if (!_stagedThresholdQuery.TryComp(ent, out var threshold))
             return;
 
         var oldStatus = ent.Comp.Status;
-        ent.Comp.Status = GetStatus((ent, ent.Comp, stagedThreshold));
+        ent.Comp.Status = GetStatus((ent, ent.Comp, threshold));
 
         if (ent.Comp.Status == SupermatterStatusType.Delaminating)
             StartDelamination(ent);
@@ -68,8 +53,8 @@ public sealed partial class SupermatterSystem
     private void StartDelamination(Entity<SupermatterComponent> ent)
     {
         ent.Comp.PreferredDelamination = GetPreferredDelamination(ent, StagedThreshold.GetCurrentValue(ent.Owner, SupermatterConstants.PowerKey));
-        ent.Comp.DelaminationTime = Timing.CurTime + ent.Comp.DelaminationDelay;
-        Dirty(ent);
+        ent.Comp.DelaminationTime = ent.Comp.DelaminationDelay + Timing.CurTime;
+        ent.Comp.AnnouncementTime = ent.Comp.DelaminationDelay / 2f + Timing.CurTime;
 
         if (!PrototypeManager.Resolve(ent.Comp.PreferredDelamination, out var delam))
             return;
@@ -83,18 +68,18 @@ public sealed partial class SupermatterSystem
             ("type", name)));
         sb.Append(Loc.GetString("supermatter-time-before-delam", ("seconds", ent.Comp.DelaminationDelay.TotalSeconds)));
 
-        SendSupermatterAnnouncement(ent, sb.ToString(), true);
+        SendAnnouncement(ent, sb.ToString(), true);
     }
 
     private void CancelDelamination(Entity<SupermatterComponent> ent)
     {
         ent.Comp.DelaminationTime = null;
-        Dirty(ent);
+        ent.Comp.AnnouncementTime = ent.Comp.AnnouncementDelay + Timing.CurTime;
 
         AdminLogger.Add(LogType.Unknown, LogImpact.Medium, $"{ToPrettyString(ent):uid} delamination cancelled");
 
         var integrity = GetIntegrity(ent.AsNullable()).ToString("0.00");
-        SendSupermatterAnnouncement(ent, Loc.GetString("supermatter-delam-cancel", ("integrity", integrity)), true, true);
+        SendAnnouncement(ent, Loc.GetString("supermatter-delam-cancel", ("integrity", integrity)), true, true);
     }
 
     private void Delaminate(Entity<SupermatterComponent> ent)
@@ -107,6 +92,9 @@ public sealed partial class SupermatterSystem
             QueueDel(ent);
             return;
         }
+
+        ent.Comp.DelaminationTime = null;
+        ent.Comp.AnnouncementTime = ent.Comp.AnnouncementDelay + Timing.CurTime;
 
         AdminLogger.Add(LogType.Unknown, LogImpact.Medium, $"{ToPrettyString(ent):uid} delaminated with type {ent.Comp.PreferredDelamination} at {Transform(ent).Coordinates:coordinates}");
         _chatManager.SendAdminAlert($"{ToPrettyString(ent):uid} delaminated with type {ent.Comp.PreferredDelamination} at {Transform(ent).Coordinates:coordinates}");
@@ -135,10 +123,6 @@ public sealed partial class SupermatterSystem
             _entityEffects.ApplyEffects(uid, delam.MobEffects);
 
         _entityEffects.ApplyEffects(ent, delam.SupermatterEffects);
-
-        // Not every delamination will automatically destroy the supermatter.
-        // So we're going to queue it for deletion just to be sure.
-        QueueDel(ent);
     }
 
     /// <summary>
@@ -177,9 +161,9 @@ public sealed partial class SupermatterSystem
         if (req.MaxMoles is { } maxMoles && absorbedMoles > maxMoles)
             return false;
 
-        if (req.GasRatio is { Count: > 0 })
+        if (req.MinGasRatio is { Count: > 0 })
         {
-            foreach (var (gas, minRatio) in req.GasRatio)
+            foreach (var (gas, minRatio) in req.MinGasRatio)
             {
                 if (GetGasRatio(gasStorage, absorbedMoles, gas) >= minRatio)
                     continue;

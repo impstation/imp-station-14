@@ -7,7 +7,7 @@ namespace Content.Shared._Impstation.Supermatter.Systems;
 public abstract partial class SharedSupermatterSystem
 {
     /// <summary>
-    /// Returns the integrity rounded to hundreds, e.g. 100.00%
+    /// Returns the integrity
     /// </summary>
     [PublicAPI]
     public float GetIntegrity(Entity<SupermatterComponent?, StagedThresholdComponent?> ent)
@@ -15,7 +15,7 @@ public abstract partial class SharedSupermatterSystem
         if (!Resolve(ent, ref ent.Comp1, ref ent.Comp2))
             return 0f;
 
-        var percentage = StagedThreshold.GetHighestThresholdRatio((ent.Owner, ent.Comp2), SupermatterConstants.DamageKey);
-        return (1f - percentage) * 100;
+        var damageRatio = StagedThreshold.GetHighestThresholdRatio((ent.Owner, ent.Comp2), SupermatterConstants.DamageKey);
+        return MathHelper.Lerp(100f, 0f, damageRatio);
     }
 }

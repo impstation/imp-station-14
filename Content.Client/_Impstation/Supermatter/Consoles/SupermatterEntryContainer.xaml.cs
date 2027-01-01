@@ -141,7 +141,7 @@ public sealed partial class SupermatterEntryContainer : BoxContainer
 
         // Load values and set base labels
         _radiationBase = 4f; // guess its gonna be done here to LOOK AT THIS LATER
-        _temperatureLimitBase = SupermatterConstants.HeatDamageThresholdK;
+        _temperatureLimitBase = SupermatterConstants.HeatDamageThreshold;
         _wasteBase = 1f; // what
 
         RadiationBaseInfoLabel.Text = Loc.GetString("supermatter-console-window-label-radiation-bar", ("radiation", _radiationBase.ToString("0.00")));

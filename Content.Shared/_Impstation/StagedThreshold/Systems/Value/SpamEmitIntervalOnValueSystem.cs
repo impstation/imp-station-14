@@ -8,7 +8,7 @@ public sealed partial class SpamEmitIntervalOnValueSystem : BaseXOnValueSystem<S
 {
     [Dependency] private readonly IGameTiming _timing = default!;
 
-    protected override void OnValueChanged(Entity<SpamEmitIntervalOnValueComponent> ent, ref CurrentValueChangedEvent args)
+    protected override void OnValueChanged(Entity<SpamEmitIntervalOnValueComponent> ent, ref StagedThresholdValueChangedEvent args)
     {
         if (!TryComp<SpamEmitSoundComponent>(ent, out var spamEmit))
             return;
@@ -18,8 +18,8 @@ public sealed partial class SpamEmitIntervalOnValueSystem : BaseXOnValueSystem<S
         RaiseLocalEvent(ent, ref ev);
 
         var blend = Math.Clamp(ev.Blend, 0f, 1f);
-        spamEmit.MinInterval = MathHelper.Lerp(ent.Comp.StartMin, ent.Comp.EndMin, blend);
-        spamEmit.MaxInterval = MathHelper.Lerp(ent.Comp.StartMax, ent.Comp.EndMax, blend);
+        spamEmit.MinInterval = MathHelper.Lerp(ent.Comp.StartMinInterval, ent.Comp.EndMinInterval, blend);
+        spamEmit.MaxInterval = MathHelper.Lerp(ent.Comp.StartMaxInterval, ent.Comp.EndMaxInterval, blend);
 
         var maxNextSound = _timing.CurTime + spamEmit.MaxInterval;
         if (spamEmit.NextSound <= maxNextSound)

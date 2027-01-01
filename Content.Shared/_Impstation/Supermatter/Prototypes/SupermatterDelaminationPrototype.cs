@@ -52,7 +52,7 @@ public sealed partial class SupermatterDelaminationPrototype : IPrototype, IInhe
     /// The threshold message that the supermatter will say when the supermatter is actively taking damage.
     /// </summary>
     [DataField]
-    public LocId? ThresholdMessage;
+    public LocId? WarningMessage;
 
     /// <summary>
     /// The message that the supermatter will say when this delamination is announced.
@@ -98,5 +98,5 @@ public readonly partial record struct SupermatterDelaminationRequirements
     /// The minimum ratio from 0 to 1 of each gas required for this delamination to occur. If null, there is no minimum.
     /// </summary>
     [DataField]
-    public Dictionary<Gas, float>? GasRatio { get; init; }
+    public Dictionary<Gas, float>? MinGasRatio { get; init; }
 }

@@ -5,7 +5,7 @@ namespace Content.Shared._Impstation.StagedThreshold.Systems.Threshold;
 
 public sealed partial class SpamEmitSoundOnThresholdSystem : BaseXOnThresholdSystem<SpamEmitSoundOnThresholdComponent>
 {
-    protected override void OnThresholdChanged(Entity<SpamEmitSoundOnThresholdComponent> ent, ref CurrentThresholdChangedEvent args)
+    protected override void OnThresholdChanged(Entity<SpamEmitSoundOnThresholdComponent> ent, ref StagedThresholdChangedEvent args)
     {
         if (args.NewThreshold is not { } newThreshold)
             return;
