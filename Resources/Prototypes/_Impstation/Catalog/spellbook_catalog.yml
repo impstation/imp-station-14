@@ -1,18 +1,5 @@
 #Defensive
 - type: listing
-  id: SpellbookMagicRock
-  name: spellbook-magic-rock-name
-  description: spellbook-magic-rock-desc
-  productAction: ActionPolymorphMagicRock
-  cost:
-    WizCoin: 4
-  categories:
-  - SpellbookDefensive
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-
-- type: listing
   id: SpellbookPacify
   name: spellbook-pacify-name
   description: spellbook-pacify-desc
