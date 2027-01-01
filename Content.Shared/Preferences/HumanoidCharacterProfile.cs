@@ -16,6 +16,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Serialization;
 using Robust.Shared.Utility;
 using Content.Shared._CD.Records; // CD - Character Records
+using Content.Shared.Holiday; // imp
 
 namespace Content.Shared.Preferences
 {
@@ -236,11 +237,31 @@ namespace Content.Shared.Preferences
                 // Therefore: bear with my changes
                 .Where(x =>
                 {
+                    var activeChance = 0.0;
+
+                    if (x.HolidayChances.Count > 0)
+                    {
+                        var holidaySystem = IoCManager.Resolve<IEntityManager>().System<SharedHolidaySystem>();
+
+                        foreach (var holiday in x.HolidayChances)
+                        {
+                            // if the holiday is active and its value is above the active chance
+                            if (holidaySystem.IsCurrentlyHoliday(holiday.Key) && holiday.Value > activeChance)
+                            {
+                                activeChance = holiday.Value;
+                            }
+                        }
+                    }
+
+                    // if the holiday chances left it unmodified
+                    if (activeChance == 0.0)
+                        activeChance = x.RandomChance;
+
                     if (ignoredSpecies != null && ignoredSpecies.Contains(x.ID))
                         return false;
                     if (characterCreation)
                         return x.RoundStart;
-                    return random.NextFloat() < x.RandomChance && x.RandomViable;
+                    return random.NextFloat() < activeChance && x.RandomViable;
                 })
                 // Imp end
                 .ToArray()

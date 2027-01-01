@@ -4,6 +4,9 @@
   roundStart: false
   randomViable: true # imp
   randomChance: 0.33 # imp
+  holidayChances: # imp
+    FullMoon: 0.5 # a little scary
+    Halloween: 1.0
   prototype: MobSkeletonPerson
   sprites: MobSkeletonSprites
   defaultSkinTone: "#fff9e2"

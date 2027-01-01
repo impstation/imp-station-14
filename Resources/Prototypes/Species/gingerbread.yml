@@ -4,6 +4,9 @@
   roundStart: false
   randomViable: true # imp
   randomChance: 0.33 # imp
+  holidayChances: # imp
+    FestiveSeason: 0.5
+    Christmas: 1.0
   prototype: MobGingerbread
   sprites: MobGingerbreadSprites
   markingLimits: MobHumanMarkingLimits

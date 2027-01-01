@@ -2,6 +2,7 @@ using Content.Shared.Dataset;
 using Content.Shared.Humanoid.Markings;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
+using Content.Shared.Holiday; // imp
 
 namespace Content.Shared.Humanoid.Prototypes;
 
@@ -47,6 +48,13 @@ public sealed partial class SpeciesPrototype : IPrototype
     /// </summary>
     [DataField]
     public float RandomChance { get; private set; } = 1f;
+
+    /// <summary>
+    /// If a specified holiday is active, the species' chance is equal to the holiday's value.
+    /// If multiple holidays are active the chance is set to the largest value.
+    /// </summary>
+    [DataField]
+    public Dictionary<ProtoId<HolidayPrototype>, float> HolidayChances = new();
     // Imp end
 
     // The below two are to avoid fetching information about the species from the entity
