@@ -109,6 +109,7 @@ public sealed partial class AnimalHusbandrySystemImp : EntitySystem
         var ctx = new EntityTableContext(new Dictionary<string, object>
         {
             { ValidPartnerCondition.PartnerContextKey, approacher.Owner },
+            { RequireIngestedCondition.SelfContextKey, approached.Owner },
         });
 
         var spawns = _entTable.GetSpawns(partnerSettings.PossibleInfants, ctx: ctx);

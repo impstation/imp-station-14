@@ -378,8 +378,11 @@ public sealed partial class IngestionSystem : EntitySystem
         _reaction.DoEntityReaction(entity, split, ReactionMethod.Ingestion);
 
         // Everything is good to go item has been successfuly eaten
-        var afterEv = new IngestedEvent(args.User, entity, split, forceFed, args.TryRepeat); //imp edit, added args.TryRepeat
+        var afterEv = new IngestedEvent(args.User, entity, food, split, forceFed, args.TryRepeat); //imp edit, added args.TryRepeat & food(Consumed)
         RaiseLocalEvent(food, ref afterEv);
+
+        var afterEv2 = new IngestedEvent(args.User, entity, food, split, forceFed, args.TryRepeat);  // Imp edit, exists so the event calls on the consumer too.
+        RaiseLocalEvent(entity, ref afterEv2);                                                                      // We reuse the same event type since it could be useful for others.
 
         _stomach.TryTransferSolution(stomachToUse.Value.Owner, split, stomachToUse);
 
