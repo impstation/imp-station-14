@@ -242,6 +242,9 @@ trait-claw-desc = You prefer to slash with your claws in combat.
 trait-peck-name = Combat Peck
 trait-peck-desc = You prefer to peck with your beak in combat.
                     Incompatible with similar traits.
+                    
+trait-chronically-ill-name = Chronically Ill
+trait-chronically-ill-desc = You have Chronic Bluespace Exposure Syndrome. You will slowly degrade away over time, unless you take medicine to counteract it regularly.
 
 # imp species raised by traits
 

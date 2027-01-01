@@ -419,6 +419,18 @@
     - BiteHit
     - ClawHit
     - SlapHit
+    
+- type: trait
+  id: ChronicallyIll
+  name: trait-chronically-ill-name
+  description: trait-chronically-ill-desc
+  traitGear: PillCanisterCyalanxidrenStartingGear
+  category: Traits
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - StatusEffectChronicallyIll
+  cost: -5
 
 # species specific
 

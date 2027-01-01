@@ -390,6 +390,58 @@
             range: 3, 3
           tableId: RandomUnsafePyschPillTable
 
+# Misc Pills
+
+- type: entity
+  name: pill
+  suffix: Cyalanxidren, 20u
+  parent: Pill
+  id: PillCyalanxidren
+  components:
+  - type: Pill
+    pillType: 6
+  - type: Sprite
+    state: pill6
+  - type: Label
+    currentLabel: cyalanxidren 20u #change this
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Cyalanxidren #change these
+          Quantity: 10
+
+- type: entity
+  parent: PillCanister
+  id: PillCanisterCyalanxidren
+  suffix: Cyalanxidren 20u
+  components:
+  - type: Label
+    currentLabel: cyalanxidren 20u
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PillCyalanxidren
+          amount: 10
+
+- type: entity
+  name: old pill canister
+  parent: PillCanisterCyalanxidren
+  id: PillCanisterCyalanxidrenStartingGear
+  suffix: Cyalanxidren 20u, Chronically Ill Starting Gear
+  description: You really should get this prescription refilled soon.
+  components:
+  - type: Label
+    currentLabel: cyalanxidren 20u
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PillCyalanxidren
+          amount: 8
+
 # Topicals
 
 - type: entity

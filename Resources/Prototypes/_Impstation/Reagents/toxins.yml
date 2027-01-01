@@ -115,3 +115,97 @@
         - !type:MetabolizerTypeCondition
           type: [ Allulalo, Vox ]
           inverted: true
+
+# for the Chronic Illness trait, but if you really wanna use it for other things, go ahead. what do I care. sticks my hands in my pockets and kicks a pebble.
+- type: reagent
+  id: Chronotoxin
+  name: reagent-name-chrono-toxin
+  desc: reagent-desc-chrono-toxin
+  group: Toxins
+  contrabandSeverity: Magical
+  flavor: spacetimeattack
+  physicalDesc: reagent-physical-desc-sciency
+  color: "#143474"
+  metabolisms: # how this chem is supposed to work is that it varies in strength depending on how much of it is in your system, gaining more effects as the reagent thresholds are met
+    Poison:
+      metabolismRate: 0.05
+      effects: # effects are ordered by reagent threshold needed to activate
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.075 # idk if this is the right value
+      - !type:Emote
+        emote: Cough
+        showInChat: true
+        showInGuidebook: true
+        probability: 0.01
+      - !type:PopupMessage # weaker popup message
+        type: Local
+        visualType: Medium
+        messages: [ "chronotoxin-effect-weak" ]
+        probability: 0.01
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          max: 30 # max, not min
+      - !type:HealthChange # increase damage over time when this threshold is hit
+        damage:
+          types:
+            Cellular: 0.05
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 20
+      - !type:Emote
+        emote: Cough # more coughing with a higher threshold
+        showInChat: true
+        showInGuidebook: true
+        probability: 0.05
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 20
+      - !type:MovementSpeedModifier
+        walkSpeedModifier: 0.8
+        sprintSpeedModifier: 0.8
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 20 # test if these are good numbers
+          max: 40
+      - !type:PopupMessage # stronger popup message
+        type: Local
+        visualType: Large
+        messages: [ "chronotoxin-effect-strong" ]
+        probability: 0.1
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 30
+      - !type:Jitter
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 30
+      - !type:Vomit
+        probability: 0.1 # test if this is a good number
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 30 # test if this is a good number
+      - !type:MovementSpeedModifier
+        walkSpeedModifier: 0.5
+        sprintSpeedModifier: 0.5
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 40 # test if this is a good number
+      - !type:HealthChange # increase damage over time when this threshold is hit
+        damage:
+          types:
+            Cellular: 0.1
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 40
+
