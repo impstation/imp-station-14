@@ -14,7 +14,7 @@
         mask:
         - FullTileMask
         layer:
-        - GlassAirlockLayer
+        - HalfWallLayer
       fix2:
         shape:
           !type:PhysShapeAabb
@@ -23,7 +23,7 @@
         mask:
         - FullTileMask
         layer:
-        - GlassAirlockLayer
+        - HalfWallLayer
   - type: Sprite
     sprite: _Impstation/Structures/Ledges/ledgebasic.rsi
   - type: Icon
@@ -32,6 +32,8 @@
   - type: InteractionOutline
   - type: CollisionFilter
     requiredComponent: BorgChassis
+  - type: WallMount
+    arc: 360
 
 - type: entity
   parent: BaseLedge
@@ -44,6 +46,7 @@
     state: ledgebasic
   - type: Climbable
     delay: 2.0
+    range: 3
 
 - type: entity
   parent: LedgeStraightClimbable
@@ -123,9 +126,9 @@
           bounds: "-0.5,-0.2,0.5,-0.5"
         hard: false
         mask:
-        - FullTileMask
+        - SpecialWallLayer
         layer:
-        - GlassAirlockLayer
+        - HalfWallLayer
 
 - type: entity
   parent: BaseLedgeInvisible
