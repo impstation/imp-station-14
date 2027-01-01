@@ -436,6 +436,11 @@
       conditions:
       - !type:XenoArchDepthCondition # imp addition
         depths: [ 1, 2, 3 ]
+    - id: XenoArtifactEffectCreationGasElectrovae
+      weight: 10.0
+      conditions:
+      - !type:XenoArchDepthCondition
+        depths: [3, 4, 5]
       # imp edit end
 
 - type: entityTable
