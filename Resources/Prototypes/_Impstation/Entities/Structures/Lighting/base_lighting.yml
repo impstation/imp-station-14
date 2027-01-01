@@ -19,6 +19,46 @@
     popupText: powered-light-component-burn-hand
 
 - type: entity
+  id: PoweredlightClassic
+  description: "A light fixture. Draws power and produces light when equipped with a light tube."
+  suffix: "Classic"
+  parent: PoweredlightEmpty
+  components:
+  - type: Sprite
+    state: base
+  - type: PointLight
+    color: "#FFE4CE" # 5000K color temp
+    energy: 0.8
+    radius: 10
+    softness: 1
+    offset: "0, -0.5"
+  - type: PoweredLight
+    hasLampOnSpawn: ClassicLightTube
+  - type: AmbientOnPowered
+  - type: AmbientSound
+    volume: -15
+    range: 2
+    sound:
+      path: /Audio/Ambience/Objects/light_hum.ogg
+  - type: DamageOnInteract
+    damage:
+      types:
+        Heat: 2
+    popupText: powered-light-component-burn-hand
+
+- type: entity
+  id: AlwaysPoweredLightClassic
+  suffix: Always Powered, Classic
+  parent: AlwaysPoweredWallLight
+  components:
+  - type: PointLight
+    color: "#FFE4CE" # 5000K color temp
+    energy: 0.8
+    radius: 10
+    softness: 1
+    offset: "0, -0.5"
+
+- type: entity
   id: AlwaysPoweredLightUV
   suffix: Always Powered, UV
   parent: AlwaysPoweredWallLight
@@ -49,3 +89,24 @@
       types:
         Cold: 2 # its funny
     popupText: powered-light-component-freeze-hand
+
+- type: entity
+  id: PoweredClassicSmallLight
+  suffix: "Classic"
+  parent: PoweredSmallLightEmpty
+  components:
+  - type: Sprite
+    state: base
+  - type: PointLight
+    color: "#FFD1A3" # 4000K color temperature
+    energy: 1.0
+    radius: 6
+    softness: 1.1
+    enabled: true
+  - type: PoweredLight
+    hasLampOnSpawn: ClassicLightBulb
+  - type: DamageOnInteract
+    damage:
+      types:
+        Heat: 2
+    popupText: powered-light-component-burn-hand
