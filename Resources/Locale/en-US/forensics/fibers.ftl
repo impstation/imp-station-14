@@ -28,3 +28,6 @@ fibers-regal-blue = regal blue
 fibers-olive = olive
 fibers-silver = silver
 fibers-gold = gold
+
+# QB add (Slasher)
+fibers-bloody = bloody

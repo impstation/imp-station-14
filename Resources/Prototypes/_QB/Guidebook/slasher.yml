@@ -1,0 +1,69 @@
+- type: guideEntry
+  id: Slasher
+  name: guide-entry-slasher
+  text: "/ServerInfo/Guidebook/Antagonist/Slasher/Slasher.xml"
+  children:
+  - SlasherGoal
+  - SlasherEntity
+  - SlasherEffigy
+  - SlasherHooks
+  - SlasherEquipment
+  - SlasherAbilities
+
+- type: guideEntry
+  id: SlasherGoal
+  name: guide-entry-slasher-goal
+  text: "/ServerInfo/Guidebook/Antagonist/Slasher/SlasherGoal.xml"
+
+- type: guideEntry
+  id: SlasherEntity
+  name: guide-entry-slasher-entity
+  text: "/ServerInfo/Guidebook/Antagonist/Slasher/SlasherEntity.xml"
+
+- type: guideEntry
+  id: SlasherEffigy
+  name: guide-entry-slasher-effigy
+  text: "/ServerInfo/Guidebook/Antagonist/Slasher/SlasherEffigy.xml"
+
+- type: guideEntry
+  id: SlasherHooks
+  name: guide-entry-slasher-hooks
+  text: "/ServerInfo/Guidebook/Antagonist/Slasher/SlasherHooks.xml"
+
+# Equipment category
+- type: guideEntry
+  id: SlasherEquipment
+  name: guide-entry-slasher-equipment
+  text: "/ServerInfo/Guidebook/Antagonist/Slasher/SlasherEquipment.xml"
+  children:
+  - SlasherWeapons
+  - SlasherOutfits
+
+- type: guideEntry
+  id: SlasherWeapons
+  name: guide-entry-slasher-weapons
+  text: "/ServerInfo/Guidebook/Antagonist/Slasher/SlasherWeapons.xml"
+
+- type: guideEntry
+  id: SlasherOutfits
+  name: guide-entry-slasher-outfits
+  text: "/ServerInfo/Guidebook/Antagonist/Slasher/SlasherOutfits.xml"
+
+# Abilities category
+- type: guideEntry
+  id: SlasherAbilities
+  name: guide-entry-slasher-abilities
+  text: "/ServerInfo/Guidebook/Antagonist/Slasher/SlasherAbilities.xml"
+  children:
+  - SlasherActions
+  - SlasherInherent
+
+- type: guideEntry
+  id: SlasherActions
+  name: guide-entry-slasher-actions
+  text: "/ServerInfo/Guidebook/Antagonist/Slasher/SlasherActions.xml"
+
+- type: guideEntry
+  id: SlasherInherent
+  name: guide-entry-slasher-inherent
+  text: "/ServerInfo/Guidebook/Antagonist/Slasher/SlasherInherent.xml"

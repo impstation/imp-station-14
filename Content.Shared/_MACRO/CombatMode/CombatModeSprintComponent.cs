@@ -2,30 +2,30 @@ using Robust.Shared.GameStates;
 
 namespace Content.Shared._MACRO.CombatMode;
 
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // QB edit
 public sealed partial class CombatModeSprintComponent : Component
 {
-    [DataField]
+    [DataField, AutoNetworkedField] // QB edit
     public float SprintCoefficient = 1.5f;
 
-    [DataField]
+    [DataField, AutoNetworkedField] // QB edit
     public bool DoImpactDamage;
 
-    [DataField]
+    [DataField, AutoNetworkedField] // QB edit
     public LocId? BeginCombatMessage = null;
-    [DataField]
+    [DataField, AutoNetworkedField] // QB edit
     public LocId? EndCombatMessage = null;
 
     /// <summary>
     /// Settings for impact damage, if applicable.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField] // QB edit
     public float MinimumSpeed = 3f;
-    [DataField]
+    [DataField, AutoNetworkedField] // QB edit
     public float StunSeconds = 3f;
-    [DataField]
+    [DataField, AutoNetworkedField] // QB edit
     public float DamageCooldown = 2f;
-    [DataField]
+    [DataField, AutoNetworkedField] // QB edit
     public float SpeedDamage = 1f;
 
 

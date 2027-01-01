@@ -1,0 +1,51 @@
+- type: thiefBackpackSet
+  id: SlasherSetClown
+  name: slasher-gear-set-clown-name
+  description: slasher-gear-set-clown-description
+  sprite:
+    entity: ClothingMaskSlasherClownVoiceChameleon
+  content:
+  - ClothingHandsGlovesSlasherClown
+  - ClothingMaskSlasherClownVoiceChameleon
+  - ClothingUniformJumpsuitSlasherClown
+  - ClothingOuterCoatSlasherClown
+  - ClothingShoesSlasherClown
+
+- type: thiefBackpackSet
+  id: SlasherSetGriffy
+  name: slasher-gear-set-griffy-name
+  description: slasher-gear-set-griffy-description
+  sprite:
+    entity: ClothingHeadSlasherGriffy
+  content:
+  - ClothingHeadSlasherGriffy
+  - ClothingOuterSlasherGriffy
+
+- type: thiefBackpackSet
+  id: SlasherSetCaptain
+  name: slasher-gear-set-captain-name
+  description: slasher-gear-set-captain-description
+  sprite:
+    entity: ClothingHeadHatSlasherCaptain
+  content:
+  - ClothingHeadHatSlasherCaptain
+  - ClothingOuterArmorSlasherCaptainCarapace
+  - ClothingUniformJumpsuitSlasherCaptain
+  - ClothingHandsGlovesSlasherCaptain
+  - ClothingShoesBootsSlasherCaptain
+
+- type: thiefBackpackSet
+  id: SlasherSetSpaceman
+  name: slasher-gear-set-spaceman-name
+  description: slasher-gear-set-spaceman-description
+  sprite:
+    entity: ClothingHeadHelmetSlasherSpaceman
+  content:
+  - ClothingHeadHelmetSlasherSpaceman
+  - ClothingMaskSlasherSpaceman
+  - ClothingUniformJumpsuitSlasherSpaceman
+  - ClothingOuterSuitSlasherSpaceman
+  - ClothingHandsGlovesSlasherSpaceman
+  - ClothingShoesBootsMagSlasherSpaceman
+  - QuantumTankSelector
+

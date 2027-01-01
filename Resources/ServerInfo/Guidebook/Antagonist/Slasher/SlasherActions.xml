@@ -1,0 +1,75 @@
+<Document>
+# Actions
+
+Slashers are granted several different bar actions that they can perform. One of these actions is tied to their equipment.
+
+## Vanish
+Become invisible. Activating this ability causes you to bleed. Entering harm mode will cause you to become visible again, as will flashes.
+
+## Rend
+On a cooldown, you are able to destroy one wall, window, or door.
+
+## Plant Effigy
+Place your shared blood effigy at a target location. These are detailed more on the [textlink="Effigy" link="SlasherEffigy"] page.
+
+## Plant Meathook
+Place a meathook at a target location. These are detailed more on the [textlink="Hooks" link="SlasherHooks"] page.
+
+## Dark Step
+Teleport to targeted location if targeted location is dark enough. A marker will spawn.
+
+## Dark Heal
+Heal yourself. This ability requires you to be in a sufficiently dark area.
+
+## Weapon Recall
+Recall your signature weapon back to your hand. It is recommended that you bind it to the hatchet, as it deal heavy stamina damage on hit when thrown.
+
+## Thermal Vision
+See heat signatures through walls and obstacles. This is tied to the Slasher's gas mask.
+
+## Navigation
+<Table Columns="1">
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">
+      [textlink="Home" link="Slasher"]
+      </Box>
+    </ColorBox>
+  </Table>
+  <Table Columns="3">
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">
+        [bold]Core[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">
+        [bold]Tools[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">
+        [bold]Abilities[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="5">
+        <Box HorizontalAlignment="Left">- [textlink="Death is Not The End" link="SlasherGoal"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Effigy" link="SlasherEffigy"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Hooks" link="SlasherHooks"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Entity" link="SlasherEntity"]</Box>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="5">
+        <Box HorizontalAlignment="Left">- [textlink="Weapons" link="SlasherWeapons"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Outfits" link="SlasherOutfits"]</Box>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="5">
+        <Box HorizontalAlignment="Left">- [textlink="Actions" link="SlasherActions"]</Box>
+        <Box HorizontalAlignment="Left">- [textlink="Inherent Abilities" link="SlasherInherent"]</Box>
+      </Box>
+    </ColorBox>
+  </Table>
+</Document>
