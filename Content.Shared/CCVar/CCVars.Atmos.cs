@@ -127,6 +127,7 @@ public sealed partial class CCVars
     /// </summary>
     public static readonly CVarDef<float> AtmosTickRate =
         CVarDef.Create("atmos.tickrate", 15f, CVar.SERVER); // imp edit - was SERVERONLY, needs to be readable by clients for accurate supermatter console
+    // todo check if this imp edit is still needed
 
     /// <summary>
     ///     Scale factor for how fast things happen in our atmosphere

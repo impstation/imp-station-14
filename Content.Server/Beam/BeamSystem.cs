@@ -135,6 +135,7 @@ public sealed class BeamSystem : SharedBeamSystem
     }
 
     /// <summary>
+    /// Imp.
     /// Called where you want an entity to create a beam from one set of coordinates to another.
     /// Tries to create the beam and does calculations like the distance, angle, and offset.
     /// </summary>

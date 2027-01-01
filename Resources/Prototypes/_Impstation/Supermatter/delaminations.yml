@@ -1,0 +1,66 @@
+- type: supermatterDelamination
+  abstract: true
+  id: BaseSupermatterDelamination
+  gameRules:
+  - SupermatterDelamEventScheduler
+  - DelaminationSharedStrangeMoodsUpset
+  - DelaminationBlinkingLights
+  - DelaminationHallucinations
+  mobEffects:
+  - !type:IonStorm
+    affectAI: true
+  - !type:StrangeMoodsRefresh
+
+- type: supermatterDelamination
+  parent: BaseSupermatterDelamination
+  id: ExplosionSupermatterDelamination
+  delaminationAnnouncementMessage: supermatter-delam-explosion
+  supermatterEffects:
+  - !type:Explode
+
+- type: supermatterDelamination
+  parent: BaseSupermatterDelamination
+  id: SingularitySupermatterDelamination
+  delaminationAnnouncementMessage: supermatter-delam-singularity
+  requirements:
+    minMoles: 600
+  supermatterEffects:
+  - !type:SpawnEntity
+    entity: Singularity
+
+- type: supermatterDelamination
+  parent: BaseSupermatterDelamination
+  id: TeslaSupermatterDelamination
+  delaminationAnnouncementMessage: supermatter-delam-tesla
+  requirements:
+    minPower: 5000
+  supermatterEffects:
+  - !type:SpawnEntity
+    entity: TeslaEnergyBall
+
+- type: supermatterDelamination
+  parent: BaseSupermatterDelamination
+  id: CascadeSupermatterDelamination
+  warningMessage: supermatter-warning-cascade
+  delaminationAnnouncementMessage: supermatter-delam-cascade
+  delaminationPlayerMessage: supermatter-delam-cascade-player
+  requirements:
+    minMoles: 240
+    minGasRatio:
+      Tritium: 0.40
+      Frezon: 0.40
+  gameRules:
+  - CascadeRule
+  - CascadeBeginDeltaAlertRule
+  - CascadeBeginAnnouncementRule
+  - CascadeDisruptEvacuationRule
+  - CascadeMiddleAnnouncementRule
+  - CascadeEndRoundRule
+  - CascadeSingularitySpawnRule
+  supermatterEffects:
+  - !type:SetTile
+    tile: PlatingCrystalMass
+  - !type:SpawnEntity
+    entity: CrystalBulbSpreader
+  - !type:DestructibleAct
+    acts: [ "Destruction" ]

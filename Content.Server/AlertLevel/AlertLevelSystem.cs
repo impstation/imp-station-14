@@ -147,10 +147,22 @@ public sealed class AlertLevelSystem : EntitySystem
         if (!Resolve(station, ref component, ref dataComponent)
             || component.AlertLevels == null
             || !component.AlertLevels.Levels.TryGetValue(level, out var detail)
+            /* imp removal
             || component.CurrentLevel == level)
+            */
+            )
         {
             return;
         }
+
+        // imp start
+        if (component.CurrentLevel == level)
+        {
+            if (force)
+                component.IsLevelLocked = locked;
+            return;
+        }
+        // imp end
 
         if (!force)
         {

@@ -27,8 +27,8 @@ public sealed partial class HereticSystem : EntitySystem
     [Dependency] private readonly SharedMindSystem _mind = default!;
     [Dependency] private readonly StoreSystem _store = default!;
 
-    private static readonly EntProtoId<GameRuleComponent> AscensionRuleId = "HereticAscensionRule";
-
+    private static readonly EntProtoId<GameRuleComponent> CobaltRule = "HereticAscensionCobaltAlertRule";
+    private static readonly EntProtoId<GameRuleComponent> LightFlickerRule = "HereticAscensionLightFlickerRule";
 
     private float _timer;
     private float _passivePointCooldown = 20f * 60f;
@@ -128,8 +128,8 @@ public sealed partial class HereticSystem : EntitySystem
         }
 
         // switch alert to Cobalt + do other related fanfare
-        var ascensionGamerule = _gameTicker.AddGameRule(AscensionRuleId);
-        _gameTicker.StartGameRule(ascensionGamerule);
+        _gameTicker.StartGameRule(CobaltRule);
+        _gameTicker.StartGameRule(LightFlickerRule);
     }
 
     #endregion

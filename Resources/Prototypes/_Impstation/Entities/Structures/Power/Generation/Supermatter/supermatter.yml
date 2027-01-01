@@ -1,3 +1,275 @@
+# imp REORGANIZE ALL THIS YAML IT STINKS
+# imp REORGANIZE ALL THIS YAML IT STINKS
+# imp REORGANIZE ALL THIS YAML IT STINKS
+- type: entity
+  abstract: true
+  id: BaseSupermatter
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Impstation/Structures/Power/Generation/Supermatter/supermatter.rsi
+    state: supermatter
+    drawdepth: Mobs
+    snapCardinals: true
+    offset: -0.015,0.295
+  - type: Icon
+    sprite: _Impstation/Structures/Power/Generation/Supermatter/supermatter.rsi
+    state: supermatter
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.4"
+        mask:
+          - Impassable
+          - MidImpassable
+          - HighImpassable
+          - LowImpassable
+          - InteractImpassable
+          - Opaque
+        layer:
+          - MidImpassable
+          - HighImpassable
+          - BulletImpassable
+          - InteractImpassable
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: PointLight
+    enabled: true
+    radius: 10
+    energy: 2
+    color: "#ffe000"
+  - type: AmbientSound
+    range: 20
+    volume: -5
+    sound:
+      path: /Audio/_Impstation/Supermatter/calm.ogg
+  - type: Speech
+    speechVerb: Supermatter
+    soundCooldownTime: 0
+    suffixSpeechVerbs:
+      chat-speech-verb-suffix-exclamation-strong: Supermatter
+      chat-speech-verb-suffix-exclamation: Supermatter
+      chat-speech-verb-suffix-question: Supermatter
+      chat-speech-verb-suffix-stutter: Supermatter
+      chat-speech-verb-suffix-mumble: Supermatter
+  - type: GuideHelp
+    guides: [ Supermatter, Power ]
+  - type: WarpPoint
+    follow: true
+    location: supermatter
+    blacklist:
+      tags:
+      - GhostOnlyWarp
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+  - type: SupermatterImmune
+  - type: Tag
+    tags:
+    - GhostOnlyWarp
+    - EntitySpawnVariationBlocker
+
+- type: entity
+  parent: BaseSupermatter
+  id: Supermatter
+  name: supermatter crystal
+  description: A strangely translucent and iridescent crystal.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Structures/Power/Generation/Supermatter/supermatter.rsi
+    drawdepth: Mobs
+    snapCardinals: true
+    offset: -0.015,0.295
+    layers:
+      - state: supermatter
+        map: ["crystal"]
+      - state: supermatter-psy
+        map: ["enum.PsychologicalSoothingReceiverVisualLayers.Base"]
+  - type: GenericVisualizer
+    visuals:
+      enum.StagedThresholdVisuals.VisualState:
+        crystal:
+          Normal: { state: supermatter }
+          Warning: { state: supermatter-glow }
+          Danger: { state: supermatter-glow }
+          Emergency: { state: supermatter-glow-emergency }
+          Critical: { state: supermatter-glow-delam }
+  - type: Explosive
+    explosionType: Supermatter
+    totalIntensity: 80000
+    intensitySlope: 5
+    maxIntensity: 100
+  - type: GravityWell
+    maxRange: 0.5
+  - type: SinguloFood
+    energy: 10000
+  - type: Appearance
+  - type: Supermatter
+    enabledDelaminations:
+    - CascadeSupermatterDelamination
+    - SingularitySupermatterDelamination
+    - TeslaSupermatterDelamination
+    collisionBlacklist:
+      components:
+      - SupermatterImmune
+      - Godmode
+      - Ghost
+  - type: PsychologicalSoothingReceiver
+    rateDecay: 0.0016 # about 10 minutes to decay
+    rateGrowth: 0.0083 # about 2 minutes to soothe
+  - type: GrantComponentsOnObservation
+    message: supermatter-paracusia-player-message
+    visualType: LargeCaution
+    soundObserver: !type:SoundPathSpecifier
+      path: /Audio/Ambience/ambidanger.ogg
+    soundOwner: !type:SoundPathSpecifier
+      path: /Audio/Ambience/ambireebe3.ogg
+    grant:
+    - type: Paracusia # TODO: change to hallucinations
+      minTimeBetweenIncidents: 0.1
+      maxTimeBetweenIncidents: 300
+      maxSoundDistance: 7
+      sounds:
+        collection: Paracusia
+  - type: AtmosDevice
+    requireAnchored: false
+    joinSystem: true
+  - type: RadiationSource
+  - type: SpamEmitSound
+    sound:
+      collection: SupermatterAccentNormal
+  - type: HolidayVisuals
+    holidays:
+      festive:
+      - FestiveSeason
+  - type: HolidayRsiSwap
+    sprite:
+      festive: _Impstation/Structures/Power/Generation/Supermatter/supermattermariah.rsi
+  - type: StagedThreshold
+    stagedThresholds:
+      damage:
+        minValue: 0
+        maxValue: 900
+        thresholds:
+          0: Normal
+          50: Warning
+          300: Danger
+          500: Emergency
+          900: Critical
+      power:
+        minValue: 0
+        thresholds:
+          5000: Warning
+          7000: Danger
+          9000: Critical
+  - type: AmbientSoundOnThreshold
+    keys:
+    - damage
+    sounds:
+      Normal: /Audio/_Impstation/Supermatter/calm.ogg
+      Warning: /Audio/_Impstation/Supermatter/calm.ogg
+      Danger: /Audio/_Impstation/Supermatter/delamming.ogg
+      Emergency: /Audio/_Impstation/Supermatter/delamming.ogg
+      Critical: /Audio/_Impstation/Supermatter/delamming.ogg
+  - type: AppearanceOnThreshold
+    keys:
+    - damage
+  - type: LightColorOnValue
+    keys:
+    - damage
+    startColor: "#ffe000"
+    endColor: "#ff5555"
+  - type: SpamEmitSoundOnThreshold
+    keys:
+    - damage
+    sounds:
+      Normal:
+        collection: SupermatterAccentNormal
+      Warning:
+        collection: SupermatterAccentNormal
+      Danger:
+        collection: SupermatterAccentDelam
+      Emergency:
+        collection: SupermatterAccentDelam
+      Critical:
+        collection: SupermatterAccentDelam
+  - type: SpeechSoundOnThreshold
+    keys:
+    - damage
+    sounds:
+      Normal: null
+      Warning: SupermatterWarning
+      Danger: SupermatterDanger
+      Emergency: SupermatterEmergency
+      Critical: SupermatterDelaminating
+    audioParams:
+      Normal:
+        volume: 5
+      Warning:
+        volume: 7.5
+      Danger:
+        volume: 10
+      Emergency:
+        volume: 10
+      Critical:
+        volume: 10
+    cooldowns:
+      Normal: 0
+      Warning: 0
+      Danger: 0
+      Emergency: 0
+      Critical: 3
+  - type: AmbientVolumeOnValue
+    keys:
+    - power
+    maxValue: 500
+    startVolume: -5
+    endVolume: 5
+  - type: LightValuesOnValue
+    keys:
+    - power
+    maxValue: 2500
+    startEnergy: 2
+    endEnergy: 4
+    startRadius: 10
+    endRadius: 20
+  - type: SpamEmitIntervalOnValue
+    keys:
+    - power
+    maxValue: 2500
+    startMinInterval: 400
+    startMaxInterval: 600
+    endMinInterval: 1.5
+    endMaxInterval: 2.5
+
+- type: entity
+  parent: BaseSupermatter
+  id: SupermatterDecorative
+  name: supermatter crystal
+  description: A strangely translucent and iridescent crystal. On closer inspection, it's made of sugar.
+  suffix: decorative
+
+- type: entity
+  parent: BaseSupermatter
+  id: SupermatterDecorativeMariah
+  name: supermatter crystal
+  description: A strangely translucent and iridescent crystal. On closer inspection, it's made of sugar.
+  suffix: decorative, mariah
+  components:
+  - type: Sprite
+    sprite: _Impstation/Structures/Power/Generation/Supermatter/supermattermariah.rsi
+    state: supermatter
+    drawdepth: Mobs
+    snapCardinals: true
+    offset: -0.015,0.295
+  - type: Icon
+    sprite: _Impstation/Structures/Power/Generation/Supermatter/supermattermariah.rsi
+    state: supermatter
+
 - type: entity
   parent: Supermatter
   id: SupermatterNoAnnouncement
@@ -8,88 +280,88 @@
     - type: Speech
       enabled: false
     - type: Supermatter
+      enabledDelaminations:
+      - SingularitySupermatterDelamination
+      - TeslaSupermatterDelamination
       suppressAnnouncements: true
     - type: EmitSoundOnSpawn
       sound:
         path: /Audio/Effects/teleport_arrival.ogg
 
-- type: entity
-  parent: BaseSupermatter
-  id: StaticSupermatterShard
-  name: supermatter shard
-  description: A strangely translucent and iridescent crystal that looks like it used to be part of a larger structure.
-  suffix: Anchored
-  components:
-  - type: Sprite
-    sprite: _Impstation/Structures/Power/Generation/Supermatter/supermatter_shard.rsi
-    drawdepth: Mobs
-    snapCardinals: true
-    noRot: true
-    layers:
-    - state: supermatter-shard
-      map: [ "enum.SupermatterVisuals.Crystal" ]
-    - state: supermatter-shard-psy
-      map: [ "enum.SupermatterVisuals.Psy" ]
-      color: "#ffffff00"
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeAabb
-          bounds: "-0.25,-0.25,0.25,0.4"
-        mask:
-          - Impassable
-          - HighImpassable
-          - MidImpassable
-          - LowImpassable
-        layer:
-          - MidImpassable
-          - BulletImpassable
-  - type: SupermatterVisuals
-    crystal:
-      Normal: { state: supermatter-shard }
-      Glow: { state: supermatter-shard-glow }
-      GlowEmergency: { state: supermatter-shard-glow }
-      GlowDelam: { state: supermatter-shard-glow }
-  - type: Explosive
-    explosionType: Supermatter
-    totalIntensity: 16000
-    intensitySlope: 25
-    maxIntensity: 100
-  - type: GravityWell
-    baseRadialAcceleration: 1
-    maxRange: 0.5
-    gravPulsePeriod: 15
-  - type: SinguloFood
-    energy: 1000
-  - type: Appearance
-  - type: Supermatter
-    isShard: true
-    gasEfficiency: 0.1
-    radiationMultiplier: 0.25
-  - type: AtmosDevice
-    requireAnchored: false
-    joinSystem: true
-  - type: RadiationSource
-  - type: DeviceLinkSource
-    ports:
-    - SupermatterInactive
-    - SupermatterNormal
-    - SupermatterCaution
-    - SupermatterWarning
-    - SupermatterDanger
-    - SupermatterEmergency
-    - SupermatterDelaminating
-  - type: Transform
-    anchored: false
-    noRot: true
-  - type: Pullable
-    prevFixedRotation: true
+# - type: entity
+#   parent: BaseSupermatter
+#   id: StaticSupermatterShard
+#   name: supermatter shard
+#   description: A strangely translucent and iridescent crystal that looks like it used to be part of a larger structure.
+#   suffix: Anchored
+#   components:
+#   - type: Sprite
+#     sprite: _Impstation/Structures/Power/Generation/Supermatter/supermatter_shard.rsi
+#     drawdepth: Mobs
+#     snapCardinals: true
+#     noRot: true
+#     layers:
+#     - state: supermatter-shard
+#       map: [ "enum.SupermatterVisuals.Crystal" ]
+#     - state: supermatter-shard-psy
+#       map: [ "enum.SupermatterVisuals.Psy" ]
+#       color: "#ffffff00"
+#   - type: Fixtures
+#     fixtures:
+#       fix1:
+#         shape:
+#           !type:PhysShapeAabb
+#           bounds: "-0.25,-0.25,0.25,0.4"
+#         mask:
+#           - Impassable
+#           - HighImpassable
+#           - MidImpassable
+#           - LowImpassable
+#         layer:
+#           - MidImpassable
+#           - BulletImpassable
+#   - type: SupermatterVisuals
+#     crystal:
+#       Normal: { state: supermatter-shard }
+#       Glow: { state: supermatter-shard-glow }
+#       GlowEmergency: { state: supermatter-shard-glow }
+#       GlowDelam: { state: supermatter-shard-glow }
+#   - type: Explosive
+#     explosionType: Supermatter
+#     totalIntensity: 16000
+#     intensitySlope: 25
+#     maxIntensity: 100
+#   - type: GravityWell
+#     baseRadialAcceleration: 1
+#     maxRange: 0.5
+#     gravPulsePeriod: 15
+#   - type: SinguloFood
+#     energy: 1000
+#   - type: Appearance
+#   - type: Supermatter
+#     isShard: true
+#     gasEfficiency: 0.1
+#     RadiationBase: 1
+#     radsModifier: 0.25
+#     collisionBlacklist:
+#       components:
+#       - SupermatterImmune
+#       - Godmode
+#       - Ghost
+#   - type: AtmosDevice
+#     requireAnchored: false
+#     joinSystem: true
+#   - type: RadiationSource
+#   - type: Transform
+#     anchored: false
+#     noRot: true
+#   - type: Pullable
+#     prevFixedRotation: true
 
-- type: entity
-  parent: StaticSupermatterShard
-  id: SupermatterShard
-  suffix: DO NOT MAP, Unanchored
-  components:
-  - type: Physics
-    bodyType: Dynamic
+# - type: entity
+#   parent: StaticSupermatterShard
+#   id: SupermatterShard
+#   suffix: DO NOT MAP, Unanchored
+#   components:
+#   - type: Physics
+#     bodyType: Dynamic

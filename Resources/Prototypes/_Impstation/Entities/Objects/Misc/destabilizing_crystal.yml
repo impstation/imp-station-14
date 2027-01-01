@@ -8,6 +8,10 @@
     sprite: _Impstation/Objects/Misc/destabilizing_crystal.rsi
     layers:
     - state: destabilizing_crystal
-  - type: Item
-  - type: SupermatterDestabalizer
+  - type: SupermatterDestabilizer
+    delamination: CascadeSupermatterDelamination
+    gameRules:
+    - CascadeDestabilizerAnnouncementRule
+    - CascadeDestabilizerDeltaAlertRule
+    maxDamageRatio: 0.2
   - type: SupermatterImmune
