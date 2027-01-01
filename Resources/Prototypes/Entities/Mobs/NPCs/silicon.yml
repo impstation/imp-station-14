@@ -526,6 +526,6 @@
     rootTask:
       task: HugBotCompound
   - type: InteractionPopup
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
+    interactSuccessString: pat-generic # imp change start
+    interactSuccessSound: /Audio/Effects/soft_thump.ogg
+    messagePerceivedByOthers: pat-generic-others # imp change end
