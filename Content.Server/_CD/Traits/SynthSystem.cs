@@ -32,6 +32,8 @@ public sealed class SynthSystem : EntitySystem
             indicator.TypingIndicatorPrototype = RobotTypingIndicator; // DeltaV - make strings static readonly
             Dirty(uid, indicator);
         }
+        // Imp Edit - Commented out in favor of blood reagent swapping traits.
+        /*
         // Imp Edit Start - Get the volume of the entity's bloodstream and generate a solution based on that.
         if (!TryComp<BloodstreamComponent>(uid, out var bloodStream))
             return;
@@ -46,7 +48,7 @@ public sealed class SynthSystem : EntitySystem
         _bloodstream.ChangeBloodReagents(uid, bloodSolution); // DeltaV - make strings static readonly
                                                               // VDS - update to use new ChangeBloodReagents
                                                               // IMP - component.SynthBloodReagent > bloodSolution
-
+        */
         // Gives them the DamagedSiliconAccent component
         EnsureComp<DamagedSiliconAccentComponent>(uid, out var accent);
         accent.EnableChargeCorruption = false; //Disables corruption on low battery. This would always be active since non-silicons don't have a battery
