@@ -5,9 +5,9 @@
   description: A heavy metal ingot stamped with the Nanotrasen logo.
   components:
   - type: Sprite
-    sprite: Objects/Materials/ingots.rsi
+    sprite: _Impstation/Objects/Materials/ingots.rsi # Impstation: Materials Resprite
   - type: Item
-    sprite: Objects/Materials/ingots.rsi
+    sprite: _Impstation/Objects/Materials/ingots.rsi # Impstation: Materials Resprite
     size: Normal
   - type: StaticPrice
     price: 0

@@ -2,14 +2,14 @@
   parent: BaseMediumStack
   id: Cloth
   name: stack-cloth
-  icon: { sprite: /Textures/Objects/Materials/materials.rsi, state: cloth }
+  icon: { sprite: /Textures/_Impstation/Objects/Materials/materials.rsi, state: cloth } # Impstation: Materials Resprite
   spawn: MaterialCloth1
 
 - type: stack
   parent: BaseMediumStack
   id: Durathread
   name: stack-durathread
-  icon: { sprite: /Textures/Objects/Materials/materials.rsi, state: durathread }
+  icon: { sprite: /Textures/_Impstation/Objects/Materials/materials.rsi, state: durathread } # Impstation: Materials Resprite
   spawn: MaterialDurathread1
 
 - type: stack

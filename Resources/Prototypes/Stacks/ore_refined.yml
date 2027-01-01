@@ -4,7 +4,7 @@
   parent: BaseMediumStack
   id: Diamond
   name: stack-diamond
-  icon: { sprite: /Textures/Objects/Materials/materials.rsi, state: diamond }
+  icon: { sprite: /Textures/_Impstation/Objects/Materials/materials.rsi, state: diamond } # Impstation: Materials Resprite
   spawn: MaterialDiamond1
 
 - type: stack
@@ -19,12 +19,12 @@
   parent: BaseMediumStack
   id: Gold
   name: stack-gold
-  icon: { sprite: "/Textures/Objects/Materials/ingots.rsi", state: gold }
+  icon: { sprite: "/Textures/_Impstation/Objects/Materials/ingots.rsi", state: gold } # Impstation: Materials Resprite
   spawn: IngotGold1
 
 - type: stack
   parent: BaseMediumStack
   id: Silver
   name: stack-silver
-  icon: { sprite: "/Textures/Objects/Materials/ingots.rsi", state: silver }
+  icon: { sprite: "/Textures/_Impstation/Objects/Materials/ingots.rsi", state: silver } # Impstation: Materials Resprite
   spawn: IngotSilver1

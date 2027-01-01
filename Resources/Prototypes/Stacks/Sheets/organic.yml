@@ -2,7 +2,7 @@
   parent: BaseSheetStack
   id: Paper
   name: stack-paper
-  icon: { sprite: /Textures/Objects/Materials/Sheets/other.rsi, state: paper }
+  icon: { sprite: /Textures/_Impstation/Objects/Materials/Sheets/other.rsi, state: paper } # Impstation: Materials Resprite
   spawn: SheetPaper1
 
 - type: stack

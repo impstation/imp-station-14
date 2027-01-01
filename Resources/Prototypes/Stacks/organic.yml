@@ -11,14 +11,14 @@
   parent: BaseMediumStack
   id: WoodPlank
   name: stack-wood-plank
-  icon: { sprite: /Textures/Objects/Materials/materials.rsi, state: wood }
+  icon: { sprite: /Textures/_Impstation/Objects/Materials/materials.rsi, state: wood } # Impstation: Materials Resprite
   spawn: MaterialWoodPlank1
 
 - type: stack
   parent: BaseMediumStack
   id: Cardboard
   name: stack-cardboard
-  icon: { sprite: /Textures/Objects/Materials/materials.rsi, state: cardboard }
+  icon: { sprite: /Textures/_Impstation/Objects/Materials/materials.rsi, state: cardboard } # Impstation: Materials Resprite
   spawn: MaterialCardboard1
 
 # Stacks which come from or might come from a creature

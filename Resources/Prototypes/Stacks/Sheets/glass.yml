@@ -2,47 +2,47 @@
   parent: BaseSheetStack
   id: Glass
   name: stack-glass
-  icon: { sprite: /Textures/Objects/Materials/Sheets/glass.rsi, state: glass }
+  icon: { sprite: /Textures/_Impstation/Objects/Materials/Sheets/glass.rsi, state: glass } # Impstation: Materials Resprite
   spawn: SheetGlass1
 
 - type: stack
   parent: BaseSheetStack
   id: ReinforcedGlass
   name: stack-reinforced-glass
-  icon: { sprite: /Textures/Objects/Materials/Sheets/glass.rsi, state: rglass }
+  icon: { sprite: /Textures/_Impstation/Objects/Materials/Sheets/glass.rsi, state: rglass } # Impstation: Materials Resprite
   spawn: SheetRGlass1
 
 - type: stack
   parent: BaseSheetStack
   id: PlasmaGlass
   name: stack-plasma-glass
-  icon: { sprite: /Textures/Objects/Materials/Sheets/glass.rsi, state: pglass }
+  icon: { sprite: /Textures/_Impstation/Objects/Materials/Sheets/glass.rsi, state: pglass } # Impstation: Materials Resprite
   spawn: SheetPGlass1
 
 - type: stack
   parent: BaseSheetStack
   id: ReinforcedPlasmaGlass
   name: stack-reinforced-plasma-glass
-  icon: { sprite: /Textures/Objects/Materials/Sheets/glass.rsi, state: rpglass }
+  icon: { sprite: /Textures/_Impstation/Objects/Materials/Sheets/glass.rsi, state: rpglass } # Impstation: Materials Resprite
   spawn: SheetRPGlass1
 
 - type: stack
   parent: BaseSheetStack
   id: UraniumGlass
   name: stack-uranium-glass
-  icon: { sprite: /Textures/Objects/Materials/Sheets/glass.rsi, state: uglass }
+  icon: { sprite: /Textures/_Impstation/Objects/Materials/Sheets/glass.rsi, state: uglass } # Impstation: Materials Resprite
   spawn: SheetUGlass1
 
 - type: stack
   parent: BaseSheetStack
   id: ReinforcedUraniumGlass
   name: stack-reinforced-uranium-glass
-  icon: { sprite: /Textures/Objects/Materials/Sheets/glass.rsi, state: ruglass }
+  icon: { sprite: /Textures/_Impstation/Objects/Materials/Sheets/glass.rsi, state: ruglass } # Impstation: Materials Resprite
   spawn: SheetRUGlass1
 
 - type: stack
   parent: BaseSheetStack
   id: ClockworkGlass
   name: stack-clockwork-glass
-  icon: { sprite: /Textures/Objects/Materials/Sheets/glass.rsi, state: cglass }
+  icon: { sprite: /Textures/_Impstation/Objects/Materials/Sheets/glass.rsi, state: cglass } # Impstation: Materials Resprite
   spawn: SheetClockworkGlass1

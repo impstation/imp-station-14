@@ -5,9 +5,9 @@
   description: A sheet of material, used often on the station in various applications.
   components:
   - type: Sprite
-    sprite: Objects/Materials/Sheets/other.rsi
+    sprite: _Impstation/Objects/Materials/Sheets/other.rsi # Impstation: Materials Resprite
   - type: Item
-    sprite: Objects/Materials/Sheets/other.rsi
+    sprite: _Impstation/Objects/Materials/Sheets/other.rsi # Impstation: Materials Resprite
     size: Normal
   - type: Tag
     tags:
@@ -105,6 +105,15 @@
       map: ["base"]
   - type: Item
     heldPrefix: plasma
+    # Impstation: Materials Resprite
+    inhandVisuals:
+      left:
+      - state: plasma-inhand-left
+        shader: Plasma
+      right:
+      - state: plasma-inhand-right
+        shader: Plasma
+    # End Impstation: Materials Resprite
   - type: Appearance
   - type: Extractable
     grindableSolutionName: plasma
@@ -115,6 +124,9 @@
         - ReagentId: Plasma
           Quantity: 10
         canReact: false
+  - type: ToggleableShader # Impstation: Materials Resprite
+    shader: Plasma
+    cVar: "accessibility.disable_plasma_shader"
 
 - type: entity
   parent: SheetPlasma
@@ -232,6 +244,15 @@
   - type: Appearance
   - type: Item
     heldPrefix: uranium
+    # Impstation: Materials Resprite
+    inhandVisuals:
+      left:
+      - state: uranium-inhand-left
+        shader: Uranium
+      right:
+      - state: uranium-inhand-right
+        shader: Uranium
+    # End Impstation: Materials Resprite
   - type: Extractable
     grindableSolutionName: food
   - type: SolutionContainerManager
@@ -252,6 +273,9 @@
     energy: 0.8
     castShadows: false
     color: "#9be792"
+  - type: ToggleableShader 
+    shader: Uranium
+    cVar: "accessibility.disable_uranium_shader"
   # imp edit end
 
 - type: entity
