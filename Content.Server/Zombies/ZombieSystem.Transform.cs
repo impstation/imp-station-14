@@ -142,6 +142,8 @@ public sealed partial class ZombieSystem
         RemComp<LegsParalyzedComponent>(target);
         RemComp<ComplexInteractionComponent>(target);
         RemComp<SentienceTargetComponent>(target);
+        //imp edit - remove impaired mobility comps so impaired zombies arent snail slow
+        RemComp<ImpairedMobilityComponent>(target);
 
         //funny voice
         var accentType = "zombie";

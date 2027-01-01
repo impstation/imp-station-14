@@ -1,0 +1,41 @@
+using Content.Server.Store.Systems;
+using Content.Shared.Actions;
+using Content.Shared.Administration.Systems;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.Movement.Components;
+using Content.Shared.Store.Components;
+using Content.Shared.Zombies;
+
+namespace Content.Server.Zombies;
+
+public sealed partial class InitialInfectedSystem : SharedInitialInfectedSystem
+{
+    [Dependency] private readonly StoreSystem _store = default!;
+    [Dependency] private readonly SharedActionsSystem _actions = default!;
+    [Dependency] private readonly RejuvenateSystem _rejuvenate = default!;
+    [Dependency] private readonly MobStateSystem _mobState = default!;
+
+
+
+    public override void Initialize()
+    {
+        SubscribeLocalEvent<InitialInfectedComponent, MutationShopActionEvent>(OnShop);
+        SubscribeLocalEvent<InitialInfectedComponent, MutateLungeEvent>(OnMutateLunge);
+        SubscribeLocalEvent<InitialInfectedComponent, UnstoppableActionEvent>(OnUseRevive);
+    }
+
+    private void OnShop(Entity<InitialInfectedComponent> ent, ref MutationShopActionEvent args)
+    {
+        if (!TryComp<StoreComponent>(ent, out var store))
+            return;
+    }
+
+    private void OnMutateLunge(Entity<InitialInfectedComponent> ent, ref MutateLungeEvent args)
+    {
+        //why is there not a thing in the listing prototype that's just "add this component"
+        //am i going to code that? no
+        //(next day) actually yes i am fuck you
+        var jump = EnsureComp<JumpAbilityComponent>(ent);
+        _actions.RemoveAction(jump.ActionEntity); //gotta do this because adding jumpability adds a SECOND jump action but we need it for the FIRST one to WORK
+    }
+}

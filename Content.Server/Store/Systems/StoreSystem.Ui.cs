@@ -244,6 +244,22 @@ public sealed partial class StoreSystem
             }
         }
 
+        //give components (imp addition)
+        if (listing is { ProductComponents: not null })
+        {
+            foreach (var productComp in listing.ProductComponents)
+            {
+                if (listing.ApplyToMob || !_mind.TryGetMind(buyer, out var mind, out _))
+                {
+                    EntityManager.AddComponent(buyer, productComp.Value, listing.ProductOverwriteComponents);
+                }
+                else
+                {
+                    EntityManager.AddComponent(mind, productComp.Value, listing.ProductOverwriteComponents);
+                }
+            }
+        }//end imp addition
+
         if (listing is { ProductUpgradeId: not null, ProductActionEntity: not null })
         {
             if (listing.ProductActionEntity != null)
