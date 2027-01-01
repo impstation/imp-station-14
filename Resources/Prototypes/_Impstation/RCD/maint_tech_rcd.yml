@@ -1,0 +1,22 @@
+- type: rcd
+  id: RCDMaintLockerFill
+  name: maintenance closet supply drop
+  category: Main
+  sprite: /Textures/_Impstation/Interface/Radial/RCD/random.png
+  mode: ConstructObject
+  prototype: MaintenanceLockerFillSpawner 
+  cost: 8
+  delay: 0
+  rotation: Fixed
+  fx: EffectFlashBluespaceRCD
+
+- type: rcd
+  id: RCDMaintCloset
+  category: Main
+  sprite: /Textures/_Impstation/Interface/Radial/RCD/maints-locker.png
+  mode: ConstructObject
+  prototype: ClosetMaintenance
+  cost: 2
+  delay: 0
+  rotation: Fixed
+  fx: EffectFlashBluespaceRCD

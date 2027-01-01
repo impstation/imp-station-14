@@ -9,3 +9,5 @@ job-description-centcomm-intern-leader = You're the leader of a team of interns 
 job-description-centcomm-intern-leader-unarmed = You're the leader of a team of interns for an emergency response mission. Don't let CentComm down. Central Command has decided to send you in completely unarmed.
 
 job-description-assistant = Do any tasks assigned by whoever hired you.
+
+job-description-maint-tech = Restock vending machines, refill supply closets in the maintenance tunnels, and just generally get the station ready for the next shift.

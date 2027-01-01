@@ -225,3 +225,5 @@ ghost-role-information-space-snake-rules = You are a [color={role-type-team-anta
 
 ghost-role-information-mite-name = Spider Mite
 ghost-role-information-mite-description = Some kinda weird bug.
+
+ghost-role-information-maint-tech-description = Looks like you're running a little early for your shift, but you might as well get a head start on restocking...
