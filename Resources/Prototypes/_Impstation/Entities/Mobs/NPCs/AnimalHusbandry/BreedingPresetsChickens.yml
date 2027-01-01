@@ -6,6 +6,12 @@
     children:
     - id: FoodEggChickenBrownFertilized
       weight: 10
+    - id: FoodEggChickenGoldFertilized
+      weight: 10
+      conditions: 
+      - !type:RequireIngestedCondition
+        requiredFoods:
+        - FoodGoldenApple
     - id: FoodEggRoosterFertilized
       weight: 1
     - id: FoodEggChickenFertilized
@@ -26,4 +32,22 @@
     - id: FoodEggChickenFertilized
       weight: 1
     - id: FoodEggChickenBrownFertilized
+      weight: 1
+
+- type: breedSettings
+  id: ChickenGoldSettings
+  compatibleBreeds:
+    - Chicken
+    - Rooster
+  possibleInfants: !type:GroupSelector
+    children:
+    - id: FoodEggChickenGoldFertilized
+      weight: 10
+    - id: FoodEggRoosterFertilized
+      weight: 1
+    - id: FoodEggChickenFertilized
+      weight: 1
+    - id: FoodEggChickenBrownFertilized
+      weight: 1
+    - id: FoodEggChickenBrahmaFertilized
       weight: 1

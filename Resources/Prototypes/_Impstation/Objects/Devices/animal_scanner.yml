@@ -1,0 +1,50 @@
+- type: entity
+  name: animal analyzer
+  parent: BaseItem
+  id: BaseAnimalAnalyzer
+  description: A handheld device that allows you to scan animals to get detailed information about them.
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Devices/animal-scanner.rsi
+    layers:
+    - state: animalscanner
+    - state: unlit
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+      shader: unshaded
+  - type: Item
+    storedRotation: -90
+  - type: ActivatableUI
+    key: enum.AnimalAnalyzerUiKey.Key
+    inHandsOnly: true
+  - type: UserInterface
+    interfaces:
+      enum.AnimalAnalyzerUiKey.Key:
+        type: AnimalAnalyzerBoundUserInterface
+  - type: AnimalAnalyzer
+    scanDelay: 1
+    scanningEndSound:
+      path: "/Audio/Items/Medical/healthscanner.ogg"
+  - type: Appearance
+  - type: Tag #imp addition since frontier doesnt have it tagged for some reason
+    tags:
+      - AnimalAnalyzer
+
+- type: entity
+  id: AnimalAnalyzer
+  parent: [BaseAnimalAnalyzer, PowerCellSlotSmallItem]
+  components:
+  - type: PowerCellDraw
+    drawRate: 0
+    useCharge: 40
+  - type: ActivatableUIRequiresPowerCell
+
+- type: entity
+  id: AnimalAnalyzerEmpty
+  parent: AnimalAnalyzer
+  suffix: Empty
+  components:
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default

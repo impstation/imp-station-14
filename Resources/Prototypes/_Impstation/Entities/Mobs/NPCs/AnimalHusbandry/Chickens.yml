@@ -1,0 +1,75 @@
+- type: entity
+  parent: MobChicken
+  id: MobChickenGolden
+  name: golden chicken
+  description: The last thing you will ever see! 
+  components:
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
+      state: chicken
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/hen-golden.rsi
+  - type: SpriteMovement
+    movementLayers:
+      movement:
+        state: chicken-moving
+    noMovementLayers:
+      movement:
+        state: chicken
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: chicken
+      Critical:
+        Base: dead
+      Dead:
+        Base: dead
+  - type: ImpReproductive
+    hungerPerBirth: 25
+    pregnancyLength: 150
+    sex: None
+    breedPrototype: ChickenGoldSettings
+
+- type: entity
+  parent: MobChicken
+  id: MobChickenLuminescent
+  name: luminescent chicken
+  description: Not very effective as a flashlight. 
+  components:
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
+      state: chicken
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/hen-luminescent.rsi
+    - map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
+      state: chicken-unshaded
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/hen-luminescent.rsi
+      shader: unshaded
+  - type: SpriteMovement
+    movementLayers:
+      movement:
+        state: chicken-moving
+    noMovementLayers:
+      movement:
+        state: chicken
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: chicken
+        BaseUnshaded: chicken-unshaded
+      Critical:
+        Base: dead
+        BaseUnshaded: dead-unshaded
+      Dead:
+        Base: dead
+        BaseUnshaded: dead-unshaded
+  - type: ImpReproductive
+    hungerPerBirth: 25
+    pregnancyLength: 150
+    sex: None
+    breedPrototype: ChickenGoldSettings
+  - type: PointLight
+    color: "#d2edf3"
+    energy: 0.2
+    radius: 3
+    softness: 1

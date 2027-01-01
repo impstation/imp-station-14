@@ -218,7 +218,7 @@
 
 - type: entity
   name: hen # Imp
-  parent: [ SimpleMobBase, BaseMobVegetarian ] # Impstation - Animal Husbandry Rewrite
+  parent: [ SimpleMobBase, BaseMobVegetarian, BaseMobFarm ] # Impstation - Added BaseMobVegetarian and BaseMobFarm
   id: MobChicken
   description: Comes before an egg, and IS a dinosaur!
   components:
@@ -254,7 +254,8 @@
     - DoorBumpOpener
     - Chicken
     - VimPilot
-  # - type: Reproductive    Imp
+    - AnimalSmall # Impstation: Ranching Part 1
+  # - type: Reproductive    Imp 
   #   breedChance: 0.05     Replaced by ImpReproductive
   #   birthPopup: reproductive-laid-egg-popup
   #   makeOffspringInfant: false
@@ -314,7 +315,7 @@
     breedPrototype: HenSettings
   - type: Grammar
     attributes:
-      gender: female
+      gender: female    
   # imp edit end
 
 - type: entity
@@ -388,13 +389,13 @@
   components:
   # Imp Edit Start
   - type: Sprite
-    sprite: _Impstation/Objects/Consumable/Food/Ingredients/eggs.rsi
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/Eggs/hen-egg.rsi
     layers:
-      - state: henEgg
+      - state: icon
         map: [ "enum.DamageStateVisualLayers.Base" ]
   - type: Icon
-    state: henEgg
-    sprite: _Impstation/Objects/Consumable/Food/Ingredients/eggs.rsi
+    state: icon
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/Eggs/hen-egg.rsi
   - type: Gestating
     deleteSelfOnSpawn: true
     entityToSpawn: MobHenChick
@@ -407,7 +408,7 @@
   - type: RandomSprite
     available:
       - enum.DamageStateVisualLayers.Base:
-          henEgg: ""
+          icon: ""
   #- type: Timer
   #- type: TimedSpawner
   #  prototypes:
@@ -979,7 +980,7 @@
 
 - type: entity
   name: cow
-  parent: [ SimpleMobBase, BaseMobRuminant ]
+  parent: [ SimpleMobBase, BaseMobRuminant, BaseMobFarm ] # Impstation: Added BaseMobFarm
   id: MobCow
   description: Moo.
   components:
@@ -1966,6 +1967,7 @@
   parent:
   - SimpleMobBase
   - BaseMobAnimal
+  - BaseMobFarm # Impstation: Ranching Part 1
   id: MobMouse
   description: Squeak!
   components:
@@ -4148,7 +4150,7 @@
 
 - type: entity
   name: pig
-  parent: [SimpleMobBase, StripableInventoryBase, BaseMobOmnivore ] # Impstation - Animal Husbandry Rewrite
+  parent: [SimpleMobBase, StripableInventoryBase, BaseMobOmnivore, BaseMobFarm ] # Impstation: Added BaseMobFarm & BaseMobOmnivore
   id: MobPig
   description: Oink.
   components:

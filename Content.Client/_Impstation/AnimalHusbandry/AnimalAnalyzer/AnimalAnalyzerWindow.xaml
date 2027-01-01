@@ -1,0 +1,77 @@
+﻿<controls:FancyWindow
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    xmlns:customControls="clr-namespace:Content.Client.Administration.UI.CustomControls"
+    Resizable="False"
+    MinWidth="750"
+    MinHeight="500">
+    <BoxContainer
+        Orientation="Vertical"
+        MinWidth="600"
+        Margin="5"
+        VerticalExpand="True">
+        <BoxContainer
+            Orientation="Horizontal"
+            Margin="6 4 6 8"
+            SeparationOverride="6"
+            VerticalExpand="True">
+            <PanelContainer StyleClasses="PanelInsetDark">
+                <PanelContainer.PanelOverride>
+                    <graphics:StyleBoxFlat
+                        BackgroundColor="#1B1B1E"
+                        BorderColor="#ffffff"/>
+                </PanelContainer.PanelOverride>
+                <BoxContainer
+                    Orientation="Vertical"
+                    MinWidth="250"
+                    MinHeight="250"
+                    VerticalExpand="True"
+                    HorizontalExpand="True"
+                    Margin="6"
+                    SeparationOverride="4">
+                    <Label
+                        Name="AnimalName"
+                        StyleClasses="LabelKeyText"
+                        HorizontalAlignment="Center"/>
+                    <BoxContainer
+                        Orientation="Horizontal"
+                        HorizontalExpand="True">
+                        <SpriteView
+                            Name="AnimalSprite"
+                            OverrideDirection="South"
+                            Scale="4 4"
+                            SetSize="128 128"
+                            HorizontalAlignment="Center"/>
+                        <SpriteView
+                            Name="AnimalSpriteSide"
+                            OverrideDirection="East"
+                            Scale="4 4"
+                            SetSize="128 128"
+                            HorizontalAlignment="Center"/>
+                    </BoxContainer>
+                    <customControls:VSeparator Margin="0 1"/>
+                    <customControls:VSeparator Margin="0 1"/>
+                    <Button Name="WellbeingMenuButton" Text="{Loc 'analyzer-tab-button-wellbeing'}"/>
+                </BoxContainer>
+            </PanelContainer>
+            <PanelContainer StyleClasses="PanelInsetDark">
+                <PanelContainer.PanelOverride>
+                    <graphics:StyleBoxFlat
+                        BackgroundColor="#1B1B1E"
+                        BorderColor="#ffffff"/>
+                </PanelContainer.PanelOverride>
+                <BoxContainer
+                    Name="AnimalMenuBox"
+                    Orientation="Horizontal"
+                    MinWidth="500"
+                    MinHeight="250"
+                    VerticalExpand="True"
+                    HorizontalExpand="True"
+                    Margin="6"
+                    SeparationOverride="4">
+                </BoxContainer>
+            </PanelContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

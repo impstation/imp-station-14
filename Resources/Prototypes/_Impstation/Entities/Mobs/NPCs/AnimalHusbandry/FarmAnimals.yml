@@ -160,7 +160,7 @@
   - type: Sprite
     drawdepth: Mobs
     layers:
-    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
+    - map: ["enum.DamageStateVisualLayers.Base"]
       state: chick
       sprite: _Impstation/Mobs/Animals/Livestock/Chickens/Chicks/chick.rsi
   - type: DamageStateVisuals

@@ -1,4 +1,5 @@
 using Content.Shared.Cloning;
+using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Impstation.AnimalHusbandry.Components;
@@ -7,7 +8,7 @@ namespace Content.Shared._Impstation.AnimalHusbandry.Components;
 /// The Component that holds the info for infants. This also allows mobs to by tracked by the AnimalHusbandrySystem for growth
 /// It took everything for me to not call this Impfant component for the record
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class ImpInfantComponent : Component
 {
     /// <summary>
@@ -44,6 +45,13 @@ public sealed partial class ImpInfantComponent : Component
     /// This is split by Birther | Impregnator.
     /// </summary>
     public KeyValuePair<EntityUid, EntityUid> Parents = new KeyValuePair<EntityUid, EntityUid>();
+
+    /// <summary>
+    ///     The time we will grow at. <br/>
+    ///     Primarily used for UI purposes.
+    /// </summary>
+    [AutoNetworkedField]
+    public TimeSpan NextGrowthTime = TimeSpan.Zero;
 }
 
 public enum InfantType

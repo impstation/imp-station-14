@@ -15,3 +15,37 @@
   - type: Gestating
     deleteSelfOnSpawn: true
     entityToSpawn: MobHenChickBrahma
+
+- type: entity
+  id: FoodEggChickenGoldFertilized
+  parent: FoodEggChickenFertilized
+  suffix: Fertilized, Golden Hen 
+  components: 
+  - type: Gestating
+    deleteSelfOnSpawn: true
+    entityToSpawn: MobHenChickGold
+  - type: Sprite
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/Eggs/hen-golden.rsi
+  - type: Icon
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/Eggs/hen-golden.rsi
+
+- type: entity
+  id: FoodEggChickenLuminescentFertilized
+  parent: FoodEggChickenFertilized
+  suffix: Fertilized, Luminescent Hen 
+  components: 
+  - type: Gestating
+    deleteSelfOnSpawn: true
+    entityToSpawn: MobHenChickLuminescent
+  - type: Sprite
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/Eggs/hen-luminescent.rsi
+    layers:
+      - map: ["enum.DamageStateVisualLayers.Base"]
+        shader: unshaded
+  - type: Icon
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/Eggs/hen-luminescent.rsi
+  - type: PointLight
+    color: "#d2edf3"
+    energy: 0.2
+    radius: 1.5
+    softness: 1

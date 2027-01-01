@@ -4,13 +4,13 @@
   suffix: Fertilized, Rooster
   components:
   - type: Sprite
-    sprite: _Impstation/Objects/Consumable/Food/Ingredients/eggs.rsi
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/Eggs/rooster-egg.rsi
     layers:
-      - state: roosterEgg
+      - state: icon
         map: [ "enum.DamageStateVisualLayers.Base" ]
   - type: Icon
-    state: roosterEgg
-    sprite: _Impstation/Objects/Consumable/Food/Ingredients/eggs.rsi
+    state: icon
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/Eggs/rooster-egg.rsi
   - type: Gestating
     deleteSelfOnSpawn: true
     entityToSpawn: MobRoosterChick
@@ -23,4 +23,4 @@
   - type: RandomSprite
     available:
       - enum.DamageStateVisualLayers.Base:
-          roosterEgg: ""
+          icon: ""

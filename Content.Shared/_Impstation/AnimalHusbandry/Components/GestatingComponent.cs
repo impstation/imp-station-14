@@ -1,3 +1,4 @@
+using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Impstation.AnimalHusbandry.Components;
@@ -9,13 +10,13 @@ namespace Content.Shared._Impstation.AnimalHusbandry.Components;
 /// <remarks>
 ///     Formerly known as IncubationComponent and PregnantComponent. RIP
 /// </remarks>
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class GestatingComponent : Component
 {
     /// <summary>
     ///     The length of time this entity needs to gestate.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public TimeSpan GestationTime = TimeSpan.FromSeconds(90);
 
     /// <summary>
@@ -24,13 +25,13 @@ public sealed partial class GestatingComponent : Component
     /// <remarks>
     ///     Once this surpasses <see cref="GestationTime"/>, then an <see cref="EntityToSpawn"/> will spawn.
     /// </remarks>
-    [ViewVariables(VVAccess.ReadWrite)]
+    [ViewVariables(VVAccess.ReadWrite), AutoNetworkedField]
     public TimeSpan CurrentGestationTime = TimeSpan.Zero;
 
     /// <summary>
     ///     The entity spawned after this gestation finishes.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public EntProtoId EntityToSpawn;
 
     /// <summary>
@@ -43,6 +44,13 @@ public sealed partial class GestatingComponent : Component
     ///     The mob that impregnated this one.
     /// </summary>
     public EntityUid OtherParent;
+
+    /// <summary>
+    ///     The time we will finish gestating at. <br/>
+    ///     Primarily used for UI.
+    /// </summary>
+    [AutoNetworkedField]
+    public TimeSpan FinishGestationTime = TimeSpan.Zero;
 }
 
 /// <summary>

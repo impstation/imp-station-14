@@ -1,0 +1,7 @@
+- type: entity
+  id: BaseMobFarm
+  abstract: true
+  components: 
+  - type: TrackFoodsEaten
+  - type: Animal
+  - type: AnimalMood

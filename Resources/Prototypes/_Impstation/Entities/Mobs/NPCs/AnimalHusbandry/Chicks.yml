@@ -25,3 +25,59 @@
   - type: ImpInfant
     growthTime: 240
     nextStage: MobChicken2
+
+- type: entity
+  name: chick
+  parent: MobHenChick
+  id: MobHenChickGold
+  description: Watch where you walk!
+  components:
+  - type: Grammar
+    attributes:
+      gender: female
+  - type: ImpInfant
+    growthTime: 240
+    nextStage: MobChickenGolden
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: chick
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/Chicks/hen-golden-chick.rsi
+
+- type: entity
+  name: chick
+  parent: MobHenChick
+  id: MobHenChickLuminescent
+  description: Watch where you walk!
+  components:
+  - type: Grammar
+    attributes:
+      gender: female
+  - type: ImpInfant
+    growthTime: 240
+    nextStage: MobChickenLuminescent
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/Chicks/chick-luminescent.rsi
+      state: chick
+    - map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
+      state: chick-unshaded
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/Chicks/chick-luminescent.rsi
+      shader: unshaded
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: chick
+        BaseUnshaded: chick-unshaded
+      Critical:
+        Base: dead
+        BaseUnshaded: dead-unshaded
+      Dead:
+        Base: dead
+        BaseUnshaded: dead-unshaded
+  - type: PointLight
+    color: "#d2edf3"
+    energy: 0.2
+    radius: 1.5
+    softness: 1

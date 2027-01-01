@@ -1,4 +1,5 @@
-﻿using Content.Shared.Administration.Logs;
+﻿using Content.Shared._Impstation.Nutrition.Events;
+using Content.Shared.Administration.Logs;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -380,6 +381,11 @@ public sealed partial class IngestionSystem : EntitySystem
         // Everything is good to go item has been successfuly eaten
         var afterEv = new IngestedEvent(args.User, entity, split, forceFed, args.TryRepeat); //imp edit, added args.TryRepeat
         RaiseLocalEvent(food, ref afterEv);
+
+        // Imp Edit Start
+        var substEv = new IngestedSubstanceEvent(food, split);
+        RaiseLocalEvent(entity, ref substEv);
+        // Imp Edit End
 
         _stomach.TryTransferSolution(stomachToUse.Value.Owner, split, stomachToUse);
 

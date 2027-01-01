@@ -105,10 +105,11 @@ public sealed partial class AnimalHusbandrySystemImp : EntitySystem
         if (!_prototype.TryIndex(partnerComp.BreedSettings, out var partnerSettings))
             return false;
 
-        // Picks which offspring to give birth to based on the mob we bred with
+        // Picks which offspring to give birth to based on set preconditions
         var ctx = new EntityTableContext(new Dictionary<string, object>
         {
             { ValidPartnerCondition.PartnerContextKey, approacher.Owner },
+            { RequireIngestedCondition.SelfContextKey, approached.Owner },
         });
 
         var spawns = _entTable.GetSpawns(partnerSettings.PossibleInfants, ctx: ctx);
