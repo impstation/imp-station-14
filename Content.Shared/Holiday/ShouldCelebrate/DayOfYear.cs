@@ -1,14 +1,14 @@
-using Content.Server.Holiday.Interfaces;
+using Content.Shared.Holiday.Interfaces;
 using JetBrains.Annotations;
 
-namespace Content.Server.Holiday.ShouldCelebrate
+namespace Content.Shared.Holiday.ShouldCelebrate
 {
     /// <summary>
     ///     For a holiday that occurs on a certain day of the year.
     /// </summary>
     [UsedImplicitly]
     [DataDefinition]
-    public sealed partial class DayOfYear : IHolidayShouldCelebrate
+    public sealed partial class DayOfYear : IHolidayShouldCelebrate // imp earlymerge #47039
     {
         [DataField("dayOfYear")]
         private uint _dayOfYear = 1;

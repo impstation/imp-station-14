@@ -1,9 +1,9 @@
-using Content.Server.Holiday.Interfaces;
+using Content.Shared.Holiday.Interfaces;
 
-namespace Content.Server.Holiday.ShouldCelebrate
+namespace Content.Shared.Holiday.ShouldCelebrate
 {
     [Virtual, DataDefinition]
-    public partial class DefaultHolidayShouldCelebrate : IHolidayShouldCelebrate
+    public partial class DefaultHolidayShouldCelebrate : IHolidayShouldCelebrate // imp earlymerge #47039
     {
         public virtual bool ShouldCelebrate(DateTime date, HolidayPrototype holiday)
         {

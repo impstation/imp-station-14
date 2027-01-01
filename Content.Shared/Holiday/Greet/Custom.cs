@@ -1,11 +1,11 @@
-using Content.Server.Holiday.Interfaces;
+using Content.Shared.Holiday.Interfaces;
 using JetBrains.Annotations;
 
-namespace Content.Server.Holiday.Greet
+namespace Content.Shared.Holiday.Greet
 {
     [UsedImplicitly]
     [DataDefinition]
-    public sealed partial class Custom : IHolidayGreet
+    public sealed partial class Custom : IHolidayGreet // imp earlymerge #47039
     {
         [DataField("text")] private string _greet = string.Empty;
 
