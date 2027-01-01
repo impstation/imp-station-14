@@ -26,8 +26,8 @@
 
 - type: entity
   parent: MarkerBase
-  id: AtmosFixAufeisPeakHigh
-  name: Aufeis peaks Atmos Fix Marker
+  id: AtmosFixColdDeca
+  name: Cold Deca Box Atmos Fix Marker
   suffix: high
   components:
   - type: Sprite
@@ -39,9 +39,10 @@
     mode: 11
 
 - type: entity
-  name: Atmos Fix Toxic Pit Marker
-  id: AtmosFixToxicPitHigh
   parent: MarkerBase
+  id: AtmosFixColdPlasma
+  name: Atmos Fix Cold Plasma Marker
+  suffix: low pressure
   components:
     - type: Sprite
       layers:
@@ -52,20 +53,49 @@
       mode: 12
 
 - type: entity
-  parent: GasPassiveVent
+  parent: MarkerBase
+  id: AtmosFixFrezon
+  name: Atmos Fix Frezon Marker
+  suffix: low pressure
+  components:
+  - type: Sprite
+    layers:
+    - sprite: Markers/atmos.rsi
+      state: base
+      shader: unshaded
+  - type: AtmosFixMarker
+    mode: 13
+
+- type: entity
+  parent: MarkerBase
+  id: AtmosFixOxygenLow
+  name: Atmos Fix Oxygen Marker
+  suffix: low pressure
+  components:
+  - type: Sprite
+    layers:
+    - sprite: Markers/atmos.rsi
+      state: base
+      shader: unshaded
+  - type: AtmosFixMarker
+    mode: 14
+
+- type: entity
+  parent: GasUnaryBase
   id: GasPassiveVentInvisible
   name: gust of wind
   suffix: invisible-ish
   placement:
     mode: AlignAtmosPipeLayers
   components:
-    - type: Sprite
-      drawdepth: FloorObjects
-      sprite: /Textures/Structures/Piping/Atmospherics/pipe.rsi
-      layers:
-        - sprite: /Textures/Structures/Piping/Atmospherics/pipe.rsi
-          state: empty
-          map: [ "enum.PipeVisualLayers.Pipe" ]
-        - sprite: /Textures/Structures/Piping/Atmospherics/pipe.rsi
-        - state: empty
-          map: [ "enum.SubfloorLayers.FirstLayer" ]
+  - type: GasPassiveVent
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: _Impstation/Mobs/Aliens/slurgle.rsi # dont look at me
+    layers:
+    - sprite: Structures/Piping/Atmospherics/pipe.rsi
+      state: pipeUnaryConnectors
+      map: [ "enum.PipeVisualLayers.Pipe" ]
+    - sprite: _Impstation/Mobs/Aliens/slurgle.rsi
+    - state: empty
+      map: [ "enum.SubfloorLayers.FirstLayer" ]
