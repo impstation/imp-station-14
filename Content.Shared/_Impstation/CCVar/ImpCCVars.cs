@@ -111,7 +111,17 @@ public sealed class ImpCCVars : CVars
     public static readonly CVarDef<float> BreedableLimitRange =
         CVarDef.Create("husbandry.breed_limit_range", 10.0f, CVar.SERVERONLY);
 
+    /// <summary>
+    ///     The interval in seconds in which the animal mood system will check the decay of an animal mood modifier.
     /// </summary>
+    /// <remarks>
+    ///     This will result in more inaccuracy of the mood timers when the number is higher.<br/>
+    ///     A bit of inaccuracy is fine hence this being defaulted to 5.
+    /// </remarks>
+    public static readonly CVarDef<int> AnimalMoodDecayUpdateInterval =
+        CVarDef.Create("ranching.mood_decay_update_interval", 5, CVar.SERVERONLY);
+
+    /// <summary>
     ///     If true, random characters made with "ic.random_characters" can be non-roundstart species.
     /// </summary>
     public static readonly CVarDef<bool> ICRandomSpeciesRandomViable =
@@ -122,5 +132,5 @@ public sealed class ImpCCVars : CVars
     /// </summary>
     public static readonly CVarDef<int> NotifierFreetextMaxLength =
         CVarDef.Create("notifier.freetext_max_length", 1000, CVar.REPLICATED | CVar.SERVER);
-        
+
 }

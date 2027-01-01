@@ -1,0 +1,23 @@
+- type: entity
+  id: MoodModPet
+  categories: [ HideSpawnMenu ]
+  components: 
+  - type: AnimalMoodModifier
+    examineText: animal-mood-pet-examine
+    description: animal-mood-pet-description
+    category: Interaction
+    moodAdjust: 10
+  - type: DecayAnimalMoodModifier
+    duration: 30
+
+- type: entity
+  id: MoodModBreed
+  categories: [ HideSpawnMenu ]
+  components: 
+  - type: AnimalMoodModifier
+    examineText: animal-mood-breed-examine
+    description: animal-mood-breed-description
+    category: Interaction
+    moodAdjust: 30
+  - type: DecayAnimalMoodModifier
+    duration: 60

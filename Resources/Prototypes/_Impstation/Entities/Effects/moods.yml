@@ -1,0 +1,33 @@
+- type: entity
+  id: EffectNeutral
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 2
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    sprite: _Impstation/Effects/mooddisplays.rsi
+    state: neutral
+    offset: -0.06250, 0.15625 # 2 Pixels left, 5 Pixels up
+  - type: EffectVisuals
+  - type: Tag
+    tags:
+      - HideContextMenu
+  - type: AnimationPlayer
+
+- type: entity
+  id: EffectHappy
+  parent: EffectNeutral
+  categories: [ HideSpawnMenu ]
+  components: 
+  - type: Sprite
+    state: happy
+    
+- type: entity
+  id: EffectSad
+  parent: EffectNeutral
+  categories: [ HideSpawnMenu ]
+  components: 
+  - type: Sprite
+    state: sad
