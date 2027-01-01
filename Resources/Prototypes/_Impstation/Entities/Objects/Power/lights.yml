@@ -73,3 +73,40 @@
     - LightBulb
     - Trash
     - LightCold
+
+- type: entity
+  parent: BaseLightTube
+  name: classic light tube
+  description: A warmer light tube that reminds you of the olden days.
+  id: ClassicLightTube
+  components:
+  - type: LightBulb
+    color: "#FFE4CE" # 5000k color temp
+    lightEnergy: 0.8
+    lightRadius: 10
+    lightSoftness: 1
+    BurningTemperature: 320
+    PowerUse: 100
+  - type: Tag
+    tags:
+    - LightClassic
+    - Trash
+    - LightTube
+
+- type: entity
+  parent: BaseLightbulb
+  name: classic light bulb
+  id: ClassicLightBulb
+  description: A warmer light bulb that reminds you of the olden days.
+  components:
+  - type: LightBulb
+    bulb: Bulb
+    color: "#FFD1A3" # 4000k color temp
+    lightEnergy: 1.0
+    lightRadius: 6
+    lightSoftness: 1.1
+  - type: Tag
+    tags:
+    - LightBulb
+    - Trash
+    - LightClassic

@@ -9,6 +9,16 @@
   result: ColdLightBulb
 
 - type: latheRecipe
+  parent: BaseLightRecipe
+  id: ClassicLightTube
+  result: ClassicLightTube
+
+- type: latheRecipe
+  parent: BaseLightRecipe
+  id: ClassicLightBulb
+  result: ClassicLightBulb
+
+- type: latheRecipe
   id: DeskBell
   result: DeskBell
   completetime: 1

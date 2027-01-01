@@ -127,7 +127,7 @@
   components:
   - type: LightBulb
     bulb: Bulb
-    color: "#FFD1A3" # 4000K color temp
+    color: "#FFE4CE" # imp edit, 5000K color temp, was 4000K
     lightEnergy: 1.0
     lightRadius: 6
     lightSoftness: 1.1
@@ -252,7 +252,7 @@
   description: A light fixture.
   components:
   - type: LightBulb
-    color: "#FFE4CE" # 5000K color temp
+    color: "#FFF6ED" # imp edit, 6000K color temp. previously 5000K
     lightEnergy: 0.8
     lightRadius: 10
     lightSoftness: 1
