@@ -64,4 +64,11 @@ public sealed partial class IdCardComponent : Component
 
     [DataField]
     public bool CanMicrowave = true;
+
+    /// <summary>
+    /// IMP ADD
+    /// By default, we want all cards to be renamed. This is used with TippyTrump cards as they can act as an ID.
+    /// </summary>
+    [DataField("rename")]
+    public bool RenameEntity = true;
 }
