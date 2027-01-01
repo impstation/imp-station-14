@@ -101,3 +101,15 @@
       amount: 5
   products:
     Methanol: 1
+
+- type: reaction
+  id: PulpBreakdown
+  source: true
+  requiredMixerCategories:
+  - Centrifuge
+  reactants:
+    Pulp:
+      amount: 10
+  products:
+    Cellulose: 5
+    Water: 5
