@@ -55,10 +55,15 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: WeaponAnaconda
         - id: SpeedLoaderAnaconda
           amount: 2
         - id: ClothingHeadHatCowboyRed
         - id: ClothingShoesBootsCowboyBlack
         - id: ClothingOuterBlackPoncho
         - id: ClothingUniformJumpsuitFlannel
+        - !type:GroupSelector
+          children:
+          - id: WeaponAnaconda
+            weight: 90
+          - id: WeaponSuperred
+            weight: 10

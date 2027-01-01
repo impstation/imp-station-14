@@ -122,3 +122,29 @@
     radius: 3.5
     color: orange
     energy: 0.5
+
+- type: entity
+  id: BulletSmolzookaExp
+  name: rocket
+  parent: BaseBulletTrigger
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Weapons/Guns/Projectiles/smolzooka.rsi
+    layers:
+      - state: explosiveproj
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 2.5
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: Default
+    canCreateVacuum: false
+    maxIntensity: 3
+    intensitySlope: 3
+    totalIntensity: 30
+  - type: PointLight
+    radius: 3.5
+    color: orange
+    energy: 0.5

@@ -78,3 +78,65 @@
     damage:
       types:
         Blunt: 12
+
+- type: entity
+  name: Super Red
+  parent: WeaponAnaconda
+  id: WeaponSuperred
+  description: A terrifying instrument of destruction thought to only be an urban legend. Uses .60 anti-materiel ammo.
+  components:
+  - type: Sprite
+    sprite: _Impstation/Objects/Weapons/Guns/Revolvers/superred.rsi
+    layers:
+      - state: icon
+        map: ["enum.GunVisualLayers.Base"]
+  - type: Clothing
+    sprite: _Impstation/Objects/Weapons/Guns/Revolvers/superred.rsi
+    slots:
+    - suitStorage
+    - Belt
+  - type: Item
+    size: Normal
+    storedSprite:
+      state: storage
+      sprite: _Impstation/Objects/Weapons/Guns/Revolvers/superredx64.rsi
+    shape:
+    - 0,0,3,0
+    - 0,1,0,1
+    sprite: _Impstation/Objects/Weapons/Guns/Revolvers/si[erred].rsi
+  - type: GunDamage
+    damage:
+      types:
+        Piercing: 15 #90 piercing with .60
+        Structural: 124 #250 structural with .60
+    damageSpecific:
+      DamageVariable:
+        types:
+          Piercing: 0
+  - type: RevolverAmmoProvider
+    whitelist:
+      tags:
+        - CartridgeAntiMateriel
+    proto: CartridgeAntiMateriel
+    capacity: 1
+    chambers: [ True ]
+    ammoSlots: [ null ]
+  - type: DamageOnShoot
+    damage:
+      types:
+        Blunt: 90 #better make it count
+    popupText: null
+    ignoreResistances: true
+    damageSound: /Audio/Weapons/boxingpunch3.ogg
+  - type: MeleeWeapon
+    range: 0.8
+    attackRate: 0.5
+    damage:
+      types:
+        Blunt: 15
+    soundHit:
+      path: /Audio/Effects/hit_kick.ogg
+    soundSwing:
+      path: /Audio/_Impstation/Weapons/Guns/Melee/shove_foley.ogg
+    resetOnHandSelected: false
+    wideAnimationRotation: -80

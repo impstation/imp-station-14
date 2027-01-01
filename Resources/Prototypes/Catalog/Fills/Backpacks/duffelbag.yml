@@ -263,9 +263,14 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      storagebase:
-        id: C4
-        amount: 8
+      storagebase: !type:GroupSelector #Imp - default didn't have the Group Selector, and was only for the C4.
+        children:
+        - id: C4
+          amount: 8
+          weight: 95
+        - id: C5
+          amount: 8
+          weight: 5
 
 - type: entity
   parent: ClothingBackpackChameleon
@@ -440,8 +445,14 @@
         - id: SnapPopBox
         - id: GrenadeDummy
           amount: 2
-        - id: SyndieTrickyBomb
-          amount: 2
+        - !type:GroupSelector #Imp - was just the TrickyBomb without a chance for something else.
+          children:
+          - id: SyndieTrickyBomb
+            amount: 2
+            weight: 95
+          - id: SyndieDeadlyTrickyBomb
+            amount: 2
+            weight: 5
 
 - type: entity
   parent: [ ClothingBackpackDuffelBundle, BaseMajorContraband ]

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "by DVDPlayerOfDiscordFame (Github) for Impstation",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "box"
+    },
+    {
+      "name": "explosive"
+    },
+    {
+      "name": "explosiveproj",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+       ]
+    }
+  ]
+}

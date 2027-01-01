@@ -31,8 +31,13 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: WeaponRevolverPythonAP
         - id: SpeedLoaderMagnumAP
+        - !type:GroupSelector
+          children:
+          - id: WeaponRevolverPythonAP
+            weight: 90
+          - id: WeaponRevolverAkkadian
+            weight: 10
 
 - type: entity
   id: BriefcaseWeaponBasiliskFilled
@@ -112,5 +117,22 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: WeaponLightMachineGunL6
         - id: MagazineLightRifleBox
+        - !type:GroupSelector
+          children:
+          - id: WeaponLightMachineGunL6
+            weight: 90
+          - id: WeaponLightMachineGunEden
+            weight: 10
+
+- type: entity
+  id: BriefcaseWeaponThreaderFilled
+  parent: ImpBriefcaseWeaponLarge
+  name: secure rocket launcher case
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: WeaponLauncherThreader
+        - id: MagazineBoxSmolzooka

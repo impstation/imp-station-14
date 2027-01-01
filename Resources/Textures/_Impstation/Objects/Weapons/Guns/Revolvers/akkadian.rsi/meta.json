@@ -1,0 +1,85 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "by DVDPlayerOfDiscordFame (Github) for Impstation",
+    "size": {
+        "x": 64,
+        "y": 64
+    },
+    "states": [
+        {
+            "name": "icon"
+        },
+        {
+            "name": "bolt-open"
+        },
+        {
+            "name": "light"
+        },
+        {
+            "name": "esword",
+			"delays": [
+				[
+				0.1,
+				0.1
+				]
+			]
+		},
+        {
+            "name": "inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "inhand-left-blade",
+            "directions": 4,
+			"delays": [
+				[
+				0.1,
+				0.1
+				],
+				[
+				0.1,
+				0.1
+				],
+				[
+				0.1,
+				0.1
+				],
+				[
+				0.1,
+				0.1
+				]
+			]
+		},
+        {
+            "name": "inhand-right-blade",
+            "directions": 4,
+			"delays": [
+				[
+				0.1,
+				0.1
+				],
+				[
+				0.1,
+				0.1
+				],
+				[
+				0.1,
+				0.1
+				],
+				[
+				0.1,
+				0.1
+				]
+			]
+		},
+        {
+            "name": "equipped-BELT",
+            "directions": 4
+        }
+    ]
+}

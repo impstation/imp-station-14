@@ -289,3 +289,35 @@
     whitelist:
       components:
       - SurplusBundle
+
+- type: listing
+  id: UplinkThreader
+  name: uplink-threader-name
+  description: uplink-threader-desc
+  productEntity: BriefcaseWeaponThreaderFilled
+  cost:
+    Telecrystal: 16
+  categories:
+  - UplinkWeaponry
+  conditions: # surplus exclusive
+  - !type:BuyerWhitelistCondition
+    makeHidden: true
+    whitelist:
+      components:
+      - SurplusBundle
+
+- type: listing
+  id: UplinkSleeperAgent
+  name: uplink-sleeper-name
+  description: uplink-sleeper-desc
+  productEntity: BaseBallBatSleeper
+  cost:
+    Telecrystal: 18
+  categories:
+  - UplinkWeaponry
+  conditions: # surplus exclusive
+  - !type:BuyerWhitelistCondition
+    makeHidden: true
+    whitelist:
+      components:
+      - SurplusBundle
