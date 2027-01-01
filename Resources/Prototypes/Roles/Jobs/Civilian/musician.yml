@@ -12,11 +12,32 @@
   #imp edit start
   - Musician
   - Service
-  #imp edit end
   special:
+#  - !type:GiveItemOnHolidaySpecial
+#    holiday: MikuDay
+#    prototype: BoxPerformer
   - !type:GiveItemOnHolidaySpecial
-    holiday: MikuDay
-    prototype: BoxPerformer
+    holiday: CrabDay
+    prototype: CrabCube
+  - !type:GiveItemOnHolidaySpecial
+    holiday: MayDay
+    prototype: ClothingHeadFloatingFloraCrown
+  - !type:GiveItemOnHolidaySpecial
+    holiday: FlowersDay
+    prototype: ItemBouquet
+  - !type:GiveItemOnHolidaySpecial
+    holiday: TeddyBearPicnicDay
+    prototype: PlushieTeddyBearRecolorableRandom
+  - !type:GiveItemOnHolidaySpecial
+    holiday: Gray
+    prototype: CigPackNewport
+  - !type:GiveItemOnHolidaySpecial
+    holiday: ValentinesDay
+    prototype: BoxConversationHeart
+  - !type:GiveItemOnHolidaySpecial
+    holiday: PiDay
+    prototype: FoodPieBananaCream
+  # imp edit end
 
 - type: startingGear
   id: MusicianGear

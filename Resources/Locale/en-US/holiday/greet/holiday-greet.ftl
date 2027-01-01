@@ -6,7 +6,7 @@ holiday-greet = Have a happy {$holidayName}!
 
 holiday-name-new-year = New Year
 holiday-name-mister-lizard = Mister Lizard's Birthday
-holiday-name-chinese-new-year = Chinese New Year
+holiday-name-lunar-new-year = Lunar New Year
 holiday-name-groundhog-day = Groundhog Day
 holiday-name-valentines-day = Valentine's Day
 holiday-name-birthday13 = Birthday of Space Station 13
@@ -17,7 +17,7 @@ holiday-name-pi-day = Pi Day
 holiday-name-st-patricks-day = St. Patrick's Day
 holiday-name-easter = Easter
 holiday-name-april-fool-day = April Fools Day
-holiday-name-autism-awareness-day = Autism Awareness Day
+holiday-name-autism-acceptance-day = Autism Acceptance Day
 holiday-name-cosmonautics-day = Cosmonautics Day
 holiday-name-four-twenty = Four-Twenty
 holiday-name-tea-day = National Tea Day

@@ -18,7 +18,28 @@
   special:
   - !type:GiveItemOnHolidaySpecial
     holiday: DoctorDay
-    prototype: WehMedipen
+    prototype: WeaponPistolCobra # imp edit
+  - !type:GiveItemOnHolidaySpecial # imp add
+    holiday: CrabDay
+    prototype: CrabCube
+  - !type:GiveItemOnHolidaySpecial
+    holiday: MayDay
+    prototype: ClothingHeadFloatingFloraCrown
+  - !type:GiveItemOnHolidaySpecial
+    holiday: FlowersDay
+    prototype: ItemBouquet
+  - !type:GiveItemOnHolidaySpecial
+    holiday: TeddyBearPicnicDay
+    prototype: PlushieTeddyBearRecolorableRandom
+  - !type:GiveItemOnHolidaySpecial
+    holiday: Gray
+    prototype: CigPackNewport
+  - !type:GiveItemOnHolidaySpecial
+    holiday: ValentinesDay
+    prototype: BoxConversationHeart
+  - !type:GiveItemOnHolidaySpecial
+    holiday: PiDay
+    prototype: FoodPieBananaCream
 
 - type: startingGear
   id: DoctorGear

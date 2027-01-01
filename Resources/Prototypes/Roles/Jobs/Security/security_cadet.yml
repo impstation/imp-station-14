@@ -23,6 +23,27 @@
   special:
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant ]
+  - !type:GiveItemOnHolidaySpecial # imp add
+    holiday: BigfootDay
+    prototype: Binoculars
+  - !type:GiveItemOnHolidaySpecial
+    holiday: MayDay
+    prototype: ClothingHeadFloatingFloraCrown
+  - !type:GiveItemOnHolidaySpecial
+    holiday: FlowersDay
+    prototype: ItemBouquet
+  - !type:GiveItemOnHolidaySpecial
+    holiday: TeddyBearPicnicDay
+    prototype: PlushieTeddyBearRecolorableRandom
+  - !type:GiveItemOnHolidaySpecial
+    holiday: Gray
+    prototype: CigPackNewport
+  - !type:GiveItemOnHolidaySpecial
+    holiday: ValentinesDay
+    prototype: BoxConversationHeart
+  - !type:GiveItemOnHolidaySpecial
+    holiday: PiDay
+    prototype: FoodPieBananaCream
 
 - type: startingGear
   id: SecurityCadetGear
