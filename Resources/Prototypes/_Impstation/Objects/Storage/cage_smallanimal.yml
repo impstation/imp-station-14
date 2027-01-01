@@ -1,0 +1,78 @@
+- type: entity
+  id: CageAnimalSmall
+  name: small animal cage
+  parent: [ BaseItem, BasePaperLabelableVisualized ]
+  description: Even Pleebnars stay still in it!
+  components:
+    - type: Item
+      size: Large
+    - type: Sprite
+      sprite: _Impstation/Objects/Storage/animal-cage-small.rsi
+      drawdepth: Mobs
+      layers:
+      - state: base
+        map: ["enum.StorageVisualLayers.Base"]
+      - state: closed
+        map: ["enum.StorageVisualLayers.Door"]
+      - state: paper
+        sprite: Structures/Storage/Crates/labels.rsi
+        map: ["enum.PaperLabelVisuals.Layer"]
+        offset: 0.0, -0.0625
+      - state: open
+        map: [ open_crate ]
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeCircle
+            radius: "0.35"
+          density: 100
+          mask:
+            - MobMask
+          layer:
+            - MobLayer
+          hard: true
+    - type: Pullable
+    - type: EntityStorage
+      showContents: true
+      whitelist:
+        tags:
+        - AnimalSmall
+      isCollidableWhenOpen: false
+      openOnMove: false
+      airtight: false
+      capacity: 1
+    - type: ContainerContainer
+      containers:
+        entity_storage: !type:Container
+          showEnts: true
+        paper_label: !type:ContainerSlot
+    - type: GenericVisualizer
+      visuals:
+        enum.PaperLabelVisuals.HasLabel:
+          enum.PaperLabelVisuals.Layer:
+            True: { visible: true }
+            False: { visible: false }
+        enum.PaperLabelVisuals.LabelType:
+          enum.PaperLabelVisuals.Layer:
+            Paper: { state: paper }
+            Bounty: { state: bounty }
+            CaptainsPaper: { state: captains_paper }
+            Invoice: { state: invoice }
+        enum.StorageVisuals.Open:
+          open_crate:
+            True: { visible: true }
+            False: { visible: false }
+    - type: Damageable
+      damageContainer: Box
+    - type: Appearance
+    - type: EntityStorageVisuals
+      stateDoorClosed: closed
+    - type: Tag
+      tags:
+        - AnimalStorageSmall
+    - type: Construction
+      graph: CageAnimal
+      node: cageAnimal
+      containers:
+      - entity_storage

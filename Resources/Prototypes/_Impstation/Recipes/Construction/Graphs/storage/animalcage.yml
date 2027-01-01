@@ -1,0 +1,16 @@
+- type: constructionGraph
+  id: CageAnimal
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: cageAnimal
+          steps:
+            - material: WoodPlank
+              amount: 3
+              doAfter: 1
+            - material: Steel
+              amount: 1
+              doAfter: 1
+    - node: cageAnimal
+      entity: CageAnimalSmall
