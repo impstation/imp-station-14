@@ -1004,3 +1004,23 @@
 #  category: Traits
 #  excludedSpecies:
 #    - Reptilian
+
+#- type: trait
+#  id: TestAddAction
+#  name: TestAddAction
+#  description: adds the armblade action.
+#  category: Traits
+#  specials:
+#  - !type:AddActionSpecial
+#    actions:
+#    - ActionRetractableItemArmBlade
+
+#- type: trait
+#  id: TestAddAction2
+#  name: TestAddAction2
+#  description: adds the mansus grasp action.
+#  category: Traits
+#  specials:
+#  - !type:AddActionSpecial
+#    actions:
+#    - ActionHereticMansusGrasp
