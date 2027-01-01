@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: DinnerCalzone
-  changes:
-  - message: The supermatter air alarm no longer starts with auto mode enabled.
-    type: Tweak
-  id: 2625
-  time: '2026-02-17T19:31:55.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4104
 - author: lobsterpaw
   changes:
   - message: Lollipops are now lethal weapons.
@@ -4047,3 +4040,10 @@
   id: 3124
   time: '2026-12-30T12:09:56.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4901
+- author: DinnerCalzone
+  changes:
+  - message: You can no longer hear Her. For now.
+    type: Remove
+  id: 3125
+  time: '2027-01-01T06:42:48.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4884
