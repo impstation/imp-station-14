@@ -124,25 +124,6 @@ public sealed partial class DefibrillatorComponent : Component
     [DataField]
     public SoundSpecifier? ReadySound = new SoundPathSpecifier("/Audio/Items/Defib/defib_ready.ogg");
 
-    //Imp edit start, bools to control playing defib sounds
-    //TODO IMP: remove these, all of the sound datafields are nullable, these shouldn't be needed
-
-    [DataField]
-    public bool PlayZapSound = true;
-
-    [DataField]
-    public bool PlayChargeSound = true;
-
-    [DataField]
-    public bool PlayFailureSound = true;
-
-    [DataField]
-    public bool PlaySuccessSound = true;
-
-    [DataField]
-    public bool PlayReadySound = true;
-
-    //imp edit end
 }
 
 /// <summary>

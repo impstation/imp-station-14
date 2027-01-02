@@ -218,10 +218,10 @@
       tags:
       - MultitoolDefibrillatorTarget
     zapSound: /Audio/Effects/sparks1.ogg
-    playChargeSound: false
-    playFailureSound: false
-    playSuccessSound: false
-    playReadySound: false
+    chargeSound: null
+    failureSound: null
+    successSound: null
+    readySound: null
   - type: UseDelay
 
 - type: entity

@@ -144,8 +144,7 @@ public abstract class SharedDefibrillatorSystem : EntitySystem
             return false;
         }
 
-        if (ent.Comp.PlayChargeSound) // imp if
-            _audio.PlayPredicted(ent.Comp.ChargeSound, ent.Owner, user);
+        _audio.PlayPredicted(ent.Comp.ChargeSound, ent.Owner, user);
         return _doAfter.TryStartDoAfter(
             new DoAfterArgs(EntityManager, user, TimeSpan.FromSeconds(ent.Comp.DoAfterDuration), new DefibrillatorZapDoAfterEvent(),
             ent.Owner, target, ent.Owner) // imp doafter -> fromseconds
@@ -189,8 +188,7 @@ public abstract class SharedDefibrillatorSystem : EntitySystem
         if (!TryComp<MobStateComponent>(target, out var targetMobState))
             return;
 
-        if (ent.Comp.PlayZapSound) // imp if
-            _audio.PlayPredicted(ent.Comp.ZapSound, ent.Owner, user);
+        _audio.PlayPredicted(ent.Comp.ZapSound, ent.Owner, user);
         _electrocution.TryDoElectrocution(target, ent.Owner, ent.Comp.ZapDamage, TimeSpan.FromSeconds(ent.Comp.WritheDuration), true, ignoreInsulation: true); // imp timespan
 
         _interactionSystem.GetEntitiesInteractingWithTarget(target, _interacters);
@@ -269,10 +267,11 @@ public abstract class SharedDefibrillatorSystem : EntitySystem
 
                 if (!failedRevive) // imp edit, move handling of after revival logic into a if statement, as RDNR could roll
                 {
-                    // imp allowskipcrit start
-                    if (ent.Comp.AllowSkipCrit &&
+                    // imp allowskipcrit start - skip critical if damage is defibrillator can skip the 'crit' state (and damage is less than crit state)
+                    if ((ent.Comp.AllowSkipCrit &&
                         _mobThreshold.TryGetThresholdForState(target, MobState.Critical, out var critThreshold, targetThresholds) &&
                         targetDamageable.TotalDamage < critThreshold)
+                        || !_mobThreshold.TryGetThresholdForState(target, MobState.Critical, out var _, targetThresholds)) // always skip crit if no 'crit' state
                         _mobState.ChangeMobState(target, MobState.Alive, targetMobState, user);
                     else
                         _mobState.ChangeMobState(target, MobState.Critical, targetMobState, user);
