@@ -4,8 +4,8 @@ meta:
   engineVersion: 270.1.16
   forkId: ""
   forkVersion: ""
-  time: 01/01/2027 23:48:52
-  entityCount: 14987
+  time: 01/02/2027 05:00:58
+  entityCount: 15036
 maps:
 - 1
 grids:
@@ -51617,6 +51617,270 @@ entities:
     - type: Transform
       pos: -31.109985,33.56088
       parent: 2
+- proto: FrostFull
+  entities:
+  - uid: 14988
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -19.5,13.5
+      parent: 2
+  - uid: 14990
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -17.5,7.5
+      parent: 2
+  - uid: 14991
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -6.5,0.5
+      parent: 2
+  - uid: 14992
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -6.5,1.5
+      parent: 2
+  - uid: 14993
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -6.5,2.5
+      parent: 2
+  - uid: 14994
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -17.5,-3.5
+      parent: 2
+  - uid: 14997
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -23.5,-1.5
+      parent: 2
+  - uid: 14998
+    components:
+    - type: Transform
+      pos: -27.5,2.5
+      parent: 2
+  - uid: 14999
+    components:
+    - type: Transform
+      pos: -32.5,13.5
+      parent: 2
+  - uid: 15000
+    components:
+    - type: Transform
+      pos: -33.5,13.5
+      parent: 2
+  - uid: 15002
+    components:
+    - type: Transform
+      pos: -46.5,18.5
+      parent: 2
+  - uid: 15003
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -46.5,18.5
+      parent: 2
+  - uid: 15005
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -54.5,3.5
+      parent: 2
+  - uid: 15006
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -54.5,2.5
+      parent: 2
+  - uid: 15007
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -54.5,1.5
+      parent: 2
+  - uid: 15009
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -43.5,-13.5
+      parent: 2
+  - uid: 15010
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -43.5,-14.5
+      parent: 2
+  - uid: 15011
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -50.5,-15.5
+      parent: 2
+  - uid: 15012
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -50.5,-14.5
+      parent: 2
+  - uid: 15013
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -50.5,-13.5
+      parent: 2
+  - uid: 15014
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -33.5,-1.5
+      parent: 2
+  - uid: 15015
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -32.5,-1.5
+      parent: 2
+  - uid: 15016
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -31.5,-1.5
+      parent: 2
+  - uid: 15021
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -8.5,-7.5
+      parent: 2
+  - uid: 15032
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -54.5,1.5
+      parent: 2
+  - uid: 15034
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -54.5,2.5
+      parent: 2
+  - uid: 15035
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -54.5,3.5
+      parent: 2
+- proto: FrostLeft
+  entities:
+  - uid: 14989
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -19.5,12.5
+      parent: 2
+  - uid: 14996
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -18.5,-3.5
+      parent: 2
+  - uid: 15004
+    components:
+    - type: Transform
+      pos: -49.5,22.5
+      parent: 2
+  - uid: 15008
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -55.5,-0.5
+      parent: 2
+  - uid: 15017
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -24.5,-1.5
+      parent: 2
+  - uid: 15019
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -9.5,-7.5
+      parent: 2
+- proto: FrostRight
+  entities:
+  - uid: 14995
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -16.5,-3.5
+      parent: 2
+  - uid: 15018
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -22.5,-1.5
+      parent: 2
+  - uid: 15020
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -7.5,-7.5
+      parent: 2
+  - uid: 15023
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -42.5,-5.5
+      parent: 2
+- proto: FrostSingle
+  entities:
+  - uid: 15001
+    components:
+    - type: Transform
+      pos: -42.5,19.5
+      parent: 2
+  - uid: 15022
+    components:
+    - type: Transform
+      pos: -24.5,25.5
+      parent: 2
+  - uid: 15024
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -15.5,-0.5
+      parent: 2
+  - uid: 15025
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -15.5,-0.5
+      parent: 2
+  - uid: 15026
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -15.5,-0.5
+      parent: 2
+  - uid: 15027
+    components:
+    - type: Transform
+      pos: -15.5,-0.5
+      parent: 2
+  - uid: 15036
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -55.5,-0.5
+      parent: 2
 - proto: GasAnalyzer
   entities:
   - uid: 309
@@ -76826,11 +77090,6 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -13.5,17.5
       parent: 2
-  - uid: 2466
-    components:
-    - type: Transform
-      pos: -18.5,5.5
-      parent: 2
   - uid: 3120
     components:
     - type: Transform
@@ -77044,7 +77303,7 @@ entities:
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
-      pos: -36.5,19.5
+      pos: -36.5,17.5
       parent: 2
   - uid: 9248
     components:
@@ -77056,7 +77315,7 @@ entities:
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
-      pos: -36.5,17.5
+      pos: -36.5,19.5
       parent: 2
   - uid: 9250
     components:
@@ -77092,12 +77351,6 @@ entities:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: -9.5,39.5
-      parent: 2
-  - uid: 13309
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -19.5,7.5
       parent: 2
   - uid: 14298
     components:
@@ -77228,12 +77481,6 @@ entities:
       rot: 3.141592653589793 rad
       pos: -6.5,-29.5
       parent: 2
-  - uid: 13296
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -19.5,5.5
-      parent: 2
 - proto: RailingCornerSmall
   entities:
   - uid: 7867
@@ -77277,6 +77524,56 @@ entities:
     components:
     - type: Transform
       pos: -24.5,19.5
+      parent: 2
+- proto: RailingWood
+  entities:
+  - uid: 13296
+    components:
+    - type: Transform
+      pos: -18.5,5.5
+      parent: 2
+  - uid: 13309
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -19.5,7.5
+      parent: 2
+  - uid: 15028
+    components:
+    - type: Transform
+      pos: -9.5,-4.5
+      parent: 2
+  - uid: 15029
+    components:
+    - type: Transform
+      pos: -8.5,-4.5
+      parent: 2
+  - uid: 15030
+    components:
+    - type: Transform
+      pos: -7.5,-4.5
+      parent: 2
+  - uid: 15033
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -6.5,-6.5
+      parent: 2
+- proto: RailingWoodCorner
+  entities:
+  - uid: 2466
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -19.5,5.5
+      parent: 2
+- proto: RailingWoodCornerSmall
+  entities:
+  - uid: 15031
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -6.5,-4.5
       parent: 2
 - proto: RandomArtifactSpawner
   entities:
